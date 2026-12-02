@@ -1,14 +1,15 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.23';
-import {OriginalAudio} from './audio.js?v=0.2.23';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.23';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.23';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.23';
-import {OllieInput} from './ollie-input.js?v=0.2.23';
-import {selectSkaterAnimation} from './skater-animation.js?v=0.2.23';
-import {TrickInput} from './trick-input.js?v=0.2.23';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.23';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.23';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.24';
+import {OriginalAudio} from './audio.js?v=0.2.24';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.24';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.24';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.24';
+import {OllieInput} from './ollie-input.js?v=0.2.24';
+import {selectSkaterAnimation} from './skater-animation.js?v=0.2.24';
+import {TrickInput} from './trick-input.js?v=0.2.24';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.24';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.24';
+import {skatingCameraFrame} from './skating-camera.js?v=0.2.24';
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -357,10 +358,8 @@ function render(dt){
   const floor=world.ground(p.x,p.z,p.y+.2,-100);
   shadow.visible=!!floor;if(floor){shadow.position.set(p.x,floor.y+.035,p.z);shadow.material.opacity=clamp(1-(p.y-floor.y)/20,.1,.8);shadow.rotation.z=-physics.heading;}
   const cameraHeading=!physics.grounded&&!physics.grind?airHeading:physics.heading+(physics.grounded&&physics.speed< -1?Math.PI:0);
-  const forward=new THREE.Vector3(Math.sin(cameraHeading),0,Math.cos(cameraHeading));
-  const distance=highCamera?14:9.5;
-  desiredCamera.copy(p).addScaledVector(forward,-distance);desiredCamera.y+=highCamera?8:5.1;
-  cameraTarget.copy(p).add(new THREE.Vector3(0,1.7,0)).addScaledVector(forward,3.3);
+  const framing=skatingCameraFrame(p,cameraHeading,{guide:physics.vertGuide,high:highCamera});
+  desiredCamera.copy(framing.camera);cameraTarget.copy(framing.target);
   // Pull the camera in when a wall or roof would hide the skater.
   const rayOrigin=p.clone().add(new THREE.Vector3(0,2.2,0)),rayDirection=desiredCamera.clone().sub(rayOrigin),rayLength=rayDirection.length();
   cameraRay.set(rayOrigin,rayDirection.normalize());cameraRay.far=rayLength;

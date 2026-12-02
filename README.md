@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.23
+## Current build — 0.2.24
+
+Guided vert airs use bowl-side camera framing and target the skater directly instead of aiming beyond the coping. Camera height follows only part of the rise above the guide's lip, with added distance for high airs. Board spins do not change the guide camera's side. Ordinary chase framing remains separate. Math regressions pass; visual acceptance of the reported camera problem remains outstanding.
 
 Pause → **Save skating replay** downloads the last 15 seconds of fixed-step controls and before/after skating state, including jump charge, velocity, normals, guide/grind contact and physics events. Captures stay in memory until explicitly downloaded and omit names, accounts and network peer data. Restarting the run clears the buffer. This is diagnostic evidence for unresolved real-control failures; it does not establish original-game parity.
 
