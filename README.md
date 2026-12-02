@@ -1,6 +1,6 @@
-# THPS2 Hangar Web
+# THPS2 Web
 
-**Play:** https://mysticalg.github.io/thps2-hangar-web/
+**Play:** https://mysticalg.github.io/thps2-web/
 
 A native JavaScript/WebGL reconstruction of the first Tony Hawk's Pro Skater 2 level, using assets recovered from the supplied North American PlayStation disc (`SLUS_010.66`). It runs directly in the browser without a PlayStation emulator.
 
