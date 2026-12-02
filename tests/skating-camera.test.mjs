@@ -1,93 +1,95 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {Vector3} from '../dist/vendor/three.module.js';import {skatingCameraFrame} from '../dist/skating-camera.js';
-import {SkatingCameraRig,followAirTranslation,constrainSkatingCamera} from '../dist/skating-camera.js';
-import {PerspectiveCamera} from '../dist/vendor/three.module.js';
-import fs from 'node:fs';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {Vector3,PerspectiveCamera} from '../dist/vendor/three.module.js';
+import {SkatingCameraRig,CAMERA_PRESETS,decompiledCameraFov,constrainSkatingCamera} from '../dist/skating-camera.js';
 import {World,SkaterPhysics} from '../dist/physics.js';
-test('vert camera side remains latched through guide loss and changing normals until landing',()=>{
- const rig=new SkatingCameraRig(),p=new Vector3(0,15,0),guide={normal:new Vector3(0,0,-1),face:{minY:0}};
- for(let i=0;i<60;i++)rig.frame(p,0,{guide,airborne:true});const weight=rig.weight;
- for(let i=0;i<30;i++)rig.frame(p,Math.PI,{airborne:true});assert(rig.weight>=weight);assert.equal(rig.guide,guide);
- const changed={normal:new Vector3(0,0,1),face:{minY:0}},frame=rig.frame(p,Math.PI,{guide:changed,airborne:true});assert(frame.camera.z<0,'camera cannot flip across the skater in the same air');
- rig.frame(p,0,{airborne:false});rig.frame(p,0,{guide:changed,airborne:true});assert.equal(rig.guide,changed,'a later air can choose its own ramp side');
+import {OllieInput} from '../dist/ollie-input.js';
+import {skaterOrientation} from '../dist/skater-orientation.js';
+import {samplePose} from '../dist/skater-pose.js';
+const evidence=JSON.parse(fs.readFileSync(new URL('./camera-source-evidence.json',import.meta.url)));
+const forward=q=>new Vector3(0,0,-1).applyQuaternion(q),close=(a,b,tolerance=1e-5)=>assert(a.distanceTo(new Vector3(...b))<tolerance,JSON.stringify({actual:a.toArray(),expected:b}));
+function approach(){const r=new SkatingCameraRig(),p=new Vector3();r.step(p,0,{dt:0});for(let i=0;i<60;i++){p.z+=20/30;r.step(p,0,{dt:1/30,velocity:new Vector3(0,0,20)});}return {r,p};}
+test('camera presets match the values extracted from the supplied retail executable',()=>{
+ for(const [key,index] of [['normal',2],['high',1]]){const p=evidence.presets[index];assert.deepEqual(CAMERA_PRESETS[key],{yOffset:p.yOffset,pitch:p.pitch,distance:p.distance});}
+ assert.equal(evidence.matchedFunctions.length,4);assert(evidence.matchedFunctions.every(f=>f.match===100));
 });
-test('takeoff and return blend targets without snapping and behave consistently across frame rates',()=>{
- const guide={normal:new Vector3(0,0,-1),face:{minY:5}},p=new Vector3(0,15,10),a=new SkatingCameraRig();
- const ground=a.frame(p,0),first=a.frame(p,0,{guide,dt:1/60});assert(first.target.distanceTo(ground.target)<.6);
- for(let i=0;i<60;i++)a.frame(p,0,{guide,dt:1/60});
- const air=a.frame(p,0,{guide,dt:0}),returning=a.frame(p,0,{dt:1/60});assert(returning.target.distanceTo(air.target)<.6);
- const sample=fps=>{const rig=new SkatingCameraRig();let result;for(let i=0;i<fps;i++)result=rig.frame(p,0,{guide,dt:1/fps});return result;};
- assert(sample(30).camera.distanceTo(sample(120).camera)<1e-8);
- a.reset();assert(a.frame(p,0).target.distanceTo(ground.target)<1e-8);
-});
-test('vert air camera stays in the bowl and targets the skater regardless of spin heading',()=>{
- const guide={normal:new Vector3(0,0,-1),face:{minY:5}};
- for(const y of [5,10,20])for(const heading of [0,Math.PI/2,Math.PI,Math.PI*2]){
-  const p=new Vector3(0,y,10),{camera,target}=skatingCameraFrame(p,heading,{guide});
-  assert(camera.z<p.z,'camera must remain on the inward side of the guide');assert(target.distanceTo(p.clone().addScaledVector(guide.normal,1.2))<1e-8);
-  assert(camera.toArray().every(Number.isFinite));assert(camera.distanceTo(p)>9);
-  const pitch=Math.atan2(camera.y-target.y,Math.hypot(camera.x-target.x,camera.z-target.z))*180/Math.PI;
-  assert(Math.abs(pitch-22)<1e-8,'air height must not turn the view upward into the sky');
+test('rest camera rotates its local height offset with the recovered orientation',()=>{
+ for(const [high,name] of [[false,'default-rest'],[true,'far-rest']]){
+  const r=new SkatingCameraRig();r.step(new Vector3(),0,{dt:0,high});const f=r.frame(),reference=evidence.fixtures.find(f=>f.name===name);
+  close(f.camera,reference.offset);close(forward(f.quaternion),reference.forward);
  }
 });
-test('portrait air framing follows rapid ascent without camera lag tipping the view upward',()=>{
- for(const guided of [false,true]){
-  const p=new Vector3(0,5,0),previous=p.clone(),rig=new SkatingCameraRig(),view=new PerspectiveCamera(66,700/1300,.12,600);
-  const guide=guided?{normal:new Vector3(0,0,-1),face:{minY:0}}:null;
-  let subject=p.clone().add(new Vector3(0,1.2,0));view.position.copy(skatingCameraFrame(p,0,{airborne:true,guide,subject}).camera);
-  for(let i=0;i<120;i++)rig.frame(p,0,{airborne:true,guide,subject,cameraPosition:view.position});
-  for(let i=0;i<80;i++){
-   p.y+=i<40?.25:-.25;subject=p.clone().add(new Vector3(0,1.2,0));
-   const f=rig.frame(p,0,{airborne:true,guide,subject,dt:1/60});
-   followAirTranslation(view.position,previous,p,true);view.position.lerp(f.camera,1-Math.exp(-7/60));view.lookAt(f.target);view.updateMatrixWorld(true);
-   const projected=subject.clone().project(view);assert(Math.abs(projected.x)<.01&&Math.abs(projected.y)<.01,'skater body stays centered through rise and descent');
-   assert(view.position.y>subject.y,'camera must not lag below the skater and fill the view with sky');
-  }
+test('vert camera converges to the decompiled ramp-relative pose with and without a trick',()=>{
+ for(const trick of [false,true])for(const spin of [false,true]){
+  const {r,p}=approach();assert.equal(r.mph,32);assert.equal(r.speedLag,513);
+  for(let i=0;i<360;i++){p.y+=20/30;r.step(p,spin?i/10:0,{dt:1/30,grounded:false,up:new Vector3(0,0,1),guide:{},velocity:new Vector3(0,20,0),doingTrick:trick});}
+  const f=r.frame(),reference=evidence.fixtures.find(f=>f.name===(trick?'guided-trick':'guided-no-trick'));
+  close(f.camera.sub(r.tripod),reference.offset);close(forward(f.quaternion),reference.forward);assert.equal(r.bigAirMph,trick?30:0);
  }
 });
-test('an oblique vert entry keeps its actual approach camera side through late guide contact and spins',()=>{
- const p=new Vector3(0,5,0),viewpoint=new Vector3(-7,9,-7),rig=new SkatingCameraRig();
- rig.frame(p,0,{airborne:true,cameraPosition:viewpoint});
- const side=rig.away.clone(),guide={normal:new Vector3(1,0,0)};
- for(let i=0;i<120;i++)rig.frame(p,0,{airborne:true,guide,cameraPosition:new Vector3(7,9,7)});
- assert(side.distanceTo(new Vector3(-1,0,-1).normalize())<1e-8);
- assert(rig.away.distanceTo(side)<1e-8,'contact with a guide cannot orbit the camera toward the ramp normal');
- const f=rig.frame(p,0,{airborne:true,guide});
- const actual=f.camera.clone().sub(f.target);actual.y=0;actual.normalize();
- assert(actual.distanceTo(side)<1e-5);
- rig.reset();assert.equal(rig.away,null);
+test('the recovered 450-unit tilt requires a clear probe of the base camera distance',()=>{
+ const {r,p}=approach();let probes=0;
+ for(let i=0;i<360;i++){p.y+=20/30;r.step(p,0,{dt:1/30,grounded:false,up:new Vector3(0,0,1),guide:{},doingTrick:true,canTilt:(a,b)=>{probes++;assert(Math.abs(a.distanceTo(b)-386/80)<1e-8);return false;}});}
+ assert(probes>300);close(forward(r.frame().quaternion),[0,-1,0]);
 });
-test('final camera collision never puts a close wall behind the camera near plane',()=>{
- const origin=new Vector3(0,2,0),camera=new Vector3(0,4,-10);
- const direction=camera.clone().sub(origin).normalize();
- constrainSkatingCamera(camera,origin,.6);
- assert(camera.distanceTo(origin)<.31,'a one-unit minimum distance would pass through this wall');
- assert(camera.clone().sub(origin).normalize().distanceTo(direction)<1e-8,'wall correction must preserve the viewing line');
- const clear=new Vector3(0,4,-10);constrainSkatingCamera(clear,origin,Infinity);assert.deepEqual(clear.toArray(),[0,4,-10]);
+test('seven-tick big-air offset and its exit use the recovered saturated branch and decay',()=>{
+ const {r,p}=approach(),step=guide=>{p.y+=20/30;r.step(p,0,{dt:1/30,grounded:false,up:guide?new Vector3(0,0,1):new Vector3(0,1,0),guide:guide?{}:null,doingTrick:guide});};
+ for(let i=0;i<8;i++)step(true);
+ const f=r.frame(),local=f.camera.sub(r.tripod).applyQuaternion(f.quaternion.clone().invert()),ref=evidence.fixtures.find(f=>f.name==='guided-trick');
+ assert(Math.abs(local.z-ref.distance/80)<1e-8);assert(Math.abs(local.y+ref.yOffset/80)<1e-8);assert.equal(r.bigAirTimer,8);
+ for(let i=0;i<8;i++)step(false);assert.equal(r.bigAirTimer,0);assert.equal(r.bigAirEndTimer,0);
 });
-test('actual Marseille takeoff and descent keep normal and fakie skaters in portrait and landscape view',()=>{
+test('the original 30Hz camera filters run on the physics clock independently of rendering',()=>{
+ const a=new SkatingCameraRig(),b=new SkatingCameraRig();for(const r of [a,b])r.step(new Vector3(),0,{dt:0});
+ for(let i=1;i<=240;i++){
+  const p=new Vector3(0,0,i*20/120);b.step(p,0,{dt:1/120,velocity:new Vector3(0,0,20)});
+  if(i%4===0)a.step(p,0,{dt:1/30,velocity:new Vector3(0,0,20)});
+ }
+ close(a.frame().camera,b.frame().camera.toArray(),1e-10);assert(a.frame().quaternion.angleTo(b.frame().quaternion)<1e-7);
+});
+test('projection preserves the recovered 320x240 coverage when the browser is portrait',()=>{
+ const base=decompiledCameraFov(4/3)*Math.PI/180;assert(Math.abs(base-2*Math.atan(120/192))<1e-10);
+ const aspect=700/1300,portrait=decompiledCameraFov(aspect)*Math.PI/180;
+ assert(Math.abs(Math.tan(portrait/2)*aspect-Math.tan(base/2)*4/3)<1e-10);assert(portrait>base);
+});
+test('close camera obstructions cannot force the camera past the wall',()=>{
+ const origin=new Vector3(0,2,0),camera=new Vector3(0,4,-10);constrainSkatingCamera(camera,origin,.6);assert(camera.distanceTo(origin)<.31);
+});
+test('original Marseille air and fakie return keep recovered camera state finite through ascent and landing',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
- for(const fakie of [false,true])for(const aspect of [700/1300,16/9]){
-  const p=new SkaterPhysics(world),rig=new SkatingCameraRig(),view=new PerspectiveCamera(66,aspect,.12,600),up=new Vector3(0,1,0);
-  p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),fakie?0:Math.PI);p.speed=fakie?-30:30;
-  const previous=p.position.clone();view.position.copy(skatingCameraFrame(p.position,Math.PI).camera);
-  let guided=false,airFrames=0,falling=false;
-  for(let i=0;i<240;i++){
-   for(let step=0;step<2;step++)p.step(1/120,{push:!p.grounded,turn:!p.grounded?.5:0});
-   const airborne=!p.grounded;guided||=!!p.vertGuide;
-   up.lerp(p.grounded?p.normal:p.vertGuide?.normal||new Vector3(0,1,0),1-Math.exp(-14/60)).normalize();
-   const subject=p.position.clone().addScaledVector(up,1.2);
-   const frame=rig.frame(p.position,Math.PI,{airborne,guide:p.vertGuide,subject,cameraPosition:view.position});
-   followAirTranslation(view.position,previous,p.position,airborne);view.position.lerp(frame.camera,1-Math.exp(-7/60));view.lookAt(frame.target);view.updateMatrixWorld(true);
-   if(airborne){
-    airFrames++;falling||=p.velocity.y<0;
-    const body=subject.clone().project(view);assert(Math.abs(body.x)<.35&&Math.abs(body.y)<.35,'body must remain in the central part of the viewport');
-    assert(view.position.y>subject.y,'camera must follow the air from above rather than aim up from below');
-   }else if(airFrames>0)break;
+ for(const fakie of [false,true]){
+  const p=new SkaterPhysics(world),r=new SkatingCameraRig();p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);
+  let guided=false,falling=false,airFrames=0;
+  for(let i=0;i<720;i++){
+   if(fakie&&p.position.z<=67.05&&p.speed>0){p.heading=0;p.speed=-p.speed;}
+   p.step(1/120,{push:p.position.z>67.05});
+   const guide=p.vertGuide;r.step(p.position,Math.PI,{up:p.grounded?p.normal:guide?.normal||new Vector3(0,1,0),grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.3});
+   guided||=!!guide;if(!p.grounded){airFrames++;falling||=p.velocity.y<0;}
+   const f=r.frame(true);assert(f.camera.toArray().every(Number.isFinite));assert(f.quaternion.toArray().every(Number.isFinite));assert(Math.abs(f.quaternion.length()-1)<1e-8);
+   if(airFrames&&p.grounded)break;
   }
-  assert(guided);assert(airFrames>40);assert(falling);assert(p.grounded);
+  assert(guided);assert(falling);assert(airFrames>40);assert(p.grounded);
  }
 });
-test('ordinary chase framing preserves takeoff heading and high-camera choice',()=>{
- const p=new Vector3(0,2,0),normal=skatingCameraFrame(p,0),high=skatingCameraFrame(p,0,{high:true});
- assert.equal(normal.camera.z,-9.5);assert.equal(normal.target.z,3.3);assert(high.camera.y>normal.camera.y);assert(high.camera.z<normal.camera.z);
+test('the original skater mesh fits the recovered camera at a charged Marseille air apex in normal and fakie',()=>{
+ const read=name=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+name+'.json',import.meta.url))),world=new World(read('marseille').collision),rig=read('skater-animation-rig'),clip=read('animations').clips.find(c=>c.name==='air'),pose=samplePose(clip,.2);
+ for(const fakie of [false,true]){
+  const p=new SkaterPhysics(world),r=new SkatingCameraRig(),jump=new OllieInput(),up=new Vector3(0,1,0);p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);let apex=null;
+  for(let i=0;i<720;i++){
+   if(fakie&&p.position.z<=67.05&&p.speed>0){p.heading=0;p.speed=-p.speed;}
+   p.step(1/120,jump.update({push:p.position.z>67.05,crouch:p.position.z>63.05},1/120,p.grounded));const guide=p.vertGuide;
+   up.lerp(p.grounded?p.normal:guide?.normal||new Vector3(0,1,0),1-Math.exp(-14/120)).normalize();
+   r.step(p.position,Math.PI,{up:p.grounded?p.normal:guide?.normal||new Vector3(0,1,0),grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.1&&p.airtime<.7});
+   if(!p.grounded&&(!apex||p.position.y>apex.p.y))apex={p:p.position.clone(),up:up.clone(),heading:p.heading,guideHeading:guide?.heading??null,view:r.frame(true)};
+   if(apex&&p.grounded)break;
+  }
+  assert(apex&&apex.p.y>10);const orientation=skaterOrientation(apex.up,apex.heading,apex.guideHeading),origin=apex.p.clone().addScaledVector(apex.up,34.32/80),vertices=[];
+  for(const mesh of rig.meshes)for(let i=0;i<mesh.joints.length;i++){
+   const a=pose[mesh.joints[i]],v=mesh.localPositions.slice(i*3,i*3+3);
+   vertices.push(new Vector3(a[0]*v[0]+a[1]*v[1]+a[2]*v[2]+a[9],a[3]*v[0]+a[4]*v[1]+a[5]*v[2]+a[10],a[6]*v[0]+a[7]*v[1]+a[8]*v[2]+a[11]).multiplyScalar(1/80).applyQuaternion(orientation).add(origin));
+  }
+  for(const aspect of [4/3,700/1300]){
+   const view=new PerspectiveCamera(decompiledCameraFov(aspect),aspect,.12,600);view.position.copy(apex.view.camera);view.quaternion.copy(apex.view.quaternion);view.updateMatrixWorld(true);
+   for(const vertex of vertices){const p=vertex.clone().project(view);assert(Math.abs(p.x)<1&&Math.abs(p.y)<1&&p.z>-1&&p.z<1,'the complete recovered mesh must fit in the air view');}
+  }
+ }
 });

@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.39
+## Current build — 0.2.40
+
+The air camera now uses the decompiled CAMERA.cpp ramp-relative basis, local offset, clearance-tested450-unit tilt, six-sample speed distance, quaternion interpolation and seven-tick big-air transition. This replaces the fixed22-degree body-lookAt camera, which the user confirmed was still wrong. Default preset{-140,118,386} is corroborated directly in the retail executable. Camera filters run at30Hz on the physics clock with interpolation for rendering. Portrait projection preserves the original horizontal coverage. Independent analytic fixtures cover source transforms, and original-skater mesh projection checks cover a charged Marseille air apex in normal/fakie and portrait/landscape. A local asset raster was inspected; browser acceptance remains outstanding. Full original multi-ray collision and additional physics camera states remain unported; see tools/CAMERA-DECODING.txt for the evidence and limits.
 
 Landings now play the complete recovered normal clip or the separate crouched clip (slot25 from frame3). Grounded pushing can interrupt an eligible normal landing; grounded crouch no longer overrides an airborne pose. Landing sounds now choose alias200 on terrain2,203 on terrain10/12 and silence on terrain6, following the recovered jump handler. Terrain3/5 still uses the default fallback because alias202 is absent from the exported banks. The sound manifest preserves each compact table's authored volume modifier, which one-shots and loops now apply once with the SPU voice-volume limit. Automated selection, playback and gain checks pass; audible mix, rendered acceptance and exact retail tick timing remain unverified. Conversion evidence and remaining gaps are documented in tools/AUDIO-DECODING.txt.
 

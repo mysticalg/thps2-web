@@ -1,0 +1,45 @@
+Source-based skating camera restoration
+
+Owning source: competition-demo decompile CAMERA.cpp AI, CM_Normal,
+MoveToDesiredPos, LoadIntoMikeCamera, and QUAT.cpp QToM/operator*.
+The four camera core functions are100% matches in the local build report.
+Retail camera presets are independently corroborated in supplied SLUS_010.66:
+default table row at file0xB228C contains YOffset=-140, Pitch=118, Dist=386.
+Far preset is{-268,0,946}. Zoom is0xC0 at the original320x240 viewport.
+tools/export_camera_evidence.py validates the preset pointers/labels and emits
+tests/camera-source-evidence.json with hashes and analytic reference outputs.
+These references are not retail runtime captures.
+
+What was wrong in the browser
+The previous camera used a horizontal chase offset, fixed22-degree downward
+pitch, and lookAt(skaterBody). It also smoothed camera position separately.
+That does not implement the original transform. LoadIntoMikeCamera sends mO
+directly to the renderer and adds a ROTATED local camera offset to mPos.
+Focus metadata is not a replacement lookAt target.
+
+Restored calculations
+- AI tripod filter:(2*position+previousTripod)/3.
+- CM_Normal half-filtered travel vector and ramp-up basis; vert preferred
+  direction becomes world-down after four camera ticks.
+- MoveToDesiredPos's clearance-tested -450-unit local X tilt.
+- Six grounded speed samples, original MPH conversion, half-filtered distance.
+- Original big-air speed cap30, seven-tick lift/pull-in and exit decay.
+- Quaternion orientation interpolation222/4096 for big air and the ordinary
+  311/4096 or151/4096 branches. Original pitch118 and free-air extra200.
+- Local height offset transformed with the orientation. Three's Y reflection,
+  screen-up and -Z viewing conventions are applied explicitly.
+
+Integration and limits
+Camera ticks run at30Hz on the120Hz physics clock; render-only interpolation
+fills between those outputs. The default startup initializes a settled preset
+rather than replaying competition-intro startup. Portrait projection preserves
+the recovered4:3 horizontal coverage. This is a browser adaptation because the
+original did not support arbitrary portrait windows.
+The browser maps guided flight to original PHYSICS_ON_INVISIBLE. Its own physics
+does not expose the separate PHYSICS_IN_AIR_STICK_TO, handplant or wallride
+camera states. ReactToCollision's full multi-ray yaw/pitch/stopped-camera state
+is not ported; the450-unit tilt probe and a final visibility clamp use the
+rendered level geometry. Float quaternion math is not PS1 integer bit parity.
+Animated original-mesh projection is tested at a charged Marseille air apex in
+normal and fakie, in landscape and portrait. Full browser acceptance remains a
+separate check; finite values and analytic fixtures cannot prove visual parity.

@@ -1,53 +1,85 @@
-import {Vector3} from './vendor/three.module.js';
+import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
+// CAMERA.cpp Presets[2]/[1], corroborated in the supplied retail executable.
+export const CAMERA_PRESETS={normal:{yOffset:-140,pitch:118,distance:386},high:{yOffset:-268,pitch:0,distance:946}};
+const UNIT=1/80,ANGLE=2*Math.PI/4096,TICK=1/30,UP=new Vector3(0,1,0),DOWN=new Vector3(0,-1,0),X=new Vector3(1,0,0);
+function basis(front,up){
+ // Source uses Y down and +Z viewing. Three uses Y up and -Z viewing.
+ const right=front.clone().cross(up),forward=up.clone().cross(right);
+ if(right.lengthSq()<1e-10){right.copy(new Vector3(0,0,1).cross(up));if(right.lengthSq()<1e-10)right.copy(X);forward.copy(up).cross(right);}
+ return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(right,up,forward.negate())).normalize();
+}
+function rotatePitch(q,angle){return q.multiply(new Quaternion().setFromAxisAngle(X,-angle*ANGLE));}
+function output(tripod,q,distance,yOffset){return {camera:new Vector3(0,-yOffset*UNIT,distance*UNIT).applyQuaternion(q).add(tripod),quaternion:q.clone()};}
+export function decompiledCameraFov(aspect){
+ // Zoom=192 at 320x240. Preserve horizontal coverage on portrait displays.
+ return 2*Math.atan((120/192)*Math.max(1,(4/3)/aspect))*180/Math.PI;
+}
 export class SkatingCameraRig {
  constructor(){this.reset();}
- reset(){this.guide=null;this.away=null;this.weight=0;this.wasAirborne=false;}
- frame(position,heading,{guide=null,high=false,dt=1/60,airborne=false,subject=null,cameraPosition=null}={}){
-  if(airborne&&!this.wasAirborne){
-   this.guide=guide;
-   // Keep the actual approach viewpoint. A guide describes the ramp, not the
-   // direction from which the player was watching an oblique or fakie entry.
-   this.away=cameraPosition?.clone().sub(position)||guide?.normal.clone()||new Vector3(-Math.sin(heading),0,-Math.cos(heading));
-   this.away.y=0;
-   if(this.away.lengthSq()<1e-6)this.away.set(-Math.sin(heading),0,-Math.cos(heading));
-   this.away.normalize();
+ reset(){this.initialized=false;this.accumulator=0;this.timer=12;this.turnDelay=0;this.inPool=1000;this.bigAirTimer=0;this.bigAirEndTimer=0;this.bigAirMph=0;this.bigAir=false;this.speedBuffer=Array(6).fill(0);this.mph=0;}
+ step(position,heading,{dt=1/120,up=UP,velocity=new Vector3(),grounded=true,grinding=false,guide=null,doingTrick=false,bailing=false,high=false,canTilt=()=>true}={}){
+  const preset=CAMERA_PRESETS[high?'high':'normal'];
+  if(!this.initialized){
+   this.tripod=position.clone();this.front=new Vector3(Math.sin(heading),0,Math.cos(heading));this.orientation=rotatePitch(basis(this.front,up),preset.pitch);this.speedLag=preset.distance;
+   this.current=output(this.tripod,this.orientation,this.speedLag,preset.yOffset);this.previous=this.current;this.initialized=true;
   }
-  if(guide&&!this.guide)this.guide=guide;
-  this.wasAirborne=airborne;
-  const guided=airborne||!!guide;
-  this.weight+=(Number(guided)-this.weight)*(1-Math.exp(-7*Math.max(0,dt)));
-  const normal=skatingCameraFrame(position,heading,{high});
-  if(this.weight>1e-5){
-   const air=skatingCameraFrame(position,heading,{guide:this.guide,high,airborne:true,subject,away:this.away});
-   normal.camera.lerp(air.camera,this.weight);normal.target.lerp(air.target,this.weight);
-  }else if(!guide)this.guide=null;
-  return normal;
+  this.accumulator+=Math.max(0,dt);
+  while(this.accumulator+1e-10>=TICK){this.accumulator=Math.max(0,this.accumulator-TICK);this.tick(position,{up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt});}
+ }
+ tick(position,{up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt}){
+  this.previous=this.current;this.timer++;
+  const old=this.tripod.clone();this.tripod.multiplyScalar(1/3).addScaledVector(position,2/3);
+  const movement=this.tripod.clone().sub(old),moving=movement.lengthSq()>1e-12;
+  let preferred=this.front.clone();this.inPool++;
+  this.bigAir=!!guide&&Math.abs(up.y)<0xdf4/4096;
+  if(this.bigAir){this.turnDelay++;this.inPool=0;preferred=this.turnDelay>=4?DOWN.clone():moving?movement.clone().normalize():preferred;}
+  else{
+   this.turnDelay=0;
+   if(movement.length()/UNIT>=5&&Math.abs(movement.clone().normalize().dot(up))<0x7d1/4096)preferred=movement.clone().normalize();
+  }
+  if(moving)this.front.add(preferred).multiplyScalar(.5);
+  let desired=basis(this.front,up);
+  if(grounded||grinding){this.speedBuffer.pop();this.speedBuffer.unshift(Math.round(Math.min(100,velocity.length()/UNIT/30)*4096));}
+  let speed=Math.trunc(this.speedBuffer.reduce((a,b)=>a+b,0)/6);
+  speed=Math.trunc(speed/34);speed=Math.trunc(speed*60/2);speed=Math.trunc(speed*3600/5278);this.mph=Math.floor(speed/4096);
+  this.speedLag=Math.floor((preset.distance+this.mph*4+this.speedLag)/2);
+  if(this.turnDelay>=4){
+   const tilted=rotatePitch(desired.clone(),-450),end=new Vector3(0,0,preset.distance*UNIT).applyQuaternion(tilted).add(this.tripod);
+   if(canTilt(this.tripod,end))desired=tilted;
+  }
+  let distance=this.speedLag,yOffset=preset.yOffset,blend;
+  if((this.bigAir&&doingTrick)||this.bigAirTimer>0){
+   if(this.bigAirTimer===0)this.bigAirMph=this.mph;
+   this.bigAirMph=Math.min(this.bigAirMph,30);
+   if(this.bigAir){
+    this.bigAirEndTimer=0;const t=Math.min(this.bigAirTimer,7);
+    yOffset+=t*t*this.bigAirMph*8000/30/4096;
+    // Source's saturated branch is 600*7, rather than quadratic 75*49.
+    distance-=this.bigAirMph*8*(this.bigAirTimer>=7?600*7:75*t*t)/4096;
+   }else{
+    let t=this.bigAirTimer;
+    if(t<=0)t=0;else if(this.bigAirEndTimer===0){t=Math.min(t,7);this.bigAirEndTimer=t+1;}else t=this.bigAirEndTimer-1;
+    if(t===0){this.bigAirEndTimer=1;this.bigAirTimer=-1;}this.bigAirEndTimer--;
+    yOffset+=t*t*this.bigAirMph*8000/30/4096;distance-=this.bigAirMph*8*75*t*t/4096;
+   }
+   blend=0xde/4096;this.bigAirTimer++;
+  }else{
+   rotatePitch(desired,preset.pitch);
+   if(!grounded&&!grinding&&!guide)rotatePitch(desired,200);
+   blend=this.inPool>=2&&this.inPool<20||bailing?0x137/4096:!moving||this.mph<4||(!grounded&&!grinding&&!guide&&this.timer>=18)?0x97/4096:0x137/4096;
+  }
+  this.orientation.slerp(desired,blend).normalize();this.current=output(this.tripod,this.orientation,distance,yOffset);
+ }
+ frame(interpolate=false){
+  if(!this.initialized)return null;
+  if(!interpolate)return {camera:this.current.camera.clone(),quaternion:this.current.quaternion.clone()};
+  const t=this.accumulator/TICK;
+  return {camera:this.previous.camera.clone().lerp(this.current.camera,t),quaternion:this.previous.quaternion.clone().slerp(this.current.quaternion,t)};
  }
 }
-export function skatingCameraFrame(position,heading,{guide=null,high=false,airborne=false,subject=null,away=null}={}){
- const distance=high?14:9.5,target=position.clone(),camera=position.clone();
- if(guide||airborne){
-  away=away?.clone()|| (guide?guide.normal.clone():new Vector3(-Math.sin(heading),0,-Math.cos(heading)));
-  away.y=0;away.normalize();
-  target.copy(subject||position.clone().addScaledVector(guide?.normal||new Vector3(0,1,0),1.2));
-  camera.copy(target).addScaledVector(away,distance);
-  camera.y+=distance*Math.tan((high?28:22)*Math.PI/180);
- }else{
-  const forward=new Vector3(Math.sin(heading),0,Math.cos(heading));
-  camera.addScaledVector(forward,-distance);camera.y+=high?8:5.1;
-  target.y+=1.7;target.addScaledVector(forward,3.3);
- }
- return {camera,target};
-}
-// Clamp the final smoothed position, so interpolation cannot carry the camera
-// through a wall even when both its previous and desired positions are clear.
+// Additional browser obstruction fallback; retain the recovered orientation.
 export function constrainSkatingCamera(cameraPosition,origin,hitDistance,padding=.35){
  const delta=cameraPosition.clone().sub(origin),length=delta.length();
- if(length>1e-8&&Number.isFinite(hitDistance)&&hitDistance<length)
-  cameraPosition.copy(origin).addScaledVector(delta,Math.max(hitDistance*.5,hitDistance-padding)/length);
+ if(length>1e-8&&Number.isFinite(hitDistance)&&hitDistance<length)cameraPosition.copy(origin).addScaledVector(delta,Math.max(hitDistance*.5,hitDistance-padding)/length);
  return cameraPosition;
-}
-export function followAirTranslation(cameraPosition,previousPosition,position,airborne){
- if(airborne)cameraPosition.add(position.clone().sub(previousPosition));
- previousPosition.copy(position);
 }

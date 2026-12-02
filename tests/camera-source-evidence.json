@@ -1,0 +1,132 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "decompileSha256": "3398a19d31e6018048820c2b13b9b69cbb2ff795e15d6685d26c7ba1a72363b4",
+  "decompileBuild": "THPS2 competition demo",
+  "matchedFunctions": [
+    {
+      "name": "AI__7CCamera",
+      "match": 100.0
+    },
+    {
+      "name": "CM_Normal__7CCamera",
+      "match": 100.0
+    },
+    {
+      "name": "LoadIntoMikeCamera__7CCamera",
+      "match": 100.0
+    },
+    {
+      "name": "MoveToDesiredPos__7CCameraUi",
+      "match": 100.0
+    }
+  ],
+  "presets": [
+    {
+      "index": 0,
+      "name": "Very Far",
+      "offset": 729716,
+      "yOffset": -2000,
+      "pitch": 654,
+      "distance": 6786
+    },
+    {
+      "index": 1,
+      "name": "Far",
+      "offset": 729728,
+      "yOffset": -268,
+      "pitch": 0,
+      "distance": 946
+    },
+    {
+      "index": 2,
+      "name": "Default",
+      "offset": 729740,
+      "yOffset": -140,
+      "pitch": 118,
+      "distance": 386
+    },
+    {
+      "index": 3,
+      "name": "Close",
+      "offset": 729752,
+      "yOffset": -60,
+      "pitch": 80,
+      "distance": 202
+    },
+    {
+      "index": 4,
+      "name": "Headshot",
+      "offset": 729764,
+      "yOffset": -124,
+      "pitch": 0,
+      "distance": 0
+    }
+  ],
+  "fixtures": [
+    {
+      "name": "default-rest",
+      "distance": 386,
+      "yOffset": -140,
+      "pitch": 118,
+      "forward": [
+        0,
+        -0.18002290140569951,
+        0.9836624192117303
+      ],
+      "offset": [
+        0,
+        2.590019732903028,
+        -4.4311310952366245
+      ]
+    },
+    {
+      "name": "far-rest",
+      "distance": 946,
+      "yOffset": -268,
+      "pitch": 0,
+      "forward": [
+        0,
+        -0.0,
+        1.0
+      ],
+      "offset": [
+        0,
+        3.35,
+        -11.825
+      ]
+    },
+    {
+      "name": "guided-no-trick",
+      "distance": 513,
+      "yOffset": -140,
+      "pitch": 692,
+      "forward": [
+        0,
+        -0.8730949784182901,
+        0.48755016014843605
+      ],
+      "offset": [
+        0,
+        6.451934329367049,
+        -1.5984991897198384
+      ]
+    },
+    {
+      "name": "guided-trick",
+      "distance": 266.90625,
+      "yOffset": -44.296875,
+      "pitch": 574,
+      "forward": [
+        0,
+        -0.7710605242618138,
+        0.6367618612362842
+      ],
+      "offset": [
+        0,
+        2.925092920321322,
+        -1.6975018608117118
+      ]
+    }
+  ],
+  "notes": "Fixtures are independent analytic evaluation of the decompiled no-obstruction steady-state basis and offsets, not retail runtime captures. Speed-lag513 is the integer fixed point at32MPH; big-air MPH caps at30."
+}
