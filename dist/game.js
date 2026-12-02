@@ -5,6 +5,7 @@ import {HangarRules,FreeSkateRules} from './level-rules.js';
 import {SharedFreeSkate} from './multiplayer.js';
 import {samplePose,skinSkater,blendPose} from './skater-pose.js';
 import {OllieInput} from './ollie-input.js';
+import {selectSkaterAnimation} from './skater-animation.js';
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
 const renderer=new THREE.WebGLRenderer({canvas:$('game'),antialias:true,powerPreference:'high-performance'});
@@ -303,18 +304,13 @@ function simulate(dt,input){
 const desiredCamera=new THREE.Vector3(),cameraTarget=new THREE.Vector3(),cameraRay=new THREE.Raycaster();
 const worldUp=new THREE.Vector3(0,1,0),visualUp=worldUp.clone(),boardForward=new THREE.Vector3(),boardRight=new THREE.Vector3(),boardBasis=new THREE.Matrix4();
 function animateSkater(dt){
+  if(paused&&displayPose)return;
   if(running&&!paused)animClock+=dt;
-  let name='ride',time=animClock;
-  if(bailTimer>0){name='bail';time=1.1-bailTimer;}
-  else if(trickClip&&!physics.grounded&&!physics.grind){name=trickClip.name;time=trickAnimationTime;}
-  else if(physics.grind){name=grindName==='Nosegrind'?'nosegrind':grindName==='Boardslide'?'backside-boardslide':'fifty-fifty';}
-  else if(manualActive){name=manualClip;}
-  else if(ollieInput.crouching){name='crouch';time=Math.min(19/30,ollieInput.holdTime*19/9);}
-  else if(ollieAnimation>0){name='ollie';time=.7-ollieAnimation;}
-  else if(!physics.grounded){name=grabTime>0||previousInput.crouch?'air-crouched':'air';}
-  else if(landingAnimation>0){name='landing';time=.35-landingAnimation;}
-  else if(previousInput.push&&physics.speed<22){const phase=animClock%1.6;name=phase<.333?'push':'push-recover';time=phase<.333?phase:phase-.333;}
-  const clip=animations.clips.find(c=>c.name===name),loop=['ride','push','push-recover','air','air-crouched','air-upright','manual','nose-manual','nosegrind','fifty-fifty','backside-boardslide'].includes(name);
+  const {name,time,loop}=selectSkaterAnimation({clock:animClock,bail:bailTimer,trick:trickClip,trickTime:trickAnimationTime,
+    grounded:physics.grounded,grind:!!physics.grind,grindName,grindTime,manual:manualActive,manualClip,manualTime,
+    crouching:ollieInput.crouching,holdTime:ollieInput.holdTime,landing:landingAnimation,ollie:ollieAnimation,
+    grab:grabTime,holdCrouch:previousInput.crouch,push:previousInput.push,speed:physics.speed});
+  const clip=animations.clips.find(c=>c.name===name);
   let pose=samplePose(clip,time,loop);networkPose={clip:name,phase:time,loop};
   if(name!==activeClip){previousPose=displayPose;clipBlend=0;activeClip=name;}
   clipBlend=Math.min(1,clipBlend+dt*9);

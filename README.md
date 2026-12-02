@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.5
+## Current build — 0.2.6
+
+Manuals, nose manuals and 50-50 grinds now use their recovered entry animations before looping. Pausing freezes the current skater pose; early landings interrupt the ollie pose. Push and recovery timing follows the included clip lengths, including when riding fakie.
 
 Grinding preserves travel across connected rail segments, chooses forward continuations at junctions, and keeps jump-off velocity synchronized with grind speed. Regression checks include connected seams from Marseille's original rail graph.
 

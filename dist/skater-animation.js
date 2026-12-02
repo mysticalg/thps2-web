@@ -1,0 +1,24 @@
+// Playback selection shared by the renderer and deterministic transition checks.
+export function selectSkaterAnimation(s){
+  let name='ride',time=s.clock,loop=true;
+  const entering=(entry,ride,elapsed,duration)=>{
+    name=elapsed<duration?entry:ride;time=elapsed<duration?elapsed:elapsed-duration;loop=elapsed>=duration;
+  };
+  if(s.bail>0){name='bail';time=1.1-s.bail;loop=false;}
+  else if(s.trick&&!s.grounded&&!s.grind){name=s.trick.name;time=s.trickTime;loop=false;}
+  else if(s.grind){
+    if(s.grindName==='50-50')entering('fifty-fifty-enter','fifty-fifty',s.grindTime,6/30);
+    else{name=s.grindName==='Nosegrind'?'nosegrind':s.grindName==='Boardslide'?'backside-boardslide':'fifty-fifty';time=s.grindTime;}
+  }
+  else if(s.manual){
+    const nose=s.manualClip==='nose-manual';entering(nose?'nose-manual-enter':'manual-enter',nose?'nose-manual':'manual',s.manualTime,(nose?11:9)/30);
+  }
+  else if(s.crouching){name='crouch';time=Math.min(19/30,s.holdTime*19/9);loop=false;}
+  else if(s.grounded&&s.landing>0){name='landing';time=.35-s.landing;loop=false;}
+  else if(!s.grounded&&s.ollie>0){name='ollie';time=.7-s.ollie;loop=false;}
+  else if(!s.grounded){name=s.grab>0||s.holdCrouch?'air-crouched':'air';}
+  else if(s.push&&Math.abs(s.speed)<22){
+    const phase=s.clock%(41/30);name=phase<10/30?'push':'push-recover';time=phase<10/30?phase:phase-10/30;loop=false;
+  }
+  return {name,time,loop};
+}
