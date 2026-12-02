@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.15
+## Current build — 0.2.16
+
+Charged ollie releases survive a 120 ms coping-contact grace period and add lift once to existing upward travel. Entering a vert guide preserves approach speed instead of discarding its normal component. A same-approach Marseille regression now verifies over two additional world units of height from a charged release before the coping; normal and fakie late-release checks reject a second boost. Exact original tuning and hands-on acceptance remain unverified.
 
 Steep-ramp support now probes along the previous contact normal, allowing a smooth transition into a visible vertical ramp section. Matching ramp faces are excluded from body-wall rejection during that contact; vertical travel uses the actual tangent. A regression covers climbing a ramp's visible vertical section and launching at its lip. This addresses a reproduced collision failure, but the user's reported air issue is not yet confirmed resolved in a browser.
 
