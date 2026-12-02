@@ -57,14 +57,28 @@ in tools/gpu-texture-encoding-evidence-0.2.66.json preserves this run. Encoding
 took about27 seconds on the recorded FX-8320 CPU; it is offline work, not a game
 startup cost. No API keys are used.
 
-## Remaining integration
+## Runtime integration (0.2.67)
 
-- Encode and inspect representative albedo, text, atlas and skater images.
-- Preserve original masks and functional blend colour; compress restored
-  albedo only. Update runtime atlas texel insets for aligned dimensions.
-- Add a single bounded worker pool and hardware support detection matching
-  the pinned Three version, with reliable PNG fallback on failure.
-- Preserve texture/material ownership during local/remote selection, stale
-  loads, failures and peer departures. Avoid an unbounded decoded-image cache.
-- Verify real browser GPU uploads and visual output, then measure frame times
-  and memory on airs/wide views before claiming a production performance gain.
+All 39 current HD park/skater albedos have derived KTX2 versions; source PNGs
+remain unchanged. Two workers decode supported sRGB compressed formats.
+Dimension/mip validation, a 15-second timeout and PNG fallback protect loading.
+Original masks remain PNG; atlas insets update to the loaded texture width.
+Pending disposal cannot resurrect textures. Use `compression=png` to compare.
+Vendor sources, hashes and licenses are in gpu-vendor-sources.json.
+
+Rebuild from the repository with:
+```
+node tools/build_gpu_textures.mjs ../../work/basis-2.50/basis_encoder.cjs ../../work/gpu-texture-tools/node_modules/pngjs
+```
+
+Pack transfer is 64.48 MiB; BC7 mips are 78.33 MiB versus 312.90 MiB RGBA8.
+Minimum measured RGB PSNR is 41.60 dB. All 39 files pass the actual pinned
+browser decoder in Node workers. ASTC, ETC2 and sRGB S3TC samples also pass.
+A Three GL API trace checks sRGB uploads and disposal without a GPU driver.
+Decoded graffiti and skater samples were inspected. Source/output hashes and
+encoding details are in gpu-texture-pack-evidence.json.
+
+## Remaining verification
+
+Real browser driver uploads, appearance, frame times and memory during airs
+and wide views still need verification before claiming measured FPS gains.

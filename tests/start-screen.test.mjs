@@ -1,7 +1,8 @@
 // Exercise actual game.js initialization and event handlers with real assets,
 // physics and skinning. DOM, WebGL and audio boundaries are stubs; this is not
 // a browser screenshot or a physical gamepad/rendering test.
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {setImmediate} from 'node:timers/promises';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {setImmediate,setTimeout as pause} from 'node:timers/promises';
+import {installCpuKtxWorkers} from './helpers/cpu-ktx-worker.mjs';
 import * as THREE from '../dist/vendor/three.module.js';
 const dist=new URL('../dist/',import.meta.url),source=fs.readFileSync(new URL('game.js',dist),'utf8'),html=fs.readFileSync(new URL('index.html',dist),'utf8');
 class Element {
@@ -15,14 +16,14 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:selector=>selector==='[data-mode]'?modeButtons:[],addEventListener(){}};
  let frame,pad,blocked,release,failTexture,audio;const loadedTextures=[];
  class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();loadedTextures.push({path,texture,disposed:false});texture.addEventListener('dispose',()=>{loadedTextures.find(row=>row.texture===texture).disposed=true;});queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError?.();return;}texture.image={complete:true};onLoad?.(texture);});return texture;}}
- class Renderer {constructor(){this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};}setPixelRatio(){}setSize(){}render(){}}
+ class Renderer {constructor(){this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};this.extensions={has:name=>!!options.gpu&&name==='EXT_texture_compression_bptc'};}setPixelRatio(){}setSize(){}render(){}}
  class Audio {constructor(manifest,options){this.manifest=options?.map&&manifest.maps?.[options.map]?{...manifest,bindings:manifest.maps[options.map].bindings}:manifest;this.loopCalls=[];this.ready=true;this.calls=[];audio=this;}start(){return Promise.resolve();}play(...args){this.calls.push(args);}loop(...args){this.loopCalls.push(args);}stop(){}pause(){}mute(){}}
- const context={document,window:{},location:{search:'?qa'+(graphics==='original'?'&graphics=original':'')+(options.map?'&map='+options.map:''),href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
+ const context={document,window:{},location:{search:'?qa'+(graphics==='original'?'&graphics=original':'')+(options.map?'&map='+options.map:'')+(options.compression?'&compression='+options.compression:''),href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
  context.fetch=async path=>{const url=new URL(path);if(blocked&&url.pathname.endsWith(blocked))await new Promise(resolve=>{release=resolve;});return {ok:true,json:()=>JSON.parse(fs.readFileSync(url,'utf8'))};};
  const imports=[...source.matchAll(/^import (.+?) from '(.+?)';$/gm)];
- await Promise.all(imports.map(async m=>{const spec=m[1],module=await import(new URL(m[2],dist));if(spec==='* as THREE'){context.THREE={...THREE,WebGLRenderer:Renderer,TextureLoader};return;}for(const name of spec.slice(1,-1).split(',').map(n=>n.trim()))context[name]=name==='OriginalAudio'?Audio:module[name];}));
+ await Promise.all(imports.map(async m=>{const spec=m[1],module=await import(new URL(m[2],dist));if(spec==='* as THREE'){context.THREE={...THREE,WebGLRenderer:Renderer,TextureLoader};return;}for(const name of spec.slice(1,-1).split(',').map(n=>n.trim()))context[name]=name==='OriginalAudio'?Audio:name==='HdTextureLoader'&&options.onTextureLoader?class extends module[name]{constructor(args){super(args);options.onTextureLoader(this);}}:module[name];}));
  vm.runInNewContext(source.replace(/^import .+? from '.+?';\r?\n/gm,''),context,{filename:'game.js'});
- const flush=async predicate=>{for(let i=0;i<200&&!predicate();i++)await setImmediate();assert(predicate(),'initialization or character change should settle');};
+ const flush=async predicate=>{for(let i=0;i<(options.gpu?5000:200)&&!predicate();i++)await(options.gpu?pause(2):setImmediate());assert(predicate(),'initialization or character change should settle');};
  await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
  return {elements,modeButtons,storage,errors,loadedTextures,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
@@ -288,4 +289,19 @@ test('nollie display alone does not enable the switch bonus, and Special is inde
   assert.equal(app.game.state().stanceBonus,switched?2:0);assert.equal(app.elements.get('stance-label').textContent,switched?'FAKIE':'NOLLIE');assert.match(app.elements.get('combo-name').textContent,/Nollie/);values.push(app.game.state().combo);assert.equal(app.errors.length,0);
  }assert(values[0]>0);assert.equal(values[1],Math.trunc(values[0]*1.2));
  const app=await boot('hawk');app.elements.get('start-button').onclick();app.game.step({},.6);const p=app.game.physics;p.special.land(3000);p.position.y=1000;p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;app.game.step({direction:3,flip:true,spinRate:0},1/120);app.game.step({spinRate:0},.7);assert(p.special.active);assert.equal(app.game.state().stanceBonus,0);assert.equal(app.game.state().combo,100);
+});
+
+
+test('actual game initialization and character replacement use the real compressed worker path while masks stay original',async()=>{
+ const bridge=installCpuKtxWorkers();let loader;
+ try{
+  const app=await Promise.race([boot('hawk',undefined,'hd',{gpu:true,onTextureLoader:value=>loader=value}),bridge.failure]);const performance=app.game.performance();assert(performance.compression.residentCompressed>=15);assert.equal(performance.compression.fallbacks,0);app.game.scene.traverse(o=>{if(o.isMesh&&o.material?.userData.parkAtlas){const state=o.material.userData.parkAtlas;assert.equal(state.inset.value,state.columns/o.material.map.image.width);}});assert(performance.compression.residentCompressedMipBytes>20_000_000);
+  const body=app.game.scene.children[1],maps=new Set();body.traverse(o=>{if(o.isMesh){assert(o.material.map.isCompressedTexture);maps.add(o.material.map);if(o.material.userData.sourceMap)assert(!o.material.userData.sourceMap.isCompressedTexture);}});assert.equal(maps.size,1);let disposed=0;for(const map of maps)map.addEventListener('dispose',()=>disposed++);
+  app.elements.get('character-select').value='muska';await Promise.race([app.elements.get('character-select').onchange(),bridge.failure]);assert.equal(disposed,1);assert.equal(app.game.state().character,'muska');app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);assert.equal(app.game.performance().compression.fallbacks,0);
+ }finally{loader?.dispose();await bridge.restore();}
+});
+
+
+test('the PNG comparison query preserves HD artwork while bypassing compressed loads',async()=>{
+ const app=await boot('hawk',undefined,'hd',{gpu:true,compression:'png'});assert.equal(app.game.performance().compression.residentCompressed,0);assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.compressed,0);const maps=[];app.game.scene.children[1].traverse(o=>{if(o.isMesh)maps.push(o.material.map);});assert(maps.every(t=>!t.isCompressedTexture&&t.userData.assetPath.includes('assets/hd/')));assert.equal(app.errors.length,0);
 });

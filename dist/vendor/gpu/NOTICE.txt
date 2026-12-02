@@ -1,0 +1,13 @@
+Pinned Three.js r170 GPU texture dependencies.
+
+KTX2Loader, WorkerPool and ColorSpaces: Three.js contributors, MIT.
+See ../THREE-LICENSE.txt. Local changes only replace bare 'three' imports with
+the matching already-vendored three.module.js. Source URLs and hashes are in
+tools/gpu-vendor-sources.json in the repository.
+
+ktx-parse: Don McCurdy, MIT. See libs/KTX-PARSE-LICENSE.txt.
+zstddec: Don McCurdy, MIT. See libs/ZSTDDEC-LICENSE.txt.
+Embedded Zstandard: Meta Platforms, Inc. and affiliates, BSD3-Clause.
+See libs/ZSTD-LICENSE.txt.
+Basis Universal decoder: Binomial LLC and contributors, Apache2.0.
+See libs/basis/LICENSE. Decoder JS/WASM copied unchanged from Three r170.

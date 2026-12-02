@@ -41,6 +41,8 @@ jobs:
           node --check dist/render-quality.js
           node --check dist/park-batches.js
           node --check dist/hd-additional-parks.js
+          node --check dist/hd-texture-loader.js
+          node --check dist/gpu-textures.js
           node --check dist/network-state.js
           node --check dist/skater-pose.js
           node --check dist/skater-animation.js

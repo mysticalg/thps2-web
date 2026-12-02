@@ -120,3 +120,17 @@ driver allocations remain excluded. These estimates do not prove GPU FPS.
 The independent compressed-format experiment and its4x memory opportunity,
 dimension alignment, decoder parity and remaining renderer work are recorded
 in GPU-TEXTURE-COMPRESSION.md, not enabled as runtime graphics in this release.
+
+## Runtime compressed HD textures (0.2.67)
+
+All 39 current HD park/skater albedos now have automatic KTX2 loading with two
+workers and PNG fallback. Use `compression=png` for comparison.
+Pack BC7 mip budget: 78.33 MiB versus 312.90 MiB RGBA8.
+Static visible Marseille BC7 plus remaining PNG estimate: 30.37 versus
+120.18 MiB. Hangar: 16.74 versus 64.64 MiB; School II: 23.98 versus 89.84 MiB.
+These level estimates exclude skaters, dynamic prototypes, skies, shadows,
+framebuffers and driver overhead. See render-asset-budget-0.2.67.json.
+All 330 tests pass, including actual decoding, fallback/disposal, game startup,
+character replacement, atlas insets and an instrumented Three upload trace.
+Browser access is unavailable; actual GPU FPS and live appearance remain
+unverified. These are CPU/format/API checks and calculated asset budgets.

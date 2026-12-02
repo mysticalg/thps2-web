@@ -1,0 +1,44 @@
+[
+  {
+    "path": "dist/vendor/gpu/loaders/KTX2Loader.js",
+    "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/loaders/KTX2Loader.js",
+    "sha256": "28268b298a5b82bb43818bd1ed4e712c823b1a0d2693675417c053a1266c762e",
+    "bytes": 27180
+  },
+  {
+    "path": "dist/vendor/gpu/utils/WorkerPool.js",
+    "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/utils/WorkerPool.js",
+    "sha256": "94ff7b608caf3b827ffa95bd6092b9d174732b856915b38ed006b4f049f95675",
+    "bytes": 1712
+  },
+  {
+    "path": "dist/vendor/gpu/libs/ktx-parse.module.js",
+    "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/libs/ktx-parse.module.js",
+    "sha256": "34a3a68f08db30a353802c5a762c5dcd89a168a1b56567019ef4a7563ceaf4d4",
+    "bytes": 19440
+  },
+  {
+    "path": "dist/vendor/gpu/libs/zstddec.module.js",
+    "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/libs/zstddec.module.js",
+    "sha256": "5cbf818e842628a4464e748594a6deae18ceddda3c2f541e7b3a0ff5fc7611e2",
+    "bytes": 39754
+  },
+  {
+    "path": "dist/vendor/gpu/math/ColorSpaces.js",
+    "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/math/ColorSpaces.js",
+    "sha256": "2a3082cca54584636ab4f61ee8970637b036aae7ed071450e01ed669e67a83ba",
+    "bytes": 2478
+  },
+  {
+    "path": "dist/vendor/gpu/libs/basis/basis_transcoder.js",
+    "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/libs/basis/basis_transcoder.js",
+    "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+    "bytes": 57529
+  },
+  {
+    "path": "dist/vendor/gpu/libs/basis/basis_transcoder.wasm",
+    "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/libs/basis/basis_transcoder.wasm",
+    "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+    "bytes": 527333
+  }
+]

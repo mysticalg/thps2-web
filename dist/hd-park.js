@@ -1,5 +1,5 @@
-import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.66';
-import {SHARED_HD_TEXTURES,ADDITIONAL_HD_REGIONS} from './hd-additional-parks.js?v=0.2.66';
+import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.67';
+import {SHARED_HD_TEXTURES,ADDITIONAL_HD_REGIONS} from './hd-additional-parks.js?v=0.2.67';
 export const HD_TEXTURES={
  'assets/marseille-df84dd24.png':'assets/hd/grass.png',
  'assets/marseille-517d83e8.png':'assets/hd/concrete.png',
@@ -368,12 +368,14 @@ export function parkTextureUV(path,u,v,hd=true){
  const cols=r.columns??5,rows=r.rows??5,inset=cols/(r.atlasWidth??1254),local=t=>inset+(t-Math.floor(t))*(1-2*inset);
  return [(r.column+local(u))/cols,(rows-1-r.row+local(v))/rows];
 }
+export function refreshParkAtlasTexture(material){const state=material.userData?.parkAtlas;if(state)state.inset.value=state.columns/(material.map?.image?.width||state.width);}
 export function configureParkAtlas(material,path,hd=true,sourceMap=null){
  const r=hd&&HD_ATLAS_REGIONS[path];if(!r)return;
- const cols=r.columns??5,rows=r.rows??5,inset=cols/(r.atlasWidth??1254);
+ const cols=r.columns??5,rows=r.rows??5,inset={value:cols/(r.atlasWidth??1254)};
+ material.userData||={};material.userData.parkAtlas={columns:cols,width:r.atlasWidth??1254,inset};refreshParkAtlasTexture(material);
  material.onBeforeCompile=shader=>{
   shader.uniforms.parkAtlasRect={value:[r.column/cols,(rows-1-r.row)/rows,1/cols,1/rows]};
-  shader.uniforms.parkAtlasInset={value:inset};
+  refreshParkAtlasTexture(material);shader.uniforms.parkAtlasInset=inset;
   if(sourceMap)shader.uniforms.parkSourceMap={value:sourceMap};
   shader.fragmentShader='uniform vec4 parkAtlasRect;\nuniform float parkAtlasInset;\n'+(sourceMap?'uniform sampler2D parkSourceMap;\n':'')+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`

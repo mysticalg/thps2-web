@@ -14,7 +14,14 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.66
+## Current build — 0.2.67
+
+All 39 current HD park/skater images have automatic GPU-compressed versions,
+with two workers and PNG fallback. Use `?compression=png` for comparison.
+Calculated BC7 mip storage is 78.33 MiB versus 312.90 MiB RGBA8 for this pack.
+All 330 automated tests pass. Actual browser GPU FPS remains unverified.
+
+Previous changes:
 
 Goofy skaters now start in their natural stance. The recovered switch scoring
 latch supplies the20% initial-trick bonus; nollie/fakie labels follow its source

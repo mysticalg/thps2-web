@@ -25,9 +25,11 @@ source-geometry parity fixtures, opaque atlas batching and independent
 render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
 controller acceptance remain unverified. Unused character GPU resources now release after the last local/remote body
 leaves; lifecycle regressions cover roster cycling and shared resources.
-A block-aligned GPU compression prototype passes CPU transcoding through the
-Three r170 decoder. It is not connected to the game loader; renderer upload,
-image quality and live memory/FPS still need verification before general use. See `PERFORMANCE.md`.
+All 39 current HD park/skater albedos now use KTX2 with hardware detection,
+two workers and PNG fallback. Source masks and atlas insets are preserved.
+The pinned decoder and traced upload/disposal lifecycle pass automated checks;
+decoded samples were inspected. Real GPU appearance, memory and FPS remain
+unverified. See `PERFORMANCE.md`.
 
 Gameplay/items: Hangar has pickups, ten goal conditions, barrel clusters,
 Hangtime and pipe routes and reconstructed secret switches. An ordinary

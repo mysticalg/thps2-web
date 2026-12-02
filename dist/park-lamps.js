@@ -1,4 +1,4 @@
-import {configureLampShadow} from './park-shadows.js?v=0.2.66';
+import {configureLampShadow} from './park-shadows.js?v=0.2.67';
 import * as THREE from './vendor/three.module.js';
 export const LAMP_TEXTURE='assets/marseille-eacbaa2f.png';
 export const LAMP_POWER=220,LAMP_RANGE=52;
