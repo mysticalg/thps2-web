@@ -27,6 +27,7 @@ jobs:
           node tools/stamp-release.mjs
           node --check dist/game.js
           node --check dist/physics.js
+          node --check dist/combo-score.js
           node --check dist/rails.js
           node --check dist/level-rules.js
           node --check dist/level-animation.js

@@ -106,3 +106,14 @@ vents. Keep the simple airplane silhouette and gradient cells unchanged as
 functional data. No scene, perspective, lighting, shadows, borders, gutters,
 labels, logos or new objects. Request highest resolution, ideally4096-square;
 actual1254-square. Original masks and blend colours remain separate at runtime.
+
+Release0.2.62 adds unchanged built-in imagegen output `hangar-hd-03.png`, also
+1254-square in the registered4×4 grid. Brief: preserve all sixteen cells,
+crops, orientations, palettes, trim, lettering fragments and normalized layout;
+restore wood, concrete, brick, plaster, vents, aircraft panels and military
+posters. Keep airplane silhouettes and gradient/shadow cells as functional
+data. Preserve US ARMY, HEAVY LIFT, HELICOPTER and MULLET FALLS AIRFIELD text;
+invent no copy where illegible. Flat orthographic albedo, no room, perspective,
+lighting, added shadows, captions, gutters or merged cells. Highest resolution,
+ideally4096-square requested; actual1254-square admitted. Registry now adds73
+paths including exact aliases;96 further planned sheets remain.

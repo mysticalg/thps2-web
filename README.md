@@ -312,3 +312,9 @@ Original game artwork, audio, names and animation data retain their respective o
 - [GreaseMonkey's PSX format notes](https://gist.github.com/iamgreaser/b54531e41d77b69d7d13391deb0ac6a5).
 - [THPS2 demo decompilation](https://github.com/emoluvjd2/thps2-demo-decomp), interpretation of original animation and sound behavior.
 - Animation codec attribution is preserved in `tools/THIRD-PARTY-ANIMATION-LICENSE.txt`.
+
+Release0.2.62 fixes traditional steering on steep bowl faces and smooths skater
+alignment across ramp triangles on ascent/descent. Sharp edges and native air
+thresholds remain separate. It also corrects long-chain score multipliers,
+verifies retail queue arithmetic against200 native executions, and admits the
+third Hangar HD sheet. See tools/BOWL-CARVING.md and tools/SCORING.md.

@@ -1,12 +1,16 @@
-import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.61';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.61';
-import {SpecialMeter} from './special-meter.js?v=0.2.61';
-import {KickController} from './retail-kick.js?v=0.2.61';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.61';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.61';
+import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.62';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.62';
+import {SpecialMeter} from './special-meter.js?v=0.2.62';
+import {KickController} from './retail-kick.js?v=0.2.62';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.62';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.62';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
+function groundForward(normal,heading,velocity,speed){
+  if(normal.y<.95&&Math.abs(speed)>1e-6&&velocity.lengthSq()>.001){const forward=velocity.clone().multiplyScalar(Math.sign(speed)).projectOnPlane(normal);if(forward.lengthSq()>1e-8)return forward.normalize();}
+  const forward=new Vector3(Math.sin(heading),0,Math.cos(heading));if(normal.y>.001)forward.y=-(normal.x*forward.x+normal.z*forward.z)/normal.y;else forward.projectOnPlane(normal);return forward.normalize();
+}
 export class World {
   constructor(faces) {
     this.cells=new Map();this.size=12;this.faces=[];this.disabled=new Set();
@@ -23,6 +27,14 @@ export class World {
         }
     }
     this.rayIndex=new CollisionRayIndex(this.faces);
+    const corners=new Map(),vertexKey=v=>v.toArray().map(x=>Math.round(x*10000)).join(',');
+    for(const f of this.faces)if(!(f.flags&(128|64))&&!(f.surface&256)){
+      const normal=f.normal.y<0?f.normal.clone().negate():f.normal.clone();f.supportNormal=normal;const vertices=[f.a,f.b,f.c];
+      f.cornerNormals=[];for(let i=0;i<3;i++){const p=vertices[i],a=vertices[(i+1)%3].clone().sub(p).normalize(),b=vertices[(i+2)%3].clone().sub(p).normalize(),angle=Math.acos(Math.max(-1,Math.min(1,a.dot(b)))),key=vertexKey(p);if(!corners.has(key))corners.set(key,[]);corners.get(key).push({normal,angle,face:f,index:i});}
+    }
+    for(const entries of corners.values()){
+      const remaining=new Set(entries);while(remaining.size){const group=[remaining.values().next().value];remaining.delete(group[0]);for(let i=0;i<group.length;i++)for(const candidate of remaining)if(candidate.normal.dot(group[i].normal)>.85){group.push(candidate);remaining.delete(candidate);}const normal=new Vector3();for(const n of group)normal.addScaledVector(n.normal,n.angle);normal.normalize();for(const n of group)n.face.cornerNormals[n.index]=normal;}
+    }
     // Invisible ramp quads are exported as two triangles. Their shared edge
     // is a support seam, not an exit from the original on-invisible state.
     this.guideNeighbors=new Map();const edges=new Map(),key=v=>v.toArray().map(n=>Math.round(n*1e6)).join(',');
@@ -35,6 +47,9 @@ export class World {
   disable(source,object){this.disabled.add(source+':'+object);}
   enable(source,object){this.disabled.delete(source+':'+object);}
   enabled(face){return !this.disabled.size||!this.disabled.has((face.source||'hangar')+':'+face.object);}
+  supportNormalAt(face,point){
+    if(!face.cornerNormals)return face.normal.y<0?face.normal.clone().negate():face.normal.clone();const b=face.triangle.getBarycoord(point,new Vector3());if(!b)return face.supportNormal.clone();const n=new Vector3();for(let i=0;i<3;i++)n.addScaledVector(face.cornerNormals[i],Math.max(0,Math.min(1,b.getComponent(i))));return n.normalize();
+  }
   nearby(x,z,r=.8){
     const set=new Set();for(let ix=Math.floor((x-r)/this.size);ix<=Math.floor((x+r)/this.size);ix++)for(let iz=Math.floor((z-r)/this.size);iz<=Math.floor((z+r)/this.size);iz++)for(const f of this.cells.get(ix+','+iz)||[])set.add(f);
     return set;
@@ -50,7 +65,7 @@ export class World {
       if(u<-.001||v<-.001||w<-.001)continue;
       const y=u*a.y+v*b.y+w*c.y;
       if(y>cap+.001||y<bottom||best&&y<=best.y)continue;
-      const normal=f.normal.clone();if(normal.y<0)normal.negate();best={y,normal,face:f};
+      const normal=f.normal.y<0?f.normal.clone().negate():f.normal.clone();best={y,normal,rideNormal:this.supportNormalAt(f,new Vector3(x,y,z)),face:f};
     }
     return best;
   }
@@ -66,7 +81,7 @@ export class World {
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());
       if(!point)continue;const distance=point.distanceTo(origin);
       if(distance>length+1e-7||best&&distance>=best.distance)continue;
-      best={point,normal,face:f,distance};
+      best={point,normal,rideNormal:this.supportNormalAt(f,point),face:f,distance};
     }
     // At a tread corner the wheel skin can start just below the new plane
     // while the previous centre was still above it. Recover only a shallow,
@@ -130,7 +145,7 @@ export class World {
       const normal=f.normal.clone();if(normal.dot(previousNormal)<0)normal.negate();if(normal.dot(previousNormal)<.7)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
       const distance=point.distanceTo(origin);if(distance>1.3||best&&distance>=best.distance)continue;
-      best={point,normal,face:f,distance};
+      const smooth=wallride?normal:this.supportNormalAt(f,point);if(smooth.dot(previousNormal)<0)smooth.negate();best={point,normal,rideNormal:smooth,face:f,distance};
     }
     return best;
   }
@@ -242,6 +257,11 @@ export class SkaterPhysics {
     }
     this.world.walls(this.position);this.speed=0;
   }
+  alignGroundNormal(normal,carving=false){
+    if(!carving||this.normal.y>.95&&normal.y>.95){this.normal.copy(normal);return;}
+    this.velocity.applyQuaternion(new Quaternion().setFromUnitVectors(this.normal,normal));this.normal.copy(normal);
+    if(Math.abs(this.speed)>1e-6&&Math.hypot(this.velocity.x,this.velocity.z)>1e-6){const heading=Math.atan2(this.velocity.x*Math.sign(this.speed),this.velocity.z*Math.sign(this.speed));this.heading+=Math.atan2(Math.sin(heading-this.heading),Math.cos(heading-this.heading));}
+  }
   step(dt,input={}) {
     this.inputSpinDelta=0;
     if(this.grounded&&!this.grind)this.lastGroundPosition.copy(this.position);
@@ -251,8 +271,7 @@ export class SkaterPhysics {
     // Retail state8 holds position while its lip script owns entry/release.
     if(this.lip){this.kick.interrupt();return;}
     if(this.grounded){
-      const direction=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
-      if(this.normal.y>.001)direction.y=-(this.normal.x*direction.x+this.normal.z*direction.z)/this.normal.y;direction.normalize();
+      const direction=groundForward(this.normal,this.heading,this.velocity,this.speed);
       const velocity=this.velocity.lengthSq()>.001?this.velocity:direction.clone().multiplyScalar(this.speed),unit=4096*80/30;
       const flip=retailFlipToVelocity({front:[-direction.x*4096,direction.y*4096,-direction.z*4096],velocity:[velocity.x*unit,-velocity.y*unit,velocity.z*unit],mirrored:this.stanceMirrored,clip:input.animationClip??0,flipAfter:input.flipAfter,rotateAfter:input.rotateAfter});
       if(flip.flipped){
@@ -293,6 +312,7 @@ export class SkaterPhysics {
       if(this.normal.y>.001)dir.y=uphill/this.normal.y;
       else dir.set(0,Math.sign(uphill)||1,0);
       dir.normalize();
+      if(!input.absolute&&Math.abs(turn)>1e-6){dir.copy(groundForward(this.normal,this.heading+steer,previousVelocity,this.speed)).applyAxisAngle(this.normal,-steer).normalize();if(Math.hypot(dir.x,dir.z)>1e-6)this.heading+=Math.atan2(Math.sin(Math.atan2(dir.x,dir.z)-this.heading),Math.cos(Math.atan2(dir.x,dir.z)-this.heading));}
       const rawSpeed=Math.abs(this.speed)*4096*80/30;
       // Below FlipToVelocity's speed gate, a native kick brakes the slow
       // reverse roll and accelerates forward. Only transition locks suppress it.
@@ -305,17 +325,18 @@ export class SkaterPhysics {
       this.velocity.copy(dir).multiplyScalar(this.speed);
       this.position.addScaledVector(this.velocity,dt);
       const allowance=Math.max(.9,Math.abs(this.velocity.y*dt)+.45);
-      const support=this.normal.y<.75?this.world.transitionSupport(this.position,this.normal):null;
+      const sourceNormal=this.groundFace?.normal?.clone()||this.normal.clone();if(sourceNormal.dot(this.normal)<0)sourceNormal.negate();
+      const support=sourceNormal.y<.75?this.world.transitionSupport(this.position,sourceNormal):null;
       const floor=this.world.ground(this.position.x,this.position.z,old.y+allowance,old.y-allowance-1);
       if(support&&support.normal.y<.5){
-        this.position.copy(support.point).addScaledVector(support.normal,.06);this.normal.copy(support.normal);this.groundFace=support.face;
+        this.position.copy(support.point).addScaledVector(support.normal,.06);this.alignGroundNormal(support.normal,Math.abs(turn)>1e-6);this.groundFace=support.face;
       }else if(floor&&floor.y>this.position.y-1.35){
         const dn=floor.normal;
         // Carry momentum off abrupt lips instead of gluing the board to a falling surface.
-        const leavingLip=this.velocity.y>4&&this.velocity.dot(dn)>2&&dn.y>this.normal.y+.12;
-        const rollOver=(input.roll??input.push)&&this.normal.y>.5&&dn.y>.5;
+        const leavingLip=this.velocity.y>4&&this.velocity.dot(dn)>2&&dn.y>sourceNormal.y+.12;
+        const rollOver=(input.roll??input.push)&&sourceNormal.y>.5&&dn.y>.5;
         if(!rollOver&&(leavingLip||this.velocity.y>4&&floor.y<this.position.y-.22)){this.grounded=false;this.airtime=0;}
-        else {this.position.y=floor.y+.06;this.normal.copy(dn);this.groundFace=floor.face;}
+        else {this.position.y=floor.y+.06;this.alignGroundNormal(dn,Math.abs(turn)>1e-6);this.groundFace=floor.face;}
       }else {this.grounded=false;this.airtime=0;}
     }else{
       this.kick.interrupt();

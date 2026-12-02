@@ -225,6 +225,13 @@
       "height": 1254,
       "bytes": 3380376,
       "sha256": "48e185e666424653e6cef6354ab143f0ecc69bfb0da554ea22b989179c6d6fa4"
+    },
+    {
+      "path": "hangar-hd-03.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3385296,
+      "sha256": "7df512becdece4ca6a9f538e549c0fb259e3cf6608a877c320474b02fbb63000"
     }
   ]
 }

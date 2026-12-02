@@ -14,8 +14,8 @@ individual evidence documents and tests; live acceptance is not inferred.
 HD: Marseille153 source slots and128 skater paths were registered previously.
 The additional-park audit covers1549 source paths. Nineteen exactly match an
 existing restored image. The persistent plan has99 registered4×4 sheets;
-two Hangar sheets are admitted, covering38 source paths including aliases.
-Total new registrations are57;1492 additional paths and97 planned sheets
+three Hangar sheets are admitted, covering54 source paths including aliases.
+Total new registrations are73;1476 additional paths and96 planned sheets
 remain. Final generated PNGs are copied unchanged. Functional blend colours
 and original transparency remain source data. See the generation briefs and
 `hd-additional-parks-layout.json`. Do not claim complete HD park coverage.
@@ -47,3 +47,12 @@ Scores: trick bytecodes supply recovered awards and some modifiers. Complete
 retail score/stat/bonus/staleness/gap and campaign progression behavior needs
 continued execution-based comparison; reconstructed score systems are not
 evidence of full original-game parity.
+
+Scoring continuation: local chain multiplier now follows PANEL TotalScore
+(full increments through14, then half increments). Retail table offsets are
+recorded in tests/retail-score-table-audit.json. Retail spin values are
+0,1,2,4,6,10, unlike the demo0,1,2,4,8,16; the retail routines are now executed for200 controlled cases. Queue arithmetic
+matches them, while native gameplay history and spin grouping remain open.
+
+Release0.2.62 also addresses surface-frame carving and interpolated ramp
+alignment while preserving raw collision and air thresholds. See BOWL-CARVING.md.

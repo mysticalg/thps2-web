@@ -1,9 +1,9 @@
-import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.61';
-import {parkId,parkRoom} from './parks.js?v=0.2.61';
+import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.62';
+import {parkId,parkRoom} from './parks.js?v=0.2.62';
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.61';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.61';
-import {characterId} from './characters.js?v=0.2.61';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.62';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.62';
+import {characterId} from './characters.js?v=0.2.62';
 
 export class SharedFreeSkate {
   constructor({scene,avatar,rig,animations,buildCharacter,onStatus,onRoster,world=null,shadowLight=()=>null,map='marseille',positionLimit=1000,loadTransport=()=>import('./vendor/trystero.mjs')}){

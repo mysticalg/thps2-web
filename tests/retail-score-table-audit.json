@@ -1,0 +1,59 @@
+{
+  "sha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "tables": {
+    "depreciation": {
+      "values": [
+        100,
+        75,
+        50,
+        25,
+        10
+      ],
+      "offsets": [
+        719480
+      ]
+    },
+    "spin": {
+      "demoValues": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "retailValues": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "offset": 719500,
+      "method": "Adjacent retail table between unique depreciation and chain tables; scoring routine not executed"
+    },
+    "chain": {
+      "values": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "offsets": [
+        719524
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {World,SkaterPhysics} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';
+import {skaterSupportUp} from '../dist/skater-orientation.js';
+const face=(a,b,c)=>({a:a.map(v=>v*80),b:b.map(v=>v*80),c:c.map(v=>v*80)});
+test('small steering inputs rotate along a steep transition instead of amplifying into an upward or downward lurch',()=>{
+ for(const tilt of [70,80,88,89])for(const turn of [-1,1])for(const speed of [10,-1.5]){
+  const slope=Math.tan(tilt*Math.PI/180),world=new World([face([-100,-20*slope,-20],[100,-20*slope,-20],[100,20*slope,20]),face([-100,-20*slope,-20],[100,20*slope,20],[-100,20*slope,20])]),p=new SkaterPhysics(world);p.respawn(new Vector3(0,0,0),Math.PI/2);const normal=world.faces[0].normal.clone();if(normal.y<0)normal.negate();p.normal.copy(normal);p.position.copy(normal).multiplyScalar(.06);p.grounded=true;p.speed=speed;p.velocity.set(speed,0,0);const before=p.velocity.clone().normalize();p.step(1/120,{turn});assert(p.grounded);assert(before.angleTo(p.velocity.clone().normalize())<.04,`${tilt}deg slope must keep bounded steering`);assert(Math.abs(p.velocity.dot(p.normal))<1e-7);assert(p.events.every(e=>e!=='fakie'));
+ }
+});
+test('connected Marseille transition triangles share interpolated ride normals across ascent and descent seams',()=>{
+ const world=new World(JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))).collision),edges=new Map(),key=v=>v.toArray().map(n=>Math.round(n*1e4)).join(',');let checked=0;
+ for(const f of world.faces)if(f.cornerNormals&&f.supportNormal.y>.13&&f.supportNormal.y<.95)for(const [a,b] of [[f.a,f.b],[f.b,f.c],[f.c,f.a]]){const k=[key(a),key(b)].sort().join('|');if(!edges.has(k))edges.set(k,[]);edges.get(k).push(f);}
+ for(const faces of edges.values())if(faces.length===2){const [a,b]=faces,angle=a.supportNormal.angleTo(b.supportNormal);if(angle<.01||angle>.3)continue;const common=[a.a,a.b,a.c].filter(v=>[b.a,b.b,b.c].some(w=>v.distanceTo(w)<1e-5));if(common.length!==2)continue;const point=common[0].clone().add(common[1]).multiplyScalar(.5);assert(world.supportNormalAt(a,point).angleTo(world.supportNormalAt(b,point))<1e-6);checked++;}assert(checked>40);
+});
+test('a sharp bank edge remains a hard support boundary',()=>{
+ const w=new World([face([-1,0,-1],[1,0,-1],[1,0,0]),face([-1,0,-1],[1,0,0],[-1,0,0]),face([-1,0,0],[1,0,0],[1,1,1])]),point=new Vector3(0,0,0);assert(w.supportNormalAt(w.faces[1],point).angleTo(w.supportNormalAt(w.faces[2],point))>.7);
+});
+test('the smooth visible frame keeps the supported side of a vertical ramp on ascent and descent',()=>{
+ const world=new World([face([-10,0,0],[10,0,0],[10,10,0])]),p=new SkaterPhysics(world);p.grounded=true;p.groundFace=world.faces[0];p.normal.set(0,0,-1);p.position.set(0,3,-.06);assert(skaterSupportUp(p,new Vector3(0,1,0)).dot(p.normal)>.99999);
+});
+test('contour carving stays controlled on actual Marseille ramp faces in both directions',()=>{
+ const world=new World(JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))).collision);let checked=0;
+ for(const f of world.faces){if(!(f.surface&32)||!f.cornerNormals||f.supportNormal.y<.01||f.supportNormal.y>.75||f.maxY-f.minY<.5)continue;
+  for(const turn of [-.5,.5]){const p=new SkaterPhysics(world),n=f.supportNormal,dir=new Vector3(n.z,0,-n.x).normalize();p.position.copy(f.triangle.getMidpoint(new Vector3())).addScaledVector(n,.06);p.normal.copy(n);p.groundFace=f;p.grounded=true;p.heading=Math.atan2(dir.x,dir.z);p.speed=10;p.velocity.copy(dir).multiplyScalar(10);p.step(1/120,{turn});if(p.grounded)assert(dir.angleTo(p.velocity.clone().normalize())<.09,JSON.stringify({object:f.object,surface:f.surface,normal:n.toArray(),nextNormal:p.normal.toArray(),nextObject:p.groundFace?.object,angle:dir.angleTo(p.velocity.clone().normalize()),position:p.position.toArray(),turn}));assert(p.events.every(e=>e!=='fakie'&&e!=='bail'));checked++;}
+  if(checked>=160)break;
+ }assert(checked>=40);
+});
