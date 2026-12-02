@@ -5,6 +5,31 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('rail seams preserve travel through multiple short segments in one step',()=>{
+ const rails=Array.from({length:100},(_,i)=>({a:new Vector3(0,1,i*.11),b:new Vector3(0,1,(i+1)*.11)}));
+ const s=new SkaterPhysics(new World(flat),rails);s.position.set(0,1.12,0);s.velocity.set(0,0,34);s.tryGrind();
+ s.step(1/120,{grind:true});assert(s.grind);assert(Math.abs(s.position.z-(34-.8/120)/120)<1e-8);
+ assert(Math.abs(s.velocity.length()-s.grind.speed)<1e-8,'jump-off velocity must track current grind speed');
+});
+test('a rail junction chooses the forward continuation regardless of file order',()=>{
+ const start={a:new Vector3(0,1,0),b:new Vector3(0,1,1)},turn={a:start.b.clone(),b:new Vector3(1,1,1)},straight={a:start.b.clone(),b:new Vector3(0,1,3)};
+ const s=new SkaterPhysics(new World(flat),[start,turn,straight]);s.position.set(0,1.12,.95);s.velocity.set(0,0,20);s.tryGrind();
+ s.step(1/120,{grind:true});assert.equal(s.grind.rail,straight);assert(s.position.z>1);assert.equal(s.position.x,0);
+});
+test('original Marseille connected rail seams keep moving without a frozen transition frame',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille-triggers.json',import.meta.url))),nodes=new Map(data.rails.map(n=>[n.id,n])),rails=[];
+ for(const n of nodes.values())for(const id of n.links)if(nodes.has(id))rails.push({a:new Vector3(...n.position).multiplyScalar(SCALE),b:new Vector3(...nodes.get(id).position).multiplyScalar(SCALE)});
+ let checked=0;
+ for(const rail of rails){
+  const length=rail.a.distanceTo(rail.b);if(length<.3)continue;
+  const dir=rail.b.clone().sub(rail.a).normalize();
+  if(!rails.some(r=>r!==rail&&r.a.distanceTo(rail.b)<.001&&r.b.clone().sub(r.a).normalize().dot(dir)>.2))continue;
+  const s=new SkaterPhysics(new World([]),rails);s.grind={rail,t:1-.05/length,sign:1,speed:20,length};
+  s.position.lerpVectors(rail.a,rail.b,s.grind.t).add(new Vector3(0,.12,0));s.velocity.copy(dir).multiplyScalar(20);
+  const before=s.position.clone();s.step(1/120,{grind:true});assert(s.grind);assert(s.position.distanceTo(before)>.05);assert(s.grind.t>0);checked++;
+ }
+ assert(checked>10,'check connected seams from the actual Marseille rail graph');
+});
 test('an airborne skater lands against a rising bowl even while moving upward',()=>{
  const ramp=[face([-10,0,0],[10,0,0],[10,10,10]),face([-10,0,0],[10,10,10],[-10,10,10])];
  const s=new SkaterPhysics(new World(ramp));s.position.set(0,2.06,0);s.heading=0;s.velocity.set(0,3,20);

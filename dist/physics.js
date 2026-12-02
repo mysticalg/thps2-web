@@ -156,22 +156,33 @@ export class SkaterPhysics {
     }
   }
   stepGrind(dt,input){
-    const g=this.grind;g.t+=dt*g.speed*g.sign/g.length;g.speed=Math.max(5,g.speed-dt*.8);
-    if((g.t<0||g.t>1)&&input.grind){
-      const end=g.t<0?g.rail.a:g.rail.b;
+    let g=this.grind;
+    const speed=Math.max(5,g.speed-dt*.8);let travel=dt*speed;
+    const direction=()=>g.rail.b.clone().sub(g.rail.a).normalize().multiplyScalar(g.sign);
+    const release=()=>{this.grind=null;this.grounded=false;this.airtime=0;this.jumpLock=.2;this.velocity.y+=1;};
+    this.velocity.copy(direction()).multiplyScalar(speed);this.speed=speed;
+    if(!input.grind){release();return;}
+    for(let crossing=0;crossing<128;crossing++){
+      const available=(g.sign>0?1-g.t:g.t)*g.length;
+      if(travel<=available){g.t+=travel*g.sign/g.length;g.speed=speed;break;}
+      travel-=Math.max(0,available);
+      const end=g.sign>0?g.rail.b:g.rail.a,forward=direction();let next=null;
       for(const rail of this.rails){
         if(rail===g.rail)continue;
-        let sign=rail.a.distanceTo(end)<.08?1:rail.b.distanceTo(end)<.08?-1:0;
+        const sign=rail.a.distanceTo(end)<.08?1:rail.b.distanceTo(end)<.08?-1:0;
         if(!sign)continue;
-        const ab=rail.b.clone().sub(rail.a),length=ab.length(),dir=ab.clone().normalize().multiplyScalar(sign);
-        if(dir.dot(this.velocity.clone().normalize())<-.15)continue;
-        this.grind={rail,sign,t:sign>0?0:1,speed:g.speed,length};this.velocity.copy(dir).multiplyScalar(g.speed);return;
+        const length=rail.a.distanceTo(rail.b);if(length<.001)continue;
+        const dir=rail.b.clone().sub(rail.a).normalize().multiplyScalar(sign),alignment=dir.dot(forward);
+        if(alignment<-.15||next&&alignment<=next.alignment)continue;
+        next={rail,sign,t:sign>0?0:1,speed,length,alignment};
       }
-    }
-    if(!input.grind||g.t<0||g.t>1){
-      this.grind=null;this.grounded=false;this.jumpLock=.2;this.velocity.y+=1;return;
+      if(!next){
+        this.position.copy(end).addScaledVector(UP,.12).addScaledVector(forward,travel);
+        this.velocity.copy(forward).multiplyScalar(speed);release();return;
+      }
+      g=next;this.grind=g;this.velocity.copy(direction()).multiplyScalar(speed);
     }
     this.position.lerpVectors(g.rail.a,g.rail.b,g.t).addScaledVector(UP,.12);
-    this.heading=Math.atan2(this.velocity.x,this.velocity.z);this.speed=g.speed;
+    this.heading=Math.atan2(this.velocity.x,this.velocity.z);
   }
 }

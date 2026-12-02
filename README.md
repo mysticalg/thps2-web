@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.4
+## Current build — 0.2.5
+
+Grinding preserves travel across connected rail segments, chooses forward continuations at junctions, and keeps jump-off velocity synchronized with grind speed. Regression checks include connected seams from Marseille's original rail graph.
 
 Animation frames and transitions now interpolate rotations with quaternions, preserving rigid limb and board dimensions between poses. This applies to local and remote skaters; exact recovered keyframes remain unchanged.
 
