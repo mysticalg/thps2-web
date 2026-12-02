@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.9
+## Current build — 0.2.10
+
+Transition landings judge board alignment against velocity projected along the ramp. This fixes false sideways bails when a nearly vertical fall returns to a downhill-facing transition. Flat-ground sideways and fakie landing checks remain covered.
 
 Flip and grab taps have a 120 ms takeoff buffer. A tap just before leaving a ramp triggers once in the air with its original direction; older grounded taps expire. Pause, bail and respawn cancel pending tricks. A Marseille collision-route test covers a pre-lip flip tap through takeoff and landing.
 

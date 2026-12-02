@@ -128,7 +128,8 @@ export class SkaterPhysics {
         this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.grounded=true;this.groundFace=floor.face;
         const tangentVelocity=this.velocity.clone().projectOnPlane(this.normal);
         this.speed=Math.min(34,tangentVelocity.length());
-        const landingAngle=Math.atan2(this.velocity.x,this.velocity.z),diff=Math.atan2(Math.sin(this.heading-landingAngle),Math.cos(this.heading-landingAngle));
+        const landingAngle=Math.hypot(tangentVelocity.x,tangentVelocity.z)>.01?Math.atan2(tangentVelocity.x,tangentVelocity.z):this.heading;
+        const diff=Math.atan2(Math.sin(this.heading-landingAngle),Math.cos(this.heading-landingAngle));
         const alignment=Math.abs(Math.cos(diff));
         if(this.speed>12&&alignment<.35){this.speed*=.15;this.events.push('bail');}
         else if(this.speed>8&&alignment<.65){this.speed*=.65;this.events.push('sketchy');}

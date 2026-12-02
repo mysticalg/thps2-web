@@ -5,6 +5,14 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('dropping back onto a transition judges alignment along the ramp rather than the vertical fall',()=>{
+ const ramp=[face([-20,-20,-20],[20,20,-20],[20,20,20]),face([-20,-20,-20],[20,20,20],[-20,-20,20])];
+ const p=new SkaterPhysics(new World(ramp));p.position.set(0,.3,0);p.heading=-Math.PI/2;p.velocity.set(0,-25,0);
+ for(let i=0;i<20&&!p.grounded;i++)p.step(1/120,{});
+ assert(p.grounded);assert(!p.events.includes('bail'),'a board facing downhill is aligned with projected landing travel');
+ assert(p.events.includes('land'));assert(p.speed>15);
+ const x=p.position.x;p.step(1/120,{});assert(p.position.x<x,'landing must continue down the ramp');
+});
 test('riding up a ramp carries upward momentum into an air above its flat deck',()=>{
  const faces=[face([-10,0,0],[10,0,0],[10,5,5]),face([-10,0,0],[10,5,5],[-10,5,5]),
  face([-10,5,5],[10,5,5],[10,5,30]),face([-10,5,5],[10,5,30],[-10,5,30])];
