@@ -9,21 +9,21 @@ class Element {
  replaceChildren(...children){this.children=children;}get options(){return this.children;}setAttribute(){}addEventListener(){}focus(){}
  getContext(){return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){},fillText(){}};}
 }
-async function boot(saved='mullen'){
- const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved]]),errors=[];
+async function boot(saved='mullen',savedControls){
+ const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved],['thps2-controls-qa',savedControls]]),errors=[];
  const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
- let frame,pad,blocked,release,failTexture;
- class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError();return;}texture.image={complete:true};onLoad(texture);});return texture;}}
+ let frame,pad,blocked,release,failTexture,audio;
+ class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError?.();return;}texture.image={complete:true};onLoad?.(texture);});return texture;}}
  class Renderer {constructor(){this.capabilities={getMaxAnisotropy:()=>8};}setPixelRatio(){}setSize(){}render(){}}
- class Audio {constructor(){this.ready=true;}start(){return Promise.resolve();}play(){}loop(){}stop(){}pause(){}mute(){}}
+ class Audio {constructor(){this.ready=true;this.calls=[];audio=this;}start(){return Promise.resolve();}play(...args){this.calls.push(args);}loop(){}stop(){}pause(){}mute(){}}
  const context={document,window:{},location:{search:'?qa',href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
  context.fetch=async path=>{const url=new URL(path);if(blocked&&url.pathname.endsWith(blocked))await new Promise(resolve=>{release=resolve;});return {ok:true,json:()=>JSON.parse(fs.readFileSync(url,'utf8'))};};
  const imports=[...source.matchAll(/^import (.+?) from '(.+?)';$/gm)];
  await Promise.all(imports.map(async m=>{const spec=m[1],module=await import(new URL(m[2],dist));if(spec==='* as THREE'){context.THREE={...THREE,WebGLRenderer:Renderer,TextureLoader};return;}for(const name of spec.slice(1,-1).split(',').map(n=>n.trim()))context[name]=name==='OriginalAudio'?Audio:module[name];}));
  vm.runInNewContext(source.replace(/^import .+? from '.+?';\r?\n/gm,''),context,{filename:'game.js'});
  const flush=async predicate=>{for(let i=0;i<200&&!predicate();i++)await setImmediate();assert(predicate(),'initialization or character change should settle');};
- await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,JSON.stringify(errors));
- return {elements,storage,errors,game:context.window.game,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
+ await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
+ return {elements,storage,errors,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
 test('start screen remembers a skater, waits for a changed model and starts with the matching rig and network identity',async()=>{
  const app=await boot(),select=app.elements.get('character-select'),start=app.elements.get('start-button');
@@ -61,4 +61,16 @@ test('a slower previous selection cannot overwrite the final character choice',a
  const app=await boot('hawk'),select=app.elements.get('character-select');app.block('skater-muska.json');select.value='muska';const first=select.onchange();await setImmediate();
  select.value='mullen';await select.onchange();assert.equal(app.game.state().character,'mullen');app.unblock();await first;
  assert.equal(app.game.state().character,'mullen');assert.equal(select.value,'mullen');assert(!app.elements.get('start-button').disabled);assert.equal(app.storage.get('thps2-character-qa'),'mullen');assert.equal(app.errors.length,0);
+});
+test('Free Skate can equip another skater’s special, play its real script and request its original sound',async()=>{
+ const app=await boot('hawk');app.elements.get('tricks-button').onclick();const list=app.elements.get('trick-list');assert(list.children.length>=60);
+ const christ=list.children.find(li=>li.children[0].textContent.startsWith('Christ Air'));assert(christ);christ.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
+ const p=app.game.physics;p.position.set(-49,100,64);p.grounded=false;p.vertGuide=null;p.velocity.set(0,0,0);p.special.land(3000);assert(p.special.active);
+ app.game.step({turn:-1,spinRate:0},1/120);app.game.step({spinRate:0},1/120);app.game.step({turn:1,spinRate:0,grab:true},1/120);app.game.step({spinRate:0,grab:true},.6);
+ assert.match(app.elements.get('combo-name').textContent,/Christ Air/);assert(app.audio().calls.some(c=>c[0]==='trick-162'&&Math.abs(c[1]-8192/16383)<1e-9));assert.equal(app.errors.length,0);
+});
+test('startup offers both control profiles, updates their bindings and remembers Traditional on reload',async()=>{
+ const app=await boot('hawk');assert.equal(app.elements.get('controls-select').value,'720');assert.match(app.elements.get('controls-copy').textContent,/X kicks/);assert.equal(app.elements.get('flip-key').textContent,'J / RT');
+ app.elements.get('controls-select').value='traditional';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'traditional');assert.equal(app.elements.get('flip-key').textContent,'J / X');assert(app.elements.get('touch-kick').hidden);
+ const restored=await boot('hawk','traditional');assert.equal(restored.elements.get('controls-select').value,'traditional');assert.match(restored.elements.get('controls-copy').textContent,/Up pushes/);
 });

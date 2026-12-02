@@ -29,6 +29,11 @@ test('remote pushing preserves the original1.25 animation rate and stops advanci
  assert.equal(state.rate,1.25);assert(Math.abs(remoteAnimationTime(state,clip,.1)-(11/30+.125))<1e-10);
  assert.equal(remoteAnimationTime({...state,paused:true},clip,.1),11/30);
 });
+test('held source script ranges reflect remote extrapolation at both ends without wrapping through the rest of the clip',()=>{
+ const state={...good,clip:'indy',phase:.7,rate:-1,range:[.7,.8]};assert.deepEqual(validateSkateState(state,names).range,[.7,.8]);
+ assert(Math.abs(remoteAnimationTime(state,clips.find(c=>c.name==='indy'),.05)-.75)<1e-9);assert.equal(remoteAnimationTime({...state,paused:true},clips[0],.2),.7);
+ for(const range of [null,[2,1],[NaN,1],[-1,2],[0,1001],[1]])assert.equal(validateSkateState({...good,range},names),null);
+});
 test('Marseille assets contain original collision, textures and usable spawn',()=>{
  const read=n=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+n+'.json',import.meta.url))),d=read('marseille'),tr=read('marseille-triggers');assert(d.collision.length>7000);assert.equal(d.missingTextures.length,0);assert(tr.rails.length>250);
  for(const m of d.meshes){assert.equal(m.positions.length,m.colors.length);assert.equal(m.positions.length/3,m.uvs.length/2);if(m.texture)assert(fs.existsSync(new URL('../dist/'+m.texture,import.meta.url)));}

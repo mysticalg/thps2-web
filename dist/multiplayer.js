@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.50';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.50';
-import {characterId} from './characters.js?v=0.2.50';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.51';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.51';
+import {characterId} from './characters.js?v=0.2.51';
 
 export class SharedFreeSkate {
   constructor({scene,avatar,rig,animations,buildCharacter,onStatus,onRoster}){
@@ -59,7 +59,7 @@ export class SharedFreeSkate {
     }catch(error){console.error('Could not load remote skater:',error);if(peer.requestedCharacter===character)peer.requestedCharacter=null;}
   }
   update(state){
-    this.latest={v:NETWORK_PROTOCOL,seq:this.seq,p:state.p,r:state.r,clip:state.clip,phase:state.phase,loop:state.loop,paused:state.paused,rate:state.rate??1,character:characterId(state.character),mirrored:!!state.mirrored,...(state.holdTime===undefined?{}:{holdTime:state.holdTime})};
+    this.latest={v:NETWORK_PROTOCOL,seq:this.seq,p:state.p,r:state.r,clip:state.clip,phase:state.phase,loop:state.loop,paused:state.paused,rate:state.rate??1,character:characterId(state.character),mirrored:!!state.mirrored,...(state.holdTime===undefined?{}:{holdTime:state.holdTime}),...(state.range===undefined?{}:{range:state.range})};
     if(this.room&&performance.now()-this.lastSent>66)this.send();
   }
   send(target){

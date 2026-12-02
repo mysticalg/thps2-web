@@ -1,0 +1,64 @@
+Retail air trick scripts — 0.2.51
+================================
+Source: supplied SLUS_010.66 and extracted assets/tricks.bin (33168 bytes).
+Executable SHA-256: 29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344
+Tricks SHA-256: 3f8846a9577dd908dc59e05bfeaca79cdf0d64ca2be4321f9c48ce7528848ff7
+
+probe_retail_trick_widths.py executes Trick_Skip at 0x8002204c for 90
+opcodes. decode_trick_table.py uses those lengths, follows absolute branches,
+preserves byte offsets and exports the 20 source key tables, character
+metadata and 63 air roots (including 28 specials). Source animation indices
+required by those roots are included by decode_hangar_animations.py.
+
+probe_retail_air_scripts.py executes UpdateScript at 0x800211ec with controlled
+animation/input clocks. It captures cursor, active/doing flags, clip selection,
+awards and sound events for Kickflip, Heelflip, Pop Shove-It, Varial Kickflip,
+Indy, Nosegrab and The 900. Model scheduling, input, RNG, award and audio output
+are harness boundaries. This is routine evidence, not a full native-game replay.
+tests/retail-air-script-evidence.json records that contract.
+
+dist/trick-script.js ports the reached air bytecodes, including held/release
+branches, ping-pong playback, nollie, mirrored stance, source points, intrinsic
+rotations, spin locks and sound alias/volume/pitch. Tests exercise all 63 roots
+in ordinary and guided air states, both mirrored states and nollie paths, and
+compare seven roots against executed MIPS results. Unsupported bytecodes throw.
+
+dist/trick-sequences.js interprets direction/button sequences and time windows.
+Free Skate combines all character air tables; the UI lets a selected move take
+priority where inputs overlap. Special flags still require the Special meter.
+The browser consumes action history per press and buffers takeoff by 120ms;
+these are adapters, not established full native matcher parity.
+
+Manual, grind and lip variants are catalogued but are not integrated into this
+air runtime. Full scoring, character stats, exact SPU mixing/quantisation and
+rendered/controller acceptance remain incomplete. Original manual and rail
+implementations remain in use. Do not call this complete trick-system parity.
+
+Kick ABI correction: actor+0x1678 is the manual guard and actor+0x169c is the
+brake-mode guard in HandleKick (0x8001caac). Bailing is guarded at the browser
+controller boundary. The expanded 98-case capture includes brake modes and
+negative speed. The native force uses the body's forward frame; the browser
+explicitly suppresses pushing during signed backward travel, as requested.
+
+Reproduction order (requires supplied local source/extraction):
+  python tools/probe_retail_trick_widths.py
+  python tools/decode_trick_table.py
+  python tools/decode_hangar_animations.py
+  python tools/probe_retail_air_scripts.py
+  python tools/decode_hangar_audio.py
+  python tools/probe_retail_kick.py
+
+Live Marseille environment
+==========================
+dist/marseille-weather.js requests Open-Meteo at 43.2965 N, 5.3698 E,
+Europe/Paris, every 10 minutes with a manual refresh option. It validates
+observations, caches them for up to three hours and reports unavailable/last
+reported status on failure. Daytime uses the actual clock and NOAA solar
+equations, including Paris daylight saving through Intl. Conditions control
+cloud cover, rain/snow, wind, fog, lighting and surface wetness. No fabricated
+weather is substituted on a failed request. Generated day/overcast/night sky
+images are blended by time and cloud cover. No new shadow map is introduced.
+
+Sources:
+https://open-meteo.com/en/docs
+https://gml.noaa.gov/grad/solcalc/solareqns.PDF

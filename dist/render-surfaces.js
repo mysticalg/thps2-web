@@ -40,3 +40,18 @@ export function levelSurfaces(meshes,selection={}){
  }
  return [...groups.values()];
 }
+// Smooth adjoining bowl faces across material/UV seams while keeping hard
+// corners. The source's baked vertex colours are retained independently.
+export function smoothSurfaceNormals(geometries){
+ const vertices=new Map(),original=new Map();
+ for(const geometry of geometries){
+  geometry.computeVertexNormals();const p=geometry.attributes.position.array,n=geometry.attributes.normal.array;original.set(geometry,n.slice());
+  for(let i=0;i<p.length;i+=3){const key=[p[i],p[i+1],p[i+2]].map(v=>Math.round(v*1e5)).join(',');if(!vertices.has(key))vertices.set(key,[]);vertices.get(key).push({geometry,i});}
+ }
+ for(const group of vertices.values())for(const {geometry,i} of group){
+  const a=original.get(geometry);let x=0,y=0,z=0;
+  for(const other of group){const b=original.get(other.geometry),j=other.i;if(a[i]*b[j]+a[i+1]*b[j+1]+a[i+2]*b[j+2]>.5){x+=b[j];y+=b[j+1];z+=b[j+2];}}
+  const length=Math.hypot(x,y,z)||1,out=geometry.attributes.normal.array;out[i]=x/length;out[i+1]=y/length;out[i+2]=z/length;
+ }
+ for(const geometry of geometries)geometry.attributes.normal.needsUpdate=true;
+}

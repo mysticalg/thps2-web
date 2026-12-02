@@ -48,6 +48,13 @@ jobs:
           node --check dist/skater-shadow.js
           node --check dist/ollie-input.js
           node --check dist/trick-input.js
+          node --check dist/control-profiles.js
+          node --check dist/arcade-camera.js
+          node --check dist/trick-script.js
+          node --check dist/trick-sequences.js
+          node --check dist/marseille-weather.js
+          node --check dist/park-atmosphere.js
+          node --check dist/hd-park.js
       - name: Test physics, assets and original level routes
         run: npm test
       - uses: actions/configure-pages@v5

@@ -33,10 +33,18 @@ test('the source kick clock and total impulse are independent of render frequenc
  for(const out of outcomes){assert(Math.abs(out.impulse-outcomes[0].impulse)<1e-8);assert.equal(out.sounds,outcomes[0].sounds);assert.equal(out.clip,outcomes[0].clip);assert.equal(out.frame,outcomes[0].frame);}
 });
 test('kick interruption cannot carry a force or stale sound into an air, manual or bail',()=>{
- for(const interruption of [{state:1},{manual:true},{bailing:true},{braking:true}]){
+ for(const interruption of [{state:1},{manual:true},{bailing:true},{braking:true},{backwards:true}]){
   const k=new KickController();for(let i=0;i<70;i++)k.step(1/120,input);
   assert.deepEqual(k.step(1/120,{...input,...interruption}),{acceleration:0,footsteps:0});assert.equal(k.playback,null);
   k.step(0,input);assert.equal(k.playback.time,0);
+ }
+});
+test('holding push during actual backward travel cannot animate, accelerate or play footsteps',()=>{
+ for(const speed of [-.001,-.2,-2,-15]){
+  const a=new SkaterPhysics(new World(flat)),b=new SkaterPhysics(new World(flat));a.respawn(new Vector3(),0);b.respawn(new Vector3(),0);a.speed=b.speed=speed;
+  // Interrupt an already active impulse, as on a ramp changing travel direction.
+  a.kick.step(.58,input);
+  for(let i=0;i<240;i++){a.events.length=0;a.step(1/120,{push:true});b.step(1/120,{});assert(a.position.distanceTo(b.position)<1e-9);assert.equal(a.kick.playback,null);assert(!a.events.includes('push'));}
  }
 });
 const face=(a,b,c)=>({a:a.map(x=>x*80),b:b.map(x=>x*80),c:c.map(x=>x*80)});

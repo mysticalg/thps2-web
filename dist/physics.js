@@ -1,8 +1,8 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.50';
-import {SpecialMeter} from './special-meter.js?v=0.2.50';
-import {KickController} from './retail-kick.js?v=0.2.50';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.50';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.51';
+import {SpecialMeter} from './special-meter.js?v=0.2.51';
+import {KickController} from './retail-kick.js?v=0.2.51';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.51';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -158,7 +158,7 @@ export class SkaterPhysics {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
     this.kick=new KickController();
-    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;
+    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
   respawn(position,heading=Math.PI) {
@@ -171,7 +171,7 @@ export class SkaterPhysics {
     if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
     this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;
     this.kick.reset();
-    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;
+    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;
   }
   get jumpChargeSeconds(){return jumpChargeFrames(this.special.active)/30;}
   updateJumpHeightReferences(){
@@ -226,13 +226,14 @@ export class SkaterPhysics {
     this.world.walls(this.position);this.speed=0;
   }
   step(dt,input={}) {
+    this.inputSpinDelta=0;
     this.special.step(dt);
     this.fakieCooldown=Math.max(0,this.fakieCooldown-dt);
     if(this.stancePending&&!this.fakieCooldown)this.finishStanceSwitch();
     if(input.fakie&&!this.lastFakie)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2});this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
     if(this.grounded||this.grind){
-      this.straightPushTime=input.push&&Math.abs(input.turn||0)<.1?(this.straightPushTime||0)+dt:0;
+      this.straightPushTime=(input.transfer??(input.push&&Math.abs(input.turn||0)<.1))?(this.straightPushTime||0)+dt:0;
       this.airTransfer=this.straightPushTime>=5/60;
     }
     const transfer=!!this.airTransfer;
@@ -243,17 +244,23 @@ export class SkaterPhysics {
     if(this.grind){this.stepGrind(dt,input);this.updateJumpHeightReferences();return;}
     const old=this.position.clone();
     if(this.grounded){
+      const previousVelocity=this.velocity.lengthSq()>.001?this.velocity.clone():new Vector3(Math.sin(this.heading),0,Math.cos(this.heading)).multiplyScalar(this.speed);
       const steer=turn*(1.75+Math.min(Math.abs(this.speed)/20,1)*.65)*dt;
-      this.heading-=steer;
+      if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else this.heading-=steer;
       const dir=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
+      if(input.absolute&&this.speed<0&&previousVelocity.lengthSq()>.001){
+        const travel=previousVelocity.clone().projectOnPlane(this.normal).normalize();
+        if(dir.dot(travel)>.985)this.speed=Math.abs(this.speed);
+        else dir.copy(travel).negate();
+      }
       const uphill=-(this.normal.x*dir.x+this.normal.z*dir.z);
       if(this.normal.y>.001)dir.y=uphill/this.normal.y;
       else dir.set(0,Math.sign(uphill)||1,0);
       dir.normalize();
-      const facing=this.speed<-.25?-1:1,rawSpeed=Math.abs(this.speed)*4096*80/30;
-      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,special:this.special.active,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*facing*4096,dir.y*facing*4096,-dir.z*facing*4096]});
+      const rawSpeed=Math.abs(this.speed)*4096*80/30;
+      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0,special:this.special.active,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
       if(input.brake)this.speed=Math.sign(this.speed)*Math.max(0,Math.abs(this.speed)-26*dt);
-      else this.speed+=kick.acceleration*dt*facing;
+      else this.speed+=kick.acceleration*dt;
       for(let i=0;i<kick.footsteps;i++)this.events.push('push');
       this.speed*=Math.exp(-.10*dt);this.speed=Math.max(-34,Math.min(34,this.speed));
       this.speed=Math.max(-34,Math.min(34,this.speed-GROUND_GRAVITY*dir.y*dt));
@@ -268,13 +275,16 @@ export class SkaterPhysics {
         const dn=floor.normal;
         // Carry momentum off abrupt lips instead of gluing the board to a falling surface.
         const leavingLip=this.velocity.y>4&&this.velocity.dot(dn)>2&&dn.y>this.normal.y+.12;
-        const rollOver=input.push&&this.normal.y>.5&&dn.y>.5;
+        const rollOver=(input.roll??input.push)&&this.normal.y>.5&&dn.y>.5;
         if(!rollOver&&(leavingLip||this.velocity.y>4&&floor.y<this.position.y-.22)){this.grounded=false;this.airtime=0;}
         else {this.position.y=floor.y+.06;this.normal.copy(dn);this.groundFace=floor.face;}
       }else {this.grounded=false;this.airtime=0;}
     }else{
       this.kick.interrupt();
-      this.airtime+=dt;this.heading-=turn*5.2*dt;
+      const spinRate=Number.isFinite(input.spinRate)?Math.max(-24,Math.min(24,input.spinRate)):turn*5.2,headingBefore=this.heading;
+      this.airtime+=dt;
+      if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else this.heading-=spinRate*dt;
+      this.inputSpinDelta=this.heading-headingBefore;
       this.velocity.y-=AIR_GRAVITY*dt;this.position.addScaledVector(this.velocity,dt);
       if(this.velocity.y>0){
         const ceiling=this.world.ground(this.position.x,this.position.z,this.position.y+2.5,old.y+2.5);

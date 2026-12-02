@@ -1,0 +1,55 @@
+{
+  "generator": "built-in imagegen",
+  "briefs": "../../../tools/HD-TEXTURE-PROMPTS.md",
+  "assets": [
+    {
+      "path": "bowl.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3157723,
+      "sha256": "8ceb28f52ee00793ae377675bcc46382eeea04813e8fe7ba252f96c8a516eaf9"
+    },
+    {
+      "path": "concrete.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2992681,
+      "sha256": "2f36a5f574c65e1eb65e0d22b41d4aa44c132231b24d947d2a2d5ce8a1319f54"
+    },
+    {
+      "path": "grass.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3990842,
+      "sha256": "8ce2cc284733c1420c43221a8beb8b2f9a661e2db6af9e972935f0af72146bba"
+    },
+    {
+      "path": "night.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 1497309,
+      "sha256": "e18f4467bfecebe4b8bf4f3a2cde8db72005194b7a16675154eda7db007f4f84"
+    },
+    {
+      "path": "overcast.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 1472319,
+      "sha256": "cf1e07b1142896e5a4e555a8ea68aa668ca73570b1572a4dc08977cb4a1093ad"
+    },
+    {
+      "path": "sky.png",
+      "width": 1774,
+      "height": 887,
+      "bytes": 1604017,
+      "sha256": "dc1843e6fec57a11535b3d8537a32fddf98d54340b917459db5a6ebdc55cc046"
+    },
+    {
+      "path": "wall.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3690530,
+      "sha256": "de7e6b1e8a308e9c437316a16fab4cee49f8b769af6cc9c1ee3942a00385bfd0"
+    }
+  ]
+}

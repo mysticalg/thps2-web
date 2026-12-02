@@ -1,7 +1,16 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {surfaceState,levelSurfaces} from '../dist/render-surfaces.js';import {projectSkaterShadow} from '../dist/skater-shadow.js';
-import {World} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';
+import {surfaceState,levelSurfaces,smoothSurfaceNormals} from '../dist/render-surfaces.js';import {projectSkaterShadow} from '../dist/skater-shadow.js';
+import {World} from '../dist/physics.js';import {Vector3,BufferGeometry,Float32BufferAttribute} from '../dist/vendor/three.module.js';
 const mesh=(p,flags=0,object=0,texture='base')=>({texture,object,positions:p,uvs:Array(p.length/3*2).fill(0),colors:Array(p.length).fill(1),faceFlags:Array(p.length/9).fill(flags)});
+test('lighting smooths shallow ramp seams across materials while preserving right-angle corners',()=>{
+ const geometry=p=>new BufferGeometry().setAttribute('position',new Float32BufferAttribute(p,3));
+ const floor=geometry([0,0,0,0,0,1,1,0,0]),ramp=geometry([0,0,0,0,0,1,1,1,0]);
+ smoothSurfaceNormals([floor,ramp]);
+ const a=new Vector3().fromBufferAttribute(floor.attributes.normal,0),b=new Vector3().fromBufferAttribute(ramp.attributes.normal,0);
+ assert(a.distanceTo(b)<1e-7);assert(a.y>.9&&a.x<-.3);
+ const flat=geometry([0,0,0,0,0,1,1,0,0]),wall=geometry([0,0,0,0,1,0,0,0,1]);smoothSurfaceNormals([flat,wall]);
+ assert.deepEqual(Array.from(flat.attributes.normal.array.slice(0,3)),[0,1,0]);assert.deepEqual(Array.from(wall.attributes.normal.array.slice(0,3)),[1,0,0]);
+});
 test('opaque hidden markers stay hidden while all four semi-transparent blend rates render',()=>{
  assert(!surfaceState(128).visible);assert(surfaceState(0).visible);
  for(let rate=0;rate<4;rate++){const s=surfaceState(64|(rate<<7));assert(s.visible&&s.semi);assert.equal(s.blend,rate);}

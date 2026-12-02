@@ -1,0 +1,642 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "tricksSha256": "3f8846a9577dd908dc59e05bfeaca79cdf0d64ca2be4321f9c48ce7528848ff7",
+  "routine": "0x800211ec",
+  "method": "Capture original UpdateScript waits, animation choices and sound requests.\n\nControlled frames/held input isolate bytecode decisions from scene integration.\nModel starts, awards and SFX are output boundaries; this is not a game emulator.\n",
+  "cases": [
+    {
+      "root": 21548,
+      "steps": [
+        {
+          "frame": 0,
+          "held": true,
+          "cursor": 21584,
+          "clip": 20,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "animation",
+              "index": 20
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "held": true,
+          "cursor": 21584,
+          "clip": 20,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 5,
+          "held": true,
+          "cursor": 21595,
+          "clip": 20,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "sound",
+              "alias": 178,
+              "volume": 8192,
+              "pitch": 10
+            },
+            {
+              "type": "output",
+              "address": "0x80010924",
+              "args": [
+                2149056512,
+                8192,
+                10,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x800109cc",
+              "args": [
+                2149056512,
+                2148947004,
+                100,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "held": true,
+          "cursor": 21604,
+          "clip": 20,
+          "doing": false,
+          "active": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "root": 21604,
+      "steps": [
+        {
+          "frame": 0,
+          "held": true,
+          "cursor": 21640,
+          "clip": 21,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "animation",
+              "index": 21
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "held": true,
+          "cursor": 21640,
+          "clip": 21,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 5,
+          "held": true,
+          "cursor": 21651,
+          "clip": 21,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "sound",
+              "alias": 178,
+              "volume": 8192,
+              "pitch": -5
+            },
+            {
+              "type": "output",
+              "address": "0x80010924",
+              "args": [
+                2149056512,
+                8192,
+                4294967291,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x800109cc",
+              "args": [
+                2149056512,
+                2148947060,
+                100,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "held": true,
+          "cursor": 21660,
+          "clip": 21,
+          "doing": false,
+          "active": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "root": 21718,
+      "steps": [
+        {
+          "frame": 0,
+          "held": true,
+          "cursor": 21758,
+          "clip": 108,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "animation",
+              "index": 108
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "held": true,
+          "cursor": 21758,
+          "clip": 108,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 5,
+          "held": true,
+          "cursor": 21769,
+          "clip": 108,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "sound",
+              "alias": 178,
+              "volume": 8192,
+              "pitch": 3
+            },
+            {
+              "type": "output",
+              "address": "0x80010924",
+              "args": [
+                2149056512,
+                8192,
+                3,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x800109cc",
+              "args": [
+                2149056512,
+                2148947174,
+                100,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "held": true,
+          "cursor": 21769,
+          "clip": 108,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 24,
+          "held": true,
+          "cursor": 21778,
+          "clip": 108,
+          "doing": false,
+          "active": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "root": 22047,
+      "steps": [
+        {
+          "frame": 0,
+          "held": true,
+          "cursor": 22093,
+          "clip": 110,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "animation",
+              "index": 110
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "held": true,
+          "cursor": 22093,
+          "clip": 110,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 5,
+          "held": true,
+          "cursor": 22104,
+          "clip": 110,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "sound",
+              "alias": 178,
+              "volume": 8192,
+              "pitch": -5
+            },
+            {
+              "type": "output",
+              "address": "0x80010924",
+              "args": [
+                2149056512,
+                8192,
+                4294967291,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x800109cc",
+              "args": [
+                2149056512,
+                2148947503,
+                300,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 13,
+          "held": true,
+          "cursor": 22104,
+          "clip": 110,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 24,
+          "held": true,
+          "cursor": 22113,
+          "clip": 110,
+          "doing": false,
+          "active": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "root": 24172,
+      "steps": [
+        {
+          "frame": 0,
+          "held": true,
+          "cursor": 24194,
+          "clip": 15,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "animation",
+              "index": 15
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "held": true,
+          "cursor": 24194,
+          "clip": 15,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 5,
+          "held": true,
+          "cursor": 24194,
+          "clip": 15,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 13,
+          "held": true,
+          "cursor": 24203,
+          "clip": 15,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 24,
+          "held": true,
+          "cursor": 24242,
+          "clip": 15,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "animation",
+              "index": 15
+            },
+            {
+              "type": "animation",
+              "index": 15
+            },
+            {
+              "type": "output",
+              "address": "0x80010924",
+              "args": [
+                2149056512,
+                256,
+                161,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x800109cc",
+              "args": [
+                2149056512,
+                2148949667,
+                300,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x80010a64",
+              "args": [
+                2149056512,
+                30,
+                300,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 24,
+          "held": false,
+          "cursor": 24258,
+          "clip": 15,
+          "doing": false,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 0,
+          "held": false,
+          "cursor": 24272,
+          "clip": 15,
+          "doing": false,
+          "active": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "root": 24791,
+      "steps": [
+        {
+          "frame": 0,
+          "held": true,
+          "cursor": 24817,
+          "clip": 115,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "animation",
+              "index": 115
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "held": true,
+          "cursor": 24817,
+          "clip": 115,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 5,
+          "held": true,
+          "cursor": 24817,
+          "clip": 115,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 13,
+          "held": true,
+          "cursor": 24826,
+          "clip": 115,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 24,
+          "held": true,
+          "cursor": 24869,
+          "clip": 115,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "animation",
+              "index": 115
+            },
+            {
+              "type": "animation",
+              "index": 115
+            },
+            {
+              "type": "output",
+              "address": "0x80010924",
+              "args": [
+                2149056512,
+                256,
+                161,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x800109cc",
+              "args": [
+                2149056512,
+                2148950290,
+                300,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x80010a64",
+              "args": [
+                2149056512,
+                30,
+                300,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 24,
+          "held": false,
+          "cursor": 24885,
+          "clip": 115,
+          "doing": false,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 0,
+          "held": false,
+          "cursor": 24899,
+          "clip": 115,
+          "doing": false,
+          "active": false,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "root": 27144,
+      "steps": [
+        {
+          "frame": 0,
+          "held": true,
+          "cursor": 27173,
+          "clip": 143,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "sound",
+              "alias": 162,
+              "volume": 8192,
+              "pitch": 0
+            },
+            {
+              "type": "animation",
+              "index": 143
+            }
+          ]
+        },
+        {
+          "frame": 4,
+          "held": true,
+          "cursor": 27173,
+          "clip": 143,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 5,
+          "held": true,
+          "cursor": 27189,
+          "clip": 143,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 13,
+          "held": true,
+          "cursor": 27193,
+          "clip": 143,
+          "doing": true,
+          "active": true,
+          "calls": [
+            {
+              "type": "output",
+              "address": "0x80010924",
+              "args": [
+                2149056512,
+                10,
+                161,
+                0
+              ]
+            },
+            {
+              "type": "output",
+              "address": "0x800109cc",
+              "args": [
+                2149056512,
+                2148952595,
+                8000,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 24,
+          "held": true,
+          "cursor": 27193,
+          "clip": 143,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 24,
+          "held": false,
+          "cursor": 27193,
+          "clip": 143,
+          "doing": true,
+          "active": true,
+          "calls": []
+        },
+        {
+          "frame": 0,
+          "held": false,
+          "cursor": 27193,
+          "clip": 143,
+          "doing": true,
+          "active": true,
+          "calls": []
+        }
+      ]
+    }
+  ]
+}

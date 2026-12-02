@@ -252,8 +252,8 @@ test('landing a 180 preserves backward travel instead of reversing momentum',()=
  s.step(1/120,{});assert(s.position.z<z,'the board must continue along its incoming travel direction');assert(!s.events.includes('bail'));
 });
 
-test('pushing and braking work progressively while rolling fakie',()=>{
- const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,0,0),0);s.speed=-10;s.step(1/120,{push:true});assert(s.speed<-10);
+test('backward rolling suppresses pushing while braking remains progressive',()=>{
+ const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,0,0),0);s.speed=-10;s.step(1/120,{push:true});assert(s.speed>-10&&s.speed<0);assert.equal(s.kick.playback,null);assert(!s.events.includes('push'));
  s.speed=-10;s.step(1/120,{brake:true});assert(s.speed>-10&&s.speed<-9,'braking must decelerate without stopping instantly');
  for(let i=0;i<120;i++)s.step(1/120,{brake:true});assert(Math.abs(s.speed)<.01);
 });

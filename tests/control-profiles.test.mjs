@@ -1,0 +1,49 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {ControlProfile,PointSteering} from '../dist/control-profiles.js';import {ArcadeCamera} from '../dist/arcade-camera.js';
+import {World,SkaterPhysics} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';import {skatingSnapshot,verifySkatingFrame} from '../dist/skating-replay.js';
+const pad=()=>({axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))});
+const face=(a,b,c)=>({a:a.map(v=>v*80),b:b.map(v=>v*80),c:c.map(v=>v*80)}),flat=[face([-100,0,-100],[100,0,-100],[100,0,100]),face([-100,0,-100],[100,0,100],[-100,0,100])];
+test('720 requires X to kick and uses RT for flips; pointing alone never kicks or transfers',()=>{
+ const c=new ControlProfile('720'),p=pad();p.axes[1]=-1;let input=c.read({pad:p});assert(!input.push&&!input.flip&&!input.transfer);assert(input.roll);assert.equal(input.direction,1);
+ p.buttons[2].pressed=true;input=c.read({pad:p});assert(input.push&&!input.flip);p.buttons[2].pressed=false;p.buttons[7].pressed=true;input=c.read({pad:p});assert(!input.push&&input.flip);
+ p.buttons[6].pressed=true;input=c.read({pad:p});assert(input.transfer&&!input.flip&&!input.brake);
+});
+test('Traditional retains Up/RT kicking, X flips, Down braking and left/right air spin',()=>{
+ const c=new ControlProfile('traditional'),p=pad();p.axes=[1,-1,0,0];p.buttons[2].pressed=true;let input=c.read({pad:p});assert(input.push&&input.flip);assert.equal(input.spinRate,5.2);assert.equal(input.turn,1);assert.equal(input.aimHeading,undefined);
+ p.axes=[0,1,0,0];input=c.read({pad:p});assert(input.brake&&!input.push);
+});
+test('720 points the body once, then a held direction stops turning on the ground or in the air',()=>{
+ for(const air of [false,true]){const p=new SkaterPhysics(new World(air?[]:flat)),c=new ControlProfile(),controller=pad();p.respawn(new Vector3(0,air?100:0,0),0);p.grounded=!air;controller.axes[0]=1;
+  for(let i=0;i<60;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(Math.abs(p.heading+Math.PI/2)<1e-9);
+  const heading=p.heading;for(let i=0;i<60;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert.equal(p.heading,heading);
+ }
+});
+test('one or two circular stick turns produce matching body turns at different frame rates without redirecting air velocity',()=>{
+ for(const hz of [30,60,120])for(const turns of [1,2]){
+  const p=new SkaterPhysics(new World([])),c=new ControlProfile(),controller=pad();p.respawn(new Vector3(0,100,0),0);p.grounded=false;p.velocity.set(4,5,2);
+  for(let i=0;i<=hz;i++){const a=-Math.PI/2+i/hz*2*Math.PI*turns;controller.axes=[Math.cos(a),Math.sin(a),0,0];p.step(1/hz,c.read({pad:controller,heading:p.heading}));}
+  assert(Math.abs(p.heading+turns*2*Math.PI)<1e-8);assert.equal(p.velocity.x,4);assert.equal(p.velocity.z,2);
+ }
+});
+test('720 steering changes the actual rolling direction while standing direction input alone stays still',()=>{
+ const p=new SkaterPhysics(new World(flat)),c=new ControlProfile(),controller=pad();p.respawn(new Vector3(),0);controller.axes[0]=1;
+ const standing=p.position.clone();for(let i=0;i<120;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(p.position.distanceTo(standing)<1e-8);assert.equal(p.kick.playback,null);
+ controller.buttons[2].pressed=true;for(let i=0;i<120;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(p.position.x< -1);assert(Math.abs(p.position.z)<1e-8);
+});
+test('a backward roll cannot kick; pointing back toward actual travel turns the body around without reversing momentum',()=>{
+ const p=new SkaterPhysics(new World(flat));p.respawn(new Vector3(),0);p.speed=-10;p.velocity.set(0,0,-10);
+ p.step(1/120,{absolute:true,aimHeading:0,push:true});assert(p.speed<0);assert.equal(p.kick.playback,null);assert(p.velocity.z<0);
+ for(let i=0;i<60;i++)p.step(1/120,{absolute:true,aimHeading:Math.PI});assert(p.speed>0);assert(p.velocity.z<0);assert(Math.abs(p.velocity.x)<.01);
+});
+test('point steering resets at the centre and mode changes do not carry a queued spin',()=>{
+ const s=new PointSteering();assert.equal(s.update(0,-1,0),0);s.update(1,0,0);assert.equal(s.update(0,0,0),undefined);assert.equal(s.update(0,-1,8*Math.PI),8*Math.PI);
+ const c=new ControlProfile();c.read({pad:{axes:[1,0],buttons:[]}});c.setMode('traditional');assert.equal(c.point.target,null);
+});
+test('the 720 follow view keeps a stable compass through body movement and returns to the same position after a jump',()=>{
+ const view=new ArcadeCamera();view.reset(Math.PI);const start=new Vector3(2,0,3),a=view.frame(start),b=view.frame(start.clone().add(new Vector3(20,50,10)));
+ assert(1-Math.abs(a.quaternion.dot(b.quaternion))<1e-12);assert(a.camera.clone().sub(start).distanceTo(b.camera.clone().sub(new Vector3(22,50,13)))<1e-8);assert.deepEqual(view.frame(start).camera.toArray(),a.camera.toArray());
+});
+test('absolute inputs, kick choice and applied air rotation reproduce through physics replay',()=>{
+ const p=new SkaterPhysics(new World([]));p.respawn(new Vector3(0,100,0),0);p.grounded=false;const before=skatingSnapshot(p),input={absolute:true,aimHeading:-Math.PI/2,push:false,transfer:false,roll:true,spinRate:0};p.step(1/120,input);
+ assert(verifySkatingFrame(new SkaterPhysics(new World([])),{before,input,dt:1/120,after:skatingSnapshot(p),events:p.events.slice()}).matches);
+});

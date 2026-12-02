@@ -17,10 +17,13 @@ export class OriginalAudio {
     })();
     try{await this.loading;}finally{this.loading=null;}
   }
-  play(name,volume=.5){
+  play(name,volume=.5,pitch=0){
     const binding=this.manifest.bindings[name],buffer=binding&&this.buffers.get(binding.path);
     if(!this.ready||!buffer||!this.enabled)return;
-    const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=buffer;gain.gain.value=Math.min(1,Math.max(0,volume*(binding.volumeScale??1)));source.connect(gain).connect(this.master);source.start();
+    const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=buffer;
+    const note=binding.note??60,effective=(note+Math.trunc(pitch))&255;
+    source.playbackRate.value=Math.min(44100*16383/4096/(binding.rate||44100),2**((effective-note)/12));
+    gain.gain.value=Math.min(1,Math.max(0,volume*(binding.volumeScale??1)));source.connect(gain).connect(this.master);source.start();
     source.onended=()=>{source.disconnect();gain.disconnect();};
   }
   loop(name,volume,rate=1){

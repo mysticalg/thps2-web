@@ -66,6 +66,9 @@ def convert(src,dest):
  bindings['stance-switch-b']=('skate2g',175)
  bindings.update({'rolling-terrain2':('hangar',1),'rolling-terrain12':('hangar',0x37),'rolling-terrain13':('hangar',0x38)})
  for alias in [5,6,0xb,0xc,0xce,0xcf,0xd1,0xd3,0xd5,0xd6,0xc8,0xc6,0x10]:bindings['rail-'+str(alias)]=('hangar',alias)
+ # Original airborne script cues; preserve the per-command volume/pitch in
+ # the runtime rather than replacing every flip/special with a generic pop.
+ for alias in [5,28,30,162,178,187]:bindings['trick-'+str(alias)]=('hangar' if alias==5 else 'skate2g',alias)
  for name,(bank,alias) in bindings.items():manifest['bindings'][name]=manifest['effects'][f'{bank}:{alias}']
  (dest/'audio.json').write_text(json.dumps(manifest,separators=(',',':')))
  print(json.dumps({'banks':len(manifest['banks']),'aliases':sum(b['aliasCount'] for b in manifest['banks']),'bytes':sum(p.stat().st_size for p in audio.glob('*.wav')),'invalidPredictors':sum(e['invalidPredictors'] for b in manifest['banks'] for e in b['entries'])}))

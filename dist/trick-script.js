@@ -1,0 +1,95 @@
+// Retail bytecode UpdateScript800211ec. Addresses refer to the exported
+// tricks.bin image; no PlayStation emulation runs in the browser.
+const signed=n=>(n<<16)>>16,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+export class AirTrickScript {
+ constructor(bank,clips,{random=Math.random}={}){this.bank=bank;this.clips=new Map(clips.map(c=>[c.index,c]));this.random=random;this.reset();}
+ reset(){this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
+ start(request,context={}){this.reset();this.active=this.doingTrick=true;this.cursor=request.script;this.action=request.action;this.released=!!request.released;this.context={state:2,mirrored:false,naturalMirrored:false,backwards:false,nollie:false,...context};this.animation=context.initialClip??14;this.beginClip();this.frame=clamp(context.initialFrame??0,0,this.target);this.run();}
+ get canLand(){return !this.doingTrick&&!this.rotations.some(r=>r.remaining);}
+ get playback(){if(!this.clip)return null;const ping=this.mode===3||this.mode===4;let frame=this.frame+this.accumulator*30*this.rate*this.dir;if(ping)frame=this.frame;return {name:this.clip.name,time:clamp(frame,Math.min(this.startFrame,this.target),Math.max(this.startFrame,this.target))/this.clip.fps,loop:this.mode===2,rate:this.rate*(ping?this.pingDirection:this.dir),...(ping?{range:[Math.min(this.pingStart,this.pingEnd)/this.clip.fps,Math.max(this.pingStart,this.pingEnd)/this.clip.fps]}:{})};}
+ scriptFrame(n){n=signed(n);if(n===10001)return this.target;if(n>=0)return Math.min(n,this.clip.frameCount-1);return clamp(this.target+(this.dir>0?n:-n),0,this.clip.frameCount-1);}
+ commitTransition(){if(this.flipAfter){this.context.mirrored=!this.context.mirrored;this.events.push({type:'mirror'});}if(this.rotateAfter)this.events.push({type:'heading',angle:Math.PI});this.flipAfter=this.rotateAfter=false;}
+ beginClip(){if(this.clip)this.commitTransition();this.clip=this.clips.get(this.animation);if(!this.clip)throw Error('Missing original animation '+this.animation);this.frame=this.startFrame=0;this.target=this.clip.frameCount-1;this.dir=1;this.mode=0;this.rate=1;}
+ sound(alias,volume=8192,pitch=0){this.events.push({type:'sound',alias,volume:signed(volume),pitch:signed(pitch)});}
+ run(){
+  for(let guard=0;this.active&&guard<1024;guard++){
+   const r=this.bank.records[this.cursor];if(!r)throw Error('Missing original trick record '+this.cursor);
+   const a=r.args,op=r.op;this.cursor=r.next;
+   const branch=condition=>{if(condition)this.cursor=a[0];};
+   switch(op){
+    case 0:break;
+    case 1:this.animation=a[0];this.frame=0;break;
+    case 2:this.beginClip();break;
+    case 3:{const start=this.startFrame;this.dir=-this.dir;this.startFrame=this.target;this.target=start;break;}
+    case 7:this.active=this.doingTrick=false;this.events.push({type:'end'});return;
+    case 9:this.frame=clamp(this.frame+this.dir*signed(a[0]),Math.min(this.startFrame,this.target),Math.max(this.startFrame,this.target));break;
+    case 10:this.points=a[0];break;
+    case 11:this.name=r.text.replace(/[{}]/g,'');break;
+    case 12:this.events.push({type:'award',name:(this.usedNollie?'Nollie ':'')+this.name,points:this.points});break;
+    case 13:if(this.frame*this.dir+1e-8<this.scriptFrame(a[0])*this.dir){this.cursor=r.at;return;}break;
+    case 16:if(!this.released&&this.frame*this.dir+1e-8<this.scriptFrame(a[0])*this.dir){this.cursor=r.at;return;}break;
+    case 17:if(!this.released){this.events.push({type:'hold',points:signed(a[0])});this.cursor=r.at;return;}break;
+    case 18:branch(!this.released);break;
+    case 19:this.mode=2;break;
+    case 20:this.mode=0;break;
+    case 21:this.cursor=a[0];break;
+    case 22:return;
+    case 23:this.events.push({type:'hold',points:signed(a[0])});break;
+    case 24:this.pingStart=this.frame;this.pingEnd=this.scriptFrame(a[0]);this.pingDirection=Math.sign(this.pingEnd-this.pingStart)||1;this.mode=3;break;
+    case 28:this.mode=4;this.pingStart=this.startFrame;this.pingEnd=this.target;this.pingDirection=this.dir;break;
+    case 29:this.rate=signed(a[0])/30;break;
+    case 32:this.doingTrick=false;break;
+    case 33:this.events.push({type:'heading',angle:signed(a[0])*Math.PI/2048});break;
+    case 34:this.context.mirrored=!this.context.mirrored;this.events.push({type:'mirror'});break;
+    case 43:{const axis=a[0];if(axis>2)throw Error('Invalid rotation axis');this.rotations[axis]={remaining:a[1],speed:signed(a[2])};this.rotation[axis]=0;break;}
+    case 44:if(this.rotations.some(r=>r.remaining)){this.cursor=r.at;return;}break;
+    case 45:case 64:case 81:case 88:break; // slack, bail selection and unused retail point fields
+    case 53:this.flipAfter=true;break;
+    case 54:this.sound(a[0]);break;
+    case 55:this.sound(a[0],a[1]);break;
+    case 56:this.sound(a[0],a[1],a[2]);break;
+    case 57:{const n=a[0];this.random();this.cursor=a[1+Math.min(n-1,Math.floor(this.random()*n))];break;}
+    case 58:branch(this.context.mirrored!==this.context.naturalMirrored);break;
+    case 59:this.noSpin=true;break;
+    case 60:this.noSpin=false;break;
+    case 61:this.returnCursor=r.next;this.cursor=a[0];break;
+    case 62:if(this.returnCursor===null)throw Error('Trick return without call');this.cursor=this.returnCursor;this.returnCursor=null;break;
+    case 67:branch(this.context.mirrored);break;
+    case 68:this.bailLimit=signed(a[0]);break;
+    case 75:branch(this.context.backwards);break;
+    case 76:if(this.context.state===a[0])this.cursor=a[1];break;
+    case 77:this.rotateAfter=true;break;
+    case 78:if(this.context.nollie)this.usedNollie=true;branch(this.context.nollie);this.context.nollie=false;break;
+    case 80:break; // embedded display hint, not an award
+    case 85:this.context.nollie=!!a[0];break;
+    case 87:break; // native landing-adjust flag; does not end the trick
+    case 89:this.tweak=!!a[0];break;
+    default:throw Error('Unported air-trick opcode '+op+' at '+r.at);
+   }
+  }
+  if(this.active)throw Error('Original trick script failed to yield');
+ }
+ advance(dt,held=true){
+  if(!this.active)return;
+  if(!held)this.released=true;
+  this.accumulator+=Math.max(0,dt);
+  while(this.active&&this.accumulator+1e-9>=1/30){
+   this.accumulator=Math.max(0,this.accumulator-1/30);
+   for(let axis=0;axis<3;axis++){
+    const r=this.rotations[axis];if(!r.remaining)continue;const delta=Math.min(r.remaining,Math.abs(r.speed))*Math.sign(r.speed);r.remaining-=Math.abs(delta);
+    this.rotation[axis]+=delta*Math.PI/2048;if(axis===1)this.events.push({type:'heading',angle:delta*Math.PI/2048});
+   }
+   if(this.clip){
+    let next=this.frame+this.rate*((this.mode===3||this.mode===4)?this.pingDirection:this.dir);
+    if(this.mode===3||this.mode===4){
+     const low=Math.min(this.pingStart,this.pingEnd),high=Math.max(this.pingStart,this.pingEnd);
+     if(high>low){while(next>high||next<low){if(next>high){next=2*high-next;this.pingDirection=-1;}if(next<low){next=2*low-next;this.pingDirection=1;}}}else next=low;
+    }else if(this.mode===2){const size=this.clip.frameCount;next=(next%size+size)%size;}
+    else next=clamp(next,Math.min(this.startFrame,this.target),Math.max(this.startFrame,this.target));
+    this.frame=next;
+   }
+   this.run();
+  }
+ }
+ drain(){return this.events.splice(0);}
+}

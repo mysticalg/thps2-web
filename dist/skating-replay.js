@@ -1,6 +1,6 @@
 import {Vector3,Triangle} from './vendor/three.module.js';
-const inputKeys=['turn','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie'];
-const stateKeys=['heading','grounded','speed','airtime','jumpLock','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY'];
+const inputKeys=['turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie'];
+const stateKeys=['heading','grounded','speed','airtime','jumpLock','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta'];
 export function skatingSnapshot(p){
  const state={};
  for(const key of stateKeys)state[key]=p[key]??0;

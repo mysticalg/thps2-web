@@ -1,0 +1,25 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {TrickSequences,trickDirection} from '../dist/trick-sequences.js';import {AirTrickScript} from '../dist/trick-script.js';
+const bank=JSON.parse(fs.readFileSync(new URL('../dist/assets/trick-table.json',import.meta.url))),clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
+const directions={1:{push:true},2:{brake:true},3:{turn:-1},4:{turn:1},5:{push:true,turn:-1},6:{push:true,turn:1},7:{brake:true,turn:-1},8:{brake:true,turn:1}};
+function perform(sequence,row,special=true){
+ for(const button of row.buttons.slice(0,-1)){sequence.update({},1/120,false,true,special);sequence.update(directions[button],1/120,false,true,special);}
+ return sequence.update({...directions[row.buttons.at(-2)],[row.buttons.at(-1)===9?'grab':'flip']:true},1/120,true,true,special);
+}
+test('all eight stick directions retain their original direction enum',()=>{for(const [id,input] of Object.entries(directions))assert.equal(trickDirection(input),+id);});
+test('every catalogued air move is unlocked and selectable in free skate, including overlapping special inputs',()=>{
+ const catalog=bank.catalog.filter(r=>r.kind==='air');assert(catalog.length>=60);assert(catalog.filter(r=>r.special).length>=25);
+ for(const row of catalog){const input=new TrickSequences(bank,'hawk');input.unlocked=true;input.override=row;const selected=perform(input,row);assert(selected);assert.equal(selected.script,row.script,row.name);const vm=new AirTrickScript(bank,clips,{random:()=>0});vm.start(selected);assert(vm.clip,row.name+' has its source animation');}
+});
+test('a special input still requires the Special meter while ordinary moves remain usable',()=>{
+ const row=bank.catalog.find(r=>r.name==='The 900'),input=new TrickSequences(bank);input.unlocked=true;input.override=row;
+ assert.notEqual(perform(input,row,false).script,row.script);input.reset();assert.equal(perform(input,row,true).script,row.script);
+});
+test('single, diagonal and repeated directions select distinct source moves and a button hold cannot retrigger',()=>{
+ const input=new TrickSequences(bank);assert.equal(perform(input,{buttons:[3,10]}).script,21548);input.reset();assert.equal(perform(input,{buttons:[7,10]}).script,22047);
+ input.reset();assert.equal(perform(input,{buttons:[2,2,10]}).script,21991);assert.equal(input.update({brake:true,flip:true},1/120,true),null);
+});
+test('nollie variants use their own original clip and cannot leak their prefix into the next normal move',()=>{
+ const vm=new AirTrickScript(bank,clips,{random:()=>0});vm.start({script:21548,action:'flip'},{nollie:true});assert.notEqual(vm.clip.index,20);vm.frame=10;vm.run();assert(vm.drain().some(e=>e.type==='award'&&e.name.startsWith('Nollie ')));
+ vm.start({script:21548,action:'flip'});vm.frame=5;vm.run();assert(vm.drain().some(e=>e.type==='award'&&e.name==='Kickflip'));
+});

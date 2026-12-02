@@ -9,13 +9,13 @@ export function retailSquareRoot(value){
 }
 export const retailSpeed=speed=>retailSquareRoot(Math.floor(speed*speed/4096))*64;
 export function retailKick(input){
- const {push=true,auto=false,state=0,manual=false,bailing=false,crouched=false,special=false,speed=0,fallDot=0,sharpTurn=false,turning=false,front=[0,0,-4096]}=input;
+ const {push=true,auto=false,state=0,manual=false,brakeMode=0,crouched=false,special=false,speed=0,fallDot=0,sharpTurn=false,turning=false,front=[0,0,-4096]}=input;
  let {clip=0,frame=0,finished=false,lockout=0,maxSpeed=200000,rate=0,footSound=1}=input;
  const acceleration=[0,0,0],calls=[],sounds=[],allowed=()=>clip===0||clip>=5&&clip<8;
  const run=(index,start=0)=>{clip=index;frame=start;finished=false;rate=65536;calls.push({clip:index,frame:start});};
  const result=()=>({acceleration,maxSpeed,lockout,clip,frame,rate,calls,sounds,footSound});
  const force=k=>{for(let i=0;i<3;i++)acceleration[i]=-front[i]*k||0;};
- if(bailing||manual)return result();
+ if(manual||brakeMode)return result();
  if(finished){if(clip===1){run(3);rate=81920;}else if(clip===3||clip===94)run(0);}
  if(state!==0)return result();
  lockout=Math.max(0,lockout-1);const magnitude=retailSpeed(speed);
@@ -66,7 +66,7 @@ export class KickController {
   return result.sounds.length;
  }
  step(dt,input){
-  if(input.state!==0||input.manual||input.bailing||input.braking){this.interrupt();return {acceleration:0,footsteps:0};}
+  if(input.state!==0||input.manual||input.bailing||input.braking||input.backwards){this.interrupt();return {acceleration:0,footsteps:0};}
   let remaining=Math.max(0,dt),impulse=0,footsteps=0;
   if(!this.initialized){footsteps+=this.tick(input,false);this.initialized=true;}
   while(remaining>1e-10){
