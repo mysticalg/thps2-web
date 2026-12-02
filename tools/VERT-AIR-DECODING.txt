@@ -1,0 +1,40 @@
+Invisible-ramp triangle support, 0.2.44
+
+PHYSICS.cpp DoOnGroundPhysics also handles the original on-invisible state2.
+It re-queries support geometry while moving, selects the hit face/normal, and
+uses CVectorRotateToPlane to retain motion along the updated plane. The state
+is not an attachment to one permanently selected triangle. HitAirPoly selects
+entry into that state; airborne directional trick input is not a detach command.
+
+Browser collision data retains the original invisible ramp guide faces
+(surface40 hex, hidden primitive80 hex). Each quad is triangulated on export.
+The previous browser implementation selected a single triangle at entry and
+cleared vertGuide whenever its closest point was farther than0.6 browser units.
+It did not inspect the other half of the same quad. On a diagonal crossing this
+reset the avatar and camera toward ordinary-air orientation in mid flight.
+
+Concrete reproduction using original Marseille collision, published0.2.43:
+ position[-48,3.3975,64.05], headingPI, speed30, neutral controls,120Hz.
+ At step125 position[-47.82,9.49844717696204,42.965], the old triangle is
+ 0.6026833919210217 units away. Its connected neighboring triangle is0.04
+ units away. The old code discards the guide even while ascending at20.2737.
+ A second route at x=-48.5 discards it at step181 while also ascending.
+
+World now indexes shared edges of guide triangles. Support rechecks connected,
+enabled nearby guide faces, retaining the entry heading and selecting the
+closest compatible plane. Plane changes preserve tangent speed rather than
+discarding approach energy. The existing0.6 clearance and normal compatibility
+remain browser tolerances, not claims of recovered retail integer precision.
+Real outer boundaries, unsupported gaps, and disabled geometry still release.
+Replay restoration resolves the actual world face so its seam links survive.
+
+Regression checks cross the diagonal on ascent and descent on both actual
+routes, in normal/fakie with forward trick input and spins. A synthetic quad
+also verifies continued ramp-aligned board orientation, true-edge release,
+disabled-neighbor rejection and replay restoration. Full published134-test
+suite passes; physical controller and rendered acceptance remain unverified.
+
+Source: locally recovered thps2-demo-decomp-audio/src/PHYSICS.cpp,
+CBruce::DoOnGroundPhysics, CBruce::HitAirPoly and CVectorRotateToPlane calls;
+supplied skmar.psx invisible collision guides. The broader recovered retail
+jump/gravity tuning remains unpublished research pending rendered camera checks.

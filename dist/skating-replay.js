@@ -7,7 +7,7 @@ export function skatingSnapshot(p){
  state.disabled=[...p.world.disabled];
  for(const key of ['position','velocity','normal'])state[key]=p[key].toArray();
  state.grind=p.grind?{a:p.grind.rail.a.toArray(),b:p.grind.rail.b.toArray(),t:p.grind.t,sign:p.grind.sign,speed:p.grind.speed}:null;
- const g=p.vertGuide;state.guide=g?{point:g.point.toArray(),normal:g.normal.toArray(),heading:g.heading,a:g.face.a.toArray(),b:g.face.b.toArray(),c:g.face.c.toArray()}:null;
+ const g=p.vertGuide;state.guide=g?{point:g.point.toArray(),normal:g.normal.toArray(),heading:g.heading,a:g.face.a.toArray(),b:g.face.b.toArray(),c:g.face.c.toArray(),...(g.face.object===undefined?{}:{object:g.face.object}),...(g.face.source===undefined?{}:{source:g.face.source})}:null;
  return state;
 }
 export function restoreSkatingSnapshot(p,state){
@@ -21,7 +21,8 @@ export function restoreSkatingSnapshot(p,state){
  }
  if(state.guide){
   const g=state.guide,a=new Vector3(...g.a),b=new Vector3(...g.b),c=new Vector3(...g.c);
-  p.vertGuide={point:new Vector3(...g.point),normal:new Vector3(...g.normal),heading:g.heading,face:{a,b,c,triangle:new Triangle(a,b,c)}};
+  const face=p.world.faces.find(f=>(g.object===undefined||f.object===g.object)&&(g.source===undefined||f.source===g.source)&&f.a.distanceTo(a)<1e-8&&f.b.distanceTo(b)<1e-8&&f.c.distanceTo(c)<1e-8)||{a,b,c,triangle:new Triangle(a,b,c)};
+  p.vertGuide={point:new Vector3(...g.point),normal:new Vector3(...g.normal),heading:g.heading,face};
  }
 }
 export function verifySkatingFrame(p,frame,tolerance=1e-6){

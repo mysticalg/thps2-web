@@ -14,7 +14,11 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.43
+## Current build — 0.2.44
+
+Vert airs now hand support between connected invisible ramp triangles. The old attachment stayed tied to its first triangle, so crossing a quad diagonal could drop the guide and flatten the skater during a flight. Original Marseille routes starting at x=-48.5/-48 reproduce that failure; normal/fakie routes now stay attached through ascent and return, including forward trick input and spins. Real outer edges and disabled guide faces still release. This update keeps the published movement tuning; the recovered retail jump/gravity changes remain local research pending camera-obstruction verification.
+
+### Earlier build notes (0.2.43)
 
 Rails now carry the retail trigger flags and follow the last enabled authored link, with a constant material type per recovered chain. Grinding stays on that chain at touching seams. Contact, looping and exit sounds follow the original rail type and the truck-grind/slide script state; jump-offs use the rail exit sound once. Old grind voices stop and restart on a new contact. Offline execution of the retail routines supplies all 469 map flag/link results and 24 sound-branch cases, checked against the JavaScript port. Original Hangar gap/Nosegrind routes and Marseille seam checks pass. Full rail collision-admission rules, exact SPU mix and rendered playtesting remain unverified. See tools/RAIL-DECODING.txt.
 

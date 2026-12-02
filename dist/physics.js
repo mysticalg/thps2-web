@@ -16,6 +16,14 @@ export class World {
           const key=x+','+z;if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(face);
         }
     }
+    // Invisible ramp quads are exported as two triangles. Their shared edge
+    // is a support seam, not an exit from the original on-invisible state.
+    this.guideNeighbors=new Map();const edges=new Map(),key=v=>v.toArray().map(n=>Math.round(n*1e6)).join(',');
+    for(const f of this.faces)if((f.flags&128)&&(f.surface&64)){
+      this.guideNeighbors.set(f,new Set());
+      for(const [a,b] of [[f.a,f.b],[f.b,f.c],[f.c,f.a]]){const edge=[key(a),key(b)].sort().join('|');if(!edges.has(edge))edges.set(edge,[]);edges.get(edge).push(f);}
+    }
+    for(const group of edges.values())for(const a of group)for(const b of group)if(a!==b)this.guideNeighbors.get(a).add(b);
   }
   disable(source,object){this.disabled.add(source+':'+object);}
   enable(source,object){this.disabled.delete(source+':'+object);}
@@ -73,6 +81,19 @@ export class World {
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
       const distance=point.distanceTo(from);if(distance>length+1e-7||best&&distance>=best.distance)continue;
       const normal=f.normal.clone();if(normal.dot(delta)>0)normal.negate();best={face:f,normal,point,distance};
+    }
+    return best;
+  }
+  airGuideSupport(position,guide){
+    const nearby=this.nearby(position.x,position.z,.6),pending=[guide.face],seen=new Set();let best=null;
+    while(pending.length){
+      const face=pending.pop();if(seen.has(face))continue;seen.add(face);
+      if(!nearby.has(face)||!this.enabled(face))continue;
+      const normal=face.normal.clone();if(normal.dot(guide.normal)<0)normal.negate();
+      if(normal.dot(guide.normal)<.7)continue;
+      const point=face.triangle.closestPointToPoint(position,new Vector3()),distance=point.distanceTo(position);
+      if(distance<.6&&(!best||distance<best.distance))best={face,normal,point,distance};
+      for(const next of this.guideNeighbors.get(face)||[])if(!seen.has(next))pending.push(next);
     }
     return best;
   }
@@ -226,10 +247,12 @@ export class SkaterPhysics {
         if(entering&&this.velocity.lengthSq()>1e-8)this.velocity.normalize().multiplyScalar(entrySpeed);
       }
       if(this.vertGuide){
-        const g=this.vertGuide,near=g.face.triangle.closestPointToPoint(this.position,new Vector3());
-        if(near.distanceTo(this.position)<.6){
+        const g=this.vertGuide,support=this.world.airGuideSupport(this.position,g);
+        if(support){
+          const speed=this.velocity.length();g.face=support.face;g.normal.copy(support.normal);g.point.copy(support.point);
           this.position.addScaledVector(g.normal,-this.position.clone().sub(g.point).dot(g.normal)+.04);
           this.velocity.projectOnPlane(g.normal);
+          if(this.velocity.lengthSq()>1e-8)this.velocity.normalize().multiplyScalar(speed);
         }else this.vertGuide=null;
       }
     }
