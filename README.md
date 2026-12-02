@@ -14,7 +14,13 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.47
+## Current build — 0.2.48
+
+Pushing now uses the recovered retail HandleKick decisions instead of constant acceleration. Its stronger foot impulse uses recovery frames 11–15, its rolling force follows the retail speed/slope gates, and Special increases the kick-speed limit. The original push/recovery clips run at 1.25× speed. Physics, visible poses and the original footstep alias share one 30Hz controller; remote skaters receive the same playback rate. Releasing push lets the current recovery finish; airborne movement, manuals, braking and bails interrupt its force. Fakie pushing retains the port's backward-travel controls.
+
+The native routine matches 94 executed retail cases covering clips/frames, speed gates, Special, automatic/manual input, sharp turns, slope-dot boundaries, airborne/manual/bail states, acceleration vectors and sound requests. Replays preserve the complete push clock and frame state. Full Marseille airs, above-guide camera/landing checks and Hangar routes pass with the new movement. General friction, braking/steering, global top speed, the complete original animation scheduler and audible/rendered/controller acceptance remain unfinished; see tools/PHYSICS-DECODING.txt.
+
+### Earlier build notes (0.2.47)
 
 Special now fills from landed trick scores, drains on the original 30Hz clock, replenishes while active, and clears on a bail or restart. Its meter appears beneath the score. The 3,000-point activation threshold, 750-tick reserve and two-count drain come from executed retail routines. With Special active, Tony's Air/Ollie stats become 79/50 and full jump preparation takes 9 ticks instead of 11. Replay snapshots preserve the counters and supported jump-height references.
 

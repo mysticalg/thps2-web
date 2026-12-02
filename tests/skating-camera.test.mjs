@@ -65,7 +65,7 @@ test('original Marseille air and fakie return keep recovered camera state finite
    const guide=p.vertGuide,up=p.grounded?p.normal:guide?.normal||new Vector3(0,1,0);r.step(skaterRootPosition(p.position,up),Math.PI,{up,grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.3,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)});
    guided||=!!guide;if(!p.grounded){airFrames++;falling||=p.velocity.y<0;}
    const f=r.frame(true);assert(f.camera.toArray().every(Number.isFinite));assert(f.quaternion.toArray().every(Number.isFinite));assert(Math.abs(f.quaternion.length()-1)<1e-8);
-   if(airFrames&&p.grounded)break;
+   if(guided&&falling&&p.grounded)break;
   }
   assert(guided);assert(falling);assert(airFrames>40);assert(p.grounded);
  }

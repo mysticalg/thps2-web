@@ -23,6 +23,12 @@ test('remote grab holds and releases follow the local pose, including pause and 
   assert.equal(remoteAnimationTime(released,clip,-1),released.phase);assert.equal(remoteAnimationTime(released,clip,10),remoteAnimationTime(released,clip,.2));
  }
 });
+
+test('remote pushing preserves the original1.25 animation rate and stops advancing when paused',()=>{
+ const clip=clips.find(c=>c.name==='push-recover'),state=validateSkateState({...good,clip:clip.name,phase:11/30,rate:1.25},names);
+ assert.equal(state.rate,1.25);assert(Math.abs(remoteAnimationTime(state,clip,.1)-(11/30+.125))<1e-10);
+ assert.equal(remoteAnimationTime({...state,paused:true},clip,.1),11/30);
+});
 test('Marseille assets contain original collision, textures and usable spawn',()=>{
  const read=n=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+n+'.json',import.meta.url))),d=read('marseille'),tr=read('marseille-triggers');assert(d.collision.length>7000);assert.equal(d.missingTextures.length,0);assert(tr.rails.length>250);
  for(const m of d.meshes){assert.equal(m.positions.length,m.colors.length);assert.equal(m.positions.length/3,m.uvs.length/2);if(m.texture)assert(fs.existsSync(new URL('../dist/'+m.texture,import.meta.url)));}

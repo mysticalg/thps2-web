@@ -1,15 +1,4 @@
 // Playback selection shared by the renderer and deterministic transition checks.
-export class PushAnimation {
- constructor(){this.reset();}
- reset(){this.active=false;this.time=0;}
- update(active,dt){
-  if(!active){this.reset();return false;}
-  if(!this.active){this.active=true;this.time=0;return false;}
-  const old=this.time;this.time+=Math.max(0,dt);
-  // Ten frames of push, then foot sound on recovery frame 11 (>10 in HandleKick).
-  return Math.floor((this.time-21/30)/(41/30))>Math.floor((old-21/30)/(41/30));
- }
-}
 export class GrabAnimation {
  constructor(){this.reset();}
  reset(){this.clip=null;this.phase='idle';this.frame=0;this.gateReached=false;this.holdTime=0;this.released=false;}
@@ -85,12 +74,10 @@ export function selectSkaterAnimation(s){
   else if(s.manual){
     const nose=s.manualClip==='nose-manual';entering(nose?'nose-manual-enter':'manual-enter',nose?'nose-manual':'manual',s.manualTime,(nose?11:9)/30);
   }
-  else if(s.grounded&&s.landing>0&&(!(s.push&&Math.abs(s.speed)<22&&!s.crouching)||s.landingClip==='landing-crouched')){name=s.landingClip||'landing';time=(s.landingStart||0)+(s.landingDuration||.35)-s.landing;loop=false;}
+  else if(s.grounded&&s.kick){name=s.kick.name;time=s.kick.time;loop=false;}
+  else if(s.grounded&&s.landing>0){name=s.landingClip||'landing';time=(s.landingStart||0)+(s.landingDuration||.35)-s.landing;loop=false;}
   else if(s.crouching&&s.grounded){name='crouch';time=Math.min(19/30,s.holdTime*19/9);loop=false;}
   else if(!s.grounded&&s.ollie>0){name='ollie';time=.7-s.ollie;loop=false;}
   else if(!s.grounded){name=s.grab>0||s.holdCrouch?'air-crouched':'air';}
-  else if(s.push&&Math.abs(s.speed)<22){
-    const phase=(s.pushTime??s.clock)%(41/30);name=phase<10/30?'push':'push-recover';time=phase<10/30?phase:phase-10/30;loop=false;
-  }
   return {name,time,loop};
 }

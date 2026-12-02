@@ -1,0 +1,4279 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "0x8001caac",
+  "notes": "The original retail HandleKick/stat/plane-projection/square-root/integer code executes. Hooks supply fixed-point dot products, GTE leading-zero semantics and RunAnim clip/start/finished writes, and record sound requests. These are controlled routine-contract cases, not original full-game trajectories.",
+  "squareRootTable": {
+    "address": "0x800c8bbc",
+    "verifiedFormula": "floor(sqrt(i+0.5)*1024)",
+    "firstReachableCell": 1024,
+    "verifiedCells": 3072
+  },
+  "speedSamples": [
+    {
+      "speed": 0,
+      "magnitude": 0
+    },
+    {
+      "speed": 1,
+      "magnitude": 0
+    },
+    {
+      "speed": 20000,
+      "magnitude": 19968
+    },
+    {
+      "speed": 20001,
+      "magnitude": 19968
+    },
+    {
+      "speed": 100000,
+      "magnitude": 99968
+    },
+    {
+      "speed": 151405,
+      "magnitude": 151360
+    },
+    {
+      "speed": 163840,
+      "magnitude": 163840
+    },
+    {
+      "speed": 199999,
+      "magnitude": 200000
+    },
+    {
+      "speed": 200000,
+      "magnitude": 200000
+    },
+    {
+      "speed": 210000,
+      "magnitude": 209984
+    },
+    {
+      "speed": 300000,
+      "magnitude": 300032
+    }
+  ],
+  "cases": [
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 151405,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": true,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 151405,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": true,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 161280,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": true,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": true,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 161280,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 10,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 10,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 10,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 10,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 11,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 11,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 15,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 15,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 15,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 15,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 16,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 16,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 16,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 16,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 19,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 19,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 19,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 19,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 20,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 20,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 20,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 1,
+      "frame": 20,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 10,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 10,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 10,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 10,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 11,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        16384
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 11,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        32768
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 15,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        16384
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 15,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 15,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        32768
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 15,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 16,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 16,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 16,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 16,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 19,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 19,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 19,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 19,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 20,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 20,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 2,
+        "frame": 20,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 2,
+      "frame": 20,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 10,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 10,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 10,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 10,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 11,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        16384
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 11,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        32768
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 15,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        16384
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 15,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 15,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        32768
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 15,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 16,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 16,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 16,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 16,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 19,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 19,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 19,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 19,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 20,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 20,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 20,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 3,
+      "frame": 20,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 10,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 10,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 10,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 10,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 11,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 11,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 15,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 15,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 15,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 15,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 16,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 16,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 16,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        32768
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 16,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 19,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 19,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 19,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        32768
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 19,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 20,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 20,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 20,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 94,
+      "frame": 20,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 20000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 20000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 20001,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 20001,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 100000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 100000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 199999,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 199999,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 200000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 200000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 210000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 210000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 0,
+        "finished": true,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 3,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 3,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 0,
+        "finished": true,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 151405,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 0,
+          "frame": 0
+        },
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 1,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 2,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 4,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": true,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": true,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 20,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": false,
+        "auto": true,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 151405,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 11,
+        "finished": false,
+        "lockout": 0,
+        "speed": 200000,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 20,
+      "clip": 3,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 11,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          -4096,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        32768,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 3,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 11,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          4096,
+          0
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        -32768,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 3,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": true,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": true,
+        "turning": true,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": true,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 151405,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": true,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 3,
+        "frame": 11,
+        "finished": false,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        32768
+      ],
+      "maxSpeed": 200000,
+      "lockout": 20,
+      "clip": 3,
+      "frame": 11,
+      "rate": 0,
+      "calls": [],
+      "sounds": [
+        {
+          "alias": 34,
+          "volume": 8192
+        }
+      ],
+      "footSound": 0
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 94,
+        "frame": 0,
+        "finished": true,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 151405,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 0,
+          "frame": 0
+        },
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 1,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 1,
+        "frame": 0,
+        "finished": true,
+        "lockout": 0,
+        "speed": 0,
+        "maxSpeed": 200000,
+        "fallDot": 0,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        0
+      ],
+      "maxSpeed": 200000,
+      "lockout": 0,
+      "clip": 3,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 3,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 4096,
+        "maxSpeed": 200000,
+        "fallDot": -1229,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 200000,
+      "lockout": 9,
+      "clip": 0,
+      "frame": 0,
+      "rate": 0,
+      "calls": [],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 4096,
+        "maxSpeed": 200000,
+        "fallDot": -1228,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    },
+    {
+      "input": {
+        "push": true,
+        "auto": false,
+        "state": 0,
+        "manual": false,
+        "bailing": false,
+        "crouched": false,
+        "special": false,
+        "sharpTurn": false,
+        "turning": false,
+        "clip": 0,
+        "frame": 0,
+        "finished": false,
+        "lockout": 10,
+        "speed": 4096,
+        "maxSpeed": 200000,
+        "fallDot": -1227,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "normal": [
+          0,
+          -4096,
+          0
+        ]
+      },
+      "acceleration": [
+        0,
+        0,
+        4096
+      ],
+      "maxSpeed": 184320,
+      "lockout": 20,
+      "clip": 1,
+      "frame": 0,
+      "rate": 81920,
+      "calls": [
+        {
+          "clip": 1,
+          "frame": 0
+        }
+      ],
+      "sounds": [],
+      "footSound": 1
+    }
+  ]
+}

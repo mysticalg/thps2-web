@@ -114,3 +114,61 @@ capture counters, fractional clock and both height references. Normal/fakie
 Marseille approach tests verify a higher Special apex and matching ramp return.
 Other Special stat effects (speed, balance, animation cadence), stat upgrades,
 cheats, wallrides and full original physics integration remain unfinished.
+
+0.2.48 pushing, pose and sound synchronization
+probe_retail_kick.py executes HandleKick8001caac..d17c, original GetStat,
+plane projection and square-root instructions against the supplied executable.
+Hooks provide fixed-point dot products, GTE leading-zero semantics, the
+documented RunAnim clip/start/finished writes, and capture sound requests.
+Ninety-four controlled contracts are stored in retail-kick-evidence.json.
+The scene, full animation engine and whole physics pipeline are not emulated.
+
+Retail speed stat is GetStat(3): Tony60, Special75. A kick start records
+trunc((stat+170)*4096*45/280); the later explicit-push path uses220 instead
+of170. Crouching uses the220 cap, while an uncrouched cap above the170 target
+decreases by one raw fixed-point unit per logic tick. Other global movement
+caps are separate and remain part of the reconstructed ground solver.
+
+Unlike the demo source, retail has an idle-rolling force and animation94
+branch rather than the demo's lockout11..15 fallback. Clips2/3 get force4,
+or8 with the explicit push held, only for frames11..15 and magnitude<kick cap.
+The foot request is alias22hex, volume2000hex, once after frame10 while the
+push/auto branch runs. Clip94 has force8 at frames16..19. Other clips use
+force1 below the cap when speed>=20001raw or FrontY<500. The94 contracts
+include this branch, but the current game's ordinary push sequence uses1/3;
+animation94 is not yet scheduled in the browser's broader action system.
+
+HandleKick writes AnimSpeed14000hex (1.25 in16.16) on starting clip1 and on
+its transition to clip3; clip3 completion returns to0. KickController advances
+those original10/31-frame clips on a30Hz clock, retaining fractional pose time.
+It integrates each held force over the browser120Hz step. Current skater pose,
+the sound event, and transmitted network rate come from this state. The old
+independent41/30second visual/sound loop was removed. A released push retains
+the weaker force4 on its remaining recovery; menus stop simulation, and
+air/manual/bail/brake interruptions clear pending force. Full scheduler call
+ordering and sub-frame ground integration are not established retail parity.
+
+Magnitude gates use the original integer-square-root quantizer. Its table at
+800c8bbc has3072 reachable positive cells1024..4095, all independently verified
+to equal floor(sqrt(index+0.5)*1024). Leading-zero normalization and final shifts
+match eleven executed speed samples, including both sides of boundary cases.
+
+Browser controls retain their signed fakie pushing convention by supplying
+the travel-facing support frame to the routine. They explicitly suppress kicks
+on brake/manual/air transitions. This input/frame adapter and current120Hz
+integration are browser adaptations, not a complete retail input/physics port.
+The existing gravity, ground friction/steering/braking and global speed clamp
+remain as documented above; wallrides/handplants and further stat effects
+still need recovery. Correct sample event selection does not establish SPU mix.
+
+Tests verify the native routine against every capture, cadence/total impulse
+at30/60/120Hz, released push completion, force interruption, actual flat travel,
+Special distance/caps, replay state and remote playback rate. Original map
+regressions exercise Marseille guided/charged/fakie/high airs and Hangar routes.
+The camera route now waits for a genuine guided ascent/descent before judging
+its landing; an earlier one-frame visible-support seam is not a completed air.
+No live GPU/controller/audio acceptance is claimed; the latest Windows browser
+automation attempt refused to proceed because it could not verify the URL.
+
+Reproduce the retail contracts:
+ python tools/probe_retail_kick.py --executable PATH/SLUS_010.66 --runtime PATH/python-packages
