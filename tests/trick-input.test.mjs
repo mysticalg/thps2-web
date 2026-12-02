@@ -1,6 +1,27 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {TrickInput} from '../dist/trick-input.js';
 import {SkaterPhysics,World} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';
+import {samplePose} from '../dist/skater-pose.js';
+import {selectSkaterAnimation} from '../dist/skater-animation.js';
+test('original Marseille guided vert air supports a recovered flip or grab through a clean return',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
+ for(const [action,name] of [['flip','kickflip'],['grab','indy']]){
+  const p=new SkaterPhysics(new World(data.collision)),t=new TrickInput(),clip=clips.find(c=>c.name===name);
+  p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),Math.PI);p.speed=30;
+  let guided=false,triggered=0,phase=0,started=false,finished=false,landed=false;
+  for(let i=0;i<600;i++){
+   const input={[action]:!!p.vertGuide&&!started};p.step(1/120,input);guided||=!!p.vertGuide;
+   if(t.update(input,1/120,!p.grounded)){triggered++;started=true;phase=0;}
+   if(started&&!finished){
+    const selected=selectSkaterAnimation({clock:i/120,grounded:p.grounded,trick:clip,trickTime:phase});
+    if(!p.grounded){assert.equal(selected.name,name);assert(!selected.loop);for(const matrix of samplePose(clip,phase,false))assert(matrix.every(Number.isFinite));}
+    phase+=1/120;finished=phase>=clip.frameCount/clip.fps;
+   }
+   if(started&&p.grounded){landed=true;break;}
+  }
+  assert(guided);assert.equal(triggered,1);assert(finished,`${name} must finish before ramp re-entry`);assert(landed);assert(!p.events.includes('bail'));
+ }
+});
 test('a tap before takeoff fires once in the air with the original directional choice',()=>{
  const t=new TrickInput();assert.equal(t.update({flip:true,turn:-1},1/120,false),null);
  for(let i=0;i<6;i++)assert.equal(t.update({},1/120,false),null);
