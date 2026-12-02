@@ -1,9 +1,9 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.53';
-import {SpecialMeter} from './special-meter.js?v=0.2.53';
-import {KickController} from './retail-kick.js?v=0.2.53';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.53';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.53';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.54';
+import {SpecialMeter} from './special-meter.js?v=0.2.54';
+import {KickController} from './retail-kick.js?v=0.2.54';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.54';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.54';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -159,7 +159,7 @@ export class SkaterPhysics {
   constructor(world,rails=[]) {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
-    this.kick=new KickController();
+    this.kick=new KickController();this.lastGroundPosition=new Vector3();
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
@@ -172,7 +172,7 @@ export class SkaterPhysics {
     const floor=this.world.ground(position.x,position.z,position.y+.8,position.y-5);
     if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
     this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;this.guideEligible=!!(this.groundFace?.surface&32);
-    this.kick.reset();
+    this.kick.reset();this.lastGroundPosition.copy(this.position);
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;
   }
   get jumpChargeSeconds(){return jumpChargeFrames(this.special.active)/30;}
@@ -229,6 +229,7 @@ export class SkaterPhysics {
   }
   step(dt,input={}) {
     this.inputSpinDelta=0;
+    if(this.grounded&&!this.grind)this.lastGroundPosition.copy(this.position);
     if(this.grounded)this.guideEligible=!!(this.groundFace?.surface&32);
     this.special.step(dt);
     if(this.grounded){
@@ -361,7 +362,8 @@ export class SkaterPhysics {
     }
     if(nearest){
       const dir=nearest.ab.normalize(),facing=this.velocity.x*Math.sin(this.heading)+this.velocity.z*Math.cos(this.heading)<0?-1:1;let sign=this.velocity.dot(dir)>=0?1:-1;
-      this.grind={...nearest,sign,facing,speed:Math.max(8,this.velocity.length())};this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
+      const entry={heading:this.heading,mirrored:!!this.stanceMirrored,position:nearest.p.toArray(),ground:this.lastGroundPosition.toArray()};
+      this.grind={...nearest,sign,facing,entry,speed:Math.max(8,this.velocity.length())};this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
       this.vertGuide=null;this.speed=this.grind.speed*facing;this.alignGrindFrame(dir.clone().multiplyScalar(sign),facing);
       this.events.push('grind');
     }
@@ -391,7 +393,7 @@ export class SkaterPhysics {
         const length=rail.a.distanceTo(rail.b);if(length<.001)continue;
         const dir=rail.b.clone().sub(rail.a).normalize().multiplyScalar(sign),alignment=dir.dot(forward);
         if(alignment<-.15||next&&alignment<=next.alignment)continue;
-        next={rail,sign,t:sign>0?0:1,speed,length,alignment,facing:g.facing??1};
+        next={rail,sign,t:sign>0?0:1,speed,length,alignment,facing:g.facing??1,entry:g.entry};
       }
       if(!next){
         this.position.copy(end).addScaledVector(UP,.12).addScaledVector(forward,travel);

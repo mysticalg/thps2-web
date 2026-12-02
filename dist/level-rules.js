@@ -1,4 +1,4 @@
-import {SCALE} from './physics.js?v=0.2.53';
+import {SCALE} from './physics.js?v=0.2.54';
 import {Vector3,Triangle,Ray} from './vendor/three.module.js';
 
 // Swept board/body contact with the original script object's bounds. Inputs are world units.
@@ -64,7 +64,7 @@ export class HangarRules {
       if(active&&active.sourceHash===gap.targetHash){
         this.activeGaps.delete(gap.gapId);this.cooldowns.set(gap.gapId,this.time+1);
         this.pendingGaps.add(gap.gapId);
-        if(isGrind&&grindName==='Nosegrind'&&active.grindName==='Nosegrind')this.pendingGaps.add('nosegrind');
+        if(isGrind&&/^(?:(?:BS|FS) )?(?:Fakie )?Nosegrind$/i.test(grindName)&&/^(?:(?:BS|FS) )?(?:Fakie )?Nosegrind$/i.test(active.grindName))this.pendingGaps.add('nosegrind');
         this.events.push({type:'gap',gap});
       }else if(!active||active.sourceHash!==gap.sourceHash){
         this.activeGaps.set(gap.gapId,{sourceHash:gap.sourceHash,time:this.time,grindName});

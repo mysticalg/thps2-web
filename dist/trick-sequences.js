@@ -5,8 +5,9 @@ export function trickDirection(input){
 }
 export class TrickSequences {
  constructor(bank,character='hawk'){this.bank=bank;this.character=character;this.unlocked=false;this.override=null;this.reset();}
- reset(){this.time=0;this.previous={};this.events=[];this.pending=[];this.manualPending=null;this.serial=0;}
- get table(){const index=this.bank.skaters[this.character]?.index??0,rows=this.unlocked?[...this.bank.keyTables[index],...this.bank.keyTables.flat()]:this.bank.keyTables[index];return [this.override,this.manualOverride,...rows].filter(Boolean);}
+ reset(){this.time=0;this.previous={};this.events=[];this.pending=[];this.manualPending=null;this.grindPending=null;this.serial=0;}
+ get table(){const index=this.bank.skaters[this.character]?.index??0,rows=this.unlocked?[...this.bank.keyTables[index],...this.bank.keyTables.flat()]:this.bank.keyTables[index];return [this.override,this.manualOverride,this.grindOverride,...rows].filter(Boolean);}
+ takeGrind(){const request=this.grindPending;this.grindPending=null;return request&&this.time-request.time<1?request:null;}
  update(input,dt,air,ready=true,special=false,context={}){
   this.time+=Math.max(0,dt);const direction=trickDirection(input);
   this.pending=this.pending.filter(p=>(p.remaining-=dt)>0);
@@ -28,8 +29,13 @@ export class TrickSequences {
    const selected=this.manualOverride?.binding==='manual-button'?this.manualOverride:null;
    if(!selected?.special||special)this.manualPending={script:selected?.script??([1,5,6].includes(direction)?this.bank.defaults.noseManual:this.bank.defaults.manual),kind:'manual',action:'manual',remaining:.12,holdButton:true};
   }
-  for(const [action,button] of [['flip',10],['grab',9]])if(input[action]&&!this.previous[action]){
+  for(const [action,button] of [['flip',10],['grab',9],['grind',12]])if(input[action]&&!this.previous[action]){
    const press={button,time:this.time,serial:++this.serial};this.events.push(press);
+   if(action==='grind'){
+    const row=this.table.find(k=>k.buttons.at(-1)===button&&!(k.flags&0x4000)&&!(k.special&&!special)&&matches(k,press));
+    if(row){this.grindPending={...row,kind:'grind',action,time:this.time};this.manualPending=null;this.events=[];}
+    continue;
+   }
    const manual=this.table.find(k=>k.flags&0x2000&&k.buttons.at(-1)===button&&!(k.special&&!special)&&matches(k,press));
    if(manual&&context.grounded){this.manualPending={...manual,kind:'manual',action:'manual',remaining:.12,holdButton:false};this.events=[];continue;}
    const row=this.table.find(k=>{
@@ -42,7 +48,7 @@ export class TrickSequences {
    // two specials. A held direction remains available for ordinary moves.
    this.events=[];
   }
-  this.previous={direction,flip:!!input.flip,grab:!!input.grab,manual:!!input.manual};
+  this.previous={direction,flip:!!input.flip,grab:!!input.grab,grind:!!input.grind,manual:!!input.manual};
   if(context.grounded&&context.allowManual&&ready&&this.manualPending){const request=this.manualPending;this.manualPending=null;this.pending=[];this.events=[];return request;}
   if(!air||!ready)return null;return this.pending.shift()??null;
  }

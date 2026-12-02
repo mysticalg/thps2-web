@@ -108,3 +108,32 @@ test('Marseille builds actual point lights at the authored lamps and links their
  const app=await boot('hawk'),lights=app.game.scene.children.filter(o=>o.isPointLight);assert.equal(lights.length,12);assert(lights.every(o=>!o.castShadow&&o.name.startsWith('park-lamp-')));
  const bulbs=[];app.game.scene.traverse(o=>{if(o.isMesh&&o.material?.userData.parkLamp)bulbs.push(o.material);});assert(bulbs.length);assert(bulbs.every(m=>m.isMeshStandardMaterial&&m.emissiveMap===m.map));assert.equal(app.errors.length,0);
 });
+
+
+function approachRail(app,{mirrored=false,backwards=false}={}){
+ const p=app.game.physics,rail=app.game.rails.reduce((a,b)=>a.a.distanceTo(a.b)>b.a.distanceTo(b.b)?a:b),direction=rail.b.clone().sub(rail.a).normalize();
+ p.position.lerpVectors(rail.a,rail.b,.2).add(new THREE.Vector3(0,.7,0));p.velocity.copy(direction).multiplyScalar(12);p.heading=Math.atan2(direction.x,direction.z)+(backwards?Math.PI:0);p.stanceMirrored=mirrored;p.grounded=false;p.grind=null;p.vertGuide=null;p.airtime=.3;p.jumpLock=0;p.lastGroundPosition.copy(p.position).add(new THREE.Vector3(direction.z,0,-direction.x));return rail;
+}
+
+test('real Marseille rails select native approach variants, source poses and callbacks without generic grind points',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();
+ const {railGrindContext,grindTableIndex}=await import('../dist/grind-tricks.js'),{AirTrickScript}=await import('../dist/trick-script.js'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist))),clips=JSON.parse(fs.readFileSync(new URL('assets/animations.json',dist))).clips;
+ for(const mirrored of [false,true])for(const backwards of [false,true]){
+  app.game.respawn();approachRail(app,{mirrored,backwards});app.game.step({grind:true,direction:1},1/120);const p=app.game.physics;assert(p.grind);assert.equal(p.grind.entry.mirrored,mirrored);assert.equal(p.grind.entry.heading,Math.atan2(p.velocity.x,p.velocity.z)+(backwards?Math.PI:0));
+  const ctx={...railGrindContext(p,app.game.world),mirrored},expected=new AirTrickScript(bank,clips,{random:()=>0});expected.start({kind:'grind',action:'grind',script:bank.grindTable[grindTableIndex(ctx,1)]},ctx);
+  app.game.step({grind:true,direction:1},.5);for(let i=0;i<15;i++)expected.advance(1/30);const award=expected.drain().find(e=>e.type==='award');assert.equal(app.game.state().grindName,award.name);assert.equal(app.game.state().combo,award.points);assert.equal(clips.find(c=>c.name===app.game.multiplayer.latest.clip).index,expected.clip.index);assert.equal(app.game.state().multiplier,1);
+  app.game.step({grind:true},.7);assert(app.game.state().combo>award.points,'native held points start after one second');
+  app.game.step({grind:true,jump:true},1/120);assert(!p.grind);app.game.step({},.1);assert.equal(app.errors.length,0);
+ }
+});
+
+test('all20 key-bound grinds equip in Free Skate and enter their recovered scripts on a real rail',async()=>{
+ const app=await boot('hawk'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist))),clips=JSON.parse(fs.readFileSync(new URL('assets/animations.json',dist))).clips,{AirTrickScript}=await import('../dist/trick-script.js'),{railGrindContext}=await import('../dist/grind-tricks.js');
+ for(const row of bank.catalog.filter(r=>r.kind==='grind')){
+  app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='GRIND · '+row.name+(row.special?' · SPECIAL':''));assert(item,row.name);item.children[2].onclick();app.elements.get('close-tricks').onclick();
+  app.game.respawn();app.elements.get('start-button').onclick();const p=app.game.physics;
+  for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}
+  approachRail(app);p.special.land(3000);app.game.step({direction:row.buttons.at(-2),grind:true},1/120);assert(p.grind,row.name);const expected=new AirTrickScript(bank,clips,{random:()=>0});expected.start({...row,kind:'grind',action:'grind'},{...railGrindContext(p,app.game.world),mirrored:false,naturalMirrored:bank.skaters.hawk.naturalMirrored});for(let i=0;i<21;i++)expected.advance(1/30);const award=expected.drain().find(e=>e.type==='award');app.game.step({grind:true},.7);assert.equal(app.game.state().grindName,award.name,row.name);assert(app.game.state().combo>0,row.name);assert.equal(app.errors.length,0,row.name);
+ }
+ assert(app.audio().calls.some(c=>c[0]==='trick-162'));assert(app.audio().calls.some(c=>c[0]==='trick-231'));
+});

@@ -170,3 +170,27 @@ the absolute pointer. Grounded pointer targets are rebased to that representatio
 Air stick rotations still retain their unwrapped gesture count. Checks include
 an ollie on the same tick as the native reversal and multiple120Hz physics steps
 per30/60Hz input sample, so no old2pi target can start an involuntary spin.
+
+0.2.54 gameplay integration
+--------------------------
+The208-slot grind table now selects actual gameplay scripts. Capture entry
+heading/mirror, nearest rail point and last supported ground point before
+aligning the actor. Front/Right/Side tests use the travel-signed rail vector;
+ledge probes retain the raw segment direction. Twenty key-bound grind roots
+queue separately from air moves (Button12, QueueTrick), consumed on the next
+catch only while younger than30 source ticks (StartGrind).
+
+The existing152 executed script cases establish VM cursor/clip/callback,
+flags, scoring and SFX output;362 executed cases establish classifier/table
+selection. Game-loop tests add real Marseille rails, all20 key entries,
+mirrored/backwards approach, original pose selection and held-score timing.
+These checks stub DOM/WebGL/audio and do not establish rendered or audible
+fidelity. Source mRailFlip starts1 and drives rail-facing alignment; source
+heading events and mirror commits remain in the VM event stream.
+
+Grind cues now bind29/176/185/186/231 alongside the existing trick aliases.
+Lazy A also requests323 and371. Asset-manifest order places those compact
+SFX tables with bullring.vab and school2.vab respectively, not the loaded
+Marseille/Hangar bank. They remain unavailable rather than using unrelated
+samples from those levels. Native full input sequencing/double-tap ordinary
+table extensions, physical control feel and lip tricks remain unfinished.

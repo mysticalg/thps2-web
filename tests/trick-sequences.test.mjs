@@ -38,3 +38,14 @@ test('grounded manual sequences select every unlocked variant and retain the Spe
  }
  const sequence=new TrickSequences(bank);const c={grounded:true,allowManual:true};const held=sequence.update({manual:true,direction:1},1/120,false,true,false,c);assert(held.holdButton);assert.equal(held.script,bank.defaults.noseManual);
 });
+
+
+test('every special and advanced grind queues for the next rail catch with a one-second expiry',()=>{
+ for(const row of bank.catalog.filter(r=>r.kind==='grind')){
+  const sequence=new TrickSequences(bank);sequence.unlocked=true;sequence.grindOverride=row;
+  const perform=special=>{for(const b of row.buttons.slice(0,-1)){sequence.update({},1/120,false,true,special);sequence.update({direction:b},1/120,false,true,special);}sequence.update({direction:row.buttons.at(-2),grind:true},1/120,true,false,special);};
+  perform(true);const queued=sequence.takeGrind();assert.equal(queued?.script,row.script,row.name);assert.equal(queued.kind,'grind');assert.equal(sequence.takeGrind(),null);
+  sequence.reset();perform(true);sequence.update({grind:true},1,false);assert.equal(sequence.takeGrind(),null,'expired '+row.name);
+  if(row.special){sequence.reset();perform(false);assert.notEqual(sequence.takeGrind()?.script,row.script,'meter '+row.name);}
+ }
+});

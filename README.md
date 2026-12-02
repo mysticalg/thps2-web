@@ -14,7 +14,13 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.53
+## Current build — 0.2.54
+
+Grinds now use the recovered208-slot approach/direction table instead of the five-way placeholder. Thirty named ordinary variants include frontside/backside, crooked, overcrook, smith, feeble and blunt slides. The approach frame and last supported position are captured before rail alignment; the travel-signed rail vector and source ledge probes choose the original branch. Twenty key-bound grinds, including18 specials, queue for the next rail catch with the source one-second expiry. Free Skate exposes them in the Trick list; equip one to resolve overlapping inputs. Specials still require the meter.
+
+The native scripts supply entry/hold/off/jump poses, awards, held points after the first second, sparks and sound requests. Material-specific contact/loop/exit sounds remain distinct, with additional original trick cues bound to their decoded samples. Lazy A Grind also requests two level-specific aliases absent from the Marseille/Hangar banks; those requests remain silent here, as unloaded aliases do in the original. No substitute samples are invented. Real Marseille rail tests exercise all20 key-bound entries and both approach stances. Full lip tricks remain unfinished. GPU appearance, audible mix and physical controller feel remain unverified because local browser access is unavailable for this chat.
+
+### Earlier build notes (0.2.53)
 
 Rolling fakie now uses the retail **FlipToVelocity** transition: reverse the orientation frame, toggle the local stance mirror, and retain world velocity. It runs above the source 0x5000 dot-product threshold and respects the animation34, pending-flip and pending-rotation guards. This replaces a permanently negative travel frame that interfered with both point steering and Traditional controls. After resolution, pushing follows the incoming travel direction; unresolved slow or animation-blocked backwards motion still suppresses kicks. Thirty executed retail cases check the routine, and simulated controller input exercises both profiles through the actual game loop. Grounded720 targets are rebased to the equivalent source orientation, including an immediate ollie, so the frame transition cannot queue an unwanted360 between input samples.
 
