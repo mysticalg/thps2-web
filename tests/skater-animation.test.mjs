@@ -30,7 +30,19 @@ test('manuals play their original entry clip before looping from frame zero',()=
 });
 test('50-50 enters once while linked rail traversal keeps its animation phase',()=>{
  assert.deepEqual(select({...base,grind:true,grindTime:.1}),{name:'fifty-fifty-enter',time:.1,loop:false});
- const a=select({...base,grind:true,grindTime:1});assert.equal(a.name,'fifty-fifty');assert.equal(a.time,.8);assert(a.loop);
+ const a=select({...base,grind:true,grindTime:1});assert.equal(a.name,'fifty-fifty');assert.equal(a.time,1-4/30);assert(a.loop);
+});
+test('scored grinds select the corresponding retail script pose instead of falling back to 50-50',()=>{
+ const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
+ const evidence=JSON.parse(fs.readFileSync(new URL('../dist/assets/grind-animation-evidence.json',import.meta.url))).scripts;
+ for(const [grindName,name] of [['5-0','five-oh'],['Nosegrind','nosegrind'],['Tailslide','backside-tailslide'],['Boardslide','backside-boardslide'],['50-50','fifty-fifty']]){
+  const selected=select({...base,grind:true,grindName,grindTime:2}),clip=clips.find(c=>c.name===selected.name),source=evidence.find(e=>e.name===name);
+  assert.equal(selected.name,name);assert.equal(clip.index,source.poseIndex);assert(selected.loop);
+  if(source.entryIndex!==undefined){
+   const entry=select({...base,grind:true,grindName,grindTime:.1});
+   assert.equal(clips.find(c=>c.name===entry.name).index,source.entryIndex);assert(!entry.loop);
+  }
+ }
 });
 test('an early grounded landing takes priority over the unfinished ollie',()=>{
  assert.equal(select({...base,ollie:.5,landing:.3}).name,'landing');

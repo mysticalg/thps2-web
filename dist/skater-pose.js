@@ -1,4 +1,4 @@
-import {SCALE} from './physics.js?v=0.2.36';
+import {SCALE} from './physics.js?v=0.2.37';
 import {Matrix4,Quaternion} from './vendor/three.module.js';
 const rotation=new Matrix4(),qa=new Quaternion(),qb=new Quaternion();
 function readRotation(a,q){
@@ -15,8 +15,20 @@ export function blendPose(from,to,t){
       a[9]+(next[9]-a[9])*t,a[10]+(next[10]-a[10])*t,a[11]+(next[11]-a[11])*t];
   });
 }
+export function animationFrame(clip,time,loop=true){
+  const frames=Math.max(0,time)*clip.fps,p=loop&&clip.playback;
+  if(p){
+    const entry=p.entryEnd-p.start;
+    if(frames<entry)return p.start+frames;
+    const width=Math.abs(p.holdTo-p.holdFrom);
+    if(!width)return p.holdFrom;
+    const phase=((frames-entry)*p.holdRate)%(2*width);
+    return p.holdFrom+Math.sign(p.holdTo-p.holdFrom)*(phase<=width?phase:2*width-phase);
+  }
+  return loop?frames%clip.frames.length:Math.min(frames,clip.frames.length-1);
+}
 export function samplePose(clip,time,loop=true){
-  const frame=loop?Math.max(0,time)*clip.fps:Math.min(Math.max(0,time)*clip.fps,clip.frames.length-1);
+  const frame=animationFrame(clip,time,loop);
   const i=Math.floor(frame)%clip.frames.length,j=loop?(i+1)%clip.frames.length:Math.min(i+1,clip.frames.length-1),t=frame-Math.floor(frame);
   return blendPose(clip.frames[i],clip.frames[j],t);
 }

@@ -114,10 +114,11 @@
   {
     "index": 42,
     "name": "fifty-fifty",
-    "originalScriptLabel": "FS 50-50 / BS 50-50",
+    "originalScriptLabel": "FS 50-50",
     "tricksByteOffset": 20184,
-    "evidence": "tricks.bin original label and animation-set opcode",
-    "isOriginalEnumName": false
+    "evidence": "retail tricks.bin original label and validated animation-set opcode",
+    "isOriginalEnumName": false,
+    "poseOpcodeOffset": 20219
   },
   {
     "index": 46,
@@ -234,17 +235,37 @@
   {
     "index": 128,
     "name": "backside-boardslide",
-    "originalScriptLabel": null,
-    "tricksByteOffset": null,
-    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
-    "isOriginalEnumName": false
+    "originalScriptLabel": "BS Boardslide",
+    "tricksByteOffset": 17160,
+    "evidence": "retail tricks.bin original label and validated animation-set opcode",
+    "isOriginalEnumName": false,
+    "poseOpcodeOffset": 17189
+  },
+  {
+    "index": 41,
+    "name": "nosegrind",
+    "originalScriptLabel": "FS NoseGrind",
+    "tricksByteOffset": 19850,
+    "evidence": "retail tricks.bin original label and validated animation-set opcode",
+    "isOriginalEnumName": false,
+    "poseOpcodeOffset": 19889
   },
   {
     "index": 40,
-    "name": "nosegrind",
-    "originalScriptLabel": "MANUAL / Nosegrind",
-    "tricksByteOffset": 30024,
-    "evidence": "tricks.bin original label and animation-set opcode",
+    "name": "five-oh",
+    "originalScriptLabel": "FS 5-0",
+    "tricksByteOffset": 19536,
+    "poseOpcodeOffset": 19569,
+    "evidence": "retail tricks.bin original label and validated animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 100,
+    "name": "backside-tailslide",
+    "originalScriptLabel": "BS Tailslide",
+    "tricksByteOffset": 16897,
+    "poseOpcodeOffset": 16922,
+    "evidence": "retail tricks.bin original label and validated animation-set opcode",
     "isOriginalEnumName": false
   }
 ]

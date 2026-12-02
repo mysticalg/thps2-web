@@ -1,0 +1,47 @@
+{
+  "source": "tricks.bin",
+  "sha256": "3f8846a9577dd908dc59e05bfeaca79cdf0d64ca2be4321f9c48ce7528848ff7",
+  "scripts": [
+    {
+      "name": "five-oh",
+      "label": "FS 5-0",
+      "labelOffset": 19535,
+      "entryOffset": 19552,
+      "entryIndex": 65,
+      "poseOffset": 19569,
+      "poseIndex": 40
+    },
+    {
+      "name": "nosegrind",
+      "label": "FS NoseGrind",
+      "labelOffset": 19849,
+      "entryOffset": 19872,
+      "entryIndex": 66,
+      "poseOffset": 19889,
+      "poseIndex": 41
+    },
+    {
+      "name": "backside-tailslide",
+      "label": "BS Tailslide",
+      "labelOffset": 16896,
+      "poseOffset": 16922,
+      "poseIndex": 100
+    },
+    {
+      "name": "backside-boardslide",
+      "label": "BS Boardslide",
+      "labelOffset": 17159,
+      "poseOffset": 17189,
+      "poseIndex": 128
+    },
+    {
+      "name": "fifty-fifty",
+      "label": "FS 50-50",
+      "labelOffset": 20183,
+      "entryOffset": 20202,
+      "entryIndex": 68,
+      "poseOffset": 20219,
+      "poseIndex": 42
+    }
+  ]
+}

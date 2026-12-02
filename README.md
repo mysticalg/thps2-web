@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.36
+## Current build — 0.2.37
+
+5-0 and Tailslide now display their own recovered animations instead of the 50-50 fallback. Forward Nosegrind now uses the retail on-rail slot41 pose; the previous slot40 alias belonged to the separate fakie/shared script path. Retail animation-set opcodes are checked during export and recorded with offsets and a source hash. Entries use the scripts' frame4 handoff, and held rail poses reverse within their recovered ranges instead of repeatedly playing the full entry. A local silhouette preview confirms distinct coherent poses; automated checks cover selection, held ranges and rigid interpolation. Full browser appearance and exact retail tick timing remain unverified.
 
 Air camera placement now retains the actual approach viewpoint through the entire flight, including oblique entries, fakie, spins and later guide contact. It blends toward a 22-degree downward view (28 in high-camera mode) to keep more of the park in view. Wall correction now constrains the final smoothed camera position instead of allowing smoothing to carry it back through a wall. Close obstacles no longer force the camera past the obstruction through a one-unit minimum distance. Original Marseille trajectory/projection checks cover normal and fakie ascent/descent in portrait and landscape; rendered placement acceptance remains unverified because browser access is unavailable in the current chat.
 

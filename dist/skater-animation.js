@@ -24,8 +24,10 @@ export function selectSkaterAnimation(s){
   if(s.bail>0){name=s.bailClip||'bail';time=Math.max(0,(s.bailDuration||1.1)-s.bail);loop=false;}
   else if(s.trick&&!s.grounded&&!s.grind){name=s.trick.name;time=s.trickTime;loop=false;}
   else if(s.grind){
-    if(s.grindName==='50-50')entering('fifty-fifty-enter','fifty-fifty',s.grindTime,6/30);
-    else{name=s.grindName==='Nosegrind'?'nosegrind':s.grindName==='Boardslide'?'backside-boardslide':'fifty-fifty';time=s.grindTime;}
+    if(s.grindName==='50-50')entering('fifty-fifty-enter','fifty-fifty',s.grindTime,4/30);
+    else if(s.grindName==='Nosegrind')entering('nose-manual-enter','nosegrind',s.grindTime,4/30);
+    else if(s.grindName==='5-0')entering('manual-enter','five-oh',s.grindTime,4/30);
+    else{name=s.grindName==='Boardslide'?'backside-boardslide':s.grindName==='Tailslide'?'backside-tailslide':'fifty-fifty';time=s.grindTime;}
   }
   else if(s.manual){
     const nose=s.manualClip==='nose-manual';entering(nose?'nose-manual-enter':'manual-enter',nose?'nose-manual':'manual',s.manualTime,(nose?11:9)/30);

@@ -3,7 +3,7 @@ Channel decoder adapted from MIT neversoft-multitool PsxAnimDecompressor.cs.
 See THIRD-PARTY-ANIMATION-LICENSE.txt. Data/PSH mapping read from supplied disc.
 Outputs model-indexed absolute part matrices, Y up, in level mesh units.
 """
-import pathlib,struct,json,math,sys
+import pathlib,struct,json,math,sys,hashlib
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 from convert_hangar_assets import PSX,SRC,OUT
 
@@ -92,10 +92,44 @@ if __name__=='__main__':
  for i in range(a.u(a.tags[44][0])):
   ch,n,consumed=decode(i,a);audit.append(dict(index=i,frames=n,compressedBytes=consumed))
   clip=dict(index=i,name=names.get(i,f'clip-{i}'),frameCount=n,fps=30,frames=matrices(ch,n,parents));allclips.append(clip)
-  if i in names:clips.append(clip)
+  if i in names:clips.append(dict(clip))
+ # Retail on-rail scripts use their own entry and held pose. Validate these
+ # direct animation-set records rather than inferring the pose from its name.
+ tricks=(SRC/'tricks.bin').read_bytes()
+ grind_evidence=[
+  dict(name='five-oh',label='FS 5-0',labelOffset=19535,entryOffset=19552,entryIndex=65,poseOffset=19569,poseIndex=40),
+  dict(name='nosegrind',label='FS NoseGrind',labelOffset=19849,entryOffset=19872,entryIndex=66,poseOffset=19889,poseIndex=41),
+  dict(name='backside-tailslide',label='BS Tailslide',labelOffset=16896,poseOffset=16922,poseIndex=100),
+  dict(name='backside-boardslide',label='BS Boardslide',labelOffset=17159,poseOffset=17189,poseIndex=128),
+  dict(name='fifty-fifty',label='FS 50-50',labelOffset=20183,entryOffset=20202,entryIndex=68,poseOffset=20219,poseIndex=42)]
+ for evidence in grind_evidence:
+  assert tricks[evidence['labelOffset']+1:].startswith(evidence['label'].encode()+b'\0')
+  for role in ['entry','pose']:
+   if role+'Offset' in evidence:
+    offset=evidence[role+'Offset'];assert tricks[offset]==1 and struct.unpack_from('<H',tricks,offset+1)[0]==evidence[role+'Index']
+  if not any(c['name']==evidence['name'] for c in clips):
+   clips.append(dict(allclips[evidence['poseIndex']],name=evidence['name']))
+ profiles={
+  'five-oh':dict(start=5,entryEnd=5,holdFrom=5,holdTo=12,holdRate=.5),
+  'nosegrind':dict(start=5,entryEnd=5,holdFrom=5,holdTo=14,holdRate=.5),
+  'backside-tailslide':dict(start=0,entryEnd=24,holdFrom=24,holdTo=20,holdRate=1/3),
+  'backside-boardslide':dict(start=6,entryEnd=26,holdFrom=26,holdTo=19,holdRate=1),
+  'fifty-fifty':dict(start=0,entryEnd=0,holdFrom=0,holdTo=13,holdRate=.5)}
+ for clip in clips:
+  if clip['name'] in profiles:
+   clip['playback']=profiles[clip['name']]
+   # Full-bank frame counts are authoritative for the held range.
+   if clip['name']=='fifty-fifty':clip['playback']['holdTo']=clip['frameCount']-1
+ (OUT/'grind-animation-evidence.json').write_text(json.dumps(dict(source='tricks.bin',sha256=hashlib.sha256(tricks).hexdigest(),scripts=grind_evidence),indent=2)+'\n')
+ evidence_file=OUT/'animation-name-evidence.json'
+ if evidence_file.exists():
+  names_evidence=json.loads(evidence_file.read_text())
+  for evidence in grind_evidence:
+   record=next((r for r in names_evidence if r['name']==evidence['name']),None)
+   if record is None:record={};names_evidence.append(record)
+   record.update(index=evidence['poseIndex'],name=evidence['name'],originalScriptLabel=evidence['label'],tricksByteOffset=evidence['labelOffset']+1,poseOpcodeOffset=evidence['poseOffset'],evidence='retail tricks.bin original label and validated animation-set opcode',isOriginalEnumName=False)
+  evidence_file.write_text(json.dumps(names_evidence,indent=2)+'\n')
  out=dict(source='sk2anim.psx',format='Each frame has 19 model-indexed matrices; each [9 row-major rotation cells,3 absolute translations], all Y up and translation /16',modelToAnimationBone=[0,2,3,1,5,6,4,7,8,9,10,11,12,13,14,15,16,17,18],clips=clips)
- # Original Nosegrind script uses slot40 for its on-rail pose; keep a named alias.
- clips.append(dict(next(c for c in clips if c['index']==40),name='nosegrind'))
  (OUT/'animations.json').write_text(json.dumps(out,separators=(',',':')))
  (OUT/'animations-all.json').write_text(json.dumps(dict(out,clips=allclips),separators=(',',':')))
  (OUT/'animation-audit.json').write_text(json.dumps(audit,indent=2));export_rig()

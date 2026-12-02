@@ -68,6 +68,21 @@ not original animation enum names: the supplied .PSH headers name body parts
 only. Unknown all-bank clips retain numeric clip-N names.
 Original script-derived actions include Kickflip20,HeelFlip21,Pop Shove It108,
 FS Shove It107,Indy15,Melon112,Nosegrab115,Tailgrab118; manual40/nose-manual41,
-50-50 pose42 and entry68. Nosegrind uses the same slot40 pose and is exported
-as an alias. Clip selection and timing within those clips are still runtime
+50-50 pose42 and entry68. Clip selection and timing within those clips are still runtime
 state choices; the entire original trick bytecode interpreter is not ported.
+
+2026-12-02 on-rail playback correction
+The selected bank now has 33 records. Retail FS/BS 5-0 scripts use entry65
+then pose40; FS/BS NoseGrind uses entry66 then pose41. The previous generic
+Nosegrind slot40 alias came from the separate fakie/shared trick path and was
+incorrect for the forward-facing on-rail model used by this reconstruction.
+BS Tailslide uses slot100; BS Boardslide uses slot128. Export validates each
+animation-set opcode and records offsets plus the source SHA-256 in
+grind-animation-evidence.json. Entry scripts wait for frame4, then select
+the held pose. 50-50 uses mode4 (whole-clip reversal) at speed15/30;
+5-0/NoseGrind use mode3 from frame5 to the final frame at speed15/30.
+BS Tailslide reaches frame24, then reverses between24 and20 at speed10/30;
+BS Boardslide starts at frame6, reaches26, then reverses26..19 at speed30/30.
+These speed ratios come from opcode0x1D and the frame ranges from0x09/0x18,
+corroborated by demo UpdateScript and CSuper::UpdateFrame. The browser retains
+nominal30 FPS and smooth interpolation; exact retail tick timing is unverified.
