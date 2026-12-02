@@ -1,9 +1,10 @@
-import {configureLampShadow} from './park-shadows.js?v=0.2.60';
+import {configureLampShadow} from './park-shadows.js?v=0.2.61';
 import * as THREE from './vendor/three.module.js';
 export const LAMP_TEXTURE='assets/marseille-eacbaa2f.png';
+export const LAMP_POWER=220,LAMP_RANGE=52;
 export function parkLampLocations(data){
  const ids=new Set(data.meshes.filter(m=>m.texture===LAMP_TEXTURE).flatMap(m=>m.objectIds));
- return data.objects.filter(o=>ids.has(o.index)).map(o=>({object:o.index,position:o.bounds[0].map((v,i)=>(v+o.bounds[1][i])/160)}));
+ return data.objects.filter(o=>ids.has(o.index)).map(o=>{const position=o.bounds[0].map((v,i)=>(v+o.bounds[1][i])/160);return {object:o.index,position,emitterPosition:[position[0],o.bounds[0][1]/80-.15,position[2]]};});
 }
 function glowTexture(){
  const width=32,bytes=new Uint8Array(width*width*4);
@@ -14,17 +15,18 @@ export class ParkLamps {
  constructor(scene,data){
   this.level=0;this.entries=[];const texture=glowTexture();
   for(const lamp of parkLampLocations(data)){
-   const light=new THREE.PointLight(0xffdfaf,0,38,2);light.position.fromArray(lamp.position);light.castShadow=false;configureLampShadow(light);light.name='park-lamp-'+lamp.object;
-   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,color:0xffe2b5,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));glow.position.copy(light.position);glow.scale.set(2,2,1);glow.name=light.name+'-glow';scene.add(light,glow);this.entries.push({...lamp,light,glow});
+   const light=new THREE.PointLight(0xffdfaf,0,LAMP_RANGE,2);light.position.fromArray(lamp.emitterPosition);light.castShadow=false;configureLampShadow(light);light.name='park-lamp-'+lamp.object;
+   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,color:0xffe2b5,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));glow.position.fromArray(lamp.position);glow.scale.set(2,2,1);glow.name=light.name+'-glow';scene.add(light,glow);this.entries.push({...lamp,light,glow});
   }
  }
- update(daylight){
+ update(daylight,position=null,limit=12){
   const t=Math.max(0,Math.min(1,(.75-daylight)/.65));this.level=t*t*(3-2*t);
-  for(const {light,glow} of this.entries){light.intensity=70*this.level;light.visible=glow.visible=this.level>.001;glow.material.opacity=.65*this.level;}
+  const active=position?new Set(this.entries.slice().sort((a,b)=>a.light.position.distanceToSquared(position)-b.light.position.distanceToSquared(position)).slice(0,limit)):null;
+  for(const entry of this.entries){const {light,glow}=entry;light.intensity=LAMP_POWER*this.level;light.visible=this.level>.001&&(!active||active.has(entry));glow.visible=this.level>.001;glow.material.opacity=.85*this.level;}
  }
  fillAt(position){
   let amount=0;
-  for(const {light} of this.entries){const distance=light.position.distanceTo(position);if(distance<38)amount+=this.level*70/Math.max(4,distance*distance)*(1-(distance/38)**4)**2;}
-  return Math.min(1.2,amount*.55);
+  for(const {light} of this.entries){const distance=light.position.distanceTo(position);if(distance<LAMP_RANGE)amount+=this.level*LAMP_POWER/Math.max(4,distance*distance)*(1-(distance/LAMP_RANGE)**4)**2;}
+  return Math.min(1.8,amount*.65);
  }
 }

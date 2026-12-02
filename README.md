@@ -281,6 +281,14 @@ remains outstanding because browser automation is unavailable in this chat.
 
 ## Research and attribution
 
+Release0.2.61 accelerates high-air shadow projection and long camera rays,
+batches opaque HD atlas surfaces, and adds independent rendering/shadow
+settings plus an optional FPS counter. Marseille lights are brighter and their
+emitters sit below the lamp housings to prevent self-occlusion on approach.
+Two additional imagegen Hangar sheets are admitted; other parks gain only
+pixel-exact shared restorations at this stage. See [performance evidence](tools/PERFORMANCE.md),
+[generation briefs](tools/HD-TEXTURE-PROMPTS.md) and [remaining port scope](tools/PORT-PROGRESS.md).
+
 Release0.2.60 adds ten parks to the startup selector, bringing the total to
 twelve. Free Skate and arcade score runs share players on the same level.
 Traditional controls remain the default. The new parks have original geometry,

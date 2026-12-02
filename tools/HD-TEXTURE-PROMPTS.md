@@ -80,3 +80,29 @@ fully clothed UV-sheet intent and prohibited generating a body or new anatomy.
 Only the successful replacement outputs are included. Restored faces/materials
 are generated interpretations of supplied artwork, not new scans or recovered
 original high-resolution assets. Existing character geometry remains low-poly.
+
+## Additional parks,0.2.61
+
+Two unchanged1254×1254 outputs from the built-in **imagegen** tool are admitted
+as `dist/assets/hd/hangar-hd-01.png` and `hangar-hd-02.png`. Each4×4 cell is
+approximately313 pixels. `build_hd_park_plan.py` preserves original-file and
+canonical RGBA hashes, pixel-exact aliases, normalized UV cell registration,
+and alpha/functional blend metadata. Nineteen byte-identical source images in
+other parks reuse existing restorations; unrelated texture identifiers do not.
+The remaining97 planned sheets are not generated or advertised as complete.
+
+Sheet01 brief: edit the supplied industrial hangar4×4 UV reference, preserving
+all sixteen equal cells, placements, crops, orientations, frames and palette.
+Restore fine concrete, metal grain, wall panels, vents, painted green surfaces
+and diamond plate. Retain the magenta/cyan/gray gradient and thin black-cell
+markings. Diffuse orthographic albedo, no room, perspective, lighting, shadows,
+captions, margins, gutters, grid lines, added symbols or merged cells. Request
+highest resolution, ideally4096-square; actual1254-square.
+
+Sheet02 brief: preserve the supplied4×4 cell structure and each material's
+normalized seams, brackets, trim, wear and base gradients. Restore plywood,
+woodgrain, chalky concrete, faded blue-gray paint, riveted green panels and
+vents. Keep the simple airplane silhouette and gradient cells unchanged as
+functional data. No scene, perspective, lighting, shadows, borders, gutters,
+labels, logos or new objects. Request highest resolution, ideally4096-square;
+actual1254-square. Original masks and blend colours remain separate at runtime.

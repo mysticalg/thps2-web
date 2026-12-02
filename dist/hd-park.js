@@ -1,4 +1,5 @@
-import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.60';
+import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.61';
+import {SHARED_HD_TEXTURES,ADDITIONAL_HD_REGIONS} from './hd-additional-parks.js?v=0.2.61';
 export const HD_TEXTURES={
  'assets/marseille-df84dd24.png':'assets/hd/grass.png',
  'assets/marseille-517d83e8.png':'assets/hd/concrete.png',
@@ -358,17 +359,18 @@ export const HD_ATLAS_REGIONS={
  }
 };
 Object.assign(HD_ATLAS_REGIONS,EXTRA_HD_REGIONS);
+Object.assign(HD_TEXTURES,SHARED_HD_TEXTURES);Object.assign(HD_ATLAS_REGIONS,ADDITIONAL_HD_REGIONS);
 export function parkTexture(path,hd=true){return hd?(HD_TEXTURES[path]||HD_ATLAS_REGIONS[path]?.path||path):path;}
 
 // Source masks remain separate: generated albedo must not change cutouts.
 export function parkTextureUV(path,u,v,hd=true){
  const r=hd&&HD_ATLAS_REGIONS[path];if(!r)return [u,v];
- const cols=r.columns??5,rows=r.rows??5,inset=cols/1254,local=t=>inset+(t-Math.floor(t))*(1-2*inset);
+ const cols=r.columns??5,rows=r.rows??5,inset=cols/(r.atlasWidth??1254),local=t=>inset+(t-Math.floor(t))*(1-2*inset);
  return [(r.column+local(u))/cols,(rows-1-r.row+local(v))/rows];
 }
 export function configureParkAtlas(material,path,hd=true,sourceMap=null){
  const r=hd&&HD_ATLAS_REGIONS[path];if(!r)return;
- const cols=r.columns??5,rows=r.rows??5,inset=cols/1254;
+ const cols=r.columns??5,rows=r.rows??5,inset=cols/(r.atlasWidth??1254);
  material.onBeforeCompile=shader=>{
   shader.uniforms.parkAtlasRect={value:[r.column/cols,(rows-1-r.row)/rows,1/cols,1/rows]};
   shader.uniforms.parkAtlasInset={value:inset};
@@ -385,6 +387,11 @@ export function configureParkAtlas(material,path,hd=true,sourceMap=null){
   `);
  };
  material.customProgramCacheKey=()=>r.sourceColor&&sourceMap?'park-atlas-source-v2':sourceMap?'park-atlas-mask-v2':'park-atlas-v2';
+}
+export function configureBatchedParkAtlas(material,path){
+ configureParkAtlas(material,path);const compile=material.onBeforeCompile;
+ material.onBeforeCompile=shader=>{compile(shader);shader.fragmentShader=shader.fragmentShader.replace('uniform vec4 parkAtlasRect;','varying vec4 vParkAtlasRect;\n#define parkAtlasRect vParkAtlasRect');shader.vertexShader='attribute vec4 parkAtlasRectAttribute;\nvarying vec4 vParkAtlasRect;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvParkAtlasRect=parkAtlasRectAttribute;');};
+ material.customProgramCacheKey=()=>'park-atlas-batched-v1';
 }
 // Three copies the colour material's map onto custom depth/distance materials.
 // Sample the source mask explicitly so that operation cannot substitute an

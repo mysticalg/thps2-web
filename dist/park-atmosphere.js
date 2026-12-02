@@ -1,8 +1,8 @@
-import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.60';
+import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.61';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.60';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.60';
-import {ParkLamps} from './park-lamps.js?v=0.2.60';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.61';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.61';
+import {ParkLamps} from './park-lamps.js?v=0.2.61';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader()}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -35,8 +35,8 @@ export class ParkAtmosphere {
   const uniforms=this.sky.material.uniforms;uniforms.daylight.value=e.daylight;uniforms.cloud.value=e.cloud;uniforms.warmth.value=e.warmth;
   const fog=new THREE.Color(0x091020).lerp(new THREE.Color(0xb5c6d2).lerp(new THREE.Color(0x969ca1),e.cloud*.7),e.daylight);fog.lerp(new THREE.Color(0xb3987b),e.warmth*.35);
   this.scene.background.copy(fog);this.scene.fog.color.copy(fog);this.scene.fog.near=e.fogNear;this.scene.fog.far=e.fogFar;uniforms.fogColour.value.copy(fog);
-  this.ambient.intensity=.22+e.daylight*1.3;this.sun.intensity=Math.max(0,e.sun.direction[1])*(1-e.cloud*.9)*1.6;
-  this.lamps?.update(e.daylight);
+  this.ambient.intensity=.48+e.daylight*1.04;this.sun.intensity=Math.max(0,e.sun.direction[1])*(1-e.cloud*.9)*1.6;
+  this.lamps?.update(e.daylight,skaterPosition,this.lampLimit??12);
   this.sun.color.setHex(0xfff5e3).lerp(new THREE.Color(0xffb36b),e.warmth);updateParkShadows(this.sun,this.lamps,skaterPosition,e.sun.direction);
   const tint=new THREE.Color(0x9baed4).lerp(new THREE.Color(0xffffff),e.daylight).multiplyScalar(e.brightness);tint.lerp(new THREE.Color(0xffdbb5).multiplyScalar(e.brightness),e.warmth*.25);
   if(this.lamps)tint.add(new THREE.Color(0xffdfaf).multiplyScalar(this.lamps.fillAt(skaterPosition)));

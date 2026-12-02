@@ -1,9 +1,9 @@
-import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.60';
-import {parkId,parkRoom} from './parks.js?v=0.2.60';
+import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.61';
+import {parkId,parkRoom} from './parks.js?v=0.2.61';
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.60';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.60';
-import {characterId} from './characters.js?v=0.2.60';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.61';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.61';
+import {characterId} from './characters.js?v=0.2.61';
 
 export class SharedFreeSkate {
   constructor({scene,avatar,rig,animations,buildCharacter,onStatus,onRoster,world=null,shadowLight=()=>null,map='marseille',positionLimit=1000,loadTransport=()=>import('./vendor/trystero.mjs')}){
@@ -81,7 +81,7 @@ export class SharedFreeSkate {
       peer.group.position.set(...a.p.map((v,i)=>v+(b.p[i]-v)*t));
       peer.group.rotation.set(...a.r.map((v,i)=>interpolateAngle(v,b.r[i],t)));
       const clip=this.animations.clips.find(c=>c.name===b.clip);
-      if(peer.body){peer.body.scale.x=b.mirrored?-1:1;skinSkater(peer.meshes,peer.rig,samplePose(clip,remoteAnimationTime(b,clip,(at-b.at)/1000),b.loop));if(peer.shadow){const distance=peer.group.position.distanceTo(this.avatar.position);peer.shadow.interval=distance<15?.1:distance<35?.2:.5;if(distance<65)peer.shadow.update(this.world,peer.meshes,this.shadowLight(peer.group.position),dt);else peer.shadow.visible=false;}}
+      if(peer.body){peer.body.scale.x=b.mirrored?-1:1;skinSkater(peer.meshes,peer.rig,samplePose(clip,remoteAnimationTime(b,clip,(at-b.at)/1000),b.loop));if(peer.shadow){const distance=peer.group.position.distanceTo(this.avatar.position);peer.shadow.interval=distance<15?.1:distance<35?.2:.5;if(distance<65&&this.shadows!=='off')peer.shadow.update(this.world,peer.meshes,this.shadowLight(peer.group.position),dt);else peer.shadow.visible=false;}}
     }
   }
   remove(id){const peer=this.peers.get(id);if(!peer)return;this.scene.remove(peer.group);if(peer.shadow){this.scene.remove(peer.shadow);peer.shadow.dispose();}for(const m of peer.meshes)m.geometry.dispose();if(peer.label){peer.label.material.map.dispose();peer.label.material.dispose();}this.peers.delete(id);this.profiles.delete(id);this.roster();this.connectionStatus();}

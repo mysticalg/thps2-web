@@ -211,6 +211,20 @@
       "height": 1254,
       "bytes": 2441816,
       "sha256": "a226b6597dbfa1cf69ca3de8d0a828385198b79a129a0a37c433aef3cbc88f5e"
+    },
+    {
+      "path": "hangar-hd-01.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3621032,
+      "sha256": "e6b9d316e0018adb68234f3d919528a7112ad4a041d27d3cf8c2b7fbc3456435"
+    },
+    {
+      "path": "hangar-hd-02.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3380376,
+      "sha256": "48e185e666424653e6cef6354ab143f0ecc69bfb0da554ea22b989179c6d6fa4"
     }
   ]
 }

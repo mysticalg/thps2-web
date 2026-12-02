@@ -1,9 +1,10 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.60';
-import {SpecialMeter} from './special-meter.js?v=0.2.60';
-import {KickController} from './retail-kick.js?v=0.2.60';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.60';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.60';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.61';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.61';
+import {SpecialMeter} from './special-meter.js?v=0.2.61';
+import {KickController} from './retail-kick.js?v=0.2.61';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.61';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.61';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -21,6 +22,7 @@ export class World {
           const key=x+','+z;if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(face);
         }
     }
+    this.rayIndex=new CollisionRayIndex(this.faces);
     // Invisible ramp quads are exported as two triangles. Their shared edge
     // is a support seam, not an exit from the original on-invisible state.
     this.guideNeighbors=new Map();const edges=new Map(),key=v=>v.toArray().map(n=>Math.round(n*1e6)).join(',');
@@ -32,7 +34,7 @@ export class World {
   }
   disable(source,object){this.disabled.add(source+':'+object);}
   enable(source,object){this.disabled.delete(source+':'+object);}
-  enabled(face){return !this.disabled.has((face.source||'hangar')+':'+face.object);}
+  enabled(face){return !this.disabled.size||!this.disabled.has((face.source||'hangar')+':'+face.object);}
   nearby(x,z,r=.8){
     const set=new Set();for(let ix=Math.floor((x-r)/this.size);ix<=Math.floor((x+r)/this.size);ix++)for(let iz=Math.floor((z-r)/this.size);iz<=Math.floor((z+r)/this.size);iz++)for(const f of this.cells.get(ix+','+iz)||[])set.add(f);
     return set;
@@ -77,26 +79,14 @@ export class World {
   }
   cameraHit(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return Infinity;
-    const ray=new Ray(from,delta.clone().divideScalar(length));let nearest=Infinity;
-    for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,Math.hypot(delta.x,delta.z)/2+.01)){
-      if(!this.enabled(f)||!(f.surface&16)||(f.surface&3)===1)continue;
-      const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
-      const distance=point.distanceTo(from);if(distance<=length+1e-8&&distance<nearest)nearest=distance;
-    }
-    return nearest;
+    return this.rayIndex.cast(from,delta.divideScalar(length),length+1e-8,f=>this.enabled(f)&&!!(f.surface&16)&&(f.surface&3)!==1)?.distance??Infinity;
   }
   cameraBlocker(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return null;
-    const ray=new Ray(from,delta.clone().divideScalar(length));let nearest=null;
-    for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,Math.hypot(delta.x,delta.z)/2+.01)){
-      if(!this.enabled(f)||(f.flags&128))continue;
-      const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
-      const distance=point.distanceTo(from);if(distance>length+1e-8||nearest&&distance>=nearest.distance)continue;
-      const normal=f.normal.clone();if(normal.dot(from.clone().sub(point))<0)normal.negate();
-      nearest={distance,point,normal,face:f};
-    }
-    return nearest;
+    const hit=this.rayIndex.cast(from,delta.divideScalar(length),length+1e-8,f=>this.enabled(f)&&!(f.flags&128));if(!hit)return null;
+    const normal=hit.face.normal.clone();if(normal.dot(from.clone().sub(hit.point))<0)normal.negate();return {...hit,normal};
   }
+  shadowHit(origin,direction,distance){return this.rayIndex.cast(origin,direction,distance,f=>this.enabled(f)&&!(f.flags&(128|64))&&!(f.surface&256)&&Math.abs(f.normal.y)>=.13);}
   airGuide(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return null;
     const ray=new Ray(from,delta.clone().divideScalar(length));let best=null;

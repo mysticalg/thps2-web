@@ -180,11 +180,11 @@ test('Marseille renders native rolling pitches on its own bank and plays recover
  p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);assert(app.game.state().total>15000);assert(app.audio().calls.some(c=>c[0]==='trick-222'));assert.equal(app.audio().manifest.bindings['trick-222'].bank,'mar');assert(app.audio().calls.some(c=>c[0]==='trick-178'));assert.equal(app.errors.length,0);
 });
 
-test('the real animated skater casts silhouettes and opaque Marseille bowls receive them',async()=>{
- const app=await boot('hawk'),avatar=app.game.scene.children[1],parts=[];avatar.traverse(o=>{if(o.isMesh)parts.push(o);});assert(parts.length>0&&parts.every(o=>o.castShadow&&!o.receiveShadow));
+test('the animated skater uses one silhouette pass, and opaque Marseille atlas art batches without changing receivers',async()=>{
+ const app=await boot('hawk'),avatar=app.game.scene.children[1],parts=[];avatar.traverse(o=>{if(o.isMesh)parts.push(o);});assert(parts.length>0&&parts.every(o=>!o.castShadow&&!o.receiveShadow));app.game.step({},1/120);assert(app.game.scene.children.find(o=>o.name==='skater-posed-shadow').visible);
  const level=app.game.scene.children[0],receivers=[];level.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)receivers.push(o);});assert(receivers.length>0&&receivers.every(o=>o.receiveShadow));assert(receivers.some(o=>o.castShadow));
- const atlas=receivers.filter(o=>o.material.map?.image&&o.material.customProgramCacheKey().startsWith('park-atlas-'));assert(atlas.length>=69);
- const shader={uniforms:{},fragmentShader:'#include <map_fragment>'};atlas[0].material.onBeforeCompile(shader);assert(shader.fragmentShader.includes('textureGrad'));
+ const atlas=receivers.filter(o=>o.material.map?.image&&o.material.customProgramCacheKey().startsWith('park-atlas-'));assert(atlas.length>0&&atlas.length<69);assert(atlas.some(o=>o.geometry.attributes.parkAtlasRectAttribute));
+ const shader={uniforms:{},vertexShader:'#include <uv_vertex>',fragmentShader:'#include <map_fragment>'};atlas[0].material.onBeforeCompile(shader);assert(shader.fragmentShader.includes('textureGrad'));
 });
 
 test('every selectable skater loads the restored atlas and original cutout shadow masks, while Original textures bypasses both',async()=>{
@@ -217,4 +217,12 @@ test('Marseille wallride enters native pose and audio, scores on exit and releas
  app.game.step({grind:true},.3);assert(p.wallride);assert.match(app.game.multiplayer.latest.clip,/wallride-/);assert.equal(app.elements.get('state-label').textContent,'WALLRIDE');assert(app.audio().calls.some(c=>c[0]==='wallride-start'));assert(app.audio().loopCalls.some(c=>c[0]==='wallride'));
  const avatar=app.game.scene.children[1];assert(avatar.position.distanceTo(p.position)<1e-7,'native wallride root receives no extra wheel offset');
  app.game.step({grind:true,crouch:true},.2);app.game.step({grind:true,crouch:false},1/120);assert(!p.wallride);assert(p.velocity.z<0&&p.velocity.y>0);assert.equal(app.game.state().combo,500);assert.match(app.elements.get('combo-name').textContent,/Wallride/);assert(app.audio().calls.some(c=>c[0]==='ollie'));assert.equal(app.errors.length,0);
+});
+
+test('rendering and shadow controls apply independently, preserve lamp lighting and show measured frame intervals',async()=>{
+ const app=await boot('hawk');assert.equal(app.elements.get('render-select').value,'auto');assert.equal(app.game.performance().shadows,'skaters');assert(!app.game.renderer.shadowMap.enabled);
+ app.elements.get('pause-render-select').value='high';app.elements.get('pause-render-select').onchange();app.elements.get('shadows-select').value='full';app.elements.get('shadows-select').onchange();assert(app.game.renderer.shadowMap.enabled);assert.equal(app.elements.get('render-select').value,'high');assert.equal(app.elements.get('pause-shadows-select').value,'full');
+ app.elements.get('start-button').onclick();app.game.step({},1/120);const lamps=app.game.scene.children.filter(o=>o.isPointLight),power=lamps.map(l=>l.intensity);
+ app.elements.get('shadows-select').value='off';app.elements.get('shadows-select').onchange();app.game.step({},1/120);assert(!app.game.renderer.shadowMap.enabled);assert(!app.game.scene.children.find(o=>o.name==='skater-posed-shadow').visible);assert.deepEqual(lamps.map(l=>l.intensity),power);
+ app.elements.get('render-select').value='auto';app.elements.get('render-select').onchange();app.elements.get('fps-button').onclick();for(let i=1;i<=200;i++)app.frame(i*33.33);assert(!app.elements.get('performance-hud').hidden);assert.match(app.elements.get('performance-hud').textContent,/30 FPS/);assert(app.game.performance().pixelRatio<1);assert.equal(app.game.performance().shadows,'off');assert.equal(JSON.parse(app.storage.get('thps2-render-settings-qa')).shadows,'off');assert.equal(app.errors.length,0);
 });

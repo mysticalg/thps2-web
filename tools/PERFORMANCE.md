@@ -1,0 +1,69 @@
+# Rendering performance,0.2.61
+
+The repeatable workload uses original Marseille collision, an animated Hawk
+mesh, grounded/high-air projections, and short/wide camera rays. It compares
+the published0.2.60 Git object against the candidate in one Node process,
+alternating order with40 warmup pairs and60 recorded pairs. Reproduce with:
+
+```
+node tools/compare_render_cpu.mjs tools/performance-evidence-0.2.61.json
+node --test tests/render-geometry.test.mjs tests/park-batches.test.mjs
+```
+
+The baseline Git object must exist locally. The JSON records hardware,
+instrumentation, source hashes, medians and p95. This is CPU geometry evidence,
+not browser/GPU frame-rate proof; power state was not controlled. Recorded
+paired medians on the same AMD FX-8320 machine:
+
+| Workload |0.2.60|0.2.61|
+|---|---:|---:|
+| Ground silhouette, ms/update |3.96|0.76|
+| High-air silhouette, ms/update |10.69|1.41|
+| Near camera, ms/ray |0.038|0.011|
+| Wide air camera, ms/ray |1.079|0.013|
+
+Camera queries use a static3D hierarchy and retain source camera flags and
+dynamic object disabling. Shadow receivers are filtered by a conservative
+light-space beam, including perspective coordinates for point lights.
+Numeric coordinate caches verify collisions and reuse transformed vertices
+and source UVs. Frozen reference fixtures from0.2.60 verify192 real-map rays
+and exact float32 position/UV hashes for five animated silhouettes, including
+high air, sloping bowls, point lights and mirrored stance.
+
+Opaque HD atlas sections now batch through per-vertex UV rectangles. Marseille
+static groups drop181→67 with all triangles, colours and UVs unchanged.
+Cutouts, blend data and emissive lamp material remain separate. Skaters use
+their actual posed silhouette once, without also drawing every body part into
+all six faces of a nearby lamp shadow map.
+
+Rendering and shadows can be changed independently at startup or while paused.
+Auto targets60FPS by lowering drawing-buffer scale after sustained slow frames;
+it preserves HD source textures and120Hz physics. High fixes quality, and
+Performance caps pixel density and filtering. Animated skater shadows are the
+default; park shadow maps are opt-in. Park maps use1024/256 resolution at10Hz
+in Auto, or2048/512 at display cadence in High. Lighting brightness is retained
+when shadow maps are disabled. Auto/Performance bound active point lights to
+the four nearest; all lamp glows remain visible, with brighter night fill.
+
+The optional FPS counter reports actual requestAnimationFrame intervals,
+including visible hitches, p95 frame time and submitted draw calls. Paused or
+hidden samples do not drive adaptation. `?perf=1` enables it, and
+`window.game.performance()` returns CPU submission, frame and rendering data.
+CPU submission and draw calls do not substitute for GPU timer measurements.
+Browser automation is unavailable in this chat, so live GPU/physical-controller
+acceptance remains open. No60FPS guarantee is inferred from these CPU tests.
+
+The source `MECH.cpp::DoShadowCheck` and `VIDEO.cpp` cache ground-shadow support
+and project models relative to a receiver plane; the browser keeps a detailed
+animated mesh silhouette and curved-surface clipping instead. Neither the
+modern silhouette nor the GPU lighting is claimed as exact retail rendering.
+
+## Lamp coverage correction
+
+All twelve old point sources were centered inside opaque lamp heads. Actual
+collision rays hit their own fixture about0.60m below the source. Enabling
+the nearest shadow map could therefore occlude the lamp itself as a skater
+approached. Emitters now sit0.15m below each head's lower bound; visible bulb
+glows retain the original location. All twelve downward paths clear their
+fixture in geometry tests. Power rises70→220, range38→52m and nighttime
+hemisphere fill0.22→0.48, retaining the original daylight endpoint.

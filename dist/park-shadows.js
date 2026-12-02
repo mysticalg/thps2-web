@@ -8,15 +8,15 @@ export function configureLampShadow(light){
  light.shadow.mapSize.set(512,512);light.shadow.camera.near=.15;light.shadow.camera.far=38;light.shadow.camera.updateProjectionMatrix();light.shadow.bias=-.00005;light.shadow.normalBias=.025;
 }
 // Snap in light space, independently of camera orbits, to prevent shadow crawl.
-export function sunShadowCenter(position,direction){
+export function sunShadowCenter(position,direction,mapSize=MAP_SIZE){
  const center=new THREE.Vector3().copy(position),right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),direction);
  if(right.lengthSq()<1e-8)right.set(1,0,0);else right.normalize();
- const up=new THREE.Vector3().crossVectors(direction,right).normalize(),step=SPAN/MAP_SIZE;
+ const up=new THREE.Vector3().crossVectors(direction,right).normalize(),step=SPAN/mapSize;
  for(const axis of [right,up]){const along=center.dot(axis);center.addScaledVector(axis,Math.round(along/step)*step-along);}
  return center;
 }
 export function updateParkShadows(sun,lamps,position,direction){
- const dir=new THREE.Vector3(...direction).normalize(),center=sunShadowCenter(position,dir);
+ const dir=new THREE.Vector3(...direction).normalize(),center=sunShadowCenter(position,dir,sun.shadow.mapSize.x);
  sun.position.copy(center).addScaledVector(dir,100);sun.target.position.copy(center);sun.castShadow=sun.intensity>.03&&dir.y>.06;
  if(!lamps)return;
  let nearest=null,distance=32;

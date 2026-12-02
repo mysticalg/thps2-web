@@ -34,6 +34,10 @@ jobs:
           node --check dist/multiplayer.js
           node --check dist/parks.js
           node --check dist/posed-shadows.js
+          node --check dist/collision-rays.js
+          node --check dist/render-quality.js
+          node --check dist/park-batches.js
+          node --check dist/hd-additional-parks.js
           node --check dist/network-state.js
           node --check dist/skater-pose.js
           node --check dist/skater-animation.js

@@ -1,0 +1,63 @@
+{
+  "evidence": "CPU geometry timings, not browser/GPU FPS",
+  "method": "Same process, actual Marseille collision and skinned Hawk; alternating order;40 warmup pairs and60 recorded pairs per scenario",
+  "baselineCommit": "0e85291519b7167a8140b951d1c33c832c751e56",
+  "candidatePhysicsSha256": "3239e00f2ad03f2747ce9fbe763da88a778fde178ae075878d9b19ff874aded7",
+  "candidateShadowSha256": "86a0006422a642dc8a480aec7b8a9d3e71f9143353cae8f61f020a3844ac03e8",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "platform": "win32",
+  "powerState": "not controlled",
+  "results": {
+    "shadow.grounded": {
+      "unit": "ms/update",
+      "baseline": {
+        "median": 3.964599999999791,
+        "p95": 5.6884000000000015
+      },
+      "candidate": {
+        "median": 0.7628999999999451,
+        "p95": 1.5469000000000506
+      },
+      "triangles": 585,
+      "medianReductionPercent": 80.75720123089378
+    },
+    "shadow.high-air": {
+      "unit": "ms/update",
+      "baseline": {
+        "median": 10.687999999999647,
+        "p95": 12.63189999999986
+      },
+      "candidate": {
+        "median": 1.4133999999999105,
+        "p95": 2.4659999999998945
+      },
+      "triangles": 1017,
+      "medianReductionPercent": 86.77582335329382
+    },
+    "camera.near": {
+      "unit": "ms/ray",
+      "baseline": {
+        "median": 0.03776749999999538,
+        "p95": 0.0532100000000014
+      },
+      "candidate": {
+        "median": 0.01092750000000251,
+        "p95": 0.018672500000002402
+      },
+      "medianReductionPercent": 71.06639306280837
+    },
+    "camera.wide-air": {
+      "unit": "ms/ray",
+      "baseline": {
+        "median": 1.0787599999999884,
+        "p95": 1.1977174999999989
+      },
+      "candidate": {
+        "median": 0.013257500000008804,
+        "p95": 0.017164999999999965
+      },
+      "medianReductionPercent": 98.7710426786302
+    }
+  }
+}

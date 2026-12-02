@@ -13,8 +13,10 @@ All ten conversions have zero unresolved main-mesh texture references.
 Object prototypes are preserved separately. Career objectives, map-specific
 dynamic actors and secret-area scripts are not implemented for these ten
 parks. They support Free Skate and timed score runs using the common engine.
-New parks retain their original textures; generated Marseille replacements
-have not been applied arbitrarily to unrelated texture IDs.
+Most new-park textures retain their originals. Release0.2.61 reuses nineteen
+pixel-identical source matches and adds two registered Hangar sheets; unrelated
+texture IDs are never treated as image matches. The remaining HD scope is
+tracked in `PORT-PROGRESS.md`.
 
 Shared presence uses one room per map, independent of free/session mode.
 The original Marseille room identifier is retained for compatibility; legacy

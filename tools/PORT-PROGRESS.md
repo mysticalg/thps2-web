@@ -1,0 +1,49 @@
+# Port progress and remaining scope
+
+This is a continuation ledger, not a completion claim. The user goal includes
+the decompile, HD assets, frame rate, physics, SFX, gameplay, environment,
+items, scoring and remaining missing behavior.
+
+Verified implementation currently includes twelve original park geometries,
+collision/restarters/rails, local free/timed score runs, per-map shared presence,
+twelve skaters, recovered trick scripts/animations, source-based kicks/fakie,
+vert guides/cameras, grinds/lips/wallrides, decoded sound banks and Marseille
+weather, lamps and animated silhouettes. Detailed limits remain in the
+individual evidence documents and tests; live acceptance is not inferred.
+
+HD: Marseille153 source slots and128 skater paths were registered previously.
+The additional-park audit covers1549 source paths. Nineteen exactly match an
+existing restored image. The persistent plan has99 registered4×4 sheets;
+two Hangar sheets are admitted, covering38 source paths including aliases.
+Total new registrations are57;1492 additional paths and97 planned sheets
+remain. Final generated PNGs are copied unchanged. Functional blend colours
+and original transparency remain source data. See the generation briefs and
+`hd-additional-parks-layout.json`. Do not claim complete HD park coverage.
+
+Performance: camera and projection hot paths have paired CPU measurements,
+source-geometry parity fixtures, opaque atlas batching and independent
+render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
+controller acceptance remain unverified. Compressed GPU textures and unused
+character texture lifetime need further work before admitting every planned
+sheet. See `PERFORMANCE.md`.
+
+Gameplay/items: Hangar has pickups, ten goal conditions, barrel clusters,
+Hangtime and pipe routes and reconstructed secret switches. An ordinary
+complete player playthrough and remaining dynamic motion still need checking.
+The ten newly added parks and Marseille do not yet implement their complete
+career objectives, pickups, gaps, dynamic actors and secret-area scripts.
+The TRG data and object prototypes are preserved for continued reconstruction.
+
+Physics: automated routes cover many airs, transitions, rails, lips, fakie,
+stairs and wallrides; this is not full source parity. Transfers, edge cases,
+bails and ordinary controller feel need continued source-driven verification.
+
+SFX: fourteen native banks are decoded; recovered surface pitches, grind cues,
+trick requests and Marseille combo/crowd selection are integrated. Roswell's
+level bank remains unidentified, Chopper Drop has an unresolved source alias,
+and soundtrack, original spatial mixer and SPU envelope/reverb parity remain.
+
+Scores: trick bytecodes supply recovered awards and some modifiers. Complete
+retail score/stat/bonus/staleness/gap and campaign progression behavior needs
+continued execution-based comparison; reconstructed score systems are not
+evidence of full original-game parity.

@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as THREE from '../dist/vendor/three.module.js';
 import {ParkLamps,parkLampLocations,LAMP_TEXTURE} from '../dist/park-lamps.js';
 import {ParkAtmosphere} from '../dist/park-atmosphere.js';import {environmentState} from '../dist/marseille-weather.js';
+import {World} from '../dist/physics.js';
 const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url)));
 test('lamps are placed inside all twelve original illuminated housings, rather than flagpoles or fence posts',()=>{
  const locations=parkLampLocations(data);assert.deepEqual(locations.map(l=>l.object),[195,211,212,214,216,218,220,221,223,643,644,645]);
@@ -18,4 +19,13 @@ test('night lamps illuminate the park and nearby skater, fade through dusk, and 
  const scene=new THREE.Scene(),lamps=new ParkLamps(scene,data);assert.equal(lamps.entries.length,12);lamps.update(0);const first=lamps.entries[0];assert(first.light.isPointLight&&first.light.intensity>0&&first.glow.visible);assert(!first.light.castShadow);
  const below=first.light.position.clone().add(new THREE.Vector3(0,-7,0));assert(lamps.fillAt(below)>.1);assert.equal(lamps.fillAt(new THREE.Vector3(1000,0,1000)),0);
  const night=first.light.intensity;lamps.update(.4);assert(first.light.intensity>0&&first.light.intensity<night);lamps.update(1);assert.equal(first.light.intensity,0);assert(!first.glow.visible);assert.equal(lamps.fillAt(below),0);
+});
+
+test('all twelve brighter emitters sit below their housings and do not shadow themselves as the skater approaches',()=>{
+ const world=new World(data.collision),lamps=new ParkLamps(new THREE.Scene(),data);
+ for(const entry of lamps.entries){
+  const head=data.objects[entry.object];assert(entry.light.position.y<head.bounds[0][1]/80);assert.equal(entry.glow.position.y,875/80);
+  const hit=world.cameraBlocker(entry.light.position,entry.light.position.clone().add(new THREE.Vector3(0,-40,0)));assert(!hit||hit.face.object!==entry.object,'fixture cannot block its own downward beam');
+  for(const distance of [15,10,5,0]){const viewer=entry.light.position.clone().add(new THREE.Vector3(distance,-8,0));lamps.update(0,viewer,4);assert(entry.light.visible,'nearest emitter remains lit on approach');assert.equal(entry.light.intensity,220);assert.equal(entry.light.distance,52);assert(lamps.entries.filter(e=>e.light.visible).length<=4);}
+ }
 });
