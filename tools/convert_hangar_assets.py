@@ -118,7 +118,7 @@ def convert(psx,textures,name,parts=False):
    else:colors=[face['rgb'][:3]]*4
    for tri in triangles:
     a,b,c=[verts[ids[k]] for k in tri]
-    if name=='hangar':collision.append(dict(a=a,b=b,c=c,flags=f,surface=face['surface'],object=oi))
+    if name in ('hangar','marseille'):collision.append(dict(a=a,b=b,c=c,flags=f,surface=face['surface'],object=oi))
     if f&0x80:continue
     key=(oi if parts else -1,texture)
     if key not in groups:groups[key]=dict(name=f'{name}_part_{oi}' if parts else name,object=oi if parts else None,model=mi if parts else None,texture=texture,positions=[],uvs=[],colors=[],objectIds=[],faceFlags=[],surfaceFlags=[])

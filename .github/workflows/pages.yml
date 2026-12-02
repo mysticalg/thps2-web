@@ -1,4 +1,4 @@
-name: Test and deploy Hangar
+name: Test and deploy THPS2
 on:
   push:
     branches: [main]
@@ -27,6 +27,9 @@ jobs:
           node --check dist/physics.js
           node --check dist/level-rules.js
           node --check dist/audio.js
+          node --check dist/multiplayer.js
+          node --check dist/network-state.js
+          node --check dist/skater-pose.js
       - name: Test physics, assets and original level routes
         run: npm test
       - uses: actions/configure-pages@v5

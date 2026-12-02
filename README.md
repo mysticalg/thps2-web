@@ -2,17 +2,27 @@
 
 **Play:** https://mysticalg.github.io/thps2-web/
 
-A native JavaScript/WebGL reconstruction of the first Tony Hawk's Pro Skater 2 level, using assets recovered from the supplied North American PlayStation disc (`SLUS_010.66`). It runs directly in the browser without a PlayStation emulator.
+A native JavaScript/WebGL reconstruction of Tony Hawk's Pro Skater 2, using assets recovered from the supplied North American PlayStation disc (`SLUS_010.66`). It runs directly in the browser without a PlayStation emulator.
 
-## Current build — 0.1.0
+## Marseille shared free skate
 
-This is a playable work in progress. The full Hangar completion goal remains active; this release is not a claim of original-game parity or a fully verified first level.
+Marseille is the default test map. Leave **Join Marseille public free skate** checked, enter a skater name and select **SKATE**. Players on the same public session see one another's original animated skater models, names, movement and tricks. There is no timer in Free skate. Select **Skaters** for the roster; join or leave from the pause menu.
 
-- Original Hangar geometry, palette textures, Tony Hawk mesh, and skeletal animations.
+The session uses Trystero 0.27 with public Nostr signaling and WebRTC data channels. Position and animation state travel between browsers. Peers do not collide with one another. No account, microphone or camera is needed. Public relays and direct WebRTC connections depend on network conditions; restrictive NAT/firewall configurations may need TURN infrastructure that this first build does not provide. The UI reports connection failures and local skating remains available.
+
+Two real browser sessions have been verified joining the public relay network, exchanging bidirectional state, displaying the other skater and original kickflip animation, and removing the avatar on departure. This does not establish behavior on every external network or under a large player load.
+
+The Hangar remains available in the test-map selector, with its existing goal research and routes.
+
+## Current build — 0.2.0
+
+This is a playable work in progress. Marseille shared free skate is the current test focus. This release is not a claim of original-game parity or a fully verified first level.
+
+- Original Marseille and Hangar geometry, palette textures, Tony Hawk mesh, and skeletal animations.
 - Original riding, pushing, ollie, flip, grab, grind, manual, landing, and bail animation clips.
 - Skating, ramps, jumping, rail grinding, manuals, combos, keyboard/gamepad/touch controls, and a following camera.
 - Free skate and two-minute runs, saved high score and goal progress.
-- Original pickup positions, five barrel stacks, three Hangtime gap definitions, pipe-grind goal, and secret-area switches.
+- Hangar original pickup positions, five barrel stacks, three Hangtime gap definitions, pipe-grind goal, and secret-area switches.
 - Original VAB skating sound effects. The soundtrack has not been recovered.
 
 Remaining verification includes a complete playthrough of all ten goals through ordinary controls, original behavior comparisons, secret-area motion and visibility, and remaining texture orientation/replacement issues. Physics and scoring are reconstructed JavaScript systems.
@@ -59,6 +69,7 @@ Pushes to `main` run the tests and deploy `dist/` to GitHub Pages through `.gith
 
 Original game artwork, audio, names and animation data retain their respective owners' rights. They are not covered by third-party code licenses. This repository does not contain the source disc image or PlayStation executable.
 
+- [Trystero](https://github.com/dmotz/trystero), MIT; license in `dist/vendor/TRYSTERO-LICENSE.txt`.
 - [Three.js](https://github.com/mrdoob/three.js), MIT; license in `dist/vendor/THREE-LICENSE.txt`.
 - [JayFoxRox/thps2-tools](https://github.com/JayFoxRox/thps2-tools), format and TRG research.
 - [GreaseMonkey's PSX format notes](https://gist.github.com/iamgreaser/b54531e41d77b69d7d13391deb0ac6a5).

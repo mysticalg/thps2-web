@@ -74,3 +74,11 @@ export class HangarRules {
     if(grounded&&!grinding)this.activeGaps.clear();
   }
 }
+
+export class FreeSkateRules {
+  constructor(){this.reset();}
+  reset(){this.time=0;this.events=[];this.barrels=new Set();this.landedGaps=new Set();this.mechanisms=new Map();}
+  step(dt){this.time+=dt;}
+  bank(){}
+  clearAttempt(){}
+}

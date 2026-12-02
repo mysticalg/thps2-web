@@ -1,22 +1,28 @@
 import * as THREE from './vendor/three.module.js';
 import {World,SkaterPhysics,SCALE} from './physics.js';
 import {OriginalAudio} from './audio.js';
-import {HangarRules} from './level-rules.js';
+import {HangarRules,FreeSkateRules} from './level-rules.js';
+import {SharedFreeSkate} from './multiplayer.js';
+import {samplePose,skinSkater} from './skater-pose.js';
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
 const renderer=new THREE.WebGLRenderer({canvas:$('game'),antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x08141c);scene.fog=new THREE.Fog(0x12202b,110,300);
+if(isMarseille){scene.background=new THREE.Color(0x9fc8df);scene.fog=new THREE.Fog(0xaac4d6,200,550);}
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.12,600);
 const level=new THREE.Group(),avatar=new THREE.Group();scene.add(level,avatar);
 const textureLoader=new THREE.TextureLoader(),textures=new Map(),materials=new Map();
 const keys={},touch={},edges={};let running=false,paused=false,ready=false,mode='free',remaining=120,elapsed=0,last=0,accumulator=0;
 let physics,world,triggers,skaterData,worldData,objectsData,animations,animationRig,rails=[],pickups=[],parts=new Map(),skaterMeshes=[];
 let interactions,rules;const staticObjects=new Map(),actors=new Map(),debris=[];
+let multiplayer,networkPose={clip:'ride',phase:0,loop:true};
 let animClock=0,ollieAnimation=0,landingAnimation=0,activeClip='',clipBlend=1,previousPose=null,displayPose=null,trickClip=null,trickAnimationTime=0;
 let total=0,combo=0,multiplier=0,trickNames=[],landDelay=0,trickCooldown=0,flipTime=0,grabTime=0,manualTime=0,grindTime=0,balance=0,airSpin=0,airHeading=0,noticeTime=0,bankTime=0,fallTime=0,highCamera=false,soundEnabled=true;
 let previousInput={},manualActive=false,runBestCombo=0,firstOllie=false,resetCount=0,grindName='50-50',bailTimer=0;
 const safePosition=new THREE.Vector3();let safeHeading=Math.PI;
-const storageKey=new URLSearchParams(location.search).has('qa')?'thps2-hangar-qa':'thps2-hangar-v1';
+const storageKey=params.has('qa')?`thps2-${mapId}-qa`:isMarseille?'thps2-marseille-v1':'thps2-hangar-v1';
+const nameStorageKey=params.has('qa')?'thps2-skater-name-qa':'thps2-skater-name';
 const progress=readSave();let high=progress.high||0;
 function readSave(){try{return JSON.parse(localStorage.getItem(storageKey)||'{}')}catch{return {}}}
 const goalDefs=[['score10000','High Score · 10,000'],['score25000','Pro Score · 25,000'],['score75000','SICK Score! · 75,000'],['skate','Collect S-K-A-T-E'],['wings','Collect 5 Pilot Wings'],['barrels','Barrel Hunt'],['nosegrind','Nosegrind Over The Pipe'],['hangtime','Hit 3 Hangtime Gaps'],['tape','Find The Secret Tape'],['cash','100% Goals and Cash']];
@@ -73,6 +79,7 @@ function createActor(actor){
   group.userData.start=group.position.clone();group.userData.rotation=group.rotation.clone();level.add(group);actors.set(actor.node,group);return group;
 }
 function buildLevel(){
+  if(isMarseille){meshFrom(worldData,level);return;}
   const dynamicIds=new Set(interactions.barrelClusters.flatMap(c=>c.objects.map(o=>o.object)));
   for(const name of ['helicopter','windTunnel'])for(const id of interactions.mechanisms[name].removedStaticObjects)dynamicIds.add(id);
   meshFrom(worldData,level,false,{exclude:dynamicIds});
@@ -105,6 +112,7 @@ function processLevelEvents(){
   }
 }
 function animateLevel(dt){
+  if(isMarseille)return;
   const heli=rules.mechanisms.get('helicopter');
   if(heli!==undefined){
     const age=rules.time-heli,delay=interactions.mechanisms.helicopter.takeoffDelayFrames/30;
@@ -125,6 +133,7 @@ function labelTexture(text,color='#ffda42'){
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;return tex;
 }
 function makePickups(){
+  if(isMarseille)return;
   const allowed=new Set(['SPickup','KPickup','APickup','TPickup','EPickup','LevelPickup','TapePickup','MoneyPickup50','MoneyPickup100']);
   for(const p of triggers.pickups){
     if(!allowed.has(p.type))continue;
@@ -157,7 +166,7 @@ const shadow=createShadow();
 function respawn(name='Start'){
   const start=triggers.restarts.find(r=>r.name===name)||triggers.restarts[0];physics.respawn(new THREE.Vector3(...start.position).multiplyScalar(SCALE),Math.PI-start.angles[1]*Math.PI/2048);
   // Spawn on the original roll-in, heading toward the park.
-  if(name==='Start')physics.heading=Math.PI;
+  if(name==='Start'&&!isMarseille)physics.heading=Math.PI;
   camera.position.copy(physics.position).add(new THREE.Vector3(0,4,9));camera.lookAt(physics.position.clone().add(new THREE.Vector3(0,1.6,0)));
   combo=0;multiplier=0;trickNames=[];landDelay=0;manualTime=0;grindTime=0;manualActive=false;balance=0;fallTime=0;airSpin=0;previousInput={};resetCount++;updateCombo();safePosition.copy(physics.position);safeHeading=physics.heading;bailTimer=0;trickClip=null;
 }
@@ -166,9 +175,9 @@ function restartRun(){
   resetLevel();
   for(const p of pickups){p.collected=p.type.startsWith('Money')&&cashCollected.has(p.id);p.mesh.visible=p.halo.visible=!p.collected;}
   $('pause-title').textContent='PAUSED';$('pause-copy').textContent='Take a breather.';$('resume-button').hidden=false;
-  respawn();running=true;paused=false;showPause(false);notify('THE HANGAR · '+(mode==='free'?'FREE SKATE':'2-MINUTE RUN'));
+  respawn();running=true;paused=false;showPause(false);notify(mapName+' · '+(mode==='free'?'FREE SKATE':'2-MINUTE RUN'));
 }
-function start(){initAudio();$('start-screen').hidden=true;$('hud').hidden=$('footer').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches;restartRun();}
+function start(){initAudio();$('start-screen').hidden=true;$('hud').hidden=$('footer').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches;restartRun();if(isMarseille&&$('online-enabled').checked)multiplayer.connect($('skater-name').value);}
 function showPause(value){paused=value;$('pause-screen').hidden=!value;if(value)originalAudio?.pause();}
 function updateCombo(){
   $('combo-score').textContent=combo?`${Math.round(combo).toLocaleString()} × ${Math.max(1,multiplier)}`:'';
@@ -186,6 +195,7 @@ function bank(){
   checkGoals();
 }
 function checkGoals(){
+  if(isMarseille)return;
   if(total>=10000)goal('score10000');if(total>=25000)goal('score25000');if(total>=75000)goal('score75000');
   if(completed.size>=9&&pickups.filter(p=>p.type.startsWith('Money')).every(p=>cashCollected.has(p.id)))goal('cash');
 }
@@ -227,6 +237,10 @@ for(const button of document.querySelectorAll('[data-key]')){
 $('start-button').onclick=start;$('pause-button').onclick=()=>showPause(true);$('resume-button').onclick=()=>showPause(false);$('restart-button').onclick=restartRun;$('reset-button').onclick=()=>{respawn();showPause(false);};
 $('camera-button').onclick=()=>{highCamera=!highCamera;$('camera-button').textContent='Camera: '+(highCamera?'high':'follow');};
 $('sound-button').onclick=()=>{soundEnabled=!soundEnabled;originalAudio?.mute(!soundEnabled);$('sound-button').textContent='Sound: '+(soundEnabled?'on':'off');};
+$('online-button').onclick=()=>{if(!isMarseille)return;if(multiplayer.room){multiplayer.leave();$('online-button').textContent='Join public free skate';}else{multiplayer.connect($('skater-name').value);$('online-button').textContent='Leave public free skate';}};
+$('players-button').onclick=()=>{$('players').hidden=!$('players').hidden;};$('close-players').onclick=()=>{$('players').hidden=true;};
+$('map-select').onchange=()=>{const url=new URL(location.href);url.searchParams.set('map',$('map-select').value);location.href=url.href;};
+$('skater-name').onchange=()=>{try{localStorage.setItem(nameStorageKey,$('skater-name').value.slice(0,24));}catch{}};
 $('goals-button').onclick=()=>{$('goals').hidden=false;};$('close-goals').onclick=()=>{$('goals').hidden=true;};
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.classList.toggle('selected',x===b);};
 function simulate(dt,input){
@@ -275,7 +289,7 @@ function simulate(dt,input){
     }
   }
   const floor=world.ground(physics.position.x,physics.position.z,physics.position.y+1,-1000);
-  if(physics.position.y<-25||!floor&&physics.airtime>2.8||Math.abs(physics.position.x)>300||Math.abs(physics.position.z)>250){fallTime+=dt;if(fallTime>.3)bail('BACK TO THE PARK');}else fallTime=0;
+  if(physics.position.y<(isMarseille?-265:-25)||!floor&&physics.airtime>2.8||Math.abs(physics.position.x)>300||Math.abs(physics.position.z)>300){fallTime+=dt;if(fallTime>.3)bail('BACK TO THE PARK');}else fallTime=0;
   flipTime=Math.max(0,flipTime-dt);grabTime=Math.max(0,grabTime-dt);trickCooldown=Math.max(0,trickCooldown-dt);ollieAnimation=Math.max(0,ollieAnimation-dt);landingAnimation=Math.max(0,landingAnimation-dt);if(trickClip){trickAnimationTime+=dt;if(trickAnimationTime>=trickClip.frameCount/trickClip.fps)trickClip=null;}
   if(remaining<=0&&mode==='session'){bank();showPause(true);$('pause-title').textContent='RUN COMPLETE';$('pause-copy').textContent=`${total.toLocaleString()} points · Best combo ${runBestCombo.toLocaleString()}`;$('resume-button').hidden=true;}
   previousInput={...input};
@@ -292,22 +306,13 @@ function animateSkater(dt){
   else if(!physics.grounded){name=grabTime>0?'air-crouched':'air';}
   else if(landingAnimation>0){name='landing';time=.35-landingAnimation;}
   else if(previousInput.push&&physics.speed<22){const phase=animClock%1.6;name=phase<.333?'push':'push-recover';time=phase<.333?phase:phase-.333;}
-  const clip=animations.clips.find(c=>c.name===name),loop=['ride','push','push-recover','air','air-crouched','air-upright','manual','nosegrind','fifty-fifty','backside-boardslide'].includes(name),frame=loop?time*clip.fps:Math.min(time*clip.fps,clip.frames.length-1);
-  const i=Math.floor(frame)%clip.frames.length,j=loop?(i+1)%clip.frames.length:Math.min(i+1,clip.frames.length-1),t=frame-Math.floor(frame);
-  const pose=clip.frames[i].map((a,b)=>a.map((v,k)=>v+(clip.frames[j][b][k]-v)*t));
+  const clip=animations.clips.find(c=>c.name===name),loop=['ride','push','push-recover','air','air-crouched','air-upright','manual','nosegrind','fifty-fifty','backside-boardslide'].includes(name);
+  const pose=samplePose(clip,time,loop);networkPose={clip:name,phase:time,loop};
   if(name!==activeClip){previousPose=displayPose;clipBlend=0;activeClip=name;}
   clipBlend=Math.min(1,clipBlend+dt*9);
   if(previousPose&&clipBlend<1)for(let b=0;b<pose.length;b++)for(let k=0;k<12;k++)pose[b][k]=previousPose[b][k]+(pose[b][k]-previousPose[b][k])*clipBlend;
   displayPose=pose;
-  for(let m=0;m<skaterMeshes.length;m++){
-    const rig=animationRig.meshes[m],attribute=skaterMeshes[m].geometry.attributes.position,out=attribute.array;
-    for(let v=0;v<rig.joints.length;v++){
-      const matrix=pose[rig.joints[v]],q=v*3,x=rig.localPositions[q],y=rig.localPositions[q+1],z=rig.localPositions[q+2];
-      let px=matrix[0]*x+matrix[1]*y+matrix[2]*z+matrix[9],py=matrix[3]*x+matrix[4]*y+matrix[5]*z+matrix[10],pz=matrix[6]*x+matrix[7]*y+matrix[8]*z+matrix[11];
-      out[q]=px*SCALE;out[q+1]=py*SCALE;out[q+2]=pz*SCALE;
-    }
-    attribute.needsUpdate=true;
-  }
+  skinSkater(skaterMeshes,animationRig,pose);
 }
 function render(dt){
   if(!ready)return;
@@ -319,6 +324,7 @@ function render(dt){
   if(physics.grounded){const direction=new THREE.Vector3(Math.sin(physics.heading),0,Math.cos(physics.heading)),right=new THREE.Vector3(Math.cos(physics.heading),0,-Math.sin(physics.heading));
     avatar.rotation.x=clamp(-physics.normal.dot(direction)*.55,-.55,.55);avatar.rotation.z=clamp(physics.normal.dot(right)*.45,-.4,.4);
   }
+  if(multiplayer){if(running)multiplayer.update({...networkPose,p:avatar.position.toArray(),r:[avatar.rotation.x,avatar.rotation.y,avatar.rotation.z],paused});multiplayer.render();}
   const floor=world.ground(p.x,p.z,p.y+.2,-100);
   shadow.visible=!!floor;if(floor){shadow.position.set(p.x,floor.y+.035,p.z);shadow.material.opacity=clamp(1-(p.y-floor.y)/20,.1,.8);shadow.rotation.z=-physics.heading;}
   const cameraHeading=!physics.grounded&&!physics.grind?airHeading:physics.heading;
@@ -353,13 +359,18 @@ function frame(ms){
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}addEventListener('resize',resize);resize();
 async function init(){
   try{
-    [worldData,objectsData,skaterData,triggers,animations,animationRig,audioManifest,interactions]=await Promise.all(['hangar.json','hangar-objects.json','skater.json','triggers.json','animations.json','skater-animation-rig.json','audio.json','interactions.json'].map(async f=>{const r=await fetch('assets/'+f);if(!r.ok)throw Error(`${f}: ${r.status}`);return r.json()}));
+    document.title='THPS2 · '+mapName;$('map-select').value=mapId;$('map-title').textContent=mapName;$('loading-title').textContent=mapName;$('footer-map').textContent=mapName;$('pause-map').textContent=mapName;
+    $('intro-copy').textContent=isMarseille?'The original Marseille park. Drop in with other skaters.':'Original PlayStation park. A new browser skating engine.';
+    $('goals-button').hidden=isMarseille;$('players-button').hidden=!isMarseille;$('online-settings').hidden=!isMarseille;$('online-button').hidden=!isMarseille;$('online-button').textContent='Join public free skate';$('map-select-label').hidden=false;
+    try{$('skater-name').value=localStorage.getItem(nameStorageKey)||'Skater-'+crypto.randomUUID().slice(0,4);}catch{$('skater-name').value='Skater';}
+    [worldData,objectsData,skaterData,triggers,animations,animationRig,audioManifest,interactions]=await Promise.all([mapId+'.json',mapId+'-objects.json','skater.json',isMarseille?'marseille-triggers.json':'triggers.json','animations.json','skater-animation-rig.json','audio.json','interactions.json'].map(async f=>{const r=await fetch('assets/'+f);if(!r.ok)throw Error(`${f}: ${r.status}`);return r.json()}));
     originalAudio=new OriginalAudio(audioManifest);
     $('load-status').textContent='Building the park…';buildLevel();meshFrom(skaterData,avatar,true);
-    rules=new HangarRules(interactions,worldData.collision);world=new World(worldData.collision.map(f=>({...f,source:'hangar'})));makeRails();physics=new SkaterPhysics(world,rails);makePickups();respawn();
+    rules=isMarseille?new FreeSkateRules():new HangarRules(interactions,worldData.collision);world=new World(worldData.collision.map(f=>({...f,source:mapId})));makeRails();physics=new SkaterPhysics(world,rails);makePickups();respawn();
+    if(isMarseille)multiplayer=new SharedFreeSkate({scene,avatar,rig:animationRig,animations,onStatus:message=>{$('network-status').textContent=message;$('online-button').textContent=message==='Offline'||message.startsWith('Could not')?'Join public free skate':'Leave public free skate';},onRoster:players=>{$('player-count').textContent=Math.max(1,players.length);$('player-list').replaceChildren(...players.map(p=>{const li=document.createElement('li');li.textContent=p.name+(p.self?' (you)':'');return li;}));}});
     await new Promise((resolve,reject)=>{let tries=0;const poll=()=>{const pending=[...textures.values()].some(t=>!t.image?.complete);if(!pending)return resolve();if(tries++>300)return reject(Error('Texture loading timed out'));setTimeout(poll,50)};poll()});
     ready=true;$('loading').hidden=true;$('start-screen').hidden=false;updateGoals();
-    window.hangar={physics,world,rails,pickups,rules,scene,camera,renderer,start,respawn,step:(input,seconds=1)=>{for(let i=0;i<seconds*120;i++)simulate(1/120,input);render(1/60);},state:()=>({ready,running,paused,mode,total,remaining,position:physics.position.toArray(),grounded:physics.grounded,speed:physics.speed,grinding:!!physics.grind,combo,multiplier,resetCount,goals:[...completed],barrels:rules.barrels.size,gaps:[...rules.landedGaps],mechanisms:[...rules.mechanisms.keys()],audioReady:originalAudio.ready})};
+    window.hangar={physics,world,rails,pickups,rules,scene,camera,renderer,start,respawn,multiplayer,step:(input,seconds=1)=>{for(let i=0;i<seconds*120;i++)simulate(1/120,input);render(1/60);},state:()=>({map:mapId,ready,running,paused,mode,total,remaining,position:physics.position.toArray(),grounded:physics.grounded,speed:physics.speed,grinding:!!physics.grind,combo,multiplier,resetCount,goals:[...completed],barrels:rules.barrels.size,gaps:[...rules.landedGaps],mechanisms:[...rules.mechanisms.keys()],audioReady:originalAudio.ready,network:multiplayer?.diagnostics()})};window.game=window.hangar;
   }catch(error){console.error(error);$('load-status').textContent='Could not load the park: '+error.message;}
 }
 requestAnimationFrame(frame);init();
