@@ -281,6 +281,19 @@ remains outstanding because browser automation is unavailable in this chat.
 
 ## Research and attribution
 
+Release0.2.60 adds ten parks to the startup selector, bringing the total to
+twelve. Free Skate and arcade score runs share players on the same level.
+Traditional controls remain the default. The new parks have original geometry,
+textures, collision and rails; their career scripts and dynamic actors remain
+unfinished. See [park coverage](tools/ADDITIONAL-PARKS.md).
+
+Wallrides now use the source wall tags, animations and cues: ollie diagonally
+toward a wall while holding L / Y; hold and release jump to wallie away.
+See [wallride evidence](tools/WALLRIDES.md). Slow backward rolls can kick again,
+and shallow stair corners near Marseille’s start catch descending wheels.
+Local and remote skaters cast animated body-and-board silhouettes in all parks.
+Browser/GPU and physical-controller acceptance remains outstanding.
+
 `tools/` contains the asset converters, animation/audio decoding notes, and level-script findings. `dist/assets/animations-all.json` preserves all 218 decoded animation streams; the game loads the smaller selected set.
 
 Original game artwork, audio, names and animation data retain their respective owners' rights. They are not covered by third-party code licenses. This repository does not contain the source disc image or PlayStation executable.

@@ -64,6 +64,7 @@ export function selectSkaterAnimation(s){
     name=elapsed<duration?entry:ride;time=elapsed<duration?elapsed:elapsed-duration;loop=elapsed>=duration;
   };
   if(s.bail>0){name=s.bailClip||'bail';time=Math.max(0,(s.bailDuration||1.1)-s.bail);loop=false;}
+  else if(s.wallride){name=s.wallride.clip;time=s.wallride.time;loop=true;}
   else if(s.grounded&&s.stanceSwitch?.active){name='stance-switch';time=s.stanceSwitch.time;loop=false;}
   else if(s.trick&&(s.nativeTrick||!s.grounded&&!s.grind)){name=s.trick.name;time=s.trickTime;loop=false;}
   else if(s.grind){

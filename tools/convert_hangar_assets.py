@@ -79,7 +79,7 @@ class PSX:
    models.append(dict(vertices=verts,faces=faces,flags=flags))
   return models
 
-def convert(psx,textures,name,parts=False):
+def convert(psx,textures,name,parts=False,level_collision=False):
  models=psx.models();groups={};collision=[];skaterVerts=None;skaterPivots=None
  if name=='skater' or name.startswith('skater-'):
   tagp,tagn=psx.tags[0x2a];framep=tagp+psx.u(tagp+4)
@@ -118,7 +118,7 @@ def convert(psx,textures,name,parts=False):
    else:colors=[face['rgb'][:3]]*4
    for tri in triangles:
     a,b,c=[verts[ids[k]] for k in tri]
-    if name in ('hangar','marseille'):collision.append(dict(a=a,b=b,c=c,flags=f,surface=face['surface'],object=oi))
+    if level_collision or name in ('hangar','marseille'):collision.append(dict(a=a,b=b,c=c,flags=f,surface=face['surface'],object=oi))
     # Opaque disc faces toggle draw-enable on load; semi-transparent faces
     # keep bit7 as part of their ABR blend rate (M3dInit_ParsePSX).
     if f&0x80 and not f&0x40:continue

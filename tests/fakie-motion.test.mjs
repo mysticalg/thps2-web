@@ -11,9 +11,9 @@ test('a backwards roll adopts the native forward frame and mirrored stance witho
   const axis=h=>new Vector3(mirrored?-1:1,0,0).applyMatrix4(new Matrix4().makeRotationY(h));const previous=axis(heading),next=new Vector3(!mirrored?-1:1,0,0).applyMatrix4(new Matrix4().makeRotationY(p.heading));assert(previous.distanceTo(next)<1e-9);
  }
 });
-test('native frame resolution waits for its threshold and pending animation transitions; no backward kick leaks through',()=>{
+test('native frame resolution waits for its threshold and pending transitions, while slow reverse allows a kick',()=>{
  for(const input of [{animationClip:34},{flipAfter:true},{rotateAfter:true}]){
   const p=new SkaterPhysics(new World(floor));p.respawn(new Vector3(),0);p.speed=-10;p.velocity.set(0,0,-10);p.step(1/120,{...input,push:true});assert(p.speed<0);assert.equal(p.kick.playback,null);assert.equal(p.stanceMirrored,false);
  }
- const p=new SkaterPhysics(new World(floor));p.respawn(new Vector3(),0);p.speed=-1;p.step(1/120,{push:true});assert(p.speed<0);assert.equal(p.kick.playback,null);assert.equal(p.stanceMirrored,false);
+ const p=new SkaterPhysics(new World(floor));p.respawn(new Vector3(),0);p.speed=-1;p.velocity.set(0,0,-1);p.step(1/120,{push:true});assert(p.speed<0);assert(p.kick.playback);assert.equal(p.stanceMirrored,false);
 });

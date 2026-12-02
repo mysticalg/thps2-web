@@ -88,12 +88,13 @@ def export_rig(source='hawk2b.psx',prefix='hawk',filename='skater-animation-rig.
 
 if __name__=='__main__':
  a=PSX(SRC/'sk2anim.psx');p,n=a.tags[0x52454948];parents=list(struct.unpack_from('<19H',a.d,p));clips=[];allclips=[];audit=[]
- names={0:'ride',1:'push',3:'push-recover',4:'ollie',5:'landing',8:'crouch',14:'air',26:'air-crouched',27:'air-upright',20:'kickflip',21:'heelflip',108:'shoveit',107:'frontside-shoveit',53:'360-shoveit',15:'indy',112:'melon',114:'mute',115:'nosegrab',118:'tailgrab',40:'manual',41:'nose-manual',42:'fifty-fifty',65:'manual-enter',66:'nose-manual-enter',68:'fifty-fifty-enter',54:'bail',46:'bail-side',56:'bail-forward',99:'backside-noseslide',128:'backside-boardslide'}
+ names={35:'wallride-left',36:'wallride-right',0:'ride',1:'push',3:'push-recover',4:'ollie',5:'landing',8:'crouch',14:'air',26:'air-crouched',27:'air-upright',20:'kickflip',21:'heelflip',108:'shoveit',107:'frontside-shoveit',53:'360-shoveit',15:'indy',112:'melon',114:'mute',115:'nosegrab',118:'tailgrab',40:'manual',41:'nose-manual',42:'fifty-fifty',65:'manual-enter',66:'nose-manual-enter',68:'fifty-fifty-enter',54:'bail',46:'bail-side',56:'bail-forward',99:'backside-noseslide',128:'backside-boardslide'}
  names[25]='landing-crouched'
  names[130]='stance-switch'
  for i in range(a.u(a.tags[44][0])):
   ch,n,consumed=decode(i,a);audit.append(dict(index=i,frames=n,compressedBytes=consumed))
   clip=dict(index=i,name=names.get(i,f'clip-{i}'),frameCount=n,fps=30,frames=matrices(ch,n,parents));allclips.append(clip)
+  if i in (35,36):clip['playback']=dict(start=0,entryEnd=n-1,holdFrom=7,holdTo=9,holdRate=1)
   if i in names:clips.append(dict(clip))
  # Retail on-rail scripts use their own entry and held pose. Validate these
  # direct animation-set records rather than inferring the pose from its name.

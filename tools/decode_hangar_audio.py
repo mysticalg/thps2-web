@@ -4,7 +4,8 @@ No third-party Python packages. ADPCM follows standard PlayStation SPU codec.
 """
 import argparse,pathlib,struct,json,wave,math,hashlib
 COEFFICIENTS=[(0,0),(60,0),(115,-52),(98,-55),(122,-60)]
-BANKS={'skate2': '8cb4b956.bin','skate2g':'ece7e226.bin','skate2p':'68be6e2e.bin','hangar':'bb1c956d.bin','mar':'6753d07d.bin'}
+BANKS={'skate2': '8cb4b956.bin','skate2g':'ece7e226.bin','skate2p':'68be6e2e.bin','hangar':'bb1c956d.bin','mar':'6753d07d.bin','school2':'c85df761.bin','ny':'00559db5.bin','venice':'4ffdcd89.bin','ss':'59bff7dd.bin','philly':'2a4bd834.bin','bullring':'5728c790.bin','b1':'dfe5c5af.bin','heaven':'07db97ac.bin','ware':'a4906e06.bin'}
+VAB_FILES={'mar':'c33ee58e.bin','ny':'a438a846.bin','ss':'fdd2c22e.bin','b1':'7b88f05c.bin','ware':'00fd5bf5.bin'}
 NAMES={0:'rolling-default',1:'rolling-terrain2',0x37:'rolling-terrain12',0x38:'rolling-terrain4',5:'land-default',6:'grind-off',0xb:'grind-metal',0xc:'grind-rail1',0xce:'grind-metal-sparks',0xcf:'grind-rail2',0xd1:'grind-rail1-nosparks',0xd3:'grind-rail2-nosparks',0xf:'wallride-loop',0x14:'letter-pickup',0x12:'bonus-pickup',0x22:'foot-push',0x1c:'bail-grunt-a',0x1d:'bail-grunt-b',0x1e:'bail-grunt-c',0x131:'helicopter-start',0x132:'helicopter-end',0x168:'helicopter-loop',0x17:'board-pop-candidate',2:'board-pop-high-candidate'}
 NAMES[6]='board-pop-and-grind-off'
 NAMES[199]='board-pop-terrain12'
@@ -34,32 +35,35 @@ def decode_adpcm(data):
 def convert(src,dest):
  audio=dest/'audio';audio.mkdir(parents=True,exist_ok=True);manifest={'format':'PCM16 mono WAV decoded from original local VAB banks; aliases and nominal pitch from original SFX+tone records','effects':{},'banks':[],'bindings':{}}
  for bank,sfxname in BANKS.items():
-  v=(src/('c33ee58e.bin' if bank=='mar' else bank+'.vab')).read_bytes();sfx=(src/sfxname).read_bytes();magic,version,ident,size,reserved,programs,tones,samples=struct.unpack_from('<4sIIIHHHH',v)
+  v=(src/VAB_FILES.get(bank,bank+'.vab')).read_bytes();sfx=(src/sfxname).read_bytes();magic,version,ident,size,reserved,programs,tones,samples=struct.unpack_from('<4sIIIHHHH',v)
   assert magic==b'pBAV' and size==len(v)
   table=2080+programs*512;lengths=struct.unpack_from('<256H',v,table);body=table+512;decoded={};offset=body
   for index in range(1,samples+1):
    length=lengths[index]*8;d=v[offset:offset+length];assert len(d)==length;offset+=length
    decoded[index]=decode_adpcm(d)
   assert offset==len(v),(bank,offset,len(v))
-  records=[]
+  records=[];unresolved=[]
   for pos in range(0,len(sfx)-4,16):
    value,vol,alias,unknown=struct.unpack_from('<4I',sfx,pos)
    if value==0xffffffff:break
    program=(value>>8)&255;tone=(value>>16)&255;note=value>>24;loop=(value&255)==254
    toneoff=2080+(program*16+tone)*32;center=v[toneoff+4];shift=v[toneoff+5];sample=struct.unpack_from('<H',v,toneoff+22)[0]
+   if sample not in decoded:
+    unresolved.append(dict(alias=alias,program=program,tone=tone,sample=sample,reason='sample outside supplied VAB sample table'));continue
    pcm,loopstart,loopend,bad=decoded[sample]
    rate=round(44100*2**((note-center+shift/128)/12))
    filename=f'{bank}-{alias:03x}-raw.wav';path=audio/filename
    with wave.open(str(path),'wb') as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(44100);f.writeframes(struct.pack('<'+'h'*len(pcm),*pcm))
-   if bank!='mar':
+   if bank in ['skate2','skate2g','skate2p','hangar']:
     with wave.open(str(audio/f'{bank}-{alias:03x}.wav'),'wb') as legacy:legacy.setnchannels(1);legacy.setsampwidth(2);legacy.setframerate(rate);legacy.writeframes(struct.pack('<'+'h'*len(pcm),*pcm))
    label=NAMES.get(alias,'unmapped-'+str(alias))
    entry=dict(bank=bank,alias=alias,aliasHex=f'{alias:03x}',name=label,path='assets/audio/'+filename,sample=sample,program=program,tone=tone,note=note,center=center,rate=rate,sampleRate=44100,duration=round(len(pcm)/44100,6),nominalDuration=round(len(pcm)/rate,6),loop=loop,loopStart=round(loopstart/44100,9),loopEnd=round((loopend or len(pcm))/44100,9),invalidPredictors=bad,peak=max(map(abs,pcm),default=0),samples=len(pcm),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),mappingConfidence='candidate' if 'candidate' in label else 'demo-code-correlated' if alias in NAMES else 'unmapped')
    entry['volumeModifier']=vol>>16;entry['volumeScale']=(vol>>16)/4096
    records.append(entry)
    if bank in ['skate2','skate2g','hangar','mar']:manifest['effects'][f'{bank}:{alias}']=entry
-  manifest['banks'].append(dict(name=bank,sampleCount=samples,aliasCount=len(records),entries=records))
+  manifest['banks'].append(dict(name=bank,sampleCount=samples,aliasCount=len(records),entries=records,unresolvedRecords=unresolved))
  bindings={'rolling':('hangar',0),'rolling-metal':('hangar',1),'land':('hangar',5),'grind':('hangar',0xb),'grind-start':('hangar',5),'grind-end':('hangar',6),'wallride':('skate2g',0xf),'letter':('skate2g',0x14),'pickup':('skate2g',0x12),'push':('skate2g',0x22),'bail':('skate2g',0x1c),'ollie':('skate2g',0x17),'helicopter-start':('hangar',0x131),'helicopter-loop':('hangar',0x168),'helicopter-end':('hangar',0x132)}
+ bindings['wallride-start']=('skate2g',179)
  bindings['ollie']=('hangar',6)
  bindings['ollie-terrain12']=('hangar',199)
  bindings['land-terrain2']=('hangar',200)
@@ -74,7 +78,7 @@ def convert(src,dest):
  for name,(bank,alias) in bindings.items():manifest['bindings'][name]=manifest['effects'][f'{bank}:{alias}']
  manifest['pitchTables']=json.loads((pathlib.Path(__file__).resolve().parents[1]/'tests/retail-audio-pitch-evidence.json').read_text())['tables']
  manifest['maps']={}
- for map_id,level_bank in [('hangar','hangar'),('marseille','mar')]:
+ for map_id,level_bank in [('hangar','hangar'),('marseille','mar'),('school-ii','school2'),('ny-city','ny'),('venice-beach','venice'),('skatestreet','ss'),('philadelphia','philly'),('bullring','bullring'),('chopper-drop','b1'),('skate-heaven','heaven'),('warehouse','ware'),('roswell','skate2')]:
   lookup={e['alias']:e for b in manifest['banks'] if b['name']==level_bank for e in b['entries']}
   lookup.update({e['alias']:e for b in manifest['banks'] if b['name']=='skate2' for e in b['entries']})
   mapped={name:lookup[e['alias']] for name,e in manifest['bindings'].items() if e['alias'] in lookup}

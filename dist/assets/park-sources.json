@@ -1,0 +1,232 @@
+[
+  {
+    "id": "school-ii",
+    "name": "School II",
+    "source": "sksl2",
+    "geometrySha256": "3cff60fb902821607f81f6bb02c860ce08831e0b88acdfad777798dab06d09be",
+    "triggersSha256": "291e4b5abe18c50b6d658da87cff07c6bb31a664c8b7da2ce56d965ef9460e1a",
+    "bounds": [
+      [
+        -6814.0,
+        -2246.0,
+        4282.0
+      ],
+      [
+        18441.0,
+        3332.0,
+        39709.0
+      ]
+    ],
+    "faces": 10616,
+    "missingTextures": [],
+    "restarts": 13,
+    "rails": 502
+  },
+  {
+    "id": "ny-city",
+    "name": "NY City",
+    "source": "skny",
+    "geometrySha256": "b640e0f7f340620308603ff62c0f3d566ddf5d4ecb3914f3d21b8cc31b8e71f3",
+    "triggersSha256": "7e96a5918b49dea1a2fb476eacfd50bb74052226fc756c630f8753a7290b6980",
+    "bounds": [
+      [
+        -77265.0,
+        -5388.0,
+        -24659.0
+      ],
+      [
+        -44237.0,
+        8084.0,
+        36143.0
+      ]
+    ],
+    "faces": 9739,
+    "missingTextures": [],
+    "restarts": 20,
+    "rails": 388
+  },
+  {
+    "id": "venice-beach",
+    "name": "Venice Beach",
+    "source": "skven",
+    "geometrySha256": "987f7071b58ca95d78d20da45c0958028a791737d1fed3c66c2d08f700f3f849",
+    "triggersSha256": "a74c8f7885c1613084b0488faffdb83fb0ef13305822b9622f1e98295079a912",
+    "bounds": [
+      [
+        8606.0,
+        -1019.0,
+        -19651.0
+      ],
+      [
+        55192.0,
+        4183.0,
+        13618.0
+      ]
+    ],
+    "faces": 10325,
+    "missingTextures": [],
+    "restarts": 15,
+    "rails": 427
+  },
+  {
+    "id": "skatestreet",
+    "name": "SkateStreet",
+    "source": "skss",
+    "geometrySha256": "c1389fe2db9c3bd07d98f4adaf6a17466167ff0f04592d64dc80c350f11593f5",
+    "triggersSha256": "ede24c91056e951712e933b652c279351bca42774ff69eb0b52a2f0bedbb3270",
+    "bounds": [
+      [
+        -79271.0,
+        0.0,
+        1504.0
+      ],
+      [
+        -43364.0,
+        11665.0,
+        38424.0
+      ]
+    ],
+    "faces": 6996,
+    "missingTextures": [],
+    "restarts": 15,
+    "rails": 328
+  },
+  {
+    "id": "philadelphia",
+    "name": "Philadelphia",
+    "source": "skph",
+    "geometrySha256": "6f276f73bfd035edf7baa85481c79b8a23b13a683b8859a554475671ab7457e7",
+    "triggersSha256": "f12cefcc07f72028600cbc1b66b1056d08cf366d4066e0dc43c03882dc337e79",
+    "bounds": [
+      [
+        -16635.0,
+        -1588.0,
+        -18612.0
+      ],
+      [
+        30090.0,
+        11567.0,
+        17414.0
+      ]
+    ],
+    "faces": 9631,
+    "missingTextures": [],
+    "restarts": 15,
+    "rails": 570
+  },
+  {
+    "id": "bullring",
+    "name": "The Bullring",
+    "source": "skbul",
+    "geometrySha256": "9e4785626a927c66045f13a561ae9288453fd809fdae120d5b2249b9d3084038",
+    "triggersSha256": "fc22a922aeee1772b13019851d6c1757b963865bc4989c9eabf0cb74c2e4a1cc",
+    "bounds": [
+      [
+        -9606.0,
+        -735.0,
+        -9606.0
+      ],
+      [
+        9607.0,
+        8500.0,
+        9607.0
+      ]
+    ],
+    "faces": 8719,
+    "missingTextures": [],
+    "restarts": 18,
+    "rails": 673
+  },
+  {
+    "id": "chopper-drop",
+    "name": "Chopper Drop",
+    "source": "skb1",
+    "geometrySha256": "fce7c698075f57dc608b10632e5de98311105d53c91884f7978aec7224b5275c",
+    "triggersSha256": "8e24f02d7f345bb7ea84e459eb6abecab50ada1c41a23e8ae70c647ba98411c0",
+    "bounds": [
+      [
+        -14279.0,
+        -2719.0,
+        -13599.0
+      ],
+      [
+        13478.0,
+        5442.0,
+        13600.0
+      ]
+    ],
+    "faces": 1209,
+    "missingTextures": [],
+    "restarts": 8,
+    "rails": 66
+  },
+  {
+    "id": "skate-heaven",
+    "name": "Skate Heaven",
+    "source": "skhvn",
+    "geometrySha256": "655bc2b702be8fa9819d1b862fefdc54bd434356dbffeeae3bf820a9a73e5f10",
+    "triggersSha256": "c381bfd76226cd46def14a0e6731733c85bb14cb2428d730de0611220b8ab961",
+    "bounds": [
+      [
+        -11899.0,
+        -6292.0,
+        -56635.0
+      ],
+      [
+        84713.0,
+        13705.0,
+        34000.0
+      ]
+    ],
+    "faces": 10316,
+    "missingTextures": [],
+    "restarts": 20,
+    "rails": 758
+  },
+  {
+    "id": "warehouse",
+    "name": "Warehouse",
+    "source": "skware",
+    "geometrySha256": "d77cc2d18c684410c201edcd6fe05c27f90901f7c2cb0706161b20540b3c95b5",
+    "triggersSha256": "335a13d5041c473f0a2578ec97f16db78d6ea506646534e6cecfc6212b0a581d",
+    "bounds": [
+      [
+        2128.0,
+        -2541.0,
+        1634.0
+      ],
+      [
+        10316.0,
+        6945.0,
+        14473.0
+      ]
+    ],
+    "faces": 2876,
+    "missingTextures": [],
+    "restarts": 9,
+    "rails": 65
+  },
+  {
+    "id": "roswell",
+    "name": "Roswell",
+    "source": "skros",
+    "geometrySha256": "e5ba95bab8bf4506eb6bb47f306e32dc453807e735862184e68eabcb7440a38b",
+    "triggersSha256": "ff8b5a7c53a09e8a577abf7257cbae7354d5bfffda65ce16eabd140c44e9ca2e",
+    "bounds": [
+      [
+        -14469.0,
+        -1054.0,
+        -10558.0
+      ],
+      [
+        11871.0,
+        4060.0,
+        10602.0
+      ]
+    ],
+    "faces": 5129,
+    "missingTextures": [],
+    "restarts": 12,
+    "rails": 113
+  }
+]

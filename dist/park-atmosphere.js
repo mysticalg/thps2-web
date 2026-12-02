@@ -1,8 +1,8 @@
-import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.59';
+import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.60';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.59';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.59';
-import {ParkLamps} from './park-lamps.js?v=0.2.59';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.60';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.60';
+import {ParkLamps} from './park-lamps.js?v=0.2.60';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader()}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -23,6 +23,11 @@ export class ParkAtmosphere {
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));geometry.setDrawRange(0,0);
   this.rain=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({color:0xb4cbdc,transparent:true,opacity:.5,depthWrite:false,fog:true}));this.rain.frustumCulled=false;scene.add(this.rain);
   this.snow=new THREE.Points(geometry,new THREE.PointsMaterial({color:0xe4eef6,size:.11,transparent:true,opacity:.85,depthWrite:false,fog:true}));this.snow.frustumCulled=false;scene.add(this.snow);
+ }
+ shadowLight(position){
+  if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize()};
+  let nearest=null,distance=38;for(const {light} of this.lamps?.entries||[])if(light.visible){const d=light.position.distanceTo(position);if(d<distance){distance=d;nearest=light;}}
+  return nearest?{position:nearest.position}:null;
  }
  setPark(data){this.lamps=new ParkLamps(this.scene,data);}
  update(dt,camera,materials,skaterPosition=camera.position){

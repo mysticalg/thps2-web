@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import * as T from '../dist/vendor/three.module.js';import {World} from '../dist/physics.js';import {PosedSkaterShadow} from '../dist/posed-shadows.js';import {samplePose,skinSkater} from '../dist/skater-pose.js';
+const load=name=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+name,import.meta.url))),model=load('skater.json'),rig=load('skater-animation-rig.json'),clips=load('animations.json').clips;
+function actor(){const group=new T.Group(),mask=new T.Texture(),meshes=model.meshes.map(m=>{const geometry=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(m.positions.map(v=>v/80),3)).setAttribute('uv',new T.Float32BufferAttribute(m.uvs,2)),material=new T.MeshBasicMaterial();material.userData.sourceMap=mask;const mesh=new T.Mesh(geometry,material);group.add(mesh);return mesh;});return {group,meshes,mask};}
+function receiver(slope=0){const p=(x,z)=>[x*80,x*slope*80,z*80];return new World([{a:p(-100,-100),b:p(-100,100),c:p(100,100)},{a:p(-100,-100),b:p(100,100),c:p(100,-100)}]);}
+function positions(s){return [...s.geometry.attributes.position.array.slice(0,s.geometry.drawRange.count*3)];}
+
+test('shadows project the changing skinned silhouette and board onto flat and sloping receivers',()=>{
+ for(const slope of [0,.45]){const a=actor(),s=new PosedSkaterShadow(),w=receiver(slope);a.group.position.set(0,2,0);skinSkater(a.meshes,rig,samplePose(clips.find(c=>c.name==='ride'),0));s.update(w,a.meshes,null,1);assert(s.visible);assert(s.geometry.drawRange.count>300);const riding=positions(s);assert(riding.every(Number.isFinite));
+  for(let i=0;i<riding.length;i+=3)assert(Math.abs((riding[i+1]-slope*riding[i])/Math.hypot(1,slope)-.028)<2e-6,'receiver normal clearance');
+  skinSkater(a.meshes,rig,samplePose(clips.find(c=>c.name==='indy'),.4,false));s.update(w,a.meshes,null,1);assert.notDeepEqual(positions(s),riding,'the shadow must change with actual limbs and board');
+  assert(s.material.every(m=>m.map===a.mask&&m.stencilWrite&&m.stencilFunc===T.NotEqualStencilFunc&&!m.depthWrite));let sourceDisposed=false;a.mask.addEventListener('dispose',()=>sourceDisposed=true);s.dispose();assert(!sourceDisposed,'shadow disposal must keep shared character textures');
+ }
+});
+
+test('Marseille shadow follows an elevated skater and the selected light direction without an oval texture',()=>{
+ const a=actor(),s=new PosedSkaterShadow(),w=new World(load('marseille.json').collision);a.group.position.set(48.4,10,-4.6);skinSkater(a.meshes,rig,samplePose(clips.find(c=>c.name==='ollie'),.1,false));s.update(w,a.meshes,{direction:new T.Vector3(.3,-1,.1)},1);assert(s.visible);const first=positions(s);s.update(w,a.meshes,{direction:new T.Vector3(-.3,-1,-.1)},1);assert(s.visible);assert.notDeepEqual(positions(s),first);assert(s.material.every(m=>m.map===a.mask));s.update(w,[],null,1);assert(!s.visible);s.dispose();
+});

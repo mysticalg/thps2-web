@@ -1,7 +1,8 @@
 import {Vector3,Matrix4,Quaternion} from './vendor/three.module.js';
-export function skaterSupportUp(physics,fallback){return physics.grounded||physics.grind||physics.lip?physics.normal:physics.vertGuide?.normal||fallback;}
+export function skaterSupportUp(physics,fallback){return physics.grounded||physics.grind||physics.lip||physics.wallride?physics.normal:physics.vertGuide?.normal||fallback;}
 // Ordinary physics tracks wheel contact. Lip opcode73 already supplies the
-// model root (rail +30*Up), so it must not receive the wheel-to-root offset.
+// model root (rail +30*Up), as does wallride state5. Neither receives the
+// wheel-to-root offset.
 export function skaterRootPosition(position,up,lip=false){return position.clone().addScaledVector(up,lip?0:34.32/80);}
 // Recovered skater meshes face opposite the gameplay heading.
 export function skaterOrientation(up,heading,guideHeading=null){

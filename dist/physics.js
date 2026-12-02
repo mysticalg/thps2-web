@@ -1,9 +1,9 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.59';
-import {SpecialMeter} from './special-meter.js?v=0.2.59';
-import {KickController} from './retail-kick.js?v=0.2.59';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.59';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.59';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.60';
+import {SpecialMeter} from './special-meter.js?v=0.2.60';
+import {KickController} from './retail-kick.js?v=0.2.60';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.60';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.60';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -66,6 +66,13 @@ export class World {
       if(distance>length+1e-7||best&&distance>=best.distance)continue;
       best={point,normal,face:f,distance};
     }
+    // At a tread corner the wheel skin can start just below the new plane
+    // while the previous centre was still above it. Recover only a shallow,
+    // descending penetration; never pull through a platform's underside.
+    if(!best&&delta.y<=0){
+      const floor=this.ground(to.x,to.z,from.y+.06,to.y-.06);
+      if(floor&&to.y<=floor.y+.06&&floor.y-to.y<=.3)best={point:new Vector3(to.x,floor.y,to.z),normal:floor.normal,face:floor.face,distance:length};
+    }
     return best;
   }
   cameraHit(from,to){
@@ -126,10 +133,10 @@ export class World {
     }
     return best||above;
   }
-  transitionSupport(position,previousNormal){
+  transitionSupport(position,previousNormal,{wallride=false}={}){
     const origin=position.clone().addScaledVector(previousNormal,.5),ray=new Ray(origin,previousNormal.clone().negate());let best=null;
     for(const f of this.nearby(position.x,position.z,1.5)){
-      if(!this.enabled(f)||(f.flags&128)||(f.surface&256))continue;
+      if(!this.enabled(f)||(f.flags&128)||!wallride&&(f.surface&256))continue;
       const normal=f.normal.clone();if(normal.dot(previousNormal)<0)normal.negate();if(normal.dot(previousNormal)<.7)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
       const distance=point.distanceTo(origin);if(distance>1.3||best&&distance>=best.distance)continue;
@@ -137,16 +144,30 @@ export class World {
     }
     return best;
   }
+  wallRideContact(from,to,velocity){
+    const horizontal=velocity.clone().setY(0);if(horizontal.length()<1)return null;horizontal.normalize();let nearest=null;
+    for(const f of this.nearby(to.x,to.z,.9)){
+      if(!this.enabled(f)||(f.flags&128)||(f.surface&128)||!(f.surface&256)||Math.abs(f.normal.y)>=.8)continue;
+      const normal=f.normal.clone();if(from.clone().sub(f.a).dot(normal)<0)normal.negate();
+      const flat=normal.clone().setY(0).normalize();if(Math.abs(flat.dot(horizontal))>=3547/4096||velocity.dot(normal)>=-.01)continue;
+      const before=from.clone().sub(f.a).dot(normal),after=to.clone().sub(f.a).dot(normal);if(after>.55||after>before+.001)continue;
+      const projected=to.clone().addScaledVector(normal,-after),contact=f.triangle.closestPointToPoint(projected,new Vector3());
+      if(contact.distanceTo(projected)>.2||nearest&&Math.abs(after)>=nearest.distance)continue;nearest={point:contact,normal,face:f,distance:Math.abs(after)};
+    }
+    return nearest;
+  }
   walls(position,radius=.43,riding=false,supportNormal=null) {
     let hit=false;
     for(const f of this.nearby(position.x,position.z,1.2)) {
-      if(!this.enabled(f)||(f.flags&128)||Math.abs(f.normal.y)>.38||f.maxY<position.y+.3||f.minY>position.y+2.5)continue;
+      const riser=Math.abs(f.normal.y)<.13;
+      if(!this.enabled(f)||(f.flags&128)||Math.abs(f.normal.y)>.38||f.maxY<position.y+(riser?-.05:.3)||f.minY>position.y+2.5)continue;
       // Steep but skateable transition triangles are support, not vertical barriers.
       if(riding&&Math.abs(f.normal.y)>=.13&&!(f.surface&256))continue;
       if(riding&&supportNormal&&Math.abs(f.normal.dot(supportNormal))>.7&&!(f.surface&256))continue;
-      for(const height of [.65,1.8]){
+      for(const height of riser?[.08,.65,1.8]:[.65,1.8]){
         const center=new Vector3(position.x,position.y+height,position.z);
         f.triangle.closestPointToPoint(center,closest);
+        if(height===.08&&closest.y<position.y+.04)continue;
         const delta=center.sub(closest),distance=delta.length();delta.y=0;const horizontal=delta.length();
         if(distance<radius&&horizontal>.0001){position.addScaledVector(delta,(radius-distance)/horizontal);hit=true;}
       }
@@ -159,12 +180,12 @@ export class SkaterPhysics {
   constructor(world,rails=[]) {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
-    this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;
+    this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
   respawn(position,heading=Math.PI) {
-    this.lip=null;
+    this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.lastFakie=false;
     this.takeoffGrace=0;
     this.vertGuide=null;this.straightPushTime=0;this.airTransfer=false;
@@ -184,6 +205,7 @@ export class SkaterPhysics {
     if(this.grounded)this.jumpGroundY=this.position.y;
   }
   jump(strength=1){
+    if(this.wallride&&this.jumpLock<=0){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,8);this.velocity.y=Math.max(this.velocity.y,retailJumpVelocity(jumpChargeFrames(this.special.active)*strength,1,{special:this.special.active}));this.jumpLock=.24;this.events.push('ollie');return;}
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       this.takeoffGrace=0;
       this.finishStanceSwitch();
@@ -207,6 +229,7 @@ export class SkaterPhysics {
     }
   }
   beginBail(){
+    if(this.wallride)this.endWallRide(false);
     this.lip=null;
     this.special.reset();
     this.kick.reset();
@@ -234,6 +257,7 @@ export class SkaterPhysics {
     if(this.grounded&&!this.grind)this.lastGroundPosition.copy(this.position);
     if(this.grounded)this.guideEligible=!!(this.groundFace?.surface&32);
     this.special.step(dt);
+    this.wallrideCooldown=Math.max(0,this.wallrideCooldown-dt);this.grindReleaseTime=input.grind?0:Math.min(1e6,this.grindReleaseTime+dt);
     // Retail state8 holds position while its lip script owns entry/release.
     if(this.lip){this.kick.interrupt();return;}
     if(this.grounded){
@@ -251,7 +275,7 @@ export class SkaterPhysics {
     }
     this.fakieCooldown=Math.max(0,this.fakieCooldown-dt);
     if(this.stancePending&&!this.fakieCooldown)this.finishStanceSwitch();
-    if(input.fakie&&!this.lastFakie)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2});this.lastFakie=!!input.fakie;
+    if(input.fakie&&!this.lastFakie&&!this.wallride)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2});this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
     if(this.grounded||this.grind){
       this.straightPushTime=(input.transfer??(input.push&&Math.abs(input.turn||0)<.1))?(this.straightPushTime||0)+dt:0;
@@ -260,9 +284,10 @@ export class SkaterPhysics {
     const transfer=!!this.airTransfer;
     this.jumpLock=Math.max(0,this.jumpLock-dt);
     if(input.jump&&!this.lastJump){this.jumpBuffer=.18;this.pendingJumpStrength=Number.isFinite(input.jumpStrength)?input.jumpStrength:1;}this.lastJump=!!input.jump;
-    if(this.jumpBuffer>0){if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){this.jump(this.pendingJumpStrength);this.jumpBuffer=0;}else this.jumpBuffer-=dt;}
+    if(this.jumpBuffer>0){if((this.grounded||this.grind||this.wallride||this.takeoffGrace>0)&&this.jumpLock<=0){this.jump(this.pendingJumpStrength);this.jumpBuffer=0;}else this.jumpBuffer-=dt;}
     const turn=input.turn||0;
     if(this.grind){this.stepGrind(dt,input);this.updateJumpHeightReferences();return;}
+    if(this.wallride){this.stepWallRide(dt);this.updateJumpHeightReferences();return;}
     const old=this.position.clone();
     if(this.grounded){
       const previousVelocity=this.velocity.lengthSq()>.001?this.velocity.clone():new Vector3(Math.sin(this.heading),0,Math.cos(this.heading)).multiplyScalar(this.speed);
@@ -279,7 +304,9 @@ export class SkaterPhysics {
       else dir.set(0,Math.sign(uphill)||1,0);
       dir.normalize();
       const rawSpeed=Math.abs(this.speed)*4096*80/30;
-      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0,special:this.special.active,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
+      // Below FlipToVelocity's speed gate, a native kick brakes the slow
+      // reverse roll and accelerates forward. Only transition locks suppress it.
+      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0&&(!!input.flipAfter||!!input.rotateAfter||input.animationClip===34),special:this.special.active,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
       if(input.brake)this.speed=Math.sign(this.speed)*Math.max(0,Math.abs(this.speed)-26*dt);
       else this.speed+=kick.acceleration*dt;
       for(let i=0;i<kick.footsteps;i++)this.events.push('push');
@@ -347,6 +374,10 @@ export class SkaterPhysics {
         }else this.vertGuide=null;
       }
     }
+    if(!this.grounded&&!this.vertGuide&&this.wallrideCooldown<=0&&this.grindReleaseTime<20/30){
+      const contact=this.world.wallRideContact(old.clone().addScaledVector(UP,34.32/80),this.position.clone().addScaledVector(UP,34.32/80),this.velocity);
+      if(contact){this.beginWallRide(contact);this.updateJumpHeightReferences();return;}
+    }
     if(this.world.walls(this.position,.43,this.grounded,this.normal.y<.75?this.normal:null)){
       // Prevent tunneling without making contact permanently stop steering.
       this.speed*=.99;
@@ -355,6 +386,21 @@ export class SkaterPhysics {
     this.updateJumpHeightReferences();
     if(this.grounded&&input.manual&&Math.abs(this.speed)>2)this.events.push('manual');
     if(!Number.isFinite(this.position.x+this.position.y+this.position.z))throw Error('Non-finite physics position');
+  }
+  beginWallRide(contact){
+    this.wallrideCooldown=40/30;this.vertGuide=null;this.guideEligible=false;this.grounded=false;this.kick.interrupt();this.normal.copy(contact.normal);this.position.copy(contact.point).addScaledVector(this.normal,30/80);this.velocity.projectOnPlane(this.normal);
+    const wallRight=new Vector3().crossVectors(UP,this.normal),positive=wallRight.dot(this.velocity)>=0;this.wallride={face:contact.face,time:0,clip:positive!==this.stanceMirrored?'wallride-right':'wallride-left'};this.heading=Math.atan2(this.velocity.x,this.velocity.z);this.speed=this.velocity.length();this.events.push('wallride-start');
+  }
+  endWallRide(award=true){
+    if(!this.wallride)return;this.wallrideExitNormal=this.normal.clone();this.position.addScaledVector(UP,-34.32/80);this.wallride=null;this.normal.copy(UP);this.grounded=false;this.jumpLock=.1;this.airtime=0;this.wallrideCooldown=Math.max(.2,this.wallrideCooldown);if(award)this.events.push('wallride-end');
+  }
+  stepWallRide(dt){
+    const ride=this.wallride,old=this.position.clone();ride.time+=dt;this.airtime+=dt;this.velocity.addScaledVector(new Vector3(0,-9000/4096*900/80,0).projectOnPlane(this.normal),dt);this.position.addScaledVector(this.velocity,dt);
+    const floor=this.world.landing(old.clone().addScaledVector(UP,-34.32/80),this.position.clone().addScaledVector(UP,-34.32/80));
+    if(floor&&this.velocity.y<=0){this.endWallRide();this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length();this.events.push('land');return;}
+    const support=this.world.transitionSupport(this.position,this.normal,{wallride:true});
+    if(!support||(support.face.surface&128)||Math.abs(support.normal.y)>=.8){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,1);return;}
+    ride.face=support.face;this.normal.copy(support.normal);this.position.copy(support.point).addScaledVector(this.normal,30/80);this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length();if(Math.hypot(this.velocity.x,this.velocity.z)>.1)this.heading=Math.atan2(this.velocity.x,this.velocity.z);
   }
   tryGrind(){
     let nearest=null;

@@ -9,21 +9,22 @@ class Element {
  replaceChildren(...children){this.children=children;}get options(){return this.children;}setAttribute(){}addEventListener(){}focus(){}
  getContext(){return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){},fillText(){}};}
 }
-async function boot(saved='mullen',savedControls,graphics='hd'){
+async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved],['thps2-controls-qa',savedControls]]),errors=[];
- const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
+ const modeButtons=['free','session'].map(mode=>{const el=new Element();el.dataset.mode=mode;return el;});
+ const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:selector=>selector==='[data-mode]'?modeButtons:[],addEventListener(){}};
  let frame,pad,blocked,release,failTexture,audio;
  class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError?.();return;}texture.image={complete:true};onLoad?.(texture);});return texture;}}
  class Renderer {constructor(){this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};}setPixelRatio(){}setSize(){}render(){}}
  class Audio {constructor(manifest,options){this.manifest=options?.map&&manifest.maps?.[options.map]?{...manifest,bindings:manifest.maps[options.map].bindings}:manifest;this.loopCalls=[];this.ready=true;this.calls=[];audio=this;}start(){return Promise.resolve();}play(...args){this.calls.push(args);}loop(...args){this.loopCalls.push(args);}stop(){}pause(){}mute(){}}
- const context={document,window:{},location:{search:'?qa'+(graphics==='original'?'&graphics=original':''),href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
+ const context={document,window:{},location:{search:'?qa'+(graphics==='original'?'&graphics=original':'')+(options.map?'&map='+options.map:''),href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
  context.fetch=async path=>{const url=new URL(path);if(blocked&&url.pathname.endsWith(blocked))await new Promise(resolve=>{release=resolve;});return {ok:true,json:()=>JSON.parse(fs.readFileSync(url,'utf8'))};};
  const imports=[...source.matchAll(/^import (.+?) from '(.+?)';$/gm)];
  await Promise.all(imports.map(async m=>{const spec=m[1],module=await import(new URL(m[2],dist));if(spec==='* as THREE'){context.THREE={...THREE,WebGLRenderer:Renderer,TextureLoader};return;}for(const name of spec.slice(1,-1).split(',').map(n=>n.trim()))context[name]=name==='OriginalAudio'?Audio:module[name];}));
  vm.runInNewContext(source.replace(/^import .+? from '.+?';\r?\n/gm,''),context,{filename:'game.js'});
  const flush=async predicate=>{for(let i=0;i<200&&!predicate();i++)await setImmediate();assert(predicate(),'initialization or character change should settle');};
  await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
- return {elements,storage,errors,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
+ return {elements,modeButtons,storage,errors,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
 test('start screen remembers a skater, waits for a changed model and starts with the matching rig and network identity',async()=>{
  const app=await boot(),select=app.elements.get('character-select'),start=app.elements.get('start-button');
@@ -54,7 +55,7 @@ test('remote skaters load their selected rig, mirror the body without the namepl
   let disposed=0;const oldCount=peer.meshes.length;for(const m of peer.meshes)m.geometry.addEventListener('dispose',()=>disposed++);
   shared.receive('remote-test',{...packet,seq:2,character:'steamer',mirrored:false});await app.flush(()=>peer.rig.source==='steam2b.psx');shared.render();
   assert.equal(disposed,oldCount);assert.equal(peer.body.scale.x,1);assert.equal(peer.meshes.length,28);for(const m of peer.meshes)assert([...m.geometry.attributes.position.array].every(Number.isFinite));
-  shared.remove('remote-test');assert.equal(shared.peers.size,0);
+  assert.equal(peer.shadow.name,'skater-posed-shadow');let shadowDisposed=false;peer.shadow.geometry.addEventListener('dispose',()=>shadowDisposed=true);shared.remove('remote-test');assert.equal(shared.peers.size,0);assert(shadowDisposed);
  }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
 });
 test('a slower previous selection cannot overwrite the final character choice',async()=>{
@@ -197,4 +198,23 @@ test('every selectable skater loads the restored atlas and original cutout shado
   }
  }
  const original=await boot('hawk',undefined,'original'),meshes=[];original.game.scene.children[1].traverse(o=>{if(o.isMesh)meshes.push(o);});assert(meshes.every(o=>o.material.map.userData.assetPath.startsWith('assets/hawk-')&&!o.material.userData.sourceMap));assert.equal(app.errors.length,0);
+});
+
+test('all twelve map selections build the real park and share presence in free and arcade runs',async()=>{
+ const {PARKS,parkRoom}=await import('../dist/parks.js');
+ for(const park of PARKS){
+  const app=await boot('hawk',undefined,'hd',{map:park.id});assert.equal(app.elements.get('map-select').options.length,12);assert.equal(app.game.state().map,park.id);assert.equal(app.game.state().controls,'traditional');assert(app.game.multiplayer);assert.equal(app.game.multiplayer.diagnostics().room,parkRoom(park.id));assert(!app.elements.get('online-settings').hidden);
+  assert(app.game.physics.grounded||park.id==='chopper-drop',park.id+' spawn must have solid support or the authored chopper drop');
+  assert(app.game.scene.children.some(o=>o.name==='skater-posed-shadow'),park.id+' has a posed skater shadow');
+  let joined=0;app.game.multiplayer.connect=()=>{joined++;};app.elements.get('online-enabled').checked=true;app.modeButtons.find(b=>b.dataset.mode==='session').onclick();app.elements.get('start-button').onclick();assert.equal(joined,1,park.id+' arcade joins the same level session');assert.equal(app.game.state().mode,'session');app.game.step({push:true},.25);assert.equal(app.game.multiplayer.latest.mode,'session');assert.equal(app.game.multiplayer.latest.map,park.id);assert.equal(app.errors.length,0,park.id);
+ }
+});
+
+test('Marseille wallride enters native pose and audio, scores on exit and releases a charged wallie',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics;
+ // Original wall object119, not the bowl’s hidden air curtain.
+ p.position.set(3.5625,12.4041666667-34.32/80,-17.3875-.8);p.velocity.set(-10,4,4);p.heading=Math.atan2(-10,4);p.grounded=false;p.airtime=.3;p.jumpLock=0;
+ app.game.step({grind:true},.3);assert(p.wallride);assert.match(app.game.multiplayer.latest.clip,/wallride-/);assert.equal(app.elements.get('state-label').textContent,'WALLRIDE');assert(app.audio().calls.some(c=>c[0]==='wallride-start'));assert(app.audio().loopCalls.some(c=>c[0]==='wallride'));
+ const avatar=app.game.scene.children[1];assert(avatar.position.distanceTo(p.position)<1e-7,'native wallride root receives no extra wheel offset');
+ app.game.step({grind:true,crouch:true},.2);app.game.step({grind:true,crouch:false},1/120);assert(!p.wallride);assert(p.velocity.z<0&&p.velocity.y>0);assert.equal(app.game.state().combo,500);assert.match(app.elements.get('combo-name').textContent,/Wallride/);assert(app.audio().calls.some(c=>c[0]==='ollie'));assert.equal(app.errors.length,0);
 });

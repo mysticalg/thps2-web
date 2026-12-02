@@ -32,6 +32,8 @@ jobs:
           node --check dist/level-animation.js
           node --check dist/audio.js
           node --check dist/multiplayer.js
+          node --check dist/parks.js
+          node --check dist/posed-shadows.js
           node --check dist/network-state.js
           node --check dist/skater-pose.js
           node --check dist/skater-animation.js

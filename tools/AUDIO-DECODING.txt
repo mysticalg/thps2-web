@@ -83,3 +83,15 @@ Reproduce from the supplied extracted archive:
  python tools/probe_retail_combo_audio.py
  python tools/decode_hangar_audio.py ../thps2-research/extracted/assets dist/assets
  npm test
+
+Additional parks (0.2.60)
+------------------------
+Nine additional provided banks (school2, ny, venice, ss, philly, bullring,
+b1, heaven, ware) are decoded as raw samples and selected per park. VAB/SFX
+pairs use the archive's rotating CRC filename algorithm, confirmed against
+existing named bank pairs. Metadata contains14 banks and639 alias records.
+Roswell uses global skating sounds: its original level-specific bank is
+not identified. Chopper Drop alias49 references sample39 in a bank containing
+30 samples; this unresolved source record is retained in metadata and skipped,
+with global alias lookup providing the fallback. No synthetic cue is invented.
+Wallride entry uses skate2g alias179; its continuous cue remains alias15.
