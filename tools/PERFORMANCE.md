@@ -67,3 +67,23 @@ approached. Emitters now sit0.15m below each head's lower bound; visible bulb
 glows retain the original location. All twelve downward paths clear their
 fixture in geometry tests. Power rises70→220, range38→52m and nighttime
 hemisphere fill0.22→0.48, retaining the original daylight endpoint.
+
+
+## Character resource lifetime (0.2.64)
+
+Local selection, remote changes, peer departures, stale asynchronous selections
+and failed texture loads now release their character materials and textures
+when the final mesh using them is removed. In-flight character builds retain
+their resources. Shared HD sheets and source alpha masks stay alive while a
+local body, remote body or park material still needs them. Material depth and
+distance variants are released too. CPU model/rig JSON remains cached for quick
+reselection; disposed textures can load again normally.
+
+The actual game-loop test cycles all twelve characters and returns to the
+initial number of live cached textures, then verifies a shared local/remote
+Hawk body retains its sheet until the peer leaves. Existing failure, retry and
+out-of-order selection cases pass. A separate test checks shared park texture
+retention, alpha-mask disposal and repeated-release safety. These are lifecycle
+checks with stubbed WebGL, not measured GPU memory or FPS. No per-frame cache
+scan was added. Debug performance snapshots expose cachedTextures and
+characterMaterials alongside the renderer's uploaded texture count.

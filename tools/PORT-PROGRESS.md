@@ -23,9 +23,10 @@ and original transparency remain source data. See the generation briefs and
 Performance: camera and projection hot paths have paired CPU measurements,
 source-geometry parity fixtures, opaque atlas batching and independent
 render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
-controller acceptance remain unverified. Compressed GPU textures and unused
-character texture lifetime need further work before admitting every planned
-sheet. See `PERFORMANCE.md`.
+controller acceptance remain unverified. Unused character GPU resources now release after the last local/remote body
+leaves; lifecycle regressions cover roster cycling and shared resources.
+Compressed GPU textures and live memory measurements still need work before
+admitting every planned sheet. See `PERFORMANCE.md`.
 
 Gameplay/items: Hangar has pickups, ten goal conditions, barrel clusters,
 Hangtime and pipe routes and reconstructed secret switches. An ordinary
@@ -52,7 +53,7 @@ Scoring continuation: local chain multiplier now follows PANEL TotalScore
 (full increments through14, then half increments). Retail table offsets are
 recorded in tests/retail-score-table-audit.json. Retail spin values are
 0,1,2,4,6,10, unlike the demo0,1,2,4,8,16; the retail routines are now executed for200 controlled cases. Queue arithmetic
-matches them, while native gameplay history and spin grouping remain open.
+matches them. Gameplay history is integrated in0.2.63; spin grouping remains open.
 
 Release0.2.62 also addresses surface-frame carving and interpolated ramp
 alignment while preserving raw collision and air thresholds. See BOWL-CARVING.md.

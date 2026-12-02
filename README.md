@@ -14,7 +14,18 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.56
+## Current build — 0.2.64
+
+Steep bowl carving now uses the surface frame, and visible ramp alignment
+interpolates through ascent and descent. Retail trick history supplies repeat
+penalties, stance separation, bail rollback and held-point depreciation. Five
+Hangar HD sheets are registered. Unused character GPU resources now release
+when the last local or remote body leaves, including failed and stale loads.
+See [performance evidence](tools/PERFORMANCE.md), [bowl carving](tools/BOWL-CARVING.md)
+and [remaining scope](tools/PORT-PROGRESS.md). Actual browser/GPU FPS and physical
+controller acceptance remain unverified.
+
+### Earlier build notes (0.2.56)
 
 Marseille now loads its own recovered sound bank (`mar.vab`, stored under checksum c33ee58e) instead of Hangar's. Sound aliases resolve against the original English global bank first, then the selected level bank. This supplies Marseille's actual surface/landing/grind samples and its landed-combo crowd cue.
 

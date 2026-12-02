@@ -13,8 +13,8 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved],['thps2-controls-qa',savedControls]]),errors=[];
  const modeButtons=['free','session'].map(mode=>{const el=new Element();el.dataset.mode=mode;return el;});
  const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:selector=>selector==='[data-mode]'?modeButtons:[],addEventListener(){}};
- let frame,pad,blocked,release,failTexture,audio;
- class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError?.();return;}texture.image={complete:true};onLoad?.(texture);});return texture;}}
+ let frame,pad,blocked,release,failTexture,audio;const loadedTextures=[];
+ class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();loadedTextures.push({path,texture,disposed:false});texture.addEventListener('dispose',()=>{loadedTextures.find(row=>row.texture===texture).disposed=true;});queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError?.();return;}texture.image={complete:true};onLoad?.(texture);});return texture;}}
  class Renderer {constructor(){this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};}setPixelRatio(){}setSize(){}render(){}}
  class Audio {constructor(manifest,options){this.manifest=options?.map&&manifest.maps?.[options.map]?{...manifest,bindings:manifest.maps[options.map].bindings}:manifest;this.loopCalls=[];this.ready=true;this.calls=[];audio=this;}start(){return Promise.resolve();}play(...args){this.calls.push(args);}loop(...args){this.loopCalls.push(args);}stop(){}pause(){}mute(){}}
  const context={document,window:{},location:{search:'?qa'+(graphics==='original'?'&graphics=original':'')+(options.map?'&map='+options.map:''),href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
@@ -24,7 +24,7 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  vm.runInNewContext(source.replace(/^import .+? from '.+?';\r?\n/gm,''),context,{filename:'game.js'});
  const flush=async predicate=>{for(let i=0;i<200&&!predicate();i++)await setImmediate();assert(predicate(),'initialization or character change should settle');};
  await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
- return {elements,modeButtons,storage,errors,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
+ return {elements,modeButtons,storage,errors,loadedTextures,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
 test('start screen remembers a skater, waits for a changed model and starts with the matching rig and network identity',async()=>{
  const app=await boot(),select=app.elements.get('character-select'),start=app.elements.get('start-button');
@@ -238,4 +238,23 @@ test('repeat counts persist after banking, roll back on bail, separate stance an
  const first=award();assert(first>0);land();assert.equal(app.game.state().total,first);const second=award();assert.equal(second,Math.trunc(first*.75));land();
  assert.equal(award(),Math.trunc(first*.5));p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.heading=0;p.velocity.set(20,-2,0);app.game.step({},2);assert.equal(app.game.state().combo,0,'sideways landing bails');assert.equal(award(),Math.trunc(first*.5),'bailed attempt was rolled back');land();p.stanceMirrored=!p.stanceMirrored;assert.equal(award(),first,'other stance has a fresh count');land();
  app.elements.get('restart-button').onclick();assert.equal(award(),first,'new run clears history');assert.equal(app.errors.length,0);
+});
+
+
+test('cycling the full roster releases unused HD resources while a remote body keeps shared assets alive',async()=>{
+ const app=await boot('hawk'),select=app.elements.get('character-select'),initial=app.loadedTextures.filter(r=>!r.disposed).length;
+ for(const entry of select.options){select.value=entry.value;await select.onchange();assert.equal(app.game.state().character,entry.value);}
+ select.value='hawk';await select.onchange();
+ assert.equal(app.loadedTextures.filter(r=>!r.disposed).length,initial,'visiting the roster must not retain every character atlas');
+ const previousDocument=globalThis.document;globalThis.document={createElement:()=>new Element()};
+ try{
+  const shared=app.game.multiplayer;shared.receive('resource-peer',{v:1,seq:1,p:[1,2,3],r:[0,0,0],clip:'ride',phase:0,loop:true,character:'hawk'});
+  await app.flush(()=>shared.peers.get('resource-peer')?.body);
+  const peer=shared.peers.get('resource-peer'),material=peer.meshes[0].material,texture=material.map;let materialDisposed=0,textureDisposed=0;
+  material.addEventListener('dispose',()=>materialDisposed++);texture.addEventListener('dispose',()=>textureDisposed++);
+  select.value='mullen';await select.onchange();assert.equal(materialDisposed,0);assert.equal(textureDisposed,0);
+  shared.render();assert(peer.meshes.every(m=>[...m.geometry.attributes.position.array].every(Number.isFinite)));
+  shared.remove('resource-peer');assert.equal(materialDisposed,1);assert.equal(textureDisposed,1);
+ }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
+ assert.equal(app.errors.length,0);
 });

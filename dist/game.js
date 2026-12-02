@@ -1,45 +1,46 @@
-import {PARKS,parkId,parkLimits} from './parks.js?v=0.2.63';
-import {chainMultiplier,chainScore} from './combo-score.js?v=0.2.63';
-import {TrickHistory,TrickAward} from './trick-history.js?v=0.2.63';
+import {PARKS,parkId,parkLimits} from './parks.js?v=0.2.64';
+import {chainMultiplier,chainScore} from './combo-score.js?v=0.2.64';
+import {TrickHistory,TrickAward} from './trick-history.js?v=0.2.64';
 const scoreHistory=new TrickHistory();
 const comboHistory=[];
 function rollbackComboHistory(){for(const entry of comboHistory)scoreHistory.remove(entry.name,entry.seed);comboHistory.length=0;}
 let currentTrickAward=null;
-import {FrameBudget,renderingMode,shadowMode} from './render-quality.js?v=0.2.63';
-import {batchParkSurfaces} from './park-batches.js?v=0.2.63';
+import {FrameBudget,renderingMode,shadowMode} from './render-quality.js?v=0.2.64';
+import {batchParkSurfaces} from './park-batches.js?v=0.2.64';
 import * as THREE from './vendor/three.module.js';
-import {buildRailSegments} from './rails.js?v=0.2.63';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.63';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.63';
-import {OriginalAudio} from './audio.js?v=0.2.63';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.63';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.63';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.63';
-import {OllieInput} from './ollie-input.js?v=0.2.63';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.63';
+import {buildRailSegments} from './rails.js?v=0.2.64';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.64';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.64';
+import {OriginalAudio} from './audio.js?v=0.2.64';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.64';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.64';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.64';
+import {OllieInput} from './ollie-input.js?v=0.2.64';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.64';
 const grabAnimation=new GrabAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.63';
-import {railGrindContext,grindTableIndex,standardGrindCatalog} from './grind-tricks.js?v=0.2.63';
-import {retailSpeed} from './retail-kick.js?v=0.2.63';
-import {lipEntryEligible} from './lip-tricks.js?v=0.2.63';
-import {TrickSequences} from './trick-sequences.js?v=0.2.63';
-import {AirTrickScript} from './trick-script.js?v=0.2.63';
-import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.63';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.63';
-import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.63';
-import {CameraOrbit,readCameraStick} from './camera-orbit.js?v=0.2.63';
-import {ControlProfile,controlMode} from './control-profiles.js?v=0.2.63';
-import {ArcadeCamera} from './arcade-camera.js?v=0.2.63';
-import {MarseilleWeather} from './marseille-weather.js?v=0.2.63';
-import {ParkAtmosphere} from './park-atmosphere.js?v=0.2.63';
-import {LAMP_TEXTURE} from './park-lamps.js?v=0.2.63';
-import {parkTexture,configureParkAtlas,configureBatchedParkAtlas,configureShadowMask,HD_ATLAS_REGIONS} from './hd-park.js?v=0.2.63';
-import {StanceSwitchAnimation,retailStanceSwitch} from './stance-switch.js?v=0.2.63';
-import {CharacterLibrary,characterId} from './characters.js?v=0.2.63';
-import {levelSurfaces,smoothSurfaceNormals} from './render-surfaces.js?v=0.2.63';
-import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.63';
-import {helicopterAscent} from './level-animation.js?v=0.2.63';
-import {skatingSoundAlias,grindSoundAlias,grindLoopNames,surfaceRollingSound,surfaceSoundNames,comboSoundCues} from './skating-sounds.js?v=0.2.63';
+import {TrickInput} from './trick-input.js?v=0.2.64';
+import {railGrindContext,grindTableIndex,standardGrindCatalog} from './grind-tricks.js?v=0.2.64';
+import {retailSpeed} from './retail-kick.js?v=0.2.64';
+import {lipEntryEligible} from './lip-tricks.js?v=0.2.64';
+import {TrickSequences} from './trick-sequences.js?v=0.2.64';
+import {AirTrickScript} from './trick-script.js?v=0.2.64';
+import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.64';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.64';
+import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.64';
+import {CameraOrbit,readCameraStick} from './camera-orbit.js?v=0.2.64';
+import {ControlProfile,controlMode} from './control-profiles.js?v=0.2.64';
+import {ArcadeCamera} from './arcade-camera.js?v=0.2.64';
+import {MarseilleWeather} from './marseille-weather.js?v=0.2.64';
+import {ParkAtmosphere} from './park-atmosphere.js?v=0.2.64';
+import {LAMP_TEXTURE} from './park-lamps.js?v=0.2.64';
+import {parkTexture,configureParkAtlas,configureBatchedParkAtlas,configureShadowMask,HD_ATLAS_REGIONS} from './hd-park.js?v=0.2.64';
+import {StanceSwitchAnimation,retailStanceSwitch} from './stance-switch.js?v=0.2.64';
+import {CharacterResources} from './character-resources.js?v=0.2.64';
+import {CharacterLibrary,characterId} from './characters.js?v=0.2.64';
+import {levelSurfaces,smoothSurfaceNormals} from './render-surfaces.js?v=0.2.64';
+import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.64';
+import {helicopterAscent} from './level-animation.js?v=0.2.64';
+import {skatingSoundAlias,grindSoundAlias,grindLoopNames,surfaceRollingSound,surfaceSoundNames,comboSoundCues} from './skating-sounds.js?v=0.2.64';
 let grindMaterial=0,grindSparks=false;
 const cameraRig=new SkatingCameraRig();
 const cameraOrbit=new CameraOrbit();
@@ -61,6 +62,7 @@ if(!isHangar){scene.background=new THREE.Color(0x9fc8df);scene.fog=new THREE.Fog
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.12,600);
 const level=new THREE.Group(),avatar=new THREE.Group();scene.add(level,avatar);
 const textureLoader=new THREE.TextureLoader(),textures=new Map(),textureLoads=new Map(),materials=new Map();
+const characterResources=new CharacterResources(materials,textures,textureLoads);
 const keys={},touch={},edges={};let running=false,paused=false,ready=false,mode='free',remaining=120,elapsed=0,last=0,accumulator=0;
 const ollieInput=new OllieInput();
 let physics,world,triggers,skaterData,worldData,objectsData,pickupModels,animations,animationRig,rails=[],railLibrary=[],pickups=[],parts=new Map(),skaterMeshes=[];
@@ -156,15 +158,15 @@ function meshFrom(data,parent,isSkater=false,selection={}){
     if(isSkater){
       const bodyParts=selection.parts||parts,meshes=selection.meshes||skaterMeshes;let part=bodyParts.get(m.model);
       if(!part){part=new THREE.Group();part.name='body-'+m.model;bodyParts.set(m.model,part);parent.add(part);}
-      part.add(mesh);meshes.push(mesh);geo.attributes.position.setUsage(THREE.DynamicDrawUsage);mesh.frustumCulled=false;
+      part.add(mesh);meshes.push(mesh);characterResources.retain(material);geo.attributes.position.setUsage(THREE.DynamicDrawUsage);mesh.frustumCulled=false;
     }else parent.add(mesh);
   }
 }
 async function buildCharacter(id){
   const data=await characters.get(id),group=new THREE.Group(),meshes=[],bodyParts=new Map();
   meshFrom(data.model,group,true,{parts:bodyParts,meshes});
-  try{await waitForTextures(data.model.meshes.flatMap(m=>[parkTexture(m.texture,hdGraphics),m.texture]).filter(Boolean));}catch(error){for(const mesh of meshes)mesh.geometry.dispose();throw error;}
-  return {...data,group,meshes,parts:bodyParts};
+  try{await waitForTextures(data.model.meshes.flatMap(m=>[parkTexture(m.texture,hdGraphics),m.texture]).filter(Boolean));}catch(error){characterResources.release(meshes);throw error;}
+  return {...data,group,meshes,parts:bodyParts,dispose:()=>characterResources.release(meshes)};
 }
 function waitForTextures(paths){
   return Promise.all(paths?paths.map(path=>textureLoads.get(path)):[...textureLoads.values()]);
@@ -173,8 +175,8 @@ async function chooseCharacter(id){
   const sequence=++selectionSequence;characterLoading=true;$('start-button').disabled=true;$('character-status').textContent='Loading skater…';
   try{
     const data=await buildCharacter(id);
-    if(sequence!==selectionSequence){for(const mesh of data.meshes)mesh.geometry.dispose();return;}
-    for(const mesh of skaterMeshes)mesh.geometry.dispose();avatar.clear();avatar.add(...data.group.children.slice());
+    if(sequence!==selectionSequence){data.dispose();return;}
+    characterResources.release(skaterMeshes);avatar.clear();avatar.add(...data.group.children.slice());
     parts=data.parts;skaterMeshes=data.meshes;skaterData=data.model;animationRig=data.rig;selectedCharacter=data.id;
     if(trickInput instanceof TrickSequences)trickInput.character=selectedCharacter;
     activeClip='';previousPose=null;displayPose=null;clipBlend=1;
@@ -673,7 +675,7 @@ async function init(){
     multiplayer=new SharedFreeSkate({map:mapId,positionLimit:levelLimits.positionLimit,world,shadowLight:position=>atmosphere?.shadowLight(position),scene,avatar,rig:animationRig,animations,buildCharacter,onStatus:message=>{$('network-status').textContent=message;$('online-button').textContent=message==='Offline'||message.startsWith('Could not')?'Join level session':'Leave level session';},onRoster:players=>{$('player-count').textContent=Math.max(1,players.length);$('player-list').replaceChildren(...players.map(p=>{const li=document.createElement('li');li.textContent=p.name+(p.self?' (you)':'');return li;}));}});
     await waitForTextures();applyRenderQuality();
     ready=true;$('loading').hidden=true;$('start-screen').hidden=false;updateGoals();
-    window.hangar={physics,world,rails,pickups,rules,scene,camera,renderer,start,respawn,multiplayer,performance:()=>({...frameBudget.snapshot(),shadows,drawCalls:renderer.info?.render?.calls??0,triangles:renderer.info?.render?.triangles??0,textures:renderer.info?.memory?.textures??0,shadow:shadow.lastStats}),step:(input,seconds=1)=>{for(let i=0;i<seconds*120;i++){simulate(1/120,input);updateCamera(1/120,input);}render(1/60);},state:()=>({map:mapId,controls:controlProfile.mode,manual:trickScript?.manual??0,wallride:!!physics.wallride,lip:!!physics.lip,lipTicks:trickScript?.tweakTicks??0,trick:trickScript?.name??'',character:selectedCharacter,ready,running,paused,mode,total,remaining,position:physics.position.toArray(),grounded:physics.grounded,speed:physics.speed,grinding:!!physics.grind,grindName,combo,multiplier,resetCount,goals:[...completed],barrels:rules.barrels.size,gaps:[...rules.landedGaps],mechanisms:[...rules.mechanisms.keys()],audioReady:originalAudio.ready,network:multiplayer?.diagnostics()})};window.game=window.hangar;
+    window.hangar={physics,world,rails,pickups,rules,scene,camera,renderer,start,respawn,multiplayer,performance:()=>({...frameBudget.snapshot(),shadows,cachedTextures:textures.size,characterMaterials:characterResources.users.size,drawCalls:renderer.info?.render?.calls??0,triangles:renderer.info?.render?.triangles??0,textures:renderer.info?.memory?.textures??0,shadow:shadow.lastStats}),step:(input,seconds=1)=>{for(let i=0;i<seconds*120;i++){simulate(1/120,input);updateCamera(1/120,input);}render(1/60);},state:()=>({map:mapId,controls:controlProfile.mode,manual:trickScript?.manual??0,wallride:!!physics.wallride,lip:!!physics.lip,lipTicks:trickScript?.tweakTicks??0,trick:trickScript?.name??'',character:selectedCharacter,ready,running,paused,mode,total,remaining,position:physics.position.toArray(),grounded:physics.grounded,speed:physics.speed,grinding:!!physics.grind,grindName,combo,multiplier,resetCount,goals:[...completed],barrels:rules.barrels.size,gaps:[...rules.landedGaps],mechanisms:[...rules.mechanisms.keys()],audioReady:originalAudio.ready,network:multiplayer?.diagnostics()})};window.game=window.hangar;
   }catch(error){console.error(error);$('load-status').textContent='Could not load the park: '+error.message;}
 }
 requestAnimationFrame(frame);init();
