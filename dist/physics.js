@@ -1,9 +1,9 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.57';
-import {SpecialMeter} from './special-meter.js?v=0.2.57';
-import {KickController} from './retail-kick.js?v=0.2.57';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.57';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.57';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.58';
+import {SpecialMeter} from './special-meter.js?v=0.2.58';
+import {KickController} from './retail-kick.js?v=0.2.58';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.58';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.58';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -385,6 +385,11 @@ export class SkaterPhysics {
     this.velocity.set(0,-g.entry.velocity[1],0);this.speed=0;
   }
   endLip({grounded,downSpeed}){
+    // Convert the native lip root back to wheel-contact physics without a render pop.
+    this.position.addScaledVector(this.normal,-34.32/80);
+    // The browser solver tracks wheels; keep their return on the bowl side
+    // of the coping when converting the native body-root coordinates.
+    const entry=this.lip?.entry;if(entry){const gap=this.position.clone().sub(new Vector3(...entry.position)).dot(this.normal);if(gap<.06)this.position.addScaledVector(this.normal,.06-gap);}
     this.lip=null;this.grounded=false;this.airtime=0;this.jumpLock=.2;this.velocity.set(0,-downSpeed,0);
     const floor=grounded&&this.world.ground(this.position.x,this.position.z,this.position.y+.8,this.position.y-3);
     if(floor){this.position.y=floor.y+.06;this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);}

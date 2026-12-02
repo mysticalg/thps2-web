@@ -1,0 +1,191 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "UpdateScript 0x80021788..0x80021804",
+  "method": "Execute retail lip opcode73 with real vector operations and controlled frames.\n\nThe rail callback is an output boundary. The original bytecode handler and\nvector multiply/add execute. No renderer or full-game trajectory is emulated.\n",
+  "cases": [
+    {
+      "input": {
+        "up": [
+          0,
+          0,
+          4096
+        ],
+        "front": [
+          0,
+          -4096,
+          0
+        ],
+        "rail": [
+          409600,
+          1228800,
+          -2048000
+        ],
+        "velocity": [
+          286720,
+          -1310720,
+          491520
+        ]
+      },
+      "output": {
+        "position": [
+          409600,
+          1228800,
+          -1925120
+        ],
+        "up": [
+          0,
+          0,
+          4096
+        ],
+        "front": [
+          0,
+          -4096,
+          0
+        ],
+        "velocity": [
+          0,
+          1310720,
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "up": [
+          0,
+          0,
+          -4096
+        ],
+        "front": [
+          0,
+          -4096,
+          0
+        ],
+        "rail": [
+          409600,
+          1228800,
+          -2048000
+        ],
+        "velocity": [
+          286720,
+          -1310720,
+          491520
+        ]
+      },
+      "output": {
+        "position": [
+          409600,
+          1228800,
+          -2170880
+        ],
+        "up": [
+          0,
+          0,
+          -4096
+        ],
+        "front": [
+          0,
+          -4096,
+          0
+        ],
+        "velocity": [
+          0,
+          1310720,
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "up": [
+          4096,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          -4096,
+          0
+        ],
+        "rail": [
+          409600,
+          1228800,
+          -2048000
+        ],
+        "velocity": [
+          286720,
+          -1310720,
+          491520
+        ]
+      },
+      "output": {
+        "position": [
+          532480,
+          1228800,
+          -2048000
+        ],
+        "up": [
+          4096,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          -4096,
+          0
+        ],
+        "velocity": [
+          0,
+          1310720,
+          0
+        ]
+      }
+    },
+    {
+      "input": {
+        "up": [
+          2458,
+          -819,
+          3172
+        ],
+        "front": [
+          0,
+          -3969,
+          -1024
+        ],
+        "rail": [
+          409600,
+          1228800,
+          -2048000
+        ],
+        "velocity": [
+          286720,
+          -1310720,
+          491520
+        ]
+      },
+      "output": {
+        "position": [
+          483340,
+          1204230,
+          -1952840
+        ],
+        "up": [
+          2458,
+          -819,
+          3172
+        ],
+        "front": [
+          0,
+          -3969,
+          -1024
+        ],
+        "velocity": [
+          0,
+          1310720,
+          0
+        ]
+      }
+    }
+  ]
+}

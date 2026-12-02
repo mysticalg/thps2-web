@@ -1,0 +1,1430 @@
+[
+  {
+    "source": "assets/marseille-04f143f0.png",
+    "atlas": "park-1",
+    "column": 0,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-0600b8a0.png",
+    "atlas": "park-1",
+    "column": 1,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-08bbff4f.png",
+    "atlas": "park-1",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-0eb5c280.png",
+    "atlas": "park-1",
+    "column": 3,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-117752ad.png",
+    "atlas": "park-1",
+    "column": 0,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-16eae88b.png",
+    "atlas": "park-1",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-189bd6a6.png",
+    "atlas": "park-1",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-1d982d1f.png",
+    "atlas": "park-1",
+    "column": 3,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-221c0004.png",
+    "atlas": "park-1",
+    "column": 0,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-2249c2aa.png",
+    "atlas": "park-1",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-2a252391.png",
+    "atlas": "park-1",
+    "column": 2,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-2cbc3cd0.png",
+    "atlas": "park-1",
+    "column": 3,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-332c8fd9.png",
+    "atlas": "park-1",
+    "column": 0,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-365ab651.png",
+    "atlas": "park-1",
+    "column": 1,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-37493cdc.png",
+    "atlas": "park-1",
+    "column": 2,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-3eb0ef1f.png",
+    "atlas": "park-1",
+    "column": 3,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-3ef67108.png",
+    "atlas": "park-2",
+    "column": 0,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-42104f84.png",
+    "atlas": "park-2",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-46450bf5.png",
+    "atlas": "park-2",
+    "column": 2,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-4be49ee5.png",
+    "atlas": "park-2",
+    "column": 3,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-508fe43d.png",
+    "atlas": "park-2",
+    "column": 0,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-5539d336.png",
+    "atlas": "park-2",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-56c1b613.png",
+    "atlas": "park-2",
+    "column": 2,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-56f5ca83.png",
+    "atlas": "park-2",
+    "column": 3,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-5f5b1ae8.png",
+    "atlas": "park-2",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-61e94803.png",
+    "atlas": "park-2",
+    "column": 1,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-66445956.png",
+    "atlas": "park-2",
+    "column": 2,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-6792d7bf.png",
+    "atlas": "park-2",
+    "column": 3,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-6a26d485.png",
+    "atlas": "park-2",
+    "column": 0,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-6af91d59.png",
+    "atlas": "park-2",
+    "column": 1,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-6d254666.png",
+    "atlas": "park-2",
+    "column": 2,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-6efe2482.png",
+    "atlas": "park-2",
+    "column": 3,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-72c78239.png",
+    "atlas": "park-3",
+    "column": 0,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-7ab9deca.png",
+    "atlas": "park-3",
+    "column": 1,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-7b3e0e3d.png",
+    "atlas": "park-3",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-7b4dbdab.png",
+    "atlas": "park-3",
+    "column": 3,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-80ae04a6.png",
+    "atlas": "park-3",
+    "column": 0,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-84e39a62.png",
+    "atlas": "park-3",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-85ef92f9.png",
+    "atlas": "park-3",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-8ee60317.png",
+    "atlas": "park-3",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-90b65719.png",
+    "atlas": "park-3",
+    "column": 0,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-94dcae89.png",
+    "atlas": "park-3",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-96f993f8.png",
+    "atlas": "park-3",
+    "column": 2,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-99a64444.png",
+    "atlas": "park-3",
+    "column": 3,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-9f12adba.png",
+    "atlas": "park-3",
+    "column": 0,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-a4bd7d02.png",
+    "atlas": "park-3",
+    "column": 1,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-a6a89001.png",
+    "atlas": "park-3",
+    "column": 2,
+    "row": 3,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-ad112340.png",
+    "atlas": "park-3",
+    "column": 3,
+    "row": 3,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-ae55a33c.png",
+    "atlas": "park-4",
+    "column": 0,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-aed2d789.png",
+    "atlas": "park-4",
+    "column": 1,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-b090c887.png",
+    "atlas": "park-4",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-b151c16a.png",
+    "atlas": "park-4",
+    "column": 3,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-b9e772b2.png",
+    "atlas": "park-4",
+    "column": 0,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-c48e5ce8.png",
+    "atlas": "park-4",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-c7c35040.png",
+    "atlas": "park-4",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-c8869291.png",
+    "atlas": "park-4",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-cafd2d7f.png",
+    "atlas": "park-4",
+    "column": 0,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-cc283354.png",
+    "atlas": "park-4",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-cc984a51.png",
+    "atlas": "park-4",
+    "column": 2,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-ccc7eb23.png",
+    "atlas": "park-4",
+    "column": 3,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-ccfae4fd.png",
+    "atlas": "park-4",
+    "column": 0,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-cd0ec7fd.png",
+    "atlas": "park-4",
+    "column": 1,
+    "row": 3,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-dfccd8a5.png",
+    "atlas": "park-4",
+    "column": 2,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-e283a414.png",
+    "atlas": "park-4",
+    "column": 3,
+    "row": 3,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-e5fdd39a.png",
+    "atlas": "park-5",
+    "column": 0,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-e795bfb4.png",
+    "atlas": "park-5",
+    "column": 1,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-e9eff2ca.png",
+    "atlas": "park-5",
+    "column": 2,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-eacbaa2f.png",
+    "atlas": "park-5",
+    "column": 3,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-ebe39412.png",
+    "atlas": "park-5",
+    "column": 0,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-ed308591.png",
+    "atlas": "park-5",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-f01d1e24.png",
+    "atlas": "park-5",
+    "column": 2,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-f0f1211e.png",
+    "atlas": "park-5",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-f30215a7.png",
+    "atlas": "park-5",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-f75b3640.png",
+    "atlas": "park-5",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/marseille-fb43d4f9.png",
+    "atlas": "park-5",
+    "column": 2,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/marseille-fc5230b5.png",
+    "atlas": "park-5",
+    "column": 3,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-04cf63b0.png",
+    "atlas": "skater-hawk",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-08f6a850.png",
+    "atlas": "skater-hawk",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-31e847a2.png",
+    "atlas": "skater-hawk",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-3fb86dc4.png",
+    "atlas": "skater-hawk",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-546b4c33.png",
+    "atlas": "skater-hawk",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-6e260dcb.png",
+    "atlas": "skater-hawk",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/hawk-7f93efea.png",
+    "atlas": "skater-hawk",
+    "column": 2,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-82ef1592.png",
+    "atlas": "skater-hawk",
+    "column": 3,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-857d44fb.png",
+    "atlas": "skater-hawk",
+    "column": 0,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-995d29a2.png",
+    "atlas": "skater-hawk",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/hawk-cefdf8c9.png",
+    "atlas": "skater-hawk",
+    "column": 2,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/hawk-dfa7bbce.png",
+    "atlas": "skater-hawk",
+    "column": 3,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-04cf63b0.png",
+    "atlas": "skater-burnquist",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-0a96bbcd.png",
+    "atlas": "skater-burnquist",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-0d35a71a.png",
+    "atlas": "skater-burnquist",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-16df3a23.png",
+    "atlas": "skater-burnquist",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-2cca220a.png",
+    "atlas": "skater-burnquist",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-546b4c33.png",
+    "atlas": "skater-burnquist",
+    "column": 1,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-63aa9429.png",
+    "atlas": "skater-burnquist",
+    "column": 2,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-6f517eae.png",
+    "atlas": "skater-burnquist",
+    "column": 3,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-8dacf8d4.png",
+    "atlas": "skater-burnquist",
+    "column": 0,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-burnquist-cefdf8c9.png",
+    "atlas": "skater-burnquist",
+    "column": 1,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-burnquist-e7b4c6e9.png",
+    "atlas": "skater-burnquist",
+    "column": 2,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-burnquist-f7f24041.png",
+    "atlas": "skater-burnquist",
+    "column": 3,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-campbell-04cf63b0.png",
+    "atlas": "skater-campbell",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-campbell-546b4c33.png",
+    "atlas": "skater-campbell",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-campbell-59153379.png",
+    "atlas": "skater-campbell",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-campbell-6c86272b.png",
+    "atlas": "skater-campbell",
+    "column": 3,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-campbell-9f7bcdfe.png",
+    "atlas": "skater-campbell",
+    "column": 0,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-campbell-b11766b5.png",
+    "atlas": "skater-campbell",
+    "column": 1,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-campbell-c040f446.png",
+    "atlas": "skater-campbell",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-campbell-c542f579.png",
+    "atlas": "skater-campbell",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-campbell-cefdf8c9.png",
+    "atlas": "skater-campbell",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-campbell-d1a1f317.png",
+    "atlas": "skater-campbell",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-glifberg-04b462eb.png",
+    "atlas": "skater-glifberg",
+    "column": 0,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-glifberg-0f1e8d29.png",
+    "atlas": "skater-glifberg",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-glifberg-330674f2.png",
+    "atlas": "skater-glifberg",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-glifberg-482615c3.png",
+    "atlas": "skater-glifberg",
+    "column": 3,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-glifberg-6baa85c3.png",
+    "atlas": "skater-glifberg",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-glifberg-cefdf8c9.png",
+    "atlas": "skater-glifberg",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-glifberg-d181afb3.png",
+    "atlas": "skater-glifberg",
+    "column": 2,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-glifberg-d5b5c503.png",
+    "atlas": "skater-glifberg",
+    "column": 3,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-glifberg-d951ff9e.png",
+    "atlas": "skater-glifberg",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-glifberg-e991916f.png",
+    "atlas": "skater-glifberg",
+    "column": 1,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-koston-04cf63b0.png",
+    "atlas": "skater-koston",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-koston-1940f378.png",
+    "atlas": "skater-koston",
+    "column": 1,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-koston-49868e9f.png",
+    "atlas": "skater-koston",
+    "column": 2,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-koston-4ff68e8f.png",
+    "atlas": "skater-koston",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-koston-50528e88.png",
+    "atlas": "skater-koston",
+    "column": 0,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-koston-546b4c33.png",
+    "atlas": "skater-koston",
+    "column": 1,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-koston-7129a832.png",
+    "atlas": "skater-koston",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-koston-ab83c6c5.png",
+    "atlas": "skater-koston",
+    "column": 3,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-koston-b117ad96.png",
+    "atlas": "skater-koston",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-koston-cefdf8c9.png",
+    "atlas": "skater-koston",
+    "column": 1,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-lasek-02b6c500.png",
+    "atlas": "skater-lasek",
+    "column": 0,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-lasek-04cf63b0.png",
+    "atlas": "skater-lasek",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-lasek-0bfdd580.png",
+    "atlas": "skater-lasek",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-lasek-42bb0a9b.png",
+    "atlas": "skater-lasek",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-lasek-546b4c33.png",
+    "atlas": "skater-lasek",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-lasek-698cd50d.png",
+    "atlas": "skater-lasek",
+    "column": 1,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-lasek-73a4287a.png",
+    "atlas": "skater-lasek",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-lasek-ab501425.png",
+    "atlas": "skater-lasek",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-lasek-cefdf8c9.png",
+    "atlas": "skater-lasek",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-lasek-f107769b.png",
+    "atlas": "skater-lasek",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-lasek-f28ef57d.png",
+    "atlas": "skater-lasek",
+    "column": 2,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-lasek-fb5355cd.png",
+    "atlas": "skater-lasek",
+    "column": 3,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-mullen-04cf63b0.png",
+    "atlas": "skater-mullen",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-mullen-47f760c0.png",
+    "atlas": "skater-mullen",
+    "column": 1,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-mullen-546b4c33.png",
+    "atlas": "skater-mullen",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-mullen-5959ad2e.png",
+    "atlas": "skater-mullen",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-mullen-6c4f9314.png",
+    "atlas": "skater-mullen",
+    "column": 0,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-mullen-6f444fd7.png",
+    "atlas": "skater-mullen",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-mullen-82204be9.png",
+    "atlas": "skater-mullen",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-mullen-abe3a5ef.png",
+    "atlas": "skater-mullen",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-mullen-cefdf8c9.png",
+    "atlas": "skater-mullen",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-mullen-d41352c2.png",
+    "atlas": "skater-mullen",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-muska-04cf63b0.png",
+    "atlas": "skater-muska",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-muska-09eec34f.png",
+    "atlas": "skater-muska",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-muska-1541c093.png",
+    "atlas": "skater-muska",
+    "column": 2,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-muska-365600b5.png",
+    "atlas": "skater-muska",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-muska-546b4c33.png",
+    "atlas": "skater-muska",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-muska-54d29958.png",
+    "atlas": "skater-muska",
+    "column": 1,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-muska-61d3eb8f.png",
+    "atlas": "skater-muska",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-muska-6a6f9719.png",
+    "atlas": "skater-muska",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-muska-6c9c9419.png",
+    "atlas": "skater-muska",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-muska-b973fdce.png",
+    "atlas": "skater-muska",
+    "column": 1,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-muska-cefdf8c9.png",
+    "atlas": "skater-muska",
+    "column": 2,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-reynolds-330674f2.png",
+    "atlas": "skater-reynolds",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-reynolds-3f170f15.png",
+    "atlas": "skater-reynolds",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-reynolds-68975f7a.png",
+    "atlas": "skater-reynolds",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-reynolds-6baa85c3.png",
+    "atlas": "skater-reynolds",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-reynolds-727753b9.png",
+    "atlas": "skater-reynolds",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-reynolds-86ba768d.png",
+    "atlas": "skater-reynolds",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-reynolds-cb397b5e.png",
+    "atlas": "skater-reynolds",
+    "column": 2,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-reynolds-cefdf8c9.png",
+    "atlas": "skater-reynolds",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-reynolds-d4b9aa78.png",
+    "atlas": "skater-reynolds",
+    "column": 0,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-reynolds-e954f144.png",
+    "atlas": "skater-reynolds",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-rowley-04cf63b0.png",
+    "atlas": "skater-rowley",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-rowley-07fd41e2.png",
+    "atlas": "skater-rowley",
+    "column": 1,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-rowley-147f6982.png",
+    "atlas": "skater-rowley",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-rowley-190f5bd4.png",
+    "atlas": "skater-rowley",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-rowley-546b4c33.png",
+    "atlas": "skater-rowley",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-rowley-91c29380.png",
+    "atlas": "skater-rowley",
+    "column": 1,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-rowley-ab8bcc5a.png",
+    "atlas": "skater-rowley",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-rowley-cefdf8c9.png",
+    "atlas": "skater-rowley",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-rowley-e036bcfc.png",
+    "atlas": "skater-rowley",
+    "column": 0,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-rowley-f089da59.png",
+    "atlas": "skater-rowley",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-steamer-04cf63b0.png",
+    "atlas": "skater-steamer",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-steamer-07e0de2b.png",
+    "atlas": "skater-steamer",
+    "column": 1,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-steamer-2822bf0c.png",
+    "atlas": "skater-steamer",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-steamer-3a0b30b7.png",
+    "atlas": "skater-steamer",
+    "column": 3,
+    "row": 0,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-steamer-546b4c33.png",
+    "atlas": "skater-steamer",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-steamer-8bd7ee3c.png",
+    "atlas": "skater-steamer",
+    "column": 1,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-steamer-cefdf8c9.png",
+    "atlas": "skater-steamer",
+    "column": 2,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-steamer-db2a4e3d.png",
+    "atlas": "skater-steamer",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-steamer-dea9da57.png",
+    "atlas": "skater-steamer",
+    "column": 0,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-steamer-f6a296a5.png",
+    "atlas": "skater-steamer",
+    "column": 1,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-steamer-fae0631c.png",
+    "atlas": "skater-steamer",
+    "column": 2,
+    "row": 2,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-thomas-2327d47e.png",
+    "atlas": "skater-thomas",
+    "column": 0,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-thomas-3e2a6e0b.png",
+    "atlas": "skater-thomas",
+    "column": 1,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-thomas-4709c980.png",
+    "atlas": "skater-thomas",
+    "column": 2,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-thomas-4f1bb135.png",
+    "atlas": "skater-thomas",
+    "column": 3,
+    "row": 0,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-thomas-5b84670d.png",
+    "atlas": "skater-thomas",
+    "column": 0,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-thomas-6f0b7d20.png",
+    "atlas": "skater-thomas",
+    "column": 1,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-thomas-7964348d.png",
+    "atlas": "skater-thomas",
+    "column": 2,
+    "row": 1,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-thomas-9dcfc811.png",
+    "atlas": "skater-thomas",
+    "column": 3,
+    "row": 1,
+    "alpha": false
+  },
+  {
+    "source": "assets/skater-thomas-aa054a9a.png",
+    "atlas": "skater-thomas",
+    "column": 0,
+    "row": 2,
+    "alpha": true
+  },
+  {
+    "source": "assets/skater-thomas-e66c44e9.png",
+    "atlas": "skater-thomas",
+    "column": 1,
+    "row": 2,
+    "alpha": true
+  }
+]

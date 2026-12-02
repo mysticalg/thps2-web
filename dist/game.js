@@ -1,36 +1,36 @@
 import * as THREE from './vendor/three.module.js';
-import {buildRailSegments} from './rails.js?v=0.2.57';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.57';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.57';
-import {OriginalAudio} from './audio.js?v=0.2.57';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.57';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.57';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.57';
-import {OllieInput} from './ollie-input.js?v=0.2.57';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.57';
+import {buildRailSegments} from './rails.js?v=0.2.58';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.58';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.58';
+import {OriginalAudio} from './audio.js?v=0.2.58';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.58';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.58';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.58';
+import {OllieInput} from './ollie-input.js?v=0.2.58';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.58';
 const grabAnimation=new GrabAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.57';
-import {railGrindContext,grindTableIndex,standardGrindCatalog} from './grind-tricks.js?v=0.2.57';
-import {retailSpeed} from './retail-kick.js?v=0.2.57';
-import {lipEntryEligible} from './lip-tricks.js?v=0.2.57';
-import {TrickSequences} from './trick-sequences.js?v=0.2.57';
-import {AirTrickScript} from './trick-script.js?v=0.2.57';
-import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.57';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.57';
-import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.57';
-import {CameraOrbit,readCameraStick} from './camera-orbit.js?v=0.2.57';
-import {ControlProfile,controlMode} from './control-profiles.js?v=0.2.57';
-import {ArcadeCamera} from './arcade-camera.js?v=0.2.57';
-import {MarseilleWeather} from './marseille-weather.js?v=0.2.57';
-import {ParkAtmosphere} from './park-atmosphere.js?v=0.2.57';
-import {LAMP_TEXTURE} from './park-lamps.js?v=0.2.57';
-import {parkTexture,configureParkAtlas} from './hd-park.js?v=0.2.57';
-import {StanceSwitchAnimation,retailStanceSwitch} from './stance-switch.js?v=0.2.57';
-import {CharacterLibrary,characterId} from './characters.js?v=0.2.57';
-import {levelSurfaces,smoothSurfaceNormals} from './render-surfaces.js?v=0.2.57';
-import {projectSkaterShadow} from './skater-shadow.js?v=0.2.57';
-import {helicopterAscent} from './level-animation.js?v=0.2.57';
-import {skatingSoundAlias,grindSoundAlias,grindLoopNames,surfaceRollingSound,surfaceSoundNames,comboSoundCues} from './skating-sounds.js?v=0.2.57';
+import {TrickInput} from './trick-input.js?v=0.2.58';
+import {railGrindContext,grindTableIndex,standardGrindCatalog} from './grind-tricks.js?v=0.2.58';
+import {retailSpeed} from './retail-kick.js?v=0.2.58';
+import {lipEntryEligible} from './lip-tricks.js?v=0.2.58';
+import {TrickSequences} from './trick-sequences.js?v=0.2.58';
+import {AirTrickScript} from './trick-script.js?v=0.2.58';
+import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.58';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.58';
+import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.58';
+import {CameraOrbit,readCameraStick} from './camera-orbit.js?v=0.2.58';
+import {ControlProfile,controlMode} from './control-profiles.js?v=0.2.58';
+import {ArcadeCamera} from './arcade-camera.js?v=0.2.58';
+import {MarseilleWeather} from './marseille-weather.js?v=0.2.58';
+import {ParkAtmosphere} from './park-atmosphere.js?v=0.2.58';
+import {LAMP_TEXTURE} from './park-lamps.js?v=0.2.58';
+import {parkTexture,configureParkAtlas,configureShadowMask,HD_ATLAS_REGIONS} from './hd-park.js?v=0.2.58';
+import {StanceSwitchAnimation,retailStanceSwitch} from './stance-switch.js?v=0.2.58';
+import {CharacterLibrary,characterId} from './characters.js?v=0.2.58';
+import {levelSurfaces,smoothSurfaceNormals} from './render-surfaces.js?v=0.2.58';
+import {projectSkaterShadow} from './skater-shadow.js?v=0.2.58';
+import {helicopterAscent} from './level-animation.js?v=0.2.58';
+import {skatingSoundAlias,grindSoundAlias,grindLoopNames,surfaceRollingSound,surfaceSoundNames,comboSoundCues} from './skating-sounds.js?v=0.2.58';
 let grindMaterial=0,grindSparks=false;
 const cameraRig=new SkatingCameraRig();
 const cameraOrbit=new CameraOrbit();
@@ -88,6 +88,16 @@ function sound(kind){
   const alias=railEvent?grindSoundAlias(kind==='grind'?'contact':'exit',grindMaterial,grindSparks):skatingSoundAlias(kind,((physics?.groundFace?.surface||0)>>9)&15);if(!alias)return;
   originalAudio?.play(alias,railEvent?.5:kind==='land'?.45:.6);
 }
+function getTexture(path){
+  if(textures.get(path)?.userData.failed){const failed=textures.get(path);for(const [key,material] of materials)if(material.map===failed||material.userData.sourceMap===failed){material.userData.depthMaterial?.dispose();material.userData.distanceMaterial?.dispose();material.dispose();materials.delete(key);}failed.dispose();textures.delete(path);textureLoads.delete(path);}
+  if(!textures.has(path)){
+    let resolve,reject;const pending=new Promise((ok,fail)=>{resolve=ok;reject=fail;});pending.catch(()=>{});
+    const t=textureLoader.load(releaseAssetUrl(path),resolve,undefined,()=>reject(Error('Could not load '+path)));
+    t.userData.assetPath=path;t.colorSpace=THREE.SRGBColorSpace;t.magFilter=hdGraphics?THREE.LinearFilter:THREE.NearestFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.wrapS=t.wrapT=THREE.RepeatWrapping;textures.set(path,t);
+    textureLoads.set(path,pending.catch(error=>{t.userData.failed=true;throw error;}));textureLoads.get(path).catch(()=>{});
+  }
+ return textures.get(path);
+}
 function meshFrom(data,parent,isSkater=false,selection={}){
   for(const original of isSkater?data.meshes:levelSurfaces(data.meshes,selection)){
     let m=original;
@@ -101,33 +111,31 @@ function meshFrom(data,parent,isSkater=false,selection={}){
       if(!positions.length)continue;m={...original,positions,uvs,colors};
     }
     const sourceTexture=m.texture;
-    let tex=null;const texturePath=isSkater?m.texture:parkTexture(m.texture,hdGraphics);
-    if(texturePath){m={...m,texture:texturePath};
-      if(textures.get(m.texture)?.userData.failed){const failed=textures.get(m.texture);for(const [key,material] of materials)if(material.map===failed){material.dispose();materials.delete(key);}failed.dispose();textures.delete(m.texture);textureLoads.delete(m.texture);}
-      if(!textures.has(m.texture)){
-        let resolve,reject;const pending=new Promise((ok,fail)=>{resolve=ok;reject=fail;});pending.catch(()=>{});
-        const t=textureLoader.load(releaseAssetUrl(m.texture),resolve,undefined,()=>reject(Error('Could not load '+m.texture)));
-        t.colorSpace=THREE.SRGBColorSpace;t.magFilter=hdGraphics?THREE.LinearFilter:THREE.NearestFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());t.wrapS=t.wrapT=THREE.RepeatWrapping;textures.set(m.texture,t);
-        textureLoads.set(m.texture,pending.catch(error=>{t.userData.failed=true;throw error;}));textureLoads.get(m.texture).catch(()=>{});
-      }
-      tex=textures.get(m.texture);
-    }
+    const texturePath=parkTexture(sourceTexture,hdGraphics),tex=texturePath?getTexture(texturePath):null;
+    const sourceMap=hdGraphics&&(HD_ATLAS_REGIONS[sourceTexture]?.sourceAlpha||HD_ATLAS_REGIONS[sourceTexture]?.sourceColor)?getTexture(sourceTexture):null;
+    if(texturePath)m={...m,texture:texturePath};
     const state=m.state||{},layer=m.layer||0;
     const key=[m.texture||'plain',isSkater?'skater':'level',sourceTexture,state.semi,state.blend,state.doubleSided,layer].join('|');let material=materials.get(key);
     if(!material){
       const Material=isMarseille&&!isSkater&&!state.semi?THREE.MeshStandardMaterial:THREE.MeshBasicMaterial;
       material=new Material({map:tex,vertexColors:true,side:isSkater||state.doubleSided?THREE.DoubleSide:THREE.FrontSide,alphaTest:.15,transparent:!!state.semi,depthWrite:!state.semi,polygonOffset:layer>0,polygonOffsetFactor:-layer,polygonOffsetUnits:-2*layer});
-      if(material.isMeshStandardMaterial){material.roughness=.92;material.metalness=0;if(m.texture===LAMP_TEXTURE){material.userData.parkLamp=true;material.emissive.setHex(0xffdfaf);material.emissiveMap=tex;material.emissiveIntensity=0;}}
+      if(material.isMeshStandardMaterial){material.roughness=.92;material.metalness=0;if(sourceTexture===LAMP_TEXTURE){material.userData.parkLamp=true;material.emissive.setHex(0xffdfaf);material.emissiveMap=getTexture(sourceTexture);material.emissiveIntensity=0;}}
       if(state.semi){
         material.opacity=state.blend===0?.5:state.blend===3?.25:1;
         if(state.blend){material.blending=THREE.CustomBlending;material.blendSrc=THREE.SrcAlphaFactor;material.blendDst=THREE.OneFactor;material.blendEquation=state.blend===2?THREE.ReverseSubtractEquation:THREE.AddEquation;}
       }
-      if(!isSkater)configureParkAtlas(material,sourceTexture,hdGraphics);
+      material.userData.sourceMap=sourceMap;configureParkAtlas(material,sourceTexture,hdGraphics,sourceMap);
+      if(sourceMap){
+        const options={map:sourceMap,side:material.side,alphaTest:material.alphaTest};
+        material.userData.depthMaterial=new THREE.MeshDepthMaterial({...options,depthPacking:THREE.RGBADepthPacking});material.userData.distanceMaterial=new THREE.MeshDistanceMaterial(options);
+        configureShadowMask(material.userData.depthMaterial,sourceMap);configureShadowMask(material.userData.distanceMaterial,sourceMap);
+      }
       materials.set(key,material);
     }
     const offset=selection.offset||[0,0,0];
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(m.positions.map((v,i)=>(v-offset[i%3])*SCALE),3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(m.uvs,2));geo.setAttribute('color',new THREE.Float32BufferAttribute(m.colors,3));geo.computeVertexNormals();geo.computeBoundingSphere();
     const mesh=new THREE.Mesh(geo,material);mesh.name=m.name;mesh.renderOrder=layer;
+    if(sourceMap){mesh.customDepthMaterial=material.userData.depthMaterial;mesh.customDistanceMaterial=material.userData.distanceMaterial;}
     mesh.castShadow=isMarseille&&(isSkater||!state.semi&&layer===0);mesh.receiveShadow=isMarseille&&!isSkater&&material.isMeshStandardMaterial;
     if(isSkater){
       const bodyParts=selection.parts||parts,meshes=selection.meshes||skaterMeshes;let part=bodyParts.get(m.model);
@@ -139,7 +147,7 @@ function meshFrom(data,parent,isSkater=false,selection={}){
 async function buildCharacter(id){
   const data=await characters.get(id),group=new THREE.Group(),meshes=[],bodyParts=new Map();
   meshFrom(data.model,group,true,{parts:bodyParts,meshes});
-  try{await waitForTextures(data.model.meshes.map(m=>m.texture).filter(Boolean));}catch(error){for(const mesh of meshes)mesh.geometry.dispose();throw error;}
+  try{await waitForTextures(data.model.meshes.flatMap(m=>[parkTexture(m.texture,hdGraphics),m.texture]).filter(Boolean));}catch(error){for(const mesh of meshes)mesh.geometry.dispose();throw error;}
   return {...data,group,meshes,parts:bodyParts};
 }
 function waitForTextures(paths){
@@ -249,8 +257,9 @@ function createShadow(){
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6*8*6*3),3).setUsage(THREE.DynamicDrawUsage));geometry.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(6*8*6*2),2).setUsage(THREE.DynamicDrawUsage));geometry.setDrawRange(0,0);
   const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}));mesh.frustumCulled=false;mesh.renderOrder=100;scene.add(mesh);return mesh;
 }
-const shadow=createShadow();
+const shadow=createShadow(),lipRootOffset=new THREE.Vector3();
 function resetSkaterAnimation(){
+  lipRootOffset.set(0,0,0);
   physics.kick.interrupt();
   grabAnimation.reset();
   grindMaterial=0;grindSparks=false;
@@ -303,8 +312,8 @@ function processTrickEvents(){
     if(event.type==='award'){addTrick(event.name,event.points);if(physics.grind&&trickScript.kind==='grind')grindName=event.name;}
     if(event.type==='hold'&&combo)combo+=event.points;
     if(event.type==='sound'&&soundEnabled)originalAudio?.play('trick-'+event.alias,event.volume/16383,event.pitch);
-    if(event.type==='lip-start'){physics.beginLip();ollieInput.reset();}
-    if(event.type==='lip-end'){physics.endLip(event);lipEnded=true;}
+    if(event.type==='lip-start'){physics.beginLip();lipRootOffset.set(0,0,0);ollieInput.reset();}
+    if(event.type==='lip-end'){const root=skaterRootPosition(physics.position,physics.normal,true);physics.endLip(event);lipRootOffset.copy(root).sub(skaterRootPosition(physics.position,physics.normal));lipEnded=true;}
     if(event.type==='bail')bail('LIP HOLD TOO LONG');
     if(event.type==='heading')physics.heading+=event.angle;
     if(event.type==='mirror'){physics.stanceMirrored=!physics.stanceMirrored;previousPose=null;displayPose=null;activeClip='';clipBlend=1;}
@@ -541,7 +550,7 @@ function updateCamera(dt,input={}){
   if(controlProfile.mode==='720')return;
   const inAir=!physics.grounded&&!physics.grind&&!physics.lip,heading=inAir?airHeading:physics.heading+(physics.grounded&&physics.speed< -1?Math.PI:0);
   const up=skaterSupportUp(physics,worldUp);
-  cameraRig.step(skaterRootPosition(physics.position,up),heading,{dt,up,velocity:physics.velocity,grounded:physics.grounded,grinding:!!(physics.grind||physics.lip),guide:physics.vertGuide,doingTrick:trickScript?.doingTrick??(trickClip?.grab?grabAnimation.doingTrick:!!trickClip),bailing:bailTimer>0,high:highCamera,cast:cameraObstruction,canTilt:(a,b)=>cameraObstruction(a,b)>=a.distanceTo(b)});
+  cameraRig.step(skaterRootPosition(physics.position,up,!!physics.lip),heading,{dt,up,velocity:physics.velocity,grounded:physics.grounded,grinding:!!(physics.grind||physics.lip),guide:physics.vertGuide,doingTrick:trickScript?.doingTrick??(trickClip?.grab?grabAnimation.doingTrick:!!trickClip),bailing:bailTimer>0,high:highCamera,cast:cameraObstruction,canTilt:(a,b)=>cameraObstruction(a,b)>=a.distanceTo(b)});
 }
 function animateSkater(dt){
   if(paused&&displayPose)return;
@@ -564,9 +573,9 @@ function animateSkater(dt){
 function render(dt){
   if(!ready)return;
   const p=physics.position;
-  visualUp.lerp(skaterSupportUp(physics,worldUp),1-Math.exp(-14*dt)).normalize();
-  avatar.position.copy(skaterRootPosition(p,visualUp));
-  avatar.quaternion.copy(skaterOrientation(visualUp,physics.heading+fakieVisualOffset,physics.vertGuide?.heading??null));
+  if(physics.lip)visualUp.copy(physics.normal);else visualUp.lerp(skaterSupportUp(physics,worldUp),1-Math.exp(-14*dt)).normalize();
+  avatar.position.copy(skaterRootPosition(p,visualUp,!!physics.lip)).add(lipRootOffset);lipRootOffset.multiplyScalar(Math.exp(-12*dt));
+  avatar.quaternion.copy(skaterOrientation(visualUp,physics.heading+fakieVisualOffset,physics.vertGuide?.heading??physics.lip?.entry.guideHeading??null));
   if(trickScript?.active){const r=trickScript.rotation,a=trickScript.rotations;avatar.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(a[0].remaining?-r[0]:0,0,a[2].remaining?-r[2]:0,'YXZ')));}
   animateSkater(dt);
   avatar.scale.set(physics.stanceMirrored?-1:1,1,1);

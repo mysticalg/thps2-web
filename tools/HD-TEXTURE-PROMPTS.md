@@ -27,3 +27,56 @@ Six separate built-in imagegen calls used inspected original references. Outputs
 | ramp-panel.png | marseille-f6f83d3d.png. Warm worn plywood inside a narrow galvanized frame; preserve normalized framing, seam positions and proportions, add fine grain/scuffs. No perspective, directional light, shadows or text. Requested 2048-square. |
 | plywood.png | marseille-f6f83d3d.png colour reference. Seamless warm medium brown skateable plywood, tight woodgrain and board scuffs. No metal frame, joints, lighting or text. Requested 2048-square. |
 | coping-metal.png | marseille-a652ca92.png. Seamless restrained gray galvanized metal with a subtle worn lighter center strip, longitudinal brushing and scratches; no directional highlight, shadow, border or text. Requested 2048-square. |
+
+
+## Remaining Marseille and skater sheets (0.2.58)
+
+Seventeen additional square PNGs were generated with the **built-in imagegen tool**,
+one call per output: `park-1.png` through `park-5.png`, and `skater-hawk.png`,
+`skater-burnquist.png`, `skater-campbell.png`, `skater-glifberg.png`,
+`skater-koston.png`, `skater-lasek.png`, `skater-mullen.png`, `skater-muska.png`,
+`skater-reynolds.png`, `skater-rowley.png`, `skater-steamer.png`, `skater-thomas.png`.
+All were copied unchanged into `dist/assets/hd/`. Each is 1254×1254; each 4×4
+cell provides approximately 313×313 pixels. The manifest records exact bytes,
+dimensions and SHA-256 for every admitted output.
+
+`hd-skater-park-layout.json` registers all 204 source paths to exact atlas cells:
+76 remaining park textures and 128 skater texture paths. The reference images
+were inspected before imagegen edits. `build_hd_reference_atlases.py --output DIR`
+rebuilds the exact 1024-square inputs: sixteen equal 256-square cells, originals
+resized with nearest sampling solely to provide registered generation references.
+No resizing, retouching or image processing was applied to final generated PNGs.
+Original masks still supply colour-pass and shadow-pass transparency; functional
+baked-shadow colours and lamp emission also retain their source data. The
+renderer's shader, rather than image editing, selects each restored UV region.
+
+Generation brief applied separately to each registered park sheet:
+
+> Edit the attached texture reference into one square high-detail game albedo
+> atlas. Preserve exactly four columns by four rows, all sixteen equal cells,
+> each element's normalized placement, crop, orientation, proportions and base
+> colours. Restore stone, concrete, wood, metal, fences, flags, speakers,
+> foliage, spectators and sign artwork. Fine surface grain, wear and crisp edges;
+> preserve lettering fragments, empty areas, French flag stripes and source
+> silhouettes. Preserve transparency. No margins, gutters, captions, grid
+> borders, perspective, scene lighting or shadows. Highest available resolution,
+> ideally 4096-square; never merge cells or change spacing.
+
+Generation brief applied separately to each skater sheet:
+
+> Restore this technical four-column by four-row UV texture sheet for the same
+> fully clothed adult skateboarding character. Retain exact cells, crops,
+> distorted UV islands, proportions, face identity, hairstyle, skin tone,
+> clothing colours and graphics. Sharpen fabric weave, stitching, hair, face,
+> leather, rubber, skateboard and hardware detail without moving features or
+> changing clothing coverage. Remain flattened material data, not a rendered
+> person or body photograph. Preserve transparency and blank lower cells.
+> No new anatomy, nudity, captions, borders, perspective or directional light.
+> One square diffuse albedo PNG at highest available resolution.
+
+Glifberg, Lasek and Muska required a second generation pass after the service
+rejected their first outputs. The second brief clarified the same technical,
+fully clothed UV-sheet intent and prohibited generating a body or new anatomy.
+Only the successful replacement outputs are included. Restored faces/materials
+are generated interpretations of supplied artwork, not new scans or recovered
+original high-resolution assets. Existing character geometry remains low-poly.

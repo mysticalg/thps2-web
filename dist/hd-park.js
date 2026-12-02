@@ -1,3 +1,4 @@
+import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.58';
 export const HD_TEXTURES={
  'assets/marseille-df84dd24.png':'assets/hd/grass.png',
  'assets/marseille-517d83e8.png':'assets/hd/concrete.png',
@@ -356,31 +357,47 @@ export const HD_ATLAS_REGIONS={
   "row": 3
  }
 };
+Object.assign(HD_ATLAS_REGIONS,EXTRA_HD_REGIONS);
 export function parkTexture(path,hd=true){return hd?(HD_TEXTURES[path]||HD_ATLAS_REGIONS[path]?.path||path):path;}
 
-// Atlas row zero is the top of the PNG; Three's PNG uploads invert Y.
-// A one-pixel inset per cell keeps bilinear sampling inside its artwork.
+// Source masks remain separate: generated albedo must not change cutouts.
 export function parkTextureUV(path,u,v,hd=true){
- const region=hd&&HD_ATLAS_REGIONS[path];if(!region)return [u,v];
- const inset=1/250,local=t=>inset+(t-Math.floor(t))*(1-2*inset);
- return [(region.column+local(u))/5,(4-region.row+local(v))/5];
+ const r=hd&&HD_ATLAS_REGIONS[path];if(!r)return [u,v];
+ const cols=r.columns??5,rows=r.rows??5,inset=cols/1254,local=t=>inset+(t-Math.floor(t))*(1-2*inset);
+ return [(r.column+local(u))/cols,(rows-1-r.row+local(v))/rows];
 }
-
-// Remap at the fragment sample so source UVs may still repeat across a face.
-// Explicit gradients avoid mip spikes at the wrap seam inside an atlas cell.
-export function configureParkAtlas(material,path,hd=true){
+export function configureParkAtlas(material,path,hd=true,sourceMap=null){
  const r=hd&&HD_ATLAS_REGIONS[path];if(!r)return;
+ const cols=r.columns??5,rows=r.rows??5,inset=cols/1254;
  material.onBeforeCompile=shader=>{
-  shader.uniforms.parkAtlasOrigin={value:[r.column,4-r.row]};
-  shader.fragmentShader='uniform vec2 parkAtlasOrigin;\n'+shader.fragmentShader;
+  shader.uniforms.parkAtlasRect={value:[r.column/cols,(rows-1-r.row)/rows,1/cols,1/rows]};
+  shader.uniforms.parkAtlasInset={value:inset};
+  if(sourceMap)shader.uniforms.parkSourceMap={value:sourceMap};
+  shader.fragmentShader='uniform vec4 parkAtlasRect;\nuniform float parkAtlasInset;\n'+(sourceMap?'uniform sampler2D parkSourceMap;\n':'')+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
    #ifdef USE_MAP
-    vec2 localUV=vec2(0.004)+fract(vMapUv)*0.992;
-    vec2 atlasUV=(parkAtlasOrigin+localUV)/5.0;
-    vec4 sampledDiffuseColor=textureGrad(map,atlasUV,dFdx(vMapUv)*0.1984,dFdy(vMapUv)*0.1984);
-    diffuseColor*=sampledDiffuseColor;
+    vec2 scale=parkAtlasRect.zw*(1.0-2.0*parkAtlasInset);
+    vec2 localUV=vec2(parkAtlasInset)+fract(vMapUv)*(1.0-2.0*parkAtlasInset);
+    vec2 atlasUV=parkAtlasRect.xy+localUV*parkAtlasRect.zw;
+    vec4 sampledDiffuseColor=textureGrad(map,atlasUV,dFdx(vMapUv)*scale,dFdy(vMapUv)*scale);
+    diffuseColor*=vec4(${r.sourceColor&&sourceMap?'texture2D(parkSourceMap,vMapUv).rgb':'sampledDiffuseColor.rgb'},${sourceMap?'texture2D(parkSourceMap,vMapUv).a':'1.0'});
    #endif
   `);
  };
- material.customProgramCacheKey=()=>'park-atlas-v1';
+ material.customProgramCacheKey=()=>r.sourceColor&&sourceMap?'park-atlas-source-v2':sourceMap?'park-atlas-mask-v2':'park-atlas-v2';
+}
+// Three copies the colour material's map onto custom depth/distance materials.
+// Sample the source mask explicitly so that operation cannot substitute an
+// unrelated atlas cell for a fence, hair or shoe cutout in the shadow pass.
+export function configureShadowMask(material,sourceMap){
+ material.onBeforeCompile=shader=>{
+  shader.uniforms.parkSourceMap={value:sourceMap};
+  shader.fragmentShader='uniform sampler2D parkSourceMap;\n'+shader.fragmentShader;
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+   #ifdef USE_MAP
+    diffuseColor.a*=texture2D(parkSourceMap,vMapUv).a;
+   #endif
+  `);
+ };
+ material.customProgramCacheKey=()=>'original-cutout-shadow-v1';
 }

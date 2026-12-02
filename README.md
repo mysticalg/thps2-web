@@ -260,6 +260,25 @@ Tests exercise charge-and-release input, backward landings and braking, low-edge
 
 Pushes to `main` run the tests and deploy `dist/` to GitHub Pages through `.github/workflows/pages.yml`. All runtime URLs are relative, so the game works beneath the repository's Pages path.
 
+## Expanded textures and lip alignment (0.2.58)
+
+Marseille's remaining 76 texture slots and all twelve skaters have imagegen
+restorations in registered 4×4 sheets. All 153 park slots and 128 skater source
+paths now have replacements. Original textures remains available at startup.
+Source alpha masks still govern foliage, fences, skater cutouts and both shadow
+passes; original functional shadow-mask colours and lamp emission are retained.
+These are generated interpretations on the existing low-poly meshes, not
+recovered HD source artwork. Effective resolution is recorded in the image
+manifest; atlas cells are not individual 4K textures.
+
+Lip placement now uses the retail model root, retains the guide-facing frame,
+and avoids the vertical projection singularity that turned some stalls sideways.
+Source axle-stall, handplant and Rock n Roll poses are checked against coping
+axes across four headings and two stances. Browser exit clearance is an
+adaptation. See [lip evidence](tools/LIP-ALIGNMENT.md) and
+[texture generation](tools/HD-TEXTURE-PROMPTS.md). Live GPU/controller acceptance
+remains outstanding because browser automation is unavailable in this chat.
+
 ## Research and attribution
 
 `tools/` contains the asset converters, animation/audio decoding notes, and level-script findings. `dist/assets/animations-all.json` preserves all 218 decoded animation streams; the game loads the smaller selected set.

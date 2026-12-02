@@ -9,14 +9,14 @@ class Element {
  replaceChildren(...children){this.children=children;}get options(){return this.children;}setAttribute(){}addEventListener(){}focus(){}
  getContext(){return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){},fillText(){}};}
 }
-async function boot(saved='mullen',savedControls){
+async function boot(saved='mullen',savedControls,graphics='hd'){
  const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved],['thps2-controls-qa',savedControls]]),errors=[];
  const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
  let frame,pad,blocked,release,failTexture,audio;
  class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError?.();return;}texture.image={complete:true};onLoad?.(texture);});return texture;}}
  class Renderer {constructor(){this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};}setPixelRatio(){}setSize(){}render(){}}
  class Audio {constructor(manifest,options){this.manifest=options?.map&&manifest.maps?.[options.map]?{...manifest,bindings:manifest.maps[options.map].bindings}:manifest;this.loopCalls=[];this.ready=true;this.calls=[];audio=this;}start(){return Promise.resolve();}play(...args){this.calls.push(args);}loop(...args){this.loopCalls.push(args);}stop(){}pause(){}mute(){}}
- const context={document,window:{},location:{search:'?qa',href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
+ const context={document,window:{},location:{search:'?qa'+(graphics==='original'?'&graphics=original':''),href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
  context.fetch=async path=>{const url=new URL(path);if(blocked&&url.pathname.endsWith(blocked))await new Promise(resolve=>{release=resolve;});return {ok:true,json:()=>JSON.parse(fs.readFileSync(url,'utf8'))};};
  const imports=[...source.matchAll(/^import (.+?) from '(.+?)';$/gm)];
  await Promise.all(imports.map(async m=>{const spec=m[1],module=await import(new URL(m[2],dist));if(spec==='* as THREE'){context.THREE={...THREE,WebGLRenderer:Renderer,TextureLoader};return;}for(const name of spec.slice(1,-1).split(',').map(n=>n.trim()))context[name]=name==='OriginalAudio'?Audio:module[name];}));
@@ -41,7 +41,7 @@ test('controller shoulders cycle characters once per press before Start',async()
  buttons[5].pressed=false;buttons[9].pressed=true;app.frame(80);assert(app.game.state().running);assert.equal(app.game.state().character,'campbell');assert.equal(app.errors.length,0);
 });
 test('a failed character texture keeps the previous skater usable and can be retried',async()=>{
- const app=await boot('hawk'),select=app.elements.get('character-select');app.failTexture('skater-muska-');select.value='muska';await select.onchange();
+ const app=await boot('hawk'),select=app.elements.get('character-select');app.failTexture('hd/skater-muska.png');select.value='muska';await select.onchange();
  assert.equal(app.game.state().character,'hawk');assert.equal(select.value,'hawk');assert(!app.elements.get('start-button').disabled);assert.match(app.elements.get('character-status').textContent,/Could not load/);
  app.failTexture(null);select.value='muska';await select.onchange();assert.equal(app.game.state().character,'muska');assert(!app.elements.get('start-button').disabled);
 });
@@ -106,7 +106,7 @@ test('720 X and Traditional forward inputs use the recovered fakie travel frame 
 
 test('Marseille builds actual point lights at the authored lamps and links their bulb textures to emission',async()=>{
  const app=await boot('hawk'),lights=app.game.scene.children.filter(o=>o.isPointLight);assert.equal(lights.length,12);assert(lights.every(o=>o.name.startsWith('park-lamp-')));assert(lights.filter(o=>o.castShadow).length<=1);
- const bulbs=[];app.game.scene.traverse(o=>{if(o.isMesh&&o.material?.userData.parkLamp)bulbs.push(o.material);});assert(bulbs.length);assert(bulbs.every(m=>m.isMeshStandardMaterial&&m.emissiveMap===m.map));assert.equal(app.errors.length,0);
+ const bulbs=[];app.game.scene.traverse(o=>{if(o.isMesh&&o.material?.userData.parkLamp)bulbs.push(o.material);});assert(bulbs.length);assert(bulbs.every(m=>m.isMeshStandardMaterial&&m.emissiveMap.userData.assetPath==='assets/marseille-eacbaa2f.png'));assert.equal(app.errors.length,0);
 });
 
 
@@ -150,7 +150,7 @@ test('all12 lip moves equip, hold their source pose on actual Marseille coping a
   for(let i=0;app.game.state().lipTicks<3&&i<100;i++)app.game.step({grind:true},1/30);
   assert(app.game.state().lip,row.name+' held');assert(p.position.distanceTo(held)<1e-9,row.name+' stationary');assert(app.game.state().combo>0,row.name+' scored');
   for(let i=0;app.game.state().lip&&i<100;i++)app.game.step({},1/30);
-  assert(!app.game.state().lip,row.name+' released');assert(p.position.z<62.04,row.name+' returns inside');assert(!p.vertGuide,row.name+' no curtain snap');assert(app.game.state().combo>0||app.game.state().total>0,row.name+' no false bail');assert.equal(app.errors.length,0,row.name);
+  assert(!app.game.state().lip,row.name+' released');assert(p.position.z<62.04,row.name+' returns inside '+JSON.stringify({p:p.position.toArray(),held:held.toArray(),normal:p.normal.toArray()}));assert(!p.vertGuide,row.name+' no curtain snap');assert(app.game.state().combo>0||app.game.state().total>0,row.name+' no false bail');assert.equal(app.errors.length,0,row.name);
  }
  assert(app.audio().calls.some(c=>c[0]==='trick-6'));assert(app.audio().calls.some(c=>c[0]==='trick-5'));
 });
@@ -165,7 +165,7 @@ test('lip specials require Special, flat/outside approaches keep rolling, and ho
 test('a standing ride up the north bowl can enter a lip from the actual air guide',async()=>{
  const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Gymnast Plant');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.respawn(new THREE.Vector3(-49.1208333333,1,50),0);let holding=false;
  for(let i=0;i<900&&!app.game.state().lip;i++){holding||=!!p.vertGuide;app.game.step({push:p.position.z<58,crouch:false,grind:holding,direction:holding?1:0},1/120);}
- assert(app.game.state().lip,'standing ramp approach must reach the lip state');assert.equal(app.game.state().trick,'Gymnast Plant');assert(p.lip.entry.guideHeading!==undefined);assert.equal(app.errors.length,0);
+ assert(app.game.state().lip,'standing ramp approach must reach the lip state');assert.equal(app.game.state().trick,'Gymnast Plant');assert(p.lip.entry.guideHeading!==undefined);const avatar=app.game.scene.children[1],{skaterOrientation}=await import('../dist/skater-orientation.js');assert(avatar.position.distanceTo(p.position)<1e-7,'lip body root must not receive the wheel offset');assert(avatar.quaternion.angleTo(skaterOrientation(p.normal,p.heading,p.lip.entry.guideHeading))<1e-7,'retain the captured guide-facing frame');assert.equal(app.errors.length,0);
 });
 
 test('Marseille renders native rolling pitches on its own bank and plays recovered landed combo feedback',async()=>{
@@ -180,6 +180,19 @@ test('Marseille renders native rolling pitches on its own bank and plays recover
 test('the real animated skater casts silhouettes and opaque Marseille bowls receive them',async()=>{
  const app=await boot('hawk'),avatar=app.game.scene.children[1],parts=[];avatar.traverse(o=>{if(o.isMesh)parts.push(o);});assert(parts.length>0&&parts.every(o=>o.castShadow&&!o.receiveShadow));
  const level=app.game.scene.children[0],receivers=[];level.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)receivers.push(o);});assert(receivers.length>0&&receivers.every(o=>o.receiveShadow));assert(receivers.some(o=>o.castShadow));
- const atlas=receivers.filter(o=>o.material.map?.image&&o.material.customProgramCacheKey()==='park-atlas-v1');assert(atlas.length>=69);
+ const atlas=receivers.filter(o=>o.material.map?.image&&o.material.customProgramCacheKey().startsWith('park-atlas-'));assert(atlas.length>=69);
  const shader={uniforms:{},fragmentShader:'#include <map_fragment>'};atlas[0].material.onBeforeCompile(shader);assert(shader.fragmentShader.includes('textureGrad'));
+});
+
+test('every selectable skater loads the restored atlas and original cutout shadow masks, while Original textures bypasses both',async()=>{
+ const app=await boot('hawk'),roster=JSON.parse(fs.readFileSync(new URL('assets/characters.json',dist)));
+ for(const row of roster){
+  app.elements.get('character-select').value=row.id;await app.elements.get('character-select').onchange();assert.equal(app.game.state().character,row.id);
+  const meshes=[];app.game.scene.children[1].traverse(o=>{if(o.isMesh)meshes.push(o);});assert(meshes.length>0);
+  assert(meshes.every(o=>o.material.map.userData.assetPath==='assets/hd/skater-'+row.id+'.png'));
+  for(const mesh of meshes.filter(o=>o.material.userData.sourceMap)){
+   for(const depth of [mesh.customDepthMaterial,mesh.customDistanceMaterial]){assert(depth);const shader={uniforms:{},fragmentShader:'#include <map_fragment>'};depth.map=mesh.material.map;depth.onBeforeCompile(shader);assert.equal(shader.uniforms.parkSourceMap.value,mesh.material.userData.sourceMap);assert(shader.fragmentShader.includes('texture2D(parkSourceMap,vMapUv).a'));}
+  }
+ }
+ const original=await boot('hawk',undefined,'original'),meshes=[];original.game.scene.children[1].traverse(o=>{if(o.isMesh)meshes.push(o);});assert(meshes.every(o=>o.material.map.userData.assetPath.startsWith('assets/hawk-')&&!o.material.userData.sourceMap));assert.equal(app.errors.length,0);
 });
