@@ -14,7 +14,7 @@ test('grind cursor, clips, held score rates, flags, awards and sound cues match1
    else if(step.stage!==stage){vm.frame=step.frame;vm.leaveGrind(step.stage==='jump');stage=step.stage;}else{vm.frame=step.frame;vm.run();}
    const tag=row.root+'/'+i+'/'+row.exit;
    assert.equal(vm.cursor,step.cursor,'cursor '+tag);assert.equal(vm.clip.index,step.clip,'clip '+tag);assert.equal(vm.active,step.active,tag);assert.equal(vm.doingTrick,step.doing,tag);assert.equal(vm.offCursor,step.off,tag);assert.equal(vm.jumpCursor,step.jump,tag);assert.equal(vm.holdRate,step.holdRate,'hold rate '+tag);assert.equal(vm.sparks,step.sparks,'sparks '+tag);assert.equal(!!vm.context.mirrored,step.mirrored,'mirrored '+tag);assert.equal(!!vm.context.badLedge,step.badLedge,'ledge '+tag);
-   const expected=step.calls.flatMap(c=>c.type==='sound'?[c]:c.address==='0x800109cc'?[{type:'award',name:bank.records[c.args[1]-0x80160000-1].text.replace(/[{}]/g,''),points:c.args[2]}]:[]);
+   const expected=step.calls.flatMap(c=>c.type==='sound'?[c]:c.address==='0x800109cc'?[{type:'award',name:bank.records[c.args[1]-0x80160000-1].text.replace(/[{}]/g,''),points:c.args[2],lock:c.args[3]}]:[]);
    assert.deepEqual(vm.drain().filter(e=>['sound','award'].includes(e.type)),expected,'outputs '+tag);
   }
  }

@@ -87,3 +87,22 @@ retention, alpha-mask disposal and repeated-release safety. These are lifecycle
 checks with stubbed WebGL, not measured GPU memory or FPS. No per-frame cache
 scan was added. Debug performance snapshots expose cachedTextures and
 characterMaterials alongside the renderer's uploaded texture count.
+
+
+## Asset and queue budget (0.2.65)
+
+Run node tools/audit_park_render_assets.mjs to reproduce the recorded static
+asset budget and bounded CPU benchmark. It compares the0.2.64 registry with
+sheets06–08 admitted. For visible Hangar level geometry, batched groups77→71
+(from130 source groups), PNG transfer estimate16.38→23.20MiB and estimated
+RGBA8 GPU texture storage with full mipmaps40.71→64.64MiB. This excludes
+skaters, dynamic object prototypes, skies, shadows, framebuffers and driver
+costs, and is not a measured GPU allocation. Textures shared by materials are
+counted once. Final generated PNGs remain unchanged; GPU compression is open.
+
+The50-entry scoring queue, including score refresh every tick and labels every
+second tick, measured about0.005ms median /0.008ms p95 per tick on the recorded
+AMD FX-8320 CPU in Node. It groups runs in linear time and caps the queue at50.
+The report records Node/CPU and all twelve maps. These are CPU/asset estimates;
+actual browser FPS, stutters, visual appearance and controller feel remain
+unverified with local browser access unavailable.

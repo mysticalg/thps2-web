@@ -14,9 +14,9 @@ individual evidence documents and tests; live acceptance is not inferred.
 HD: Marseille153 source slots and128 skater paths were registered previously.
 The additional-park audit covers1549 source paths. Nineteen exactly match an
 existing restored image. The persistent plan has99 registered4×4 sheets;
-five Hangar sheets are admitted, covering98 source paths including aliases.
-Total new registrations are117;1432 additional paths and94 planned sheets
-remain. Final generated PNGs are copied unchanged. Functional blend colours
+eight Hangar sheets are admitted, covering159 source paths including aliases.
+Total new registrations are178;1371 additional paths and91 planned sheets
+remain. All128 tracked Hangar level/object paths now resolve to HD artwork. Final generated PNGs are copied unchanged. Functional blend colours
 and original transparency remain source data. See the generation briefs and
 `hd-additional-parks-layout.json`. Do not claim complete HD park coverage.
 
@@ -53,12 +53,19 @@ Scoring continuation: local chain multiplier now follows PANEL TotalScore
 (full increments through14, then half increments). Retail table offsets are
 recorded in tests/retail-score-table-audit.json. Retail spin values are
 0,1,2,4,6,10, unlike the demo0,1,2,4,8,16; the retail routines are now executed for200 controlled cases. Queue arithmetic
-matches them. Gameplay history is integrated in0.2.63; spin grouping remains open.
+matches them. Gameplay history is integrated in0.2.63; retail spin grouping and the50-entry queue are integrated in0.2.65.
 
 Release0.2.62 also addresses surface-frame carving and interpolated ramp
 alignment while preserving raw collision and air thresholds. See BOWL-CARVING.md.
 
 Release0.2.63 integrates retail history counts, stance identities, landed
 retention, bail rollback and held-point depreciation.131 executed history
-requests and game-loop cases support these parts. Spin grouping, queue folding
-and complete campaign/bonus scoring remain open. See SCORING.md.
+requests and game-loop cases support these parts. This was extended with retail spin grouping and the50-entry queue in0.2.65;
+complete campaign/bonus scoring remains open. See SCORING.md.
+
+Release0.2.65 executes423 retail queue requests and integrates grouped spin
+scoring, bytecode lock states, the50-entry limit and spinning ollie awards.
+Switch/nollie bonus latch, landing classification, exact linking scheduler and
+campaign/bonus scoring remain open. Eight Hangar HD sheets cover all128 tracked
+park/object paths. Static Hangar groups77→71; estimated level RGBA8 texture
+mips41→65MiB. These are asset/CPU audits, not GPU FPS measurements.

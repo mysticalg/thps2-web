@@ -141,3 +141,34 @@ alpha masks and functional blend colours remain separate at runtime.
 Five of99 planned sheets are admitted. Registered additional paths now total117
 including exact aliases;94 planned sheets remain. Hangar static draw groups
 are77 versus130 before batching; this is not a measured GPU FPS claim.
+
+
+Release0.2.65 adds unchanged built-in imagegen final outputs hangar-hd-06.png,
+hangar-hd-07.png and hangar-hd-08.png, each1254-square. Sources were inspected
+registered4x4 references. Shared brief: preserve cell layout/crops, flattened
+UV islands, palettes and functional cells; restore detailed orthographic
+albedo, without scenes, perspective, illumination, borders or gutters.
+
+Sheet06: restore aircraft panels/turbines, corrugated metal, dark green metal,
+concrete, painted blue emblem, vents and tires. Preserve LOGO2/SIZE2 placeholder
+copy and flattened aircraft boundaries. Final exec-ac20a549-1072-49e7-82d1-
+2b13a048bc5c.png was copied to dist/assets/hd/hangar-hd-06.png.
+
+Sheet07: restore industrial brown metal, vents, concrete, crates, propeller
+housing, round cap, red warning diamond and yellow/black wing-like graphic.
+Keep first-row first-cell white/red/blue/black gradient and the cyan glow cone
+simple. Initial exec-3b92ec8f-dee6-4887-ac5f-f0ea836f4623.png invented a vent in
+the gradient cell and was not admitted. A built-in edit used that image as
+edit target and the original reference as functional-cell reference: remove
+the invented vent/detail from only that first cell, restore its smooth source
+gradient, preserve the remaining fifteen cells. Corrected final exec-f5e41882-
+636d-479f-a426-43078d1ddf3f.png was copied to hangar-hd-07.png.
+
+Sheet08: restore only its top four cells: flattened mechanical metal islands,
+aircraft instrument panel/gauges/white-red lever, pale metal with small square
+openings/seams, and simple dark horizontal gradient bands. Keep the twelve
+unused lower cells flat gray, with no extra artwork. Final exec-298ced14-1414-
+44c8-be0e-12dd7370c1f8.png was copied to hangar-hd-08.png. Final PNGs were not
+cropped or edited after generation. Original masks and blend colours remain
+separate. All128 tracked Hangar level/object texture paths now resolve to the
+eight HD sheets; other parks still have substantial missing HD coverage.

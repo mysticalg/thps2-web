@@ -11,7 +11,7 @@ test('lip state, clips, holds, releases and sound cues match96 executed retail c
    else{vm.frame=step.frame;vm.released=!step.held;vm.run();}
    const tag=row.root+'/'+row.mirrored+'/'+row.ledge+'/'+i;
    assert.equal(vm.cursor,step.cursor,'cursor '+tag);assert.equal(vm.clip.index,step.clip,'clip '+tag);assert.equal(vm.active,step.active,'active '+tag);assert.equal(vm.doingTrick,step.doing,'doing '+tag);assert.equal(vm.context.state,step.state,'state '+tag);assert.equal(!!vm.context.onRail,step.onRail,'onRail '+tag);assert.equal(vm.lipLimit,step.lipLimit,'limit '+tag);assert.equal(vm.tweakTicks,step.tweakTicks,'ticks '+tag);assert.equal(vm.context.mirrored,step.mirrored,'mirror '+tag);
-   const expected=step.calls.flatMap(c=>c.type==='sound'||c.type==='hold'||c.type==='bail'?[c]:c.address==='0x800109cc'?[{type:'award',name:bank.records[c.args[1]-0x80160000-1].text.replace(/[{}]/g,''),points:c.args[2]}]:[]);
+   const expected=step.calls.flatMap(c=>c.type==='sound'||c.type==='hold'||c.type==='bail'?[c]:c.address==='0x800109cc'?[{type:'award',name:bank.records[c.args[1]-0x80160000-1].text.replace(/[{}]/g,''),points:c.args[2],lock:c.args[3]}]:[]);
    assert.deepEqual(vm.drain().filter(e=>['sound','award','hold','bail'].includes(e.type)),expected,'events '+tag);
   }
  }

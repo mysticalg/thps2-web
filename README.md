@@ -14,12 +14,13 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.64
+## Current build — 0.2.65
 
 Steep bowl carving now uses the surface frame, and visible ramp alignment
 interpolates through ascent and descent. Retail trick history supplies repeat
-penalties, stance separation, bail rollback and held-point depreciation. Five
-Hangar HD sheets are registered. Unused character GPU resources now release
+penalties, stance separation, bail rollback and held-point depreciation. All128 tracked Hangar level/object texture paths now resolve to eight HD
+sheets. Spins scale every trick in their native queue run; the retail queue
+retains50 entries. Unused character GPU resources now release
 when the last local or remote body leaves, including failed and stale loads.
 See [performance evidence](tools/PERFORMANCE.md), [bowl carving](tools/BOWL-CARVING.md)
 and [remaining scope](tools/PORT-PROGRESS.md). Actual browser/GPU FPS and physical

@@ -13,7 +13,7 @@ test('manual entry and exit bytecodes agree with64 executed retail cases, includ
    else{vm.frame=step.frame;vm.run();}
    assert.equal(vm.cursor,step.cursor,'cursor '+row.root+'/'+i+'/'+row.exit);assert.equal(vm.clip.index,step.clip,'clip '+row.root+'/'+i);assert.equal(vm.active,step.active);assert.equal(vm.doingTrick,step.doing);
    assert.equal(vm.manual,step.manual);assert.equal(vm.offCursor,step.off);assert.equal(vm.jumpCursor,step.jump);assert.equal(vm.holdRate,step.holdRate);assert.equal(vm.manualLimit,step.manualLimit);
-   const expected=step.calls.flatMap(c=>c.type==='sound'?[c]:c.address==='0x800109cc'?[{type:'award',name:bank.records[c.args[1]-0x80160000-1].text.replace(/[{}]/g,''),points:c.args[2]}]:[]);
+   const expected=step.calls.flatMap(c=>c.type==='sound'?[c]:c.address==='0x800109cc'?[{type:'award',name:bank.records[c.args[1]-0x80160000-1].text.replace(/[{}]/g,''),points:c.args[2],lock:c.args[3]}]:[]);
    assert.deepEqual(vm.drain().filter(e=>['sound','award'].includes(e.type)),expected,'outputs '+row.root+'/'+i);
   }
  }

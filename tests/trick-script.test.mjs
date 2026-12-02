@@ -23,7 +23,7 @@ test('script waits, clips, named points and cues match controlled executions of 
    const step=row.steps[i];
    if(!i)vm.start({script:row.root,action:'grab'},{state:1});else{vm.frame=step.frame;vm.released=!step.held;vm.run();}
    assert.equal(vm.cursor,step.cursor,'cursor at '+row.root+'/'+i);assert.equal(vm.clip.index,step.clip);assert.equal(vm.active,step.active);assert.equal(vm.doingTrick,step.doing);
-   const expected=step.calls.flatMap(c=>c.type==='sound'?[c]:c.address==='0x800109cc'?[{type:'award',name:bank.records[c.args[1]-0x80160000-1].text.replace(/[{}]/g,''),points:c.args[2]}]:[]);
+   const expected=step.calls.flatMap(c=>c.type==='sound'?[c]:c.address==='0x800109cc'?[{type:'award',name:bank.records[c.args[1]-0x80160000-1].text.replace(/[{}]/g,''),points:c.args[2],lock:c.args[3]}]:[]);
    assert.deepEqual(vm.drain().filter(e=>['sound','award'].includes(e.type)),expected,'outputs at '+row.root+'/'+i);
   }
  }

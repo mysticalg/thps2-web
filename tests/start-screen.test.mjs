@@ -226,10 +226,10 @@ test('rendering and shadow controls apply independently, preserve lamp lighting 
  app.elements.get('shadows-select').value='off';app.elements.get('shadows-select').onchange();app.game.step({},1/120);assert(!app.game.renderer.shadowMap.enabled);assert(!app.game.scene.children.find(o=>o.name==='skater-posed-shadow').visible);assert.deepEqual(lamps.map(l=>l.intensity),power);
  app.elements.get('render-select').value='auto';app.elements.get('render-select').onchange();app.elements.get('fps-button').onclick();for(let i=1;i<=200;i++)app.frame(i*33.33);assert(!app.elements.get('performance-hud').hidden);assert.match(app.elements.get('performance-hud').textContent,/30 FPS/);assert(app.game.performance().pixelRatio<1);assert.equal(app.game.performance().shadows,'off');assert.equal(JSON.parse(app.storage.get('thps2-render-settings-qa')).shadows,'off');assert.equal(app.errors.length,0);
 });
-test('a long actual trick chain displays and banks the retail half-step multiplier',async()=>{
- const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();p.position.y=10000;p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;
- for(let i=0;i<16;i++){app.game.step({direction:3,flip:true},1/120);app.game.step({},.7);}
- const before=app.game.state();assert.equal(before.multiplier,16);assert.match(app.elements.get('combo-score').textContent,/× 15$/);const expected=Math.trunc(before.combo*15);p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);assert.equal(app.game.state().total,expected);assert.equal(app.errors.length,0);
+test('a long actual trick chain caps at50 entries and banks the retail half-step multiplier',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();p.position.y=100000;p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;
+ for(let i=0;i<55;i++){app.game.step({direction:3,flip:true},1/120);app.game.step({},.7);}
+ const before=app.game.state();assert.equal(before.multiplier,50);assert.match(app.elements.get('combo-score').textContent,/× 32$/);const expected=Math.trunc(before.combo*32);p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);assert.equal(app.game.state().total,expected);assert.equal(app.errors.length,0);
 });
 test('repeat counts persist after banking, roll back on bail, separate stance and reset on a new run',async()=>{
  const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();
@@ -257,4 +257,17 @@ test('cycling the full roster releases unused HD resources while a remote body k
   shared.remove('resource-peer');assert.equal(materialDisposed,1);assert.equal(textureDisposed,1);
  }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
  assert.equal(app.errors.length,0);
+});
+
+
+test('actual air inputs multiply every trick in a spin run and a plain spinning ollie scores its native award',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();
+ const air=()=>{p.position.copy(spawn);p.position.y=1000;p.velocity.set(0,0,0);p.grounded=false;p.grind=null;p.vertGuide=null;p.jumpLock=0;};
+ const land=()=>{p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({spinRate:0},.8);};
+ air();app.game.step({direction:3,flip:true,spinRate:0},1/120);app.game.step({spinRate:0},.7);const first=app.game.state().combo;assert.equal(first,100);
+ app.game.step({spinRate:Math.PI*2},.5);assert.equal(app.game.state().combo,150);
+ app.game.step({direction:4,flip:true,spinRate:0},1/120);app.game.step({spinRate:0},.7);assert.equal(app.game.state().combo,300);
+ app.game.step({spinRate:Math.PI*2},.5);assert.equal(app.game.state().combo,400);assert.equal(app.game.state().multiplier,2);assert.match(app.elements.get('combo-name').textContent,/360° Kickflip/);
+ land();assert.equal(app.game.state().total,800,'spin scales both moves, then the chain multiplier applies');
+ air();app.game.step({spinRate:Math.PI*2},1);assert.equal(app.game.state().combo,0);land();assert.equal(app.game.state().total,1000,'a360 ollie awards100 raw points with a2x spin factor');assert.equal(app.errors.length,0);
 });

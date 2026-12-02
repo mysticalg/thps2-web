@@ -37,7 +37,7 @@ export class AirTrickScript {
     case 9:this.frame=clamp(this.frame+this.dir*signed(a[0]),Math.min(this.startFrame,this.target),Math.max(this.startFrame,this.target));break;
     case 10:this.points=a[0];break;
     case 11:this.name=r.text.replace(/[{}]/g,'');break;
-    case 12:this.events.push({type:'award',name:(this.usedNollie?'Nollie ':'')+this.name,points:this.points});break;
+    case 12:this.events.push({type:'award',name:(this.usedNollie?'Nollie ':'')+this.name,points:this.points,lock:this.context.state===4||this.manual?1:0});break;
     case 13:if(this.frame*this.dir+1e-8<this.scriptFrame(a[0])*this.dir){this.cursor=r.at;return;}break;
     case 16:if(!this.released&&this.frame*this.dir+1e-8<this.scriptFrame(a[0])*this.dir){this.cursor=r.at;return;}break;
     case 17:if(!this.released){this.hold(signed(a[0]));this.cursor=r.at;return;}break;

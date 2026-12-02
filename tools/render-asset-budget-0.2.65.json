@@ -1,0 +1,204 @@
+{
+  "method": "Static visible level geometry and PNG dimensions; RGBA8 with full mip chain estimate. Excludes skaters, dynamic object prototypes, skies, shadows, framebuffers and driver overhead. Queue benchmark is CPU only, with50 entries and labels every second tick.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "parks": [
+    {
+      "map": "marseille",
+      "sourceGroups": 181,
+      "baselineGroups": 67,
+      "groups": 67,
+      "before": {
+        "images": 37,
+        "pngMiB": 50.29356002807617,
+        "estimatedRgba8MipMiB": 120.17859268188477
+      },
+      "after": {
+        "images": 37,
+        "pngMiB": 50.29356002807617,
+        "estimatedRgba8MipMiB": 120.17859268188477
+      }
+    },
+    {
+      "map": "hangar",
+      "sourceGroups": 130,
+      "baselineGroups": 77,
+      "groups": 71,
+      "before": {
+        "images": 44,
+        "pngMiB": 16.381720542907715,
+        "estimatedRgba8MipMiB": 40.71018600463867
+      },
+      "after": {
+        "images": 38,
+        "pngMiB": 23.19965648651123,
+        "estimatedRgba8MipMiB": 64.6359634399414
+      }
+    },
+    {
+      "map": "school-ii",
+      "sourceGroups": 247,
+      "baselineGroups": 246,
+      "groups": 246,
+      "before": {
+        "images": 207,
+        "pngMiB": 20.07586097717285,
+        "estimatedRgba8MipMiB": 50.729148864746094
+      },
+      "after": {
+        "images": 207,
+        "pngMiB": 22.93925380706787,
+        "estimatedRgba8MipMiB": 58.71440505981445
+      }
+    },
+    {
+      "map": "ny-city",
+      "sourceGroups": 232,
+      "baselineGroups": 232,
+      "groups": 232,
+      "before": {
+        "images": 177,
+        "pngMiB": 3.3619184494018555,
+        "estimatedRgba8MipMiB": 10.399131774902344
+      },
+      "after": {
+        "images": 177,
+        "pngMiB": 5.90977668762207,
+        "estimatedRgba8MipMiB": 18.389591217041016
+      }
+    },
+    {
+      "map": "venice-beach",
+      "sourceGroups": 176,
+      "baselineGroups": 176,
+      "groups": 176,
+      "before": {
+        "images": 154,
+        "pngMiB": 11.959451675415039,
+        "estimatedRgba8MipMiB": 26.68572235107422
+      },
+      "after": {
+        "images": 154,
+        "pngMiB": 11.959451675415039,
+        "estimatedRgba8MipMiB": 26.68572235107422
+      }
+    },
+    {
+      "map": "skatestreet",
+      "sourceGroups": 147,
+      "baselineGroups": 145,
+      "groups": 145,
+      "before": {
+        "images": 127,
+        "pngMiB": 3.358628273010254,
+        "estimatedRgba8MipMiB": 10.092422485351562
+      },
+      "after": {
+        "images": 127,
+        "pngMiB": 8.769879341125488,
+        "estimatedRgba8MipMiB": 26.068138122558594
+      }
+    },
+    {
+      "map": "philadelphia",
+      "sourceGroups": 217,
+      "baselineGroups": 217,
+      "groups": 217,
+      "before": {
+        "images": 184,
+        "pngMiB": 0.44847965240478516,
+        "estimatedRgba8MipMiB": 2.7886734008789062
+      },
+      "after": {
+        "images": 184,
+        "pngMiB": 0.44847965240478516,
+        "estimatedRgba8MipMiB": 2.7886734008789062
+      }
+    },
+    {
+      "map": "bullring",
+      "sourceGroups": 76,
+      "baselineGroups": 76,
+      "groups": 76,
+      "before": {
+        "images": 61,
+        "pngMiB": 3.187272071838379,
+        "estimatedRgba8MipMiB": 9.07339096069336
+      },
+      "after": {
+        "images": 62,
+        "pngMiB": 6.051959991455078,
+        "estimatedRgba8MipMiB": 17.06906509399414
+      }
+    },
+    {
+      "map": "chopper-drop",
+      "sourceGroups": 68,
+      "baselineGroups": 68,
+      "groups": 68,
+      "before": {
+        "images": 49,
+        "pngMiB": 6.695277214050293,
+        "estimatedRgba8MipMiB": 16.753429412841797
+      },
+      "after": {
+        "images": 49,
+        "pngMiB": 6.695277214050293,
+        "estimatedRgba8MipMiB": 16.753429412841797
+      }
+    },
+    {
+      "map": "skate-heaven",
+      "sourceGroups": 123,
+      "baselineGroups": 123,
+      "groups": 123,
+      "before": {
+        "images": 98,
+        "pngMiB": 0.35574913024902344,
+        "estimatedRgba8MipMiB": 2.438831329345703
+      },
+      "after": {
+        "images": 98,
+        "pngMiB": 0.35574913024902344,
+        "estimatedRgba8MipMiB": 2.438831329345703
+      }
+    },
+    {
+      "map": "warehouse",
+      "sourceGroups": 134,
+      "baselineGroups": 134,
+      "groups": 134,
+      "before": {
+        "images": 81,
+        "pngMiB": 7.065425872802734,
+        "estimatedRgba8MipMiB": 17.595584869384766
+      },
+      "after": {
+        "images": 81,
+        "pngMiB": 7.065425872802734,
+        "estimatedRgba8MipMiB": 17.595584869384766
+      }
+    },
+    {
+      "map": "roswell",
+      "sourceGroups": 164,
+      "baselineGroups": 164,
+      "groups": 164,
+      "before": {
+        "images": 132,
+        "pngMiB": 7.072868347167969,
+        "estimatedRgba8MipMiB": 17.90125274658203
+      },
+      "after": {
+        "images": 133,
+        "pngMiB": 8.48973274230957,
+        "estimatedRgba8MipMiB": 25.896926879882812
+      }
+    }
+  ],
+  "queueCpuMsPerTick": {
+    "median": 0.005083699999999681,
+    "p95": 0.0077213999999999035
+  },
+  "checksum": 241056000
+}

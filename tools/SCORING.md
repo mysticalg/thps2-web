@@ -10,8 +10,8 @@ The retail spin table is0,1,2,4,6,10, whereas the demo has0,1,2,4,8,16.
 JavaScript queuedTrickScore matches all200 captured base scores, and chainScore
 matches their final scores. Chain counts1–14 multiply by that count, then
 advance by half steps. Odd products truncate. The displayed and banked browser
-chain now use this formula. Existing trick history, held points and spin labels
-still need conversion to native queue entries before the full helper is wired.
+chain first used this formula in0.2.62. At that point history, held points and
+spin labels still needed queue conversion; integration is described below.
 No claim of complete retail scoring parity is made.
 
 ## Retail trick history,0.2.63
@@ -50,3 +50,59 @@ unfinished. These verified parts do not establish complete scoring parity.
 
 Reproduce: python tools/probe_retail_scoring.py
 Then: node --test tests/combo-score.test.mjs
+
+
+## Retail queue integration,0.2.65
+
+The real retail insertion routine80065e54 differs substantially from the demo:
+it retains50 entries, shifts the oldest out when full and always appends the
+new trick. The demo's19-entry limit is not the retail rule. Dropped entries'
+history remains, while a bail decrements the retained queue entries. The native
+half-step chain multiplier continues to50 entries (32x at capacity).
+
+probe_retail_queue.py executes423 controlled requests, with original insertion,
+history, Get180s, spin-run grouping, display grouping and score routines.
+Only trick text/effect rendering is bypassed, after the original spin-slot
+refresh prefix executes. Actor spin counters and residual angles are supplied
+inputs; these captures do not emulate physical movement. The fixture includes
+lock combinations, both residual-angle signs, manual/no-spin guards, switched
+history, repeat depreciation, negative awards, the20% stance flag, perfect/
+sloppy arithmetic and a55-trick overflow sequence. It records the supplied
+retail executable hash. JavaScript queue states, grouped/display spins, base
+scores, totals and residual counters match every captured request.
+
+An unlocked predecessor captures Get180s before the next trick, then resets
+the current full-turn counter. Every trick through the next lock1 endpoint
+shares the run's summed spin value. Lock2 suppresses its own displayed prefix,
+without breaking the group. The original bytecode award lock is now exported:
+manual/rail awards use1; air/lip awards use0. Existing native script fixtures
+also check this field. Wallride exits use their source lock1.
+
+The browser feeds actual input-driven heading deltas into completed half-turns
+and a signed residual angle. Full half-turns count even if a later full turn
+is reversed; small opposing movements cancel in the residual. Get180s rounds
+an absolute residual of1501 source angle units, subject to manual/no-spin
+score guards. Scripted rotation does not become a separate input spin.
+The old flat rotations*180 point addition is removed. Spins now scale all
+points in their queue run, before repeat depreciation and the chain multiplier.
+Spinning plain ollies get the native negative50-per-half-turn award, which
+opts out of repeat depreciation and still receives its spin factor. The retail
+refresh prefix suppresses an isolated180 on a vert air; completed360s count.
+
+Actual game-loop tests rotate through Kickflip and Heelflip, verify the shared
+360 factor and bank800 points, then land a plain360 ollie for200. A55-trick
+gameplay chain verifies the50-entry cap and32x banking factor. Held points
+accumulate on the active raw entry. Banked history and bail rollback remain.
+The browser retains its short manual-link landing window; it freezes the
+landed run during that window so a next air cannot overwrite its spin slots.
+That timing is a browser adaptation, not proof of the original Land scheduler.
+
+Remaining: the20% switch/nollie display latch is isolated as scoreBoost in the
+queue fixture, not tied to Special and not yet connected to gameplay; original
+perfect/sloppy landing classification, gap/bonus identities/exemptions,
+32-bit overflow edge cases, campaign progression and exact landing scheduler
+still need source-driven integration. Arithmetic helpers accepting landing
+flags do not establish classification parity.
+
+Reproduce: python tools/probe_retail_queue.py
+Then: node --test tests/trick-queue.test.mjs tests/start-screen.test.mjs
