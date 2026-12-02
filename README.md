@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.7
+## Current build — 0.2.8
+
+Ramp lips now release upward momentum when the support flattens, rather than snapping the skater onto the deck. Grounded skaters no longer collide with steep skateable transitions as body walls. A replay on original Marseille collision launches and lands an air long enough for the recovered kickflip clip. Browser control feel and full vert behavior still require playtesting.
 
 Respawning and bail recovery clear old trick timers, pose blending, input preparation and queued physics events. Automated reset regressions pass; the visual recovery transition still needs browser verification for this release.
 
