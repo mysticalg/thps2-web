@@ -3,7 +3,7 @@ import {World,SkaterPhysics,SCALE} from './physics.js';
 import {OriginalAudio} from './audio.js';
 import {HangarRules,FreeSkateRules} from './level-rules.js';
 import {SharedFreeSkate} from './multiplayer.js';
-import {samplePose,skinSkater} from './skater-pose.js';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js';
 import {OllieInput} from './ollie-input.js';
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
@@ -315,10 +315,10 @@ function animateSkater(dt){
   else if(landingAnimation>0){name='landing';time=.35-landingAnimation;}
   else if(previousInput.push&&physics.speed<22){const phase=animClock%1.6;name=phase<.333?'push':'push-recover';time=phase<.333?phase:phase-.333;}
   const clip=animations.clips.find(c=>c.name===name),loop=['ride','push','push-recover','air','air-crouched','air-upright','manual','nose-manual','nosegrind','fifty-fifty','backside-boardslide'].includes(name);
-  const pose=samplePose(clip,time,loop);networkPose={clip:name,phase:time,loop};
+  let pose=samplePose(clip,time,loop);networkPose={clip:name,phase:time,loop};
   if(name!==activeClip){previousPose=displayPose;clipBlend=0;activeClip=name;}
   clipBlend=Math.min(1,clipBlend+dt*9);
-  if(previousPose&&clipBlend<1)for(let b=0;b<pose.length;b++)for(let k=0;k<12;k++)pose[b][k]=previousPose[b][k]+(pose[b][k]-previousPose[b][k])*clipBlend;
+  if(previousPose&&clipBlend<1)pose=blendPose(previousPose,pose,clipBlend);
   displayPose=pose;
   skinSkater(skaterMeshes,animationRig,pose);
 }

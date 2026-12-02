@@ -1,8 +1,24 @@
 import {SCALE} from './physics.js';
+import {Matrix4,Quaternion} from './vendor/three.module.js';
+const rotation=new Matrix4(),qa=new Quaternion(),qb=new Quaternion();
+function readRotation(a,q){
+  rotation.set(a[0],a[1],a[2],0,a[3],a[4],a[5],0,a[6],a[7],a[8],0,0,0,0,1);
+  return q.setFromRotationMatrix(rotation).normalize();
+}
+export function blendPose(from,to,t){
+  t=Math.max(0,Math.min(1,t));
+  if(t===0||t===1)return (t===0?from:to).map(a=>a.slice());
+  return from.map((a,b)=>{
+    const next=to[b];readRotation(a,qa);readRotation(next,qb);qa.slerp(qb,t);
+    rotation.makeRotationFromQuaternion(qa);const e=rotation.elements;
+    return [e[0],e[4],e[8],e[1],e[5],e[9],e[2],e[6],e[10],
+      a[9]+(next[9]-a[9])*t,a[10]+(next[10]-a[10])*t,a[11]+(next[11]-a[11])*t];
+  });
+}
 export function samplePose(clip,time,loop=true){
   const frame=loop?Math.max(0,time)*clip.fps:Math.min(Math.max(0,time)*clip.fps,clip.frames.length-1);
   const i=Math.floor(frame)%clip.frames.length,j=loop?(i+1)%clip.frames.length:Math.min(i+1,clip.frames.length-1),t=frame-Math.floor(frame);
-  return clip.frames[i].map((a,b)=>a.map((v,k)=>v+(clip.frames[j][b][k]-v)*t));
+  return blendPose(clip.frames[i],clip.frames[j],t);
 }
 export function skinSkater(meshes,rigData,pose){
   for(let m=0;m<meshes.length;m++){

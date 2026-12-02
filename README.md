@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.3
+## Current build — 0.2.4
+
+Animation frames and transitions now interpolate rotations with quaternions, preserving rigid limb and board dimensions between poses. This applies to local and remote skaters; exact recovered keyframes remain unchanged.
 
 This is a playable work in progress. Marseille shared free skate is the current test focus. This release is not a claim of original-game parity or a fully verified first level.
 
