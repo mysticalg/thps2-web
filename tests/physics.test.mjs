@@ -5,6 +5,31 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('an airborne skater lands against a rising bowl even while moving upward',()=>{
+ const ramp=[face([-10,0,0],[10,0,0],[10,10,10]),face([-10,0,0],[10,10,10],[-10,10,10])];
+ const s=new SkaterPhysics(new World(ramp));s.position.set(0,2.06,0);s.heading=0;s.velocity.set(0,3,20);
+ for(let i=0;i<30&&!s.grounded;i++)s.step(1/120,{});
+ assert(s.grounded,'contact depends on motion relative to the slope, not vertical velocity');
+ assert(s.velocity.y>0);assert(Math.abs(s.position.y-s.position.z-.06)<1e-6);assert(s.events.includes('land'));
+});
+test('swept landing catches a narrow platform crossed between fixed steps',()=>{
+ const w=new World([face([-1,0,-.05],[1,0,-.05],[1,0,.05]),face([-1,0,-.05],[1,0,.05],[-1,0,.05])]);
+ const hit=w.landing(new Vector3(0,1.06,-1),new Vector3(0,-.94,1));
+ assert(hit);assert(hit.point.distanceTo(new Vector3(0,0,0))<1e-8);
+ assert.equal(w.landing(new Vector3(0,-.94,1),new Vector3(0,1.06,-1)),null,'rising through the underside must not land');
+});
+test('swept landing intersects original Marseille bowl triangles',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
+ let checked=0;
+ for(const f of world.faces){
+  const n=f.normal.clone();if(n.y<0)n.negate();
+  if(n.y<.3||n.y>.85||(f.surface&256))continue;
+  const center=f.a.clone().add(f.b).add(f.c).multiplyScalar(1/3),up=new Vector3(0,.06,0);
+  const from=center.clone().addScaledVector(n,.02).add(up),to=center.clone().addScaledVector(n,-.02).add(up);
+  assert(world.landing(from,to),'original sloped face must intercept an airborne wheel path');checked++;
+ }
+ assert(checked>50,'exercise the original bowl geometry rather than a single synthetic ramp');
+});
 test('ollie rises and lands on original floor without sinking',()=>{
  const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,.1,0));let apex=0;
  for(let i=0;i<240;i++){s.step(1/120,{jump:i<40});apex=Math.max(apex,s.position.y);}

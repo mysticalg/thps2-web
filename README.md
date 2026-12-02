@@ -14,9 +14,11 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.2
+## Current build — 0.2.3
 
 This is a playable work in progress. Marseille shared free skate is the current test focus. This release is not a claim of original-game parity or a fully verified first level.
+
+Airborne landings now sweep the wheel path through collision triangles, including uphill bowl contact while the skater is still rising. Regression checks cover original Marseille slopes, narrow platforms, and all three Hangar Hangtime routes.
 
 - Original Marseille and Hangar geometry, palette textures, Tony Hawk mesh, and skeletal animations.
 - Original riding, pushing, ollie, flip, grab, grind, manual, landing, and bail animation clips.

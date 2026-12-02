@@ -1,4 +1,4 @@
-import {Vector3, Triangle} from './vendor/three.module.js';
+import {Vector3, Triangle, Ray} from './vendor/three.module.js';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -36,6 +36,22 @@ export class World {
       const y=u*a.y+v*b.y+w*c.y;
       if(y>cap+.001||y<bottom||best&&y<=best.y)continue;
       const normal=f.normal.clone();if(normal.y<0)normal.negate();best={y,normal,face:f};
+    }
+    return best;
+  }
+  landing(from,to) {
+    const origin=from.clone().addScaledVector(UP,-.06),delta=to.clone().sub(from),length=delta.length();
+    if(length<1e-9)return null;
+    const ray=new Ray(origin,delta.clone().divideScalar(length));let best=null;
+    const radius=Math.hypot(delta.x,delta.z)/2;
+    for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,radius+.01)){
+      if(!this.enabled(f)||Math.abs(f.normal.y)<.13||(f.surface&256))continue;
+      const normal=f.normal.clone();if(normal.y<0)normal.negate();
+      if(delta.dot(normal)>=-1e-9)continue;
+      const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());
+      if(!point)continue;const distance=point.distanceTo(origin);
+      if(distance>length+1e-7||best&&distance>=best.distance)continue;
+      best={point,normal,face:f,distance};
     }
     return best;
   }
@@ -103,9 +119,9 @@ export class SkaterPhysics {
         const ceiling=this.world.ground(this.position.x,this.position.z,this.position.y+2.5,old.y+2.5);
         if(ceiling){this.position.y=ceiling.y-2.5;this.velocity.y=0;}
       }
-      const floor=this.world.ground(this.position.x,this.position.z,Math.max(old.y,this.position.y)+.12,this.position.y-.12);
-      if(floor&&this.velocity.y<=0){
-        this.position.y=floor.y+.06;this.normal.copy(floor.normal);this.grounded=true;this.groundFace=floor.face;
+      const floor=this.world.landing(old,this.position);
+      if(floor){
+        this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.grounded=true;this.groundFace=floor.face;
         const tangentVelocity=this.velocity.clone().projectOnPlane(this.normal);
         this.speed=Math.min(34,tangentVelocity.length());
         const landingAngle=Math.atan2(this.velocity.x,this.velocity.z),diff=Math.atan2(Math.sin(this.heading-landingAngle),Math.cos(this.heading-landingAngle));
