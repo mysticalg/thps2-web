@@ -1,15 +1,16 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.29';
-import {OriginalAudio} from './audio.js?v=0.2.29';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.29';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.29';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.29';
-import {OllieInput} from './ollie-input.js?v=0.2.29';
-import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.29';
-import {TrickInput} from './trick-input.js?v=0.2.29';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.29';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.29';
-import {SkatingCameraRig} from './skating-camera.js?v=0.2.29';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.30';
+import {OriginalAudio} from './audio.js?v=0.2.30';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.30';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.30';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.30';
+import {OllieInput} from './ollie-input.js?v=0.2.30';
+import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.30';
+import {TrickInput} from './trick-input.js?v=0.2.30';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.30';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.30';
+import {SkatingCameraRig} from './skating-camera.js?v=0.2.30';
+import {helicopterAscent} from './level-animation.js?v=0.2.30';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -130,13 +131,11 @@ function animateLevel(dt){
   if(isMarseille)return;
   const heli=rules.mechanisms.get('helicopter');
   if(heli!==undefined){
-    const age=rules.time-heli,delay=interactions.mechanisms.helicopter.takeoffDelayFrames/30;
-    // Original takeoff uses staged upward velocities after the rotor startup delay.
-    const ascent=Math.max(0,age-delay),stages=[4,8,12,16,24,32,48];let height=0;
-    for(let s=0;s<stages.length;s++)height+=Math.max(0,Math.min(ascent-s,1))*stages[s]*30*SCALE;
-    for(const id of interactions.mechanisms.helicopter.actorNodes){const g=actors.get(id);if(!g)continue;g.position.y=g.userData.start.y+height;g.visible=ascent<7;}
+    const age=rules.time-heli;
+    const motion=helicopterAscent(age,interactions.mechanisms.helicopter.takeoffDelayFrames);
+    for(const id of interactions.mechanisms.helicopter.actorNodes){const g=actors.get(id);if(!g)continue;g.position.y=g.userData.start.y+motion.height;g.visible=motion.visible;}
     for(const id of interactions.mechanisms.helicopter.rotorNodes){const g=actors.get(id);if(g)g.rotation.y=g.userData.rotation.y+age*Math.min(38,age*8);}
-    originalAudio.loop('helicopter-loop',running&&!paused&&age>delay&&ascent<7?.18:0);
+    originalAudio.loop('helicopter-loop',running&&!paused&&motion.started&&motion.visible ? .18 : 0);
   }
   const wind=rules.mechanisms.get('windTunnel');
   if(wind!==undefined){const age=rules.time-wind;for(const id of interactions.mechanisms.windTunnel.doorActorNodes){const g=actors.get(id);if(g)g.rotation.x=g.userData.rotation.x+Math.min(age,96/30)*48*30*Math.PI/2048+Math.max(0,Math.min(age-96/30,62/30))*24*30*Math.PI/2048;}}

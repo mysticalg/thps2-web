@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.29
+## Current build — 0.2.30
+
+The Hangar helicopter body follows the recovered 95-frame startup delay and ascent durations: speed 4 for 25 frames, then 8/12/16/24/32/48 for 30 frames each. Visibility and loop-audio cutoff use the same stage endpoint. The existing 30 FPS script-time conversion is retained; full rendered mechanism parity remains unverified.
 
 Helicopter activation removes the original script's obsolete rail-node links, preventing invisible grinds after departure. An attached grind releases with its current velocity, and restarting restores the original rail library. The original graph regression passes; complete rotor activation and secret-tape access through ordinary controls remain unverified.
 

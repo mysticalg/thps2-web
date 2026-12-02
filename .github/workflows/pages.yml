@@ -27,6 +27,7 @@ jobs:
           node --check dist/game.js
           node --check dist/physics.js
           node --check dist/level-rules.js
+          node --check dist/level-animation.js
           node --check dist/audio.js
           node --check dist/multiplayer.js
           node --check dist/network-state.js
