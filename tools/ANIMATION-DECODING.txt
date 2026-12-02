@@ -126,3 +126,40 @@ and older states. Updated peers fold held time through the same frame range and
 advance return with a negative rate. Pause and a200ms extrapolation bound are
 retained. Automated payload/pose checks cover this path; physical controls and
 the rendered two-browser experience require separate verification.
+
+0.2.49 grounded stance switch
+Demo PHYSICS.cpp HandlePhysicsStates selects animation0x82 on RightTwo.Triggered,
+and chooses sound0xAE/0xAF with Rnd(128)'s64 boundary. The retail counterpart is
+factored into8001ee0c..eed0: brake modes0/4 are permitted; bail(actor1808),
+manual(actor1678), current clip130 or an absent trigger reject entry. Accepted
+entry clears the trigger, requests clip130 and sound174/175 at volume8192 and
+pitch0, and sets Cess(actor1674)=1. probe_retail_fakie.py executes ten controlled
+cases using the original code; random, SFX output and animation-start boundaries
+are hooked. It does not execute scene physics or the full animation scheduler.
+
+sk2anim.psx slot130 has31 original frames. It is exported as stance-switch,
+with stanceTurn metadata. Its body/board matrices already contain the half-turn.
+The browser keeps its user-requested immediate signed-stance physics change,
+so samplePose rebases this clip by a local Y half-turn. The initial visible mesh
+then matches the pre-switch pose (all original vertices within0.03world units)
+and its final yaw agrees with the newly committed actor frame. Cached blend
+poses are rebased on entry as well. Peer sampling uses the same metadata; no
+network protocol change is needed. This is a basis adapter, not new animation
+artwork. The raw full animation bank retains original matrix values.
+
+The grounded switch runs at nominal30fps, blocks another grounded switch for
+its31/30second duration, and owns the visible pose ahead of pushing/manuals.
+Jump, grind, bail and respawn can interrupt playback. Its original trigger SFX
+uses the existing decoded generic skate2g VAB aliases174/175, bound separately
+in audio.json. This verifies request/sample selection rather than audible SPU
+mix or exact scheduler call ordering. Mapping either shoulder to the original
+grounded trigger, and a0.25second root turn in air/on rails, are browser control
+adaptations. Air/rail toggles keep the existing action pose and do not borrow
+the grounded skid sound.
+
+Fakie steering no longer multiplies turn input by the sign of speed. Demo
+DoOnGroundPhysics applies its lean-derived RotateHeadingAndVelocity angle
+without that reversal. Paired regular/fakie original-plane simulations now
+follow identical world paths for both left/right inputs in three headings.
+Replay snapshots retain grounded-switch lockout. The camera separately retains
+travel direction at a stopped landing, independent of board-facing changes.

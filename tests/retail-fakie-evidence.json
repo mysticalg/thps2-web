@@ -1,0 +1,217 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "0x8001ee0c",
+  "method": "Original stance-trigger MIPS executes. Hooks supply bounded random values, record SFX requests, and supply the documented animation-start boundary; scene physics and pose rendering are outside the capture.",
+  "cases": [
+    {
+      "input": {
+        "brakeMode": 0,
+        "bailing": false,
+        "manual": false,
+        "clip": 0,
+        "triggered": true,
+        "random": 0
+      },
+      "calls": [
+        {
+          "clip": 130
+        }
+      ],
+      "sounds": [
+        {
+          "alias": 175,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ],
+      "triggered": 0,
+      "cess": 1,
+      "manual": 0,
+      "resetValue": 0
+    },
+    {
+      "input": {
+        "brakeMode": 0,
+        "bailing": false,
+        "manual": false,
+        "clip": 0,
+        "triggered": true,
+        "random": 63
+      },
+      "calls": [
+        {
+          "clip": 130
+        }
+      ],
+      "sounds": [
+        {
+          "alias": 175,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ],
+      "triggered": 0,
+      "cess": 1,
+      "manual": 0,
+      "resetValue": 0
+    },
+    {
+      "input": {
+        "brakeMode": 0,
+        "bailing": false,
+        "manual": false,
+        "clip": 0,
+        "triggered": true,
+        "random": 64
+      },
+      "calls": [
+        {
+          "clip": 130
+        }
+      ],
+      "sounds": [
+        {
+          "alias": 174,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ],
+      "triggered": 0,
+      "cess": 1,
+      "manual": 0,
+      "resetValue": 0
+    },
+    {
+      "input": {
+        "brakeMode": 0,
+        "bailing": false,
+        "manual": false,
+        "clip": 0,
+        "triggered": true,
+        "random": 127
+      },
+      "calls": [
+        {
+          "clip": 130
+        }
+      ],
+      "sounds": [
+        {
+          "alias": 174,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ],
+      "triggered": 0,
+      "cess": 1,
+      "manual": 0,
+      "resetValue": 0
+    },
+    {
+      "input": {
+        "brakeMode": 1,
+        "bailing": false,
+        "manual": false,
+        "clip": 0,
+        "triggered": true,
+        "random": 0
+      },
+      "calls": [],
+      "sounds": [],
+      "triggered": 1,
+      "cess": 0,
+      "manual": 0,
+      "resetValue": 42
+    },
+    {
+      "input": {
+        "brakeMode": 4,
+        "bailing": false,
+        "manual": false,
+        "clip": 0,
+        "triggered": true,
+        "random": 0
+      },
+      "calls": [
+        {
+          "clip": 130
+        }
+      ],
+      "sounds": [
+        {
+          "alias": 175,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ],
+      "triggered": 0,
+      "cess": 1,
+      "manual": 0,
+      "resetValue": 0
+    },
+    {
+      "input": {
+        "brakeMode": 0,
+        "bailing": false,
+        "manual": true,
+        "clip": 0,
+        "triggered": true,
+        "random": 0
+      },
+      "calls": [],
+      "sounds": [],
+      "triggered": 1,
+      "cess": 0,
+      "manual": 1,
+      "resetValue": 42
+    },
+    {
+      "input": {
+        "brakeMode": 0,
+        "bailing": true,
+        "manual": false,
+        "clip": 0,
+        "triggered": true,
+        "random": 0
+      },
+      "calls": [],
+      "sounds": [],
+      "triggered": 1,
+      "cess": 0,
+      "manual": 0,
+      "resetValue": 42
+    },
+    {
+      "input": {
+        "brakeMode": 0,
+        "bailing": false,
+        "manual": false,
+        "clip": 130,
+        "triggered": true,
+        "random": 0
+      },
+      "calls": [],
+      "sounds": [],
+      "triggered": 1,
+      "cess": 0,
+      "manual": 0,
+      "resetValue": 42
+    },
+    {
+      "input": {
+        "brakeMode": 0,
+        "bailing": false,
+        "manual": false,
+        "clip": 0,
+        "triggered": false,
+        "random": 0
+      },
+      "calls": [],
+      "sounds": [],
+      "triggered": 0,
+      "cess": 0,
+      "manual": 0,
+      "resetValue": 42
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
-import {CameraCollision} from './camera-collision.js?v=0.2.48';
+import {CameraCollision} from './camera-collision.js?v=0.2.49';
 // CAMERA.cpp Presets[2]/[1], corroborated in the supplied retail executable.
 export const CAMERA_PRESETS={normal:{yOffset:-140,pitch:118,distance:386},high:{yOffset:-268,pitch:0,distance:946}};
 const UNIT=1/80,ANGLE=2*Math.PI/4096,TICK=1/30,UP=new Vector3(0,1,0),DOWN=new Vector3(0,-1,0),X=new Vector3(1,0,0);
@@ -20,8 +20,11 @@ export class SkatingCameraRig {
  reset(){this.initialized=false;this.accumulator=0;this.timer=12;this.turnDelay=0;this.inPool=1000;this.bigAirTimer=0;this.bigAirEndTimer=0;this.bigAirMph=0;this.bigAir=false;this.airRecoveryPending=false;this.recovering=false;this.speedBuffer=Array(6).fill(0);this.mph=0;this.collision=new CameraCollision();}
  step(position,heading,{dt=1/120,up=UP,velocity=new Vector3(),grounded=true,grinding=false,guide=null,doingTrick=false,bailing=false,high=false,canTilt=()=>true,cast=null}={}){
   const preset=CAMERA_PRESETS[high?'high':'normal'];
+  // Observe every physics sample: a short jump/contact can fit entirely
+  // between the recovered camera's30Hz logic ticks.
+  if(!grounded&&!grinding)this.airRecoveryPending=true;
   if(!this.initialized){
-   this.tripod=position.clone();this.front=new Vector3(Math.sin(heading),0,Math.cos(heading));this.orientation=rotatePitch(basis(this.front,up),preset.pitch);this.speedLag=preset.distance;
+   this.tripod=position.clone();this.front=new Vector3(Math.sin(heading),0,Math.cos(heading));this.chaseFront=this.front.clone();this.orientation=rotatePitch(basis(this.front,up),preset.pitch);this.speedLag=preset.distance;
    this.current=output(this.tripod,this.orientation,this.speedLag,preset.yOffset);this.boom=output(this.tripod,this.orientation,this.speedLag,0).camera;this.previous=this.current;this.initialized=true;
   }
   this.accumulator+=Math.max(0,dt);
@@ -31,17 +34,19 @@ export class SkatingCameraRig {
   this.previous=this.current;this.timer++;
   const old=this.tripod.clone();this.tripod.multiplyScalar(1/3).addScaledVector(position,2/3);
   const movement=this.tripod.clone().sub(old),moving=movement.lengthSq()>1e-12;
-  // CM_Normal intentionally converges VFront to Down during vert flight. On a
-  // long flight its tangent can vanish. Reacquire the supported travel frame
+  // Every airborne mode can seed collision pitch/cached orientation, including
+  // ordinary ollies with no vert guide. Reacquire the supported travel frame
   // like ResetOrientation, but retain the source orientation/offset easing.
   // This landing trigger is a browser adaptation, not a recovered retail call.
   if(this.airRecoveryPending&&(grounded||grinding)&&!guide){
    const direction=velocity.clone().addScaledVector(up,-velocity.dot(up));
-   if(direction.lengthSq()<(5*UNIT/TICK)**2){direction.set(Math.sin(heading),0,Math.cos(heading));direction.addScaledVector(up,-direction.dot(up));}
+   if(direction.lengthSq()<(5*UNIT/TICK)**2){direction.copy(this.chaseFront);direction.addScaledVector(up,-direction.dot(up));}
+   if(direction.lengthSq()<1e-10){direction.set(Math.sin(heading),0,Math.cos(heading));direction.addScaledVector(up,-direction.dot(up));}
    if(direction.lengthSq()>1e-10){this.front.copy(direction.normalize());this.airRecoveryPending=false;this.recovering=true;this.collision.reset();}
   }
   let preferred=this.front.clone();this.inPool++;
   this.bigAir=!!guide&&Math.abs(up.y)<0xdf4/4096;
+  if(!grounded&&!grinding)this.airRecoveryPending=true;
   if(this.bigAir){this.airRecoveryPending=true;this.recovering=false;}
   if(this.bigAir){this.turnDelay++;this.inPool=0;preferred=this.turnDelay>=4?DOWN.clone():moving?movement.clone().normalize():preferred;}
   else{
@@ -49,6 +54,7 @@ export class SkatingCameraRig {
    if(movement.length()/UNIT>=5&&Math.abs(movement.clone().normalize().dot(up))<0x7d1/4096)preferred=movement.clone().normalize();
   }
   if(moving)this.front.add(preferred).multiplyScalar(.5);
+  if((grounded||grinding)&&Math.hypot(velocity.x,velocity.z)>=5*UNIT/TICK)this.chaseFront.set(velocity.x,0,velocity.z).normalize();
   let desired=basis(this.front,up);
   if(grounded||grinding){this.speedBuffer.pop();this.speedBuffer.unshift(Math.round(Math.min(100,velocity.length()/UNIT/30)*4096));}
   let speed=Math.trunc(this.speedBuffer.reduce((a,b)=>a+b,0)/6);

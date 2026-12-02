@@ -1,5 +1,6 @@
-import {SCALE} from './physics.js?v=0.2.48';
+import {SCALE} from './physics.js?v=0.2.49';
 import {Matrix4,Quaternion} from './vendor/three.module.js';
+import {halfTurnPose} from './stance-switch.js?v=0.2.49';
 const rotation=new Matrix4(),qa=new Quaternion(),qb=new Quaternion();
 function readRotation(a,q){
   rotation.set(a[0],a[1],a[2],0,a[3],a[4],a[5],0,a[6],a[7],a[8],0,0,0,0,1);
@@ -30,7 +31,7 @@ export function animationFrame(clip,time,loop=true){
 export function samplePose(clip,time,loop=true){
   const frame=animationFrame(clip,time,loop);
   const i=Math.floor(frame)%clip.frames.length,j=loop?(i+1)%clip.frames.length:Math.min(i+1,clip.frames.length-1),t=frame-Math.floor(frame);
-  return blendPose(clip.frames[i],clip.frames[j],t);
+  const pose=blendPose(clip.frames[i],clip.frames[j],t);return clip.stanceTurn?halfTurnPose(pose):pose;
 }
 export function skinSkater(meshes,rigData,pose){
   for(let m=0;m<meshes.length;m++){

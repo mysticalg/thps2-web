@@ -275,5 +275,13 @@
     "tricksByteOffset": null,
     "evidence": "demo HandleJump selects slot25 from frame3 when crouched on landing",
     "isOriginalEnumName": false
+  },
+  {
+    "index": 130,
+    "name": "stance-switch",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "retail stance trigger8001ee0c requests130; demo HandlePhysicsStates selects0x82 for RightTwo.Triggered",
+    "isOriginalEnumName": false
   }
 ]

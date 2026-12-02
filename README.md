@@ -14,7 +14,15 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.48
+## Current build — 0.2.49
+
+Camera landing recovery now covers ordinary jumps as well as guided ramp airs. Short flights are latched on the 120Hz physics clock. Landing clears airborne collision pitch/cache, and a slow or stopped landing keeps the previous travel-side chase direction instead of following a180-degree board-facing change. Repeated ordinary jumps previously retained an almost45-degree air correction indefinitely; regression tests reproduce that mask-miss case and verify full recovery, including real Marseille ollies.
+
+The controller's **right stick** now orbits the camera horizontally and vertically. A radial dead zone rejects drift; releasing it briefly holds the chosen view, then eases back to chase. Recentring follows an orbit rather than cutting through the skater. The existing visibility guard still runs after manual control. Resetting the skater or changing camera presets clears manual offsets. R3 retains its existing manual-trick binding.
+
+Grounded fakie switches play original animation slot130 and a randomly selected source sound0xAE/0xAF. The retail trigger is checked against ten executed MIPS cases. Pose rebasing preserves visible orientation when physics commits stance, and prevents a second half-turn at clip exit; peers use the same pose metadata. A grounded switch must finish before another one starts. Air/rail stance changes use a short visual turn while retaining their current action pose; this is a browser adaptation. Fakie steering now follows the same left/right travel path as regular steering. Physical controller feel, rendered appearance and audible mix remain unverified.
+
+### Earlier build notes (0.2.48)
 
 Pushing now uses the recovered retail HandleKick decisions instead of constant acceleration. Its stronger foot impulse uses recovery frames 11–15, its rolling force follows the retail speed/slope gates, and Special increases the kick-speed limit. The original push/recovery clips run at 1.25× speed. Physics, visible poses and the original footstep alias share one 30Hz controller; remote skaters receive the same playback rate. Releasing push lets the current recovery finish; airborne movement, manuals, braking and bails interrupt its force. Fakie pushing retains the port's backward-travel controls.
 

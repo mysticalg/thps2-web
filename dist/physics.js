@@ -1,7 +1,8 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.48';
-import {SpecialMeter} from './special-meter.js?v=0.2.48';
-import {KickController} from './retail-kick.js?v=0.2.48';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.49';
+import {SpecialMeter} from './special-meter.js?v=0.2.49';
+import {KickController} from './retail-kick.js?v=0.2.49';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch} from './stance-switch.js?v=0.2.49';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -157,6 +158,7 @@ export class SkaterPhysics {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
     this.kick=new KickController();
+    this.fakieCooldown=0;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
   respawn(position,heading=Math.PI) {
@@ -169,6 +171,7 @@ export class SkaterPhysics {
     if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
     this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;
     this.kick.reset();
+    this.fakieCooldown=0;
   }
   get jumpChargeSeconds(){return jumpChargeFrames(this.special.active)/30;}
   updateJumpHeightReferences(){
@@ -179,10 +182,16 @@ export class SkaterPhysics {
   jump(strength=1){
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       this.takeoffGrace=0;
+      this.fakieCooldown=0;
       this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
     }
   }
-  toggleFakie(){this.heading+=Math.PI;this.speed=-this.speed;if(this.grind)this.grind.facing=-(this.grind.facing??1);}
+  toggleFakie({manual=false}={}){
+    if(this.grounded&&!retailStanceSwitch({manual,clip:this.fakieCooldown>0?130:0}))return;
+    this.heading+=Math.PI;this.speed=-this.speed;if(this.grind)this.grind.facing=-(this.grind.facing??1);
+    if(this.grounded){this.fakieCooldown=STANCE_SWITCH_SECONDS;this.kick.interrupt();}
+    this.events.push('fakie');
+  }
   removeRailNodes(nodeIds){
     const removed=new Set(nodeIds);this.rails=this.rails.filter(r=>!r.id?.split(':').some(id=>removed.has(Number(id))));
     if(this.grind&&!this.rails.includes(this.grind.rail)){
@@ -192,6 +201,7 @@ export class SkaterPhysics {
   beginBail(){
     this.special.reset();
     this.kick.reset();
+    this.fakieCooldown=0;
     this.grind=null;this.vertGuide=null;this.speed=0;this.jumpBuffer=0;this.takeoffGrace=0;
     if(this.grounded)this.velocity.projectOnPlane(this.normal);
   }
@@ -212,7 +222,8 @@ export class SkaterPhysics {
   }
   step(dt,input={}) {
     this.special.step(dt);
-    if(input.fakie&&!this.lastFakie)this.toggleFakie();this.lastFakie=!!input.fakie;
+    this.fakieCooldown=Math.max(0,this.fakieCooldown-dt);
+    if(input.fakie&&!this.lastFakie)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2});this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
     if(this.grounded||this.grind){
       this.straightPushTime=input.push&&Math.abs(input.turn||0)<.1?(this.straightPushTime||0)+dt:0;
@@ -227,14 +238,14 @@ export class SkaterPhysics {
     const old=this.position.clone();
     if(this.grounded){
       const steer=turn*(1.75+Math.min(Math.abs(this.speed)/20,1)*.65)*dt;
-      this.heading-=steer*(this.speed>=0?1:-1);
+      this.heading-=steer;
       const dir=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
       const uphill=-(this.normal.x*dir.x+this.normal.z*dir.z);
       if(this.normal.y>.001)dir.y=uphill/this.normal.y;
       else dir.set(0,Math.sign(uphill)||1,0);
       dir.normalize();
       const facing=this.speed<-.25?-1:1,rawSpeed=Math.abs(this.speed)*4096*80/30;
-      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake,special:this.special.active,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*facing*4096,dir.y*facing*4096,-dir.z*facing*4096]});
+      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,special:this.special.active,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*facing*4096,dir.y*facing*4096,-dir.z*facing*4096]});
       if(input.brake)this.speed=Math.sign(this.speed)*Math.max(0,Math.abs(this.speed)-26*dt);
       else this.speed+=kick.acceleration*dt*facing;
       for(let i=0;i<kick.footsteps;i++)this.events.push('push');

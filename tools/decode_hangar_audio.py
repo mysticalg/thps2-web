@@ -10,6 +10,8 @@ NAMES[6]='board-pop-and-grind-off'
 NAMES[199]='board-pop-terrain12'
 NAMES[200]='land-terrain2'
 NAMES[203]='land-terrain10-12'
+NAMES[174]='stance-switch-a'
+NAMES[175]='stance-switch-b'
 
 def decode_adpcm(data):
  out=[];s1=s2=0;loop_start=0;loop_end=None;bad=0
@@ -60,6 +62,8 @@ def convert(src,dest):
  bindings['ollie-terrain12']=('hangar',199)
  bindings['land-terrain2']=('hangar',200)
  bindings['land-terrain10-12']=('hangar',203)
+ bindings['stance-switch-a']=('skate2g',174)
+ bindings['stance-switch-b']=('skate2g',175)
  bindings.update({'rolling-terrain2':('hangar',1),'rolling-terrain12':('hangar',0x37),'rolling-terrain13':('hangar',0x38)})
  for alias in [5,6,0xb,0xc,0xce,0xcf,0xd1,0xd3,0xd5,0xd6,0xc8,0xc6,0x10]:bindings['rail-'+str(alias)]=('hangar',alias)
  for name,(bank,alias) in bindings.items():manifest['bindings'][name]=manifest['effects'][f'{bank}:{alias}']

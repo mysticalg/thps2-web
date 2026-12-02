@@ -139,3 +139,34 @@ camera-landing.test.mjs checks stopped/slow recovery in four headings at
 30/60/120Hz, smooth transition and settling within three seconds, brief guide
 loss, rail catches, and full normal/fakie Marseille flights above the guide top.
 The76 retail motion ticks and16 retail collision contracts remain unchanged.
+
+0.2.49 ordinary-jump recovery and user camera control
+The0.2.46 landing trigger only latched guided vert flight. Ordinary ollies also
+seed the retail floor-miss collision correction512 (45degrees). If the scene
+camera mask supplies no floor, grounded collision logic retains that value;
+after a plain jump the view stayed about44.97degrees from its original angle.
+Every airborne physics sample now latches recovery, including short hops
+between30Hz camera ticks. The supported landing clears flight collision history
+and uses the existing smooth recovery. With negligible landing velocity, use
+the last horizontal travel direction; a stance change must not send a stopped
+fakie camera to the opposite side merely because the board faces differently.
+Fast landings still reacquire their actual support-plane travel direction.
+
+CameraOrbit is a user-requested browser feature layered after the source rig.
+Standard Gamepad axes2/3 drive yaw/pitch through a rescaled0.18 radial dead zone.
+It tracks a body focus0.65units above the rendered root, eases into manual look,
+holds briefly after release, then returns to chase. Camera position stays on
+the orbit sphere during this blend; Cartesian interpolation would cut through
+the actor on a180-degree return. Optical orientation follows the same rotation
+and smoothly gains a world-up manual aim. Elevation is bounded. The visibility
+guard runs afterwards, and manual state never feeds back into the source rig.
+Pause stops updates; respawn/preset selection resets manual state. This feature
+does not alter steering or trick controls, including R3's manual binding.
+
+Tests cover repeated plain-jump floor-mask misses, actual standing Marseille
+ollies in several headings, short hops, stopped180-degree facing changes,
+normal/fakie above-guide flights, stick axes/drift, horizontal/vertical framing,
+frame-rate-independent return,180-degree orbit clearance and opaque-wall guards.
+Existing retail camera motion/collision evidence remains unchanged. This is
+automated geometry/state verification; physical-device/live-render acceptance
+is still unproven.

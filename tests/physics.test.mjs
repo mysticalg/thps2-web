@@ -47,6 +47,8 @@ test('fakie toggle changes board facing once per press while preserving travel',
  const p=new SkaterPhysics(new World(flat));p.respawn(new Vector3(0,.06,0),0);p.speed=10;
  p.step(1/120,{fakie:true});assert(p.speed<0);assert(p.velocity.z>0);const heading=p.heading;
  p.step(1/120,{fakie:true});assert.equal(p.heading,heading,'holding a shoulder must not toggle repeatedly');
+ p.step(1/120,{fakie:false});p.step(1/120,{fakie:true});assert(p.speed<0,'an active source switch clip blocks a second toggle');
+ for(let i=0;i<125;i++)p.step(1/120,{fakie:true});assert(p.speed<0,'holding through the animation end must not retrigger');
  p.step(1/120,{fakie:false});p.step(1/120,{fakie:true});assert(p.speed>0);assert(p.velocity.z>0);
 });
 test('airborne fakie toggle preserves incoming velocity and flips the board',()=>{
