@@ -1,21 +1,21 @@
 import * as THREE from './vendor/three.module.js';
-import {buildRailSegments} from './rails.js?v=0.2.44';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.44';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.44';
-import {OriginalAudio} from './audio.js?v=0.2.44';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.44';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.44';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.44';
-import {OllieInput} from './ollie-input.js?v=0.2.44';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.44';
+import {buildRailSegments} from './rails.js?v=0.2.45';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.45';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.45';
+import {OriginalAudio} from './audio.js?v=0.2.45';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.45';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.45';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.45';
+import {OllieInput} from './ollie-input.js?v=0.2.45';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.45';
 const pushAnimation=new PushAnimation();
 const grabAnimation=new GrabAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.44';
-import {skaterOrientation,skaterRootPosition} from './skater-orientation.js?v=0.2.44';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.44';
-import {SkatingCameraRig,decompiledCameraFov,constrainSkatingCamera} from './skating-camera.js?v=0.2.44';
-import {helicopterAscent} from './level-animation.js?v=0.2.44';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames,grindSoundAlias,grindLoopNames,grindHasSparks} from './skating-sounds.js?v=0.2.44';
+import {TrickInput} from './trick-input.js?v=0.2.45';
+import {skaterOrientation,skaterRootPosition} from './skater-orientation.js?v=0.2.45';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.45';
+import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.45';
+import {helicopterAscent} from './level-animation.js?v=0.2.45';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames,grindSoundAlias,grindLoopNames,grindHasSparks} from './skating-sounds.js?v=0.2.45';
 let grindMaterial=0,grindSparks=false;
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
@@ -399,9 +399,7 @@ function render(dt){
   const floor=world.ground(p.x,p.z,p.y+.2,-100);
   shadow.visible=!!floor;if(floor){shadow.position.set(p.x,floor.y+.035,p.z);shadow.material.opacity=clamp(1-(p.y-floor.y)/20,.1,.8);shadow.rotation.z=-physics.heading;}
   if(!cameraRig.initialized)updateCamera(0);
-  const framing=cameraRig.frame(true);camera.position.copy(framing.camera);camera.quaternion.copy(framing.quaternion);
-  const rayOrigin=p.clone().addScaledVector(visualUp,1.2),hitDistance=cameraObstruction(rayOrigin,camera.position);
-  constrainSkatingCamera(camera.position,rayOrigin,hitDistance);
+  const framing=resolveCameraVisibility(cameraRig.frame(true),avatar.position,(a,b)=>world.cameraBlocker(a,b));camera.position.copy(framing.camera);camera.quaternion.copy(framing.quaternion);
   for(const item of pickups)if(!item.collected){item.mesh.position.y=item.base.y+Math.sin(elapsed*2.2+item.base.x)*.2;item.mesh.rotation.y=elapsed*item.spinRate;item.halo.rotation.z=elapsed;}
   if(originalAudio){
     const active=running&&!paused&&bailTimer<=0,terrain=((physics.groundFace?.surface||0)>>9)&15,rolling=rollingSoundAlias(terrain);

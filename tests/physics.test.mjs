@@ -7,11 +7,21 @@ import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
 test('camera segment probes use solid geometry, skip invisible air guides and honor disabled objects',()=>{
- const wall={...face([0,-5,-5],[0,5,-5],[0,5,5]),object:1},guide={...face([-1,-5,-5],[-1,5,-5],[-1,5,5],64),flags:128,object:2};
+ const wall={...face([0,-5,-5],[0,5,-5],[0,5,5],16),object:1},guide={...face([-1,-5,-5],[-1,5,-5],[-1,5,5],64),flags:128,object:2};
  const w=new World([wall,guide]),from=new Vector3(-2,0,0),to=new Vector3(2,0,0);
  assert.equal(w.cameraHit(from,to),2,'the guide must not block the camera before the visible wall');
  assert.equal(w.cameraHit(to,from),2,'camera collision tests both sides of a wall');assert.equal(w.cameraHit(from,new Vector3(-.5,0,0)),Infinity,'an intersection beyond the segment is irrelevant');
  w.disable('hangar',1);assert.equal(w.cameraHit(from,to),Infinity);
+});
+test('camera rays admit the original camera surface bit and reject decorative and trigger-only faces',()=>{
+ for(const [surface,hit] of [[0,false],[384,false],[16,true],[17,false],[18,true]]){
+  const w=new World([face([0,-5,-5],[0,5,-5],[0,5,5],surface)]),distance=w.cameraHit(new Vector3(-2,0,0),new Vector3(2,0,0));
+  assert.equal(Number.isFinite(distance),hit,'surface '+surface+' must follow the recovered camera mask');
+ }
+});
+test('invisible camera blockers participate in camera probes without becoming riding ground',()=>{
+ const f={...face([-5,0,-5],[5,0,-5],[5,0,5],16),flags:128},w=new World([f]);
+ assert.equal(w.cameraHit(new Vector3(0,2,0),new Vector3(0,-2,0)),2);assert.equal(w.ground(0,0),null);assert.equal(w.cameraBlocker(new Vector3(0,2,0),new Vector3(0,-2,0)),null);
 });
 test('pressing forward after Marseille vert takeoff cannot cancel the air or alter its return',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),paths=[];
@@ -125,11 +135,11 @@ test('releasing forward on Marseille ramp approach launches enough air for the o
  for(let i=0;i<480;i++){
   p.step(1/120,{push:false});
   if(!p.grounded)airborne+=1/120;
-  else{if(airborne>.8){longest=airborne;landed=true;break;}airborne=0;}
+  else{if(airborne>.5){longest=airborne;landed=true;break;}airborne=0;}
  }
  const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips,kick=clips.find(c=>c.name==='kickflip');
  assert(landed,'must launch from original ramp geometry and return to solid ground');
- assert(longest>kick.frameCount/kick.fps+.3,'air must allow trick input, complete animation and landing');
+ assert(longest>kick.frameCount/kick.fps,'the recovered kickflip must finish before ramp re-entry');
  assert(!p.events.includes('bail'));assert(p.events.includes('land'));
 });
 test('a grounded skater can climb steep support triangles without body-wall rejection',()=>{
@@ -175,7 +185,7 @@ test('grinding follows its authored chain instead of snapping onto an unrelated 
 });
 test('an airborne skater lands against a rising bowl even while moving upward',()=>{
  const ramp=[face([-10,0,0],[10,0,0],[10,10,10]),face([-10,0,0],[10,10,10],[-10,10,10])];
- const s=new SkaterPhysics(new World(ramp));s.position.set(0,2.06,0);s.heading=0;s.velocity.set(0,3,20);
+ const s=new SkaterPhysics(new World(ramp));s.position.set(0,2.06,0);s.heading=0;s.velocity.set(0,6,20);
  for(let i=0;i<30&&!s.grounded;i++)s.step(1/120,{});
  assert(s.grounded,'contact depends on motion relative to the slope, not vertical velocity');
  assert(s.velocity.y>0);assert(Math.abs(s.position.y-s.position.z-.06)<1e-6);assert(s.events.includes('land'));
@@ -201,7 +211,8 @@ test('swept landing intersects original Marseille bowl triangles',()=>{
 test('ollie rises and lands on original floor without sinking',()=>{
  const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,.1,0));let apex=0;
  for(let i=0;i<240;i++){s.step(1/120,{jump:i<40});apex=Math.max(apex,s.position.y);}
- assert(apex>2.5&&apex<4);assert(s.grounded);assert(Math.abs(s.position.y-.06)<.001);
+ const launch=125028/4096*30/80,gravity=13000/4096*900/80;
+ assert(Math.abs(apex-(.06+launch*launch/(2*gravity)))<.06);assert(s.grounded);assert(Math.abs(s.position.y-.06)<.001);
  assert.equal(s.events.filter(e=>e==='ollie').length,1);assert.equal(s.events.filter(e=>e==='land').length,1);
 });
 test('fast movement cannot pass through a vertical wall',()=>{

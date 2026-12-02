@@ -18,6 +18,33 @@ test('disabled neighboring guide geometry cannot retain an air',()=>{
  const a={...face([-5,0,0],[5,0,0],[-5,10,0]),object:1},b={...face([-5,10,0],[5,0,0],[5,10,0]),object:2},w=new World([a,b]);w.disable('hangar',2);
  assert.equal(w.airGuideSupport(new Vector3(4,5,.04),{face:w.faces[0],normal:new Vector3(0,0,1)}),null);
 });
+test('a high vert air rises above the guide top then returns without crossing out of its ramp plane',()=>{
+ const guide=[face([-5,0,0],[5,0,0],[-5,8,0]),face([-5,8,0],[5,0,0],[5,8,0])],floor=[face([-30,0,-30],[30,0,-30],[30,0,30],0,0),face([-30,0,-30],[30,0,30],[-30,0,30],0,0)],world=new World([...guide,...floor]);
+ for(const lateral of [0,3]){
+ const p=new SkaterPhysics(world);p.position.set(lateral?-4:4,.4,.04);p.velocity.set(lateral,40,0);p.vertGuide={face:world.faces[0],point:new Vector3(p.position.x,.4,0),normal:new Vector3(0,0,1),heading:0};
+ let extended=false,reentered=false,peak=0;
+ for(let i=0;i<720;i++){
+  p.step(1/120,{push:true,turn:.4});peak=Math.max(peak,p.position.y);
+  if(p.grounded)break;assert(p.vertGuide,'a high air must not become an accidental transfer');assert(Math.abs(p.position.z-.04)<1e-8);assert(Math.abs(p.velocity.z)<1e-8);
+  extended||=p.vertGuide.extended;if(extended&&!p.vertGuide.extended&&p.velocity.y<0)reentered=true;
+ }
+ assert(peak>15);assert(extended);assert(reentered);assert(p.grounded);
+ }
+});
+test('high normal and fakie Marseille airs retain the guide above its authored top and land in the bowl',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
+ for(const fakie of [false,true]){
+  const p=new SkaterPhysics(world);p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),fakie?0:Math.PI);p.speed=fakie?-30:30;
+  let launched=false,extended=false,reentered=false,peak=0,entryZ=null;
+  for(let i=0;i<1200;i++){
+   p.step(1/120,{push:launched,turn:launched?.2:0});
+   if(p.vertGuide&&!launched){p.velocity.y=60;launched=true;entryZ=p.position.z;}
+   peak=Math.max(peak,p.position.y);if(launched&&p.grounded)break;
+   if(launched){assert(p.vertGuide,'exceeding the top must not pop the skater outside');extended||=p.vertGuide.extended;if(extended&&!p.vertGuide.extended&&p.velocity.y<0)reentered=true;}
+  }
+  assert(launched);assert(peak>40);assert(extended);assert(reentered);assert(p.grounded);assert(Math.abs(p.position.z-entryZ)<.1);
+ }
+});
 test('original Marseille seam routes keep normal and fakie airs attached through ascent and return',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
  for(const x of [-48.5,-48])for(const fakie of [false,true])for(const forward of [false,true]){

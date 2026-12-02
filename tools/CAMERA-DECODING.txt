@@ -77,3 +77,40 @@ Reproduce the offline instruction captures with the user's matching executable:
   python tools/probe_retail_camera.py --executable PATH/SLUS_010.66
 An optional --runtime directory can hold a private Unicorn installation.
 The browser game remains native JavaScript and does not load this emulator.
+
+0.2.45 collision masks, motion capture and visibility guard
+Retail M3dZone_LineToItemNotSCached at8008fc10/14 selects ZeroMaskFFEFFFFF
+for CameraCollisionCheck. M3DCOLIJ tests faceHeader=faceword3: the required
+bit20 corresponds to surface bit10 hex. Collision type(low2bits)1 is rejected.
+World.cameraHit now follows that rule, including invisible camera blockers.
+Marseille has32 such hidden triangles on objects37/38. Rendering hidden flags
+are not themselves the original camera collision mask. Tagged ramp state
+(surface20 hex) is distinct from invisible-air guide state(surface40 hex).
+
+probe_retail_camera_motion.py runs retail CM_Normal80078f5c and
+MoveToDesiredPos80076c84 on76 recorded native-physics camera input ticks.
+It uses the original executable's quaternion, sine/cosine and integer code,
+with hooks for scene triangle intersections, dot/matrix/unit-vector operations
+and limited GTE register/OP/SQR semantics. Inputs, original outputs and hashes
+are committed in tests/retail-camera-motion-evidence.json. JavaScript position
+and orientation agree within0.25 browser units and0.045rad. The captured air
+apex differs by about0.061units. This is a routine-contract comparison using
+native-game actor inputs; it does not establish original physics parity.
+The collision-only captures now also include inverted-pitch/roll cases,16 total.
+
+The prior browser-only obstruction clamp shortened the camera boom toward an
+arbitrary body point without changing the optical axis. A nearby banner could
+put parts of the skater behind the camera or obscure them. resolveCameraVisibility
+replaces that runtime fallback. It queries visible geometry separately from the
+original camera mask, moves the camera to the skater's side of a blocking plane
+while retaining wall-parallel components, and applies the minimum rotation to
+retain the source focal point/roll. Clear views retain the source pose exactly.
+It uses the existing0.35 clearance and at most four plane corrections. This
+visibility guard is a browser adaptation, not recovered retail camera logic.
+
+Actual Marseille normal/fakie and deliberately above-guide air apex checks
+project every original skater vertex for landscape and portrait, and verify
+that none is hidden behind park geometry. An independent textured CPU raster
+was inspected. No live GPU/browser or physical controller acceptance is claimed.
+Reproduce camera capture with Unicorn2.1.4 and NumPy in a private Python runtime:
+ python tools/probe_retail_camera_motion.py --executable PATH/SLUS_010.66 --runtime PATH/python-packages

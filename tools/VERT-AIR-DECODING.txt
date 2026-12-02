@@ -25,7 +25,7 @@ enabled nearby guide faces, retaining the entry heading and selecting the
 closest compatible plane. Plane changes preserve tangent speed rather than
 discarding approach energy. The existing0.6 clearance and normal compatibility
 remain browser tolerances, not claims of recovered retail integer precision.
-Real outer boundaries, unsupported gaps, and disabled geometry still release.
+Real side boundaries, unsupported gaps, and disabled geometry still release.
 Replay restoration resolves the actual world face so its seam links survive.
 
 Regression checks cross the diagonal on ascent and descent on both actual
@@ -38,3 +38,16 @@ Source: locally recovered thps2-demo-decomp-audio/src/PHYSICS.cpp,
 CBruce::DoOnGroundPhysics, CBruce::HitAirPoly and CVectorRotateToPlane calls;
 supplied skmar.psx invisible collision guides. The broader recovered retail
 jump/gravity tuning remains unpublished research pending rendered camera checks.
+
+0.2.45 upper-edge continuation
+The user's high-air report identified a distinct top-boundary exit. A normal
+vert flight now continues on its current/connected curtain plane above the
+maximum authored face height, within its horizontal footprint. It returns to
+finite triangle support during descent and clears on actual landing. Disabled
+faces and side boundaries remain invalid. This is an explicit browser flight
+continuation rule, not a claim that the retail bytecode extends its mesh.
+Tests inject a deliberately large vertical speed into original Marseille
+airs to exceed the original guide tops, then verify attachment, re-entry and
+bowl landing in normal/fakie. Synthetic straight/diagonal cases cover the same
+invariant with forward/spin inputs. The release now also contains the recovered
+base jump and gravity tuning described in PHYSICS-DECODING.txt.

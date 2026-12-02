@@ -14,7 +14,15 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.44
+## Current build — 0.2.45
+
+High vert airs now retain the ramp plane above the invisible guide's upper edge and rejoin its real geometry on descent. The extension stays within the connected curtain's horizontal footprint; side exits and pre-takeoff transfers still work. Tests cover both normal/fakie original Marseille flights above the authored guide height, plus straight and diagonal synthetic approaches.
+
+Tony's base ollie/ramp impulses, 11-tick charge limit and separate ground/air gravity now come from executed retail instruction captures. Camera probes use the recovered camera surface mask and retain invisible camera blockers. A new visibility guard slides along a visible wall and preserves the source focal point instead of shortening the boom into the skater. All 1,683 recovered skater vertices fit the view and have clear geometry sightlines at normal and above-guide air apexes in landscape/portrait. An independent textured CPU preview was inspected; physical controls and live browser appearance remain unverified.
+
+The camera motion port is checked against 76 executed retail CM_Normal/MoveToDesiredPos ticks supplied with native-game trajectory inputs. This verifies the camera contract rather than original game physics. The broader 120Hz movement solver, push cadence, special speed/height jump modifiers and full object query masks remain approximations; see tools/PHYSICS-DECODING.txt and tools/CAMERA-DECODING.txt.
+
+### Earlier build notes (0.2.44)
 
 Vert airs now hand support between connected invisible ramp triangles. The old attachment stayed tied to its first triangle, so crossing a quad diagonal could drop the guide and flatten the skater during a flight. Original Marseille routes starting at x=-48.5/-48 reproduce that failure; normal/fakie routes now stay attached through ascent and return, including forward trick input and spins. Real outer edges and disabled guide faces still release. This update keeps the published movement tuning; the recovered retail jump/gravity changes remain local research pending camera-obstruction verification.
 

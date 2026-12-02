@@ -1,5 +1,5 @@
 import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
-import {CameraCollision} from './camera-collision.js?v=0.2.44';
+import {CameraCollision} from './camera-collision.js?v=0.2.45';
 // CAMERA.cpp Presets[2]/[1], corroborated in the supplied retail executable.
 export const CAMERA_PRESETS={normal:{yOffset:-140,pitch:118,distance:386},high:{yOffset:-268,pitch:0,distance:946}};
 const UNIT=1/80,ANGLE=2*Math.PI/4096,TICK=1/30,UP=new Vector3(0,1,0),DOWN=new Vector3(0,-1,0),X=new Vector3(1,0,0);
@@ -49,7 +49,7 @@ export class SkatingCameraRig {
    if(canTilt(this.tripod,end))desired=tilted;
   }
   let distance=this.speedLag,yOffset=preset.yOffset,blend;
-  const react=q=>cast?this.collision.react(q,{boom:this.boom,tripod:this.tripod,oldTripod:old,orientation:this.orientation,distance:preset.distance,mph:this.mph,airborne:!grounded&&!grinding,tagged:!!guide,grinding,bailing,bigAirTimer:this.bigAirTimer,cast}):q;
+  const react=q=>cast?this.collision.react(q,{boom:this.boom,tripod:this.tripod,oldTripod:old,orientation:this.orientation,distance:preset.distance,mph:this.mph,airborne:!grounded&&!grinding,tagged:!!(guide?.face?.surface&32),grinding,bailing,bigAirTimer:this.bigAirTimer,cast}):q;
   if((this.bigAir&&doingTrick)||this.bigAirTimer>0){
    desired=react(desired);
    if(this.bigAirTimer===0)this.bigAirMph=this.mph;
@@ -86,4 +86,17 @@ export function constrainSkatingCamera(cameraPosition,origin,hitDistance,padding
  const delta=cameraPosition.clone().sub(origin),length=delta.length();
  if(length>1e-8&&Number.isFinite(hitDistance)&&hitDistance<length)cameraPosition.copy(origin).addScaledVector(delta,Math.max(hitDistance*.5,hitDistance-padding)/length);
  return cameraPosition;
+}
+// Browser visibility guard. Slide along an opaque wall rather than collapsing
+// the source boom into the skater. Preserve its focal point and camera roll.
+export function resolveCameraVisibility(view,origin,cast,padding=.35){
+ const forward=new Vector3(0,0,-1).applyQuaternion(view.quaternion),depth=origin.clone().sub(view.camera).dot(forward);
+ const focus=view.camera.clone().addScaledVector(forward,Math.max(.1,depth));let moved=false;
+ for(let i=0;i<4;i++){
+  const hit=cast(origin,view.camera);if(!hit)break;
+  const normal=hit.normal.clone().normalize();if(normal.dot(origin.clone().sub(hit.point))<0)normal.negate();
+  const distance=view.camera.clone().sub(hit.point).dot(normal);view.camera.addScaledVector(normal,Math.max(0,padding-distance));moved=true;
+ }
+ if(moved){const direction=focus.sub(view.camera);if(direction.lengthSq()>1e-9)view.quaternion.premultiply(new Quaternion().setFromUnitVectors(forward,direction.normalize())).normalize();}
+ return view;
 }

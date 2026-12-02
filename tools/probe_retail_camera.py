@@ -2,11 +2,14 @@ import sys,pathlib,struct,json,math,hashlib,argparse
 REPO=pathlib.Path(__file__).resolve().parents[1]
 ROOT=next((p for p in REPO.parents if (p/'outputs/thps2-research/extracted/assets').exists()),REPO)
 parser=argparse.ArgumentParser(description='Capture retail camera collision response with controlled query results')
-parser.add_argument('--executable',type=pathlib.Path,default=ROOT/'work/SLUS_010.66');parser.add_argument('--runtime',type=pathlib.Path,default=ROOT/'work/mips-runtime');args=parser.parse_args()
+parser.add_argument('--executable',type=pathlib.Path,default=ROOT/'work/SLUS_010.66');parser.add_argument('--runtime',type=pathlib.Path,default=ROOT/'work/mips-runtime');args=parser.parse_args() if __name__=='__main__' else parser.parse_args([])
 sys.path.insert(0,str(args.runtime))
 from unicorn import Uc,UC_ARCH_MIPS,UC_MODE_MIPS32,UC_MODE_LITTLE_ENDIAN,UC_HOOK_CODE,UcError
 from unicorn.mips_const import *
-D=args.executable.read_bytes();assert hashlib.sha256(D).hexdigest()==json.loads((REPO/'tests/camera-source-evidence.json').read_text())['retailExeSha256'];LOAD=struct.unpack_from('<I',D,0x18)[0];GP=0x800d27ec;CAM=0x80170000;ACTOR=0x80180000
+GP=0x800d27ec;CAM=0x80170000;ACTOR=0x80180000
+def configure(executable):
+ global D,LOAD
+ D=executable.read_bytes();assert hashlib.sha256(D).hexdigest()==json.loads((REPO/'tests/camera-source-evidence.json').read_text())['retailExeSha256'];LOAD=struct.unpack_from('<I',D,0x18)[0]
 class Probe:
  def __init__(self,scene,tagged=False,state=0,index=0):
   self.u=Uc(UC_ARCH_MIPS,UC_MODE_MIPS32|UC_MODE_LITTLE_ENDIAN);self.u.mem_map(0,0x200000);self.u.mem_write(LOAD&0x1fffffff,D[0x800:]);self.scene=scene;self.queries=[]
@@ -55,6 +58,7 @@ class Probe:
   assert u.reg_read(UC_MIPS_REG_PC)==0x8000f000,'routine did not return within the instruction bound'
   return dict(index=u.mem_read((CAM+0x56c)&0x1fffffff,1)[0],angles=struct.unpack('<4h',u.mem_read((CAM+0x54c)&0x1fffffff,8)),previous=struct.unpack('<4h',u.mem_read((CAM+0x55c)&0x1fffffff,8)),desired=struct.unpack('<4i',u.mem_read((CAM+0x470)&0x1fffffff,16)),down=self.r(CAM+0x574),stoppedValid=bool(self.r(CAM+0x4bc)),queries=self.queries)
 if __name__=='__main__':
+ configure(args.executable)
  cases=[
   dict(name='clear',scene=[],index=2),dict(name='left',scene=[(0,-150)],index=2),dict(name='right',scene=[(0,150)],index=0),dict(name='right-endpoint',scene=[(0,772)],index=0),
   dict(name='floor',scene=[(1,0)],index=1),dict(name='near-floor',scene=[(1,-120)],index=1),
@@ -64,14 +68,16 @@ if __name__=='__main__':
   dict(name='rail-rear',scene=[(2,-200)],index=1,angles=[256,0,0,0],state=4),
   dict(name='big-air-rear',scene=[(2,-200)],index=1,angles=[256,0,0,0],bigAirTimer=1),
   dict(name='stopped-near-floor',scene=[(1,-120)],index=1,speed=0),
-  dict(name='left-history',scene=[(0,-150)],index=2,frames=6)]
+  dict(name='left-history',scene=[(0,-150)],index=2,frames=6),
+  dict(name='left-pitch-inverted',scene=[(0,-150)],index=2,desired=[4096,0,0,0]),
+  dict(name='left-roll-inverted',scene=[(0,-150)],index=2,desired=[0,0,4096,0])]
  for case in cases:
   p=Probe(case['scene'],case.get('tagged',False),case.get('state',0),case['index'])
   p.w(CAM+0x638,case.get('speed',20));p.w(CAM+0x5f4,case.get('bigAirTimer',0))
   for n,value in enumerate(case.get('angles',[0,0,0,0])):p.sh(CAM+0x54c+2*n,value);p.sh(CAM+0x55c+2*n,value)
   case['outputs']=[]
   for frame in range(case.get('frames',1)):
-   p.u.mem_write((CAM+0x46c)&0x1fffffff,struct.pack('<5i',0,0,0,0,4096));begin=len(p.queries);result=p.run();result['queries']=result['queries'][begin:];case['outputs'].append(result)
+   p.u.mem_write((CAM+0x46c)&0x1fffffff,struct.pack('<5i',0,*case.get('desired',[0,0,0,4096])));begin=len(p.queries);result=p.run();result['queries']=result['queries'][begin:];case['outputs'].append(result)
  result=dict(executableSha256=hashlib.sha256(D).hexdigest(),functionAddress='0x800756ec',functionSha256=hashlib.sha256(D[0x756ec-0x10000+0x800:0x76c84-0x10000+0x800]).hexdigest(),
   method='Original retail MIPS routine, quaternion routines and integer square-root code executed by Unicorn. Hooks supply controlled scene intersections, line lengths, unit-vector/matrix operations, and GTE leading-zero semantics. These are routine-contract captures, not whole-game render captures.',cases=cases)
  out=REPO/'tests/retail-camera-collision-evidence.json';out.write_text(json.dumps(result,indent=2)+'\n');print('Captured',len(cases),'retail collision cases in',out.name)

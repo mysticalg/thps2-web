@@ -8,7 +8,8 @@ for(const fixture of captured.cases)test('retail collision response: '+fixture.n
  collision.angles=[...(fixture.angles||[0,0,0,0])];collision.previous=[...collision.angles];
  for(const expected of fixture.outputs){
   let query=0;
-  const actual=collision.react(flat,{boom:fromSource([0,-200,-386]),tripod:new Vector3(),oldTripod:fromSource([0,0,-1]),orientation:flat,distance:386,mph:fixture.speed??20,airborne:fixture.state===1||fixture.state===2,tagged:!!fixture.tagged,grinding:fixture.state===4,bigAirTimer:fixture.bigAirTimer||0,cast:(from,to)=>{
+  const desired=flat.clone().multiply(new Quaternion(...(fixture.desired||[0,0,0,4096]).map(n=>n/4096)).normalize().conjugate());
+  const actual=collision.react(desired,{boom:fromSource([0,-200,-386]),tripod:new Vector3(),oldTripod:fromSource([0,0,-1]),orientation:flat,distance:386,mph:fixture.speed??20,airborne:fixture.state===1||fixture.state===2,tagged:!!fixture.tagged,grinding:fixture.state===4,bigAirTimer:fixture.bigAirTimer||0,cast:(from,to)=>{
    const reference=expected.queries[query++];assert(reference,'unexpected camera ray');
    assert(from.distanceTo(fromSource(reference.start))<1e-7,'ray start must match original MIPS');assert(to.distanceTo(fromSource(reference.end))<1e-7,'ray end must match original MIPS');
    assert.equal(Math.max(1,Math.floor(from.distanceTo(to)/unit+1e-7)),reference.length);

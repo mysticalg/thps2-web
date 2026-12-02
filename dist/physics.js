@@ -1,11 +1,12 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
+import {AIR_GRAVITY,GROUND_GRAVITY,JUMP_CHARGE_FRAMES,retailJumpVelocity} from './skating-constants.js?v=0.2.45';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
   constructor(faces) {
     this.cells=new Map();this.size=12;this.faces=[];this.disabled=new Set();
     for(const f of faces){
-      if ((f.flags&128) && !(f.surface&64)) continue;
+      if ((f.flags&128) && !(f.surface&(64|16))) continue;
       const a=new Vector3(...f.a).multiplyScalar(SCALE),b=new Vector3(...f.b).multiplyScalar(SCALE),c=new Vector3(...f.c).multiplyScalar(SCALE);
       const triangle=new Triangle(a,b,c),normal=triangle.getNormal(new Vector3());
       if(normal.lengthSq()<.1) continue;
@@ -35,7 +36,7 @@ export class World {
   ground(x,z,cap=Infinity,bottom=-Infinity) {
     let best=null;
     for(const f of this.nearby(x,z,0)) {
-      if(!this.enabled(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || (f.flags&128)&&(f.surface&64) || f.minY>cap || f.maxY<bottom)continue;
+      if(!this.enabled(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || (f.flags&128) || f.minY>cap || f.maxY<bottom)continue;
       const {a,b,c}=f,den=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
       if(Math.abs(den)<1e-9)continue;
       const u=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/den;
@@ -53,7 +54,7 @@ export class World {
     const ray=new Ray(origin,delta.clone().divideScalar(length));let best=null;
     const radius=Math.hypot(delta.x,delta.z)/2;
     for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,radius+.01)){
-      if(!this.enabled(f)||Math.abs(f.normal.y)<.13||(f.surface&256)||(f.flags&128)&&(f.surface&64))continue;
+      if(!this.enabled(f)||Math.abs(f.normal.y)<.13||(f.surface&256)||(f.flags&128))continue;
       const normal=f.normal.clone();if(normal.y<0)normal.negate();
       if(delta.dot(normal)>=-1e-9)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());
@@ -67,9 +68,21 @@ export class World {
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return Infinity;
     const ray=new Ray(from,delta.clone().divideScalar(length));let nearest=Infinity;
     for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,Math.hypot(delta.x,delta.z)/2+.01)){
-      if(!this.enabled(f)||(f.flags&128))continue;
+      if(!this.enabled(f)||!(f.surface&16)||(f.surface&3)===1)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
       const distance=point.distanceTo(from);if(distance<=length+1e-8&&distance<nearest)nearest=distance;
+    }
+    return nearest;
+  }
+  cameraBlocker(from,to){
+    const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return null;
+    const ray=new Ray(from,delta.clone().divideScalar(length));let nearest=null;
+    for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,Math.hypot(delta.x,delta.z)/2+.01)){
+      if(!this.enabled(f)||(f.flags&128))continue;
+      const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
+      const distance=point.distanceTo(from);if(distance>length+1e-8||nearest&&distance>=nearest.distance)continue;
+      const normal=f.normal.clone();if(normal.dot(from.clone().sub(point))<0)normal.negate();
+      nearest={distance,point,normal,face:f};
     }
     return nearest;
   }
@@ -85,7 +98,7 @@ export class World {
     return best;
   }
   airGuideSupport(position,guide){
-    const nearby=this.nearby(position.x,position.z,.6),pending=[guide.face],seen=new Set();let best=null;
+    const nearby=this.nearby(position.x,position.z,.6),pending=[guide.face],seen=new Set();let best=null,above=null;
     while(pending.length){
       const face=pending.pop();if(seen.has(face))continue;seen.add(face);
       if(!nearby.has(face)||!this.enabled(face))continue;
@@ -93,9 +106,20 @@ export class World {
       if(normal.dot(guide.normal)<.7)continue;
       const point=face.triangle.closestPointToPoint(position,new Vector3()),distance=point.distanceTo(position);
       if(distance<.6&&(!best||distance<best.distance))best={face,normal,point,distance};
+      // A normal vert air can exceed the curtain's authored height. Extend
+      // its plane upward only over the curtain's horizontal footprint; the
+      // flight stays attached until it returns to real support below.
+      const across=new Vector3(normal.z,0,-normal.x).normalize(),u=position.dot(across),heights=[];
+      for(const [a,b] of [[face.a,face.b],[face.b,face.c],[face.c,face.a]]){
+        const ua=a.dot(across),ub=b.dot(across),width=ub-ua;
+        if(Math.abs(width)<1e-8){if(Math.abs(u-ua)<1e-6)heights.push(a.y,b.y);}
+        else{const t=(u-ua)/width;if(t>=-1e-6&&t<=1+1e-6)heights.push(a.y+(b.y-a.y)*t);}
+      }
+      const planeDistance=position.clone().sub(face.a).dot(normal);
+      if(heights.length&&position.y>Math.max(face.maxY,...heights)&&Math.abs(planeDistance)<.6&&(!above||Math.abs(planeDistance)<above.distance))above={face,normal,point:position.clone().addScaledVector(normal,-planeDistance),distance:Math.abs(planeDistance),extended:true};
       for(const next of this.guideNeighbors.get(face)||[])if(!seen.has(next))pending.push(next);
     }
-    return best;
+    return best||above;
   }
   transitionSupport(position,previousNormal){
     const origin=position.clone().addScaledVector(previousNormal,.5),ray=new Ray(origin,previousNormal.clone().negate());let best=null;
@@ -143,7 +167,7 @@ export class SkaterPhysics {
   jump(strength=1){
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       this.takeoffGrace=0;
-      this.velocity.y=Math.max(this.velocity.y,0)+9+3.5*Math.max(0,Math.min(1,strength));this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
+      this.velocity.y+=retailJumpVelocity(JUMP_CHARGE_FRAMES*Math.max(0,Math.min(1,strength)),this.normal.y);this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
     }
   }
   toggleFakie(){this.heading+=Math.PI;this.speed=-this.speed;}
@@ -166,7 +190,7 @@ export class SkaterPhysics {
       if(floor){this.position.y=floor.y+.06;this.normal.copy(floor.normal);this.groundFace=floor.face;}
       else this.grounded=false;
     }else{
-      this.airtime+=dt;this.velocity.y-=26*dt;this.position.addScaledVector(this.velocity,dt);
+      this.airtime+=dt;this.velocity.y-=AIR_GRAVITY*dt;this.position.addScaledVector(this.velocity,dt);
       const floor=this.world.landing(old,this.position);
       if(floor){this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);}
     }
@@ -197,7 +221,7 @@ export class SkaterPhysics {
       if(this.normal.y>.001)dir.y=uphill/this.normal.y;
       else dir.set(0,Math.sign(uphill)||1,0);
       dir.normalize();
-      this.speed=Math.max(-34,Math.min(34,this.speed-26*dir.y*dt));
+      this.speed=Math.max(-34,Math.min(34,this.speed-GROUND_GRAVITY*dir.y*dt));
       this.velocity.copy(dir).multiplyScalar(this.speed);
       this.position.addScaledVector(this.velocity,dt);
       const allowance=Math.max(.9,Math.abs(this.velocity.y*dt)+.45);
@@ -215,7 +239,7 @@ export class SkaterPhysics {
       }else {this.grounded=false;this.airtime=0;}
     }else{
       this.airtime+=dt;this.heading-=turn*5.2*dt;
-      this.velocity.y-=26*dt;this.position.addScaledVector(this.velocity,dt);
+      this.velocity.y-=AIR_GRAVITY*dt;this.position.addScaledVector(this.velocity,dt);
       if(this.velocity.y>0){
         const ceiling=this.world.ground(this.position.x,this.position.z,this.position.y+2.5,old.y+2.5);
         if(ceiling){this.position.y=ceiling.y-2.5;this.velocity.y=0;}
@@ -249,7 +273,7 @@ export class SkaterPhysics {
       if(this.vertGuide){
         const g=this.vertGuide,support=this.world.airGuideSupport(this.position,g);
         if(support){
-          const speed=this.velocity.length();g.face=support.face;g.normal.copy(support.normal);g.point.copy(support.point);
+          const speed=this.velocity.length();g.face=support.face;g.normal.copy(support.normal);g.point.copy(support.point);g.extended=!!support.extended;
           this.position.addScaledVector(g.normal,-this.position.clone().sub(g.point).dot(g.normal)+.04);
           this.velocity.projectOnPlane(g.normal);
           if(this.velocity.lengthSq()>1e-8)this.velocity.normalize().multiplyScalar(speed);

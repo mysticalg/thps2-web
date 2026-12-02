@@ -29,7 +29,12 @@ test('a longer prepare gives a stronger launch while neither hold jumps before r
   for(let i=0;i<240;i++){s.step(1/120,c.update({crouch:false},1/120,s.grounded));max=Math.max(max,s.position.y);}
   assert.equal(s.events.filter(e=>e==='ollie').length,1);assert(s.grounded);apex.push(max);
  }
- assert(apex[1]>apex[0]+.8);assert(apex[0]>1.4&&apex[1]<3.5);
+ assert(apex[1]>apex[0]+.8);
+ // Independent executed-retail launch values for1 and11 charge ticks.
+ for(const [i,raw] of [89562,125028].entries()){
+  const v=raw/4096*30/80,g=13000/4096*900/80,expected=.06+v*v/(2*g);
+  assert(Math.abs(apex[i]-expected)<.06,'flat ollie height must follow the captured retail impulse and gravity');
+ }
 });
 test('late airborne releases expire and menu cancellation clears the latch',()=>{
  const c=new OllieInput();c.update({crouch:true},.3,true);c.update({crouch:true},.2,false);assert.equal(c.update({crouch:false},.01,false).jump,false);

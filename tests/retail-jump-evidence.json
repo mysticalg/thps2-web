@@ -1,0 +1,212 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "baselineRecordOffset": "0xa7034",
+  "baselineStatOffset": "0xa715c",
+  "baselineStats": [
+    7,
+    5,
+    2,
+    6,
+    8,
+    5,
+    3,
+    3,
+    6,
+    5,
+    0,
+    1
+  ],
+  "effectiveStats": [
+    70,
+    50,
+    20,
+    60,
+    80,
+    50,
+    30,
+    30,
+    60,
+    50
+  ],
+  "charge": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+  ],
+  "jumps": [
+    {
+      "upY": 4096,
+      "chargeFrames": 0,
+      "verticalVelocity": -86016
+    },
+    {
+      "upY": 4096,
+      "chargeFrames": 1,
+      "verticalVelocity": -89562
+    },
+    {
+      "upY": 4096,
+      "chargeFrames": 3,
+      "verticalVelocity": -96654
+    },
+    {
+      "upY": 4096,
+      "chargeFrames": 7,
+      "verticalVelocity": -110841
+    },
+    {
+      "upY": 4096,
+      "chargeFrames": 11,
+      "verticalVelocity": -125028
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 0,
+      "verticalVelocity": -86016
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 1,
+      "verticalVelocity": -89562
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 3,
+      "verticalVelocity": -96654
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 7,
+      "verticalVelocity": -110841
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 11,
+      "verticalVelocity": -125028
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 0,
+      "verticalVelocity": -89394
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 1,
+      "verticalVelocity": -92772
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 3,
+      "verticalVelocity": -99531
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 7,
+      "verticalVelocity": -113046
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 11,
+      "verticalVelocity": -126564
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 0,
+      "verticalVelocity": -89394
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 1,
+      "verticalVelocity": -92772
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 3,
+      "verticalVelocity": -99531
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 7,
+      "verticalVelocity": -113046
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 11,
+      "verticalVelocity": -126564
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 0,
+      "verticalVelocity": -86016
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 1,
+      "verticalVelocity": -89562
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 3,
+      "verticalVelocity": -96654
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 7,
+      "verticalVelocity": -110841
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 11,
+      "verticalVelocity": -125028
+    }
+  ],
+  "airGravity": [
+    {
+      "multiplier": 0,
+      "vector": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 50,
+      "vector": [
+        0,
+        6500,
+        0
+      ]
+    },
+    {
+      "multiplier": 100,
+      "vector": [
+        0,
+        13000,
+        0
+      ]
+    },
+    {
+      "multiplier": 150,
+      "vector": [
+        0,
+        19500,
+        0
+      ]
+    }
+  ],
+  "groundGravity": 6500,
+  "notes": "Original GetStat executes against the retail baseline stat bytes in a supplied career record. Jump captures stop immediately after the vertical velocity write; collision, animation and scoring are not simulated."
+}

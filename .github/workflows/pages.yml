@@ -38,6 +38,7 @@ jobs:
           node --check dist/skating-replay.js
           node --check dist/skating-camera.js
           node --check dist/skating-sounds.js
+          node --check dist/skating-constants.js
           node --check dist/ollie-input.js
           node --check dist/trick-input.js
       - name: Test physics, assets and original level routes

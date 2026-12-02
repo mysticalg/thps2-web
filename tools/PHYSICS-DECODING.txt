@@ -1,0 +1,64 @@
+Retail baseline jump and gravity recovery, 0.2.45
+
+Source: user's matching SLUS_010.66, SHA256 checked against the executable hash
+in camera-source-evidence.json. No source executable is included in the repo.
+The competition-demo PHYSICS.cpp supplied navigation and semantic names;
+retail arithmetic and stat layout differ and were verified independently.
+
+Tony's retail record at fileA7034 has baseline ability bytes at A715C:
+ [7,5,2,6,8,5,3,3,6,5,0,1].
+probe_retail_jump.py executes retail GetStat800105ac with those bytes in a
+supplied baseline career record. Only career-record lookup8002600c is hooked;
+the stat arithmetic, caps and ordinary stance path run as original code.
+Effective values are[70,50,20,60,80,50,30,30,60,50]. The base jump uses
+Air(index0)=70 and Ollie(index2)=20, without stat upgrades or board bonuses.
+
+The original charge clamp8001bf68..8001c014 saturates at
+ 15-trunc((Air+Ollie)/20)=11 logic ticks.
+MAIN.cpp FPS_Display uses TimeScale256 at nominal30Hz, hence11/30seconds.
+OllieInput now uses that charge interval; the release still produces one action.
+
+The launch block8001c3d4..8001c700 chooses steep-ramp arithmetic when
+abs(skaterUpY)<2500/4096; otherwise it uses the ordinary ollie branch.
+Original Y-down fixed-point impulses at0/1/3/7/11 charge ticks:
+ flat:  -86016,-89562,-96654,-110841,-125028
+ steep: -89394,-92772,-99531,-113046,-126564
+The converter divides by4096, multiplies by30ticks/second and by1/80world scale,
+and reverses Y. These25 branch captures and the charge table are stored in
+tests/retail-jump-evidence.json. The impulse adds to existing vertical momentum;
+it must not replace a downward velocity with zero before adding the boost.
+
+Retail instruction80017b0c is addiu v0,zero,1964hex: ground gravity6500.
+The executed8001fba8..8001fbc8 block multiplies the trick-gravity value by130;
+the retail ground/reset path80020788/90 explicitly restores that value to100.
+Default air gravity is thus13000. Fixed-point acceleration conversion is
+ raw/4096*30*30/80, yielding ground17.852783203125 and air35.70556640625.
+The old browser used26 for both. Bail falling uses the air value as well.
+
+The browser retains its120Hz semi-implicit integrator, current speed/steering
+solver, support tolerances and ramp-guide handling. Captured launch/gravity
+arithmetic is not proof of whole-game integer physics parity. Retail special
+speed/height launch modifiers, board/stat upgrades, push cadence, wallrides,
+handplants and some rail/friction behavior remain unfinished. In particular,
+these fixtures cover the ordinary base launch branch with special modifier
+conditions inactive; they must not be described as the entire retail jump handler.
+
+High-air continuation
+The user reported leaving the bowl above the guide's finite top. Normal vert
+flights now retain the current/connected curtain plane above its authored top,
+within its horizontal footprint. They rejoin finite support on descent. The
+pre-takeoff transfer latch bypasses guide entry as before; airborne forward
+remains available for tricks. This continuation is a browser behavior rule,
+documented separately in VERT-AIR-DECODING.txt.
+
+Validation
+Tests compare the base launch calculator against all25 executed cases, verify
+momentum addition in normal/fakie, and check flat ollie height against captured
+impulse plus gravity. Original Marseille approaches, seam crossings, above-top
+flights and Hangar gap/Nosegrind routes pass. Camera tests use the actual
+recovered skater mesh and original stage geometry, including above-guide apexes.
+Rendered GPU/controller feel and complete original physics parity are unverified.
+
+Reproduce with a private Unicorn2.1.4 installation:
+ python tools/probe_retail_jump.py --executable PATH/SLUS_010.66 --runtime PATH/python-packages
+ npm test

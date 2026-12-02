@@ -1453,6 +1453,182 @@
           ]
         }
       ]
+    },
+    {
+      "name": "left-pitch-inverted",
+      "scene": [
+        [
+          0,
+          -150
+        ]
+      ],
+      "index": 2,
+      "desired": [
+        4096,
+        0,
+        0,
+        0
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "angles": [
+            333,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            4063,
+            0,
+            -520,
+            0
+          ],
+          "down": 0,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -772.0,
+                -100.0,
+                -193.0
+              ],
+              "length": 802,
+              "hit": 0.19430051813471502,
+              "distance": 155
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left-roll-inverted",
+      "scene": [
+        [
+          0,
+          -150
+        ]
+      ],
+      "index": 2,
+      "desired": [
+        0,
+        0,
+        4096,
+        0
+      ],
+      "outputs": [
+        {
+          "index": 0,
+          "angles": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            0,
+            4096,
+            0
+          ],
+          "down": 0,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                772.0,
+                -100.0,
+                -193.0
+              ],
+              "length": 802,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }

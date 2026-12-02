@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {Vector3,PerspectiveCamera} from '../dist/vendor/three.module.js';
-import {SkatingCameraRig,CAMERA_PRESETS,decompiledCameraFov,constrainSkatingCamera} from '../dist/skating-camera.js';
+import {SkatingCameraRig,CAMERA_PRESETS,decompiledCameraFov,constrainSkatingCamera,resolveCameraVisibility} from '../dist/skating-camera.js';
 import {World,SkaterPhysics} from '../dist/physics.js';
 import {OllieInput} from '../dist/ollie-input.js';
 import {skaterOrientation,skaterRootPosition} from '../dist/skater-orientation.js';
@@ -72,21 +72,23 @@ test('original Marseille air and fakie return keep recovered camera state finite
 });
 test('the original skater mesh fits the recovered camera at a charged Marseille air apex in normal and fakie',()=>{
  const read=name=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+name+'.json',import.meta.url))),world=new World(read('marseille').collision),rig=read('skater-animation-rig'),clip=read('animations').clips.find(c=>c.name==='air'),pose=samplePose(clip,.2);
- for(const fakie of [false,true]){
-  const p=new SkaterPhysics(world),r=new SkatingCameraRig(),jump=new OllieInput(),up=new Vector3(0,1,0);p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);let apex=null;
+ for(const fakie of [false,true])for(const high of [false,true]){
+  const p=new SkaterPhysics(world),r=new SkatingCameraRig(),jump=new OllieInput(),up=new Vector3(0,1,0);p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);let apex=null,launchY=null,boosted=false;
   for(let i=0;i<720;i++){
    if(fakie&&p.position.z<=67.05&&p.speed>0){p.heading=0;p.speed=-p.speed;}
    p.step(1/120,jump.update({push:p.position.z>67.05,crouch:p.position.z>63.05},1/120,p.grounded));const guide=p.vertGuide;
+   if(high&&guide&&!boosted){p.velocity.y=60;boosted=true;}
    up.lerp(p.grounded?p.normal:guide?.normal||new Vector3(0,1,0),1-Math.exp(-14/120)).normalize();
+   if(!p.grounded&&launchY===null)launchY=p.position.y;
    const cameraUp=p.grounded?p.normal:guide?.normal||new Vector3(0,1,0);
    r.step(skaterRootPosition(p.position,cameraUp),Math.PI,{up:cameraUp,grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.1&&p.airtime<.7,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)});
    if(!p.grounded&&(!apex||p.position.y>apex.p.y)){
-    const view=r.frame(true),body=p.position.clone().addScaledVector(up,1.2);constrainSkatingCamera(view.camera,body,world.cameraHit(body,view.camera));
-    apex={p:p.position.clone(),up:up.clone(),heading:p.heading,guideHeading:guide?.heading??null,view};
+    const view=r.frame(true),body=skaterRootPosition(p.position,up);resolveCameraVisibility(view,body,(a,b)=>world.cameraBlocker(a,b));
+    apex={p:p.position.clone(),up:up.clone(),heading:p.heading,guideHeading:guide?.heading??null,extended:!!guide?.extended,view};
    }
    if(apex&&p.grounded)break;
   }
-  assert(apex&&apex.p.y>10);const orientation=skaterOrientation(apex.up,apex.heading,apex.guideHeading),origin=skaterRootPosition(apex.p,apex.up),vertices=[];
+  assert(apex&&apex.p.y>launchY+2,'charged air must rise visibly above its takeoff');if(high){assert(apex.extended);assert(apex.p.y>40);}const orientation=skaterOrientation(apex.up,apex.heading,apex.guideHeading),origin=skaterRootPosition(apex.p,apex.up),vertices=[];
   for(const mesh of rig.meshes)for(let i=0;i<mesh.joints.length;i++){
    const a=pose[mesh.joints[i]],v=mesh.localPositions.slice(i*3,i*3+3);
    vertices.push(new Vector3(a[0]*v[0]+a[1]*v[1]+a[2]*v[2]+a[9],a[3]*v[0]+a[4]*v[1]+a[5]*v[2]+a[10],a[6]*v[0]+a[7]*v[1]+a[8]*v[2]+a[11]).multiplyScalar(1/80).applyQuaternion(orientation).add(origin));
@@ -94,6 +96,7 @@ test('the original skater mesh fits the recovered camera at a charged Marseille 
   for(const aspect of [4/3,700/1300]){
    const view=new PerspectiveCamera(decompiledCameraFov(aspect),aspect,.12,600);view.position.copy(apex.view.camera);view.quaternion.copy(apex.view.quaternion);view.updateMatrixWorld(true);
    for(const vertex of vertices){const p=vertex.clone().project(view);assert(Math.abs(p.x)<1&&Math.abs(p.y)<1&&p.z>-1&&p.z<1,'the complete recovered mesh must fit in the air view');}
+   for(const vertex of vertices)assert.equal(world.cameraBlocker(vertex,view.position),null,'the original park must not obscure the air pose');
   }
  }
 });
