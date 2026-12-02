@@ -1,11 +1,43 @@
+import {Vector3,Triangle} from './vendor/three.module.js';
 const inputKeys=['turn','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie'];
+const stateKeys=['heading','grounded','speed','airtime','jumpLock','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','takeoffGrace','straightPushTime'];
 export function skatingSnapshot(p){
  const state={};
- for(const key of ['heading','grounded','speed','airtime','jumpLock','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','takeoffGrace','straightPushTime'])state[key]=p[key]??0;
+ for(const key of stateKeys)state[key]=p[key]??0;
+ state.disabled=[...p.world.disabled];
  for(const key of ['position','velocity','normal'])state[key]=p[key].toArray();
  state.grind=p.grind?{a:p.grind.rail.a.toArray(),b:p.grind.rail.b.toArray(),t:p.grind.t,sign:p.grind.sign,speed:p.grind.speed}:null;
  const g=p.vertGuide;state.guide=g?{point:g.point.toArray(),normal:g.normal.toArray(),heading:g.heading,a:g.face.a.toArray(),b:g.face.b.toArray(),c:g.face.c.toArray()}:null;
  return state;
+}
+export function restoreSkatingSnapshot(p,state){
+ for(const key of stateKeys)p[key]=state[key]??0;
+ for(const key of ['position','velocity','normal'])p[key].fromArray(state[key]);
+ p.world.disabled=new Set(state.disabled||[]);p.events.length=0;p.grind=null;p.vertGuide=null;
+ if(state.grind){
+  const g=state.grind,a=new Vector3(...g.a),b=new Vector3(...g.b);
+  const rail=p.rails.find(r=>r.a.distanceTo(a)<1e-8&&r.b.distanceTo(b)<1e-8)||{a,b};
+  p.grind={rail,t:g.t,sign:g.sign,speed:g.speed,length:a.distanceTo(b)};
+ }
+ if(state.guide){
+  const g=state.guide,a=new Vector3(...g.a),b=new Vector3(...g.b),c=new Vector3(...g.c);
+  p.vertGuide={point:new Vector3(...g.point),normal:new Vector3(...g.normal),heading:g.heading,face:{a,b,c,triangle:new Triangle(a,b,c)}};
+ }
+}
+export function verifySkatingFrame(p,frame,tolerance=1e-6){
+ if(!Number.isFinite(frame.dt)||frame.dt<=0||frame.dt>.05)throw Error('Invalid replay time step');
+ restoreSkatingSnapshot(p,frame.before);p.step(frame.dt,frame.input);
+ const actual=skatingSnapshot(p),fields=[];let maxError=0;
+ function compare(a,b,path){
+  if(typeof b==='number'){const error=typeof a==='number'?Math.abs(a-b):Infinity;maxError=Math.max(maxError,error);if(!Number.isFinite(error)||error>tolerance)fields.push(path);}
+  else if(b&&typeof b==='object'){
+   if(!a||typeof a!=='object'){fields.push(path);return;}
+   if(Array.isArray(b)&&a.length!==b.length)fields.push(path+'.length');
+   for(const key of Object.keys(b))compare(a[key],b[key],path+'.'+key);
+  }else if(a!==b)fields.push(path);
+ }
+ compare(actual,frame.after,'state');compare(p.events,frame.events,'events');
+ return {matches:fields.length===0,maxError,fields};
 }
 export class SkatingReplay {
  constructor(capacity=1800){this.capacity=capacity;this.frames=new Array(capacity);this.count=0;this.cursor=0;}

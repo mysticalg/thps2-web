@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.24
+## Current build — 0.2.25
+
+Replay captures now include disabled collision objects. `node tools/verify_skating_replay.mjs path/to/replay.json` restores each recorded pre-step state and compares the current physics result, including guide/grind state and events, with its captured result. It reports mismatching frames and fields. This verifies individual physics steps, not animation rendering, camera acceptance or complete career progression. An original Marseille approach and guided-air capture reproduces all 500 tested steps.
 
 Guided vert airs use bowl-side camera framing and target the skater directly instead of aiming beyond the coping. Camera height follows only part of the rise above the guide's lip, with added distance for high airs. Board spins do not change the guide camera's side. Ordinary chase framing remains separate. Math regressions pass; visual acceptance of the reported camera problem remains outstanding.
 
