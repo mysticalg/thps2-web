@@ -122,6 +122,21 @@ if __name__=='__main__':
    # Full-bank frame counts are authoritative for the held range.
    if clip['name']=='fifty-fifty':clip['playback']['holdTo']=clip['frameCount']-1
  (OUT/'grind-animation-evidence.json').write_text(json.dumps(dict(source='tricks.bin',sha256=hashlib.sha256(tricks).hexdigest(),scripts=grind_evidence),indent=2)+'\n')
+ grab_evidence=[
+  dict(name='indy',index=15,labelOffset=24181,entryOffset=24190,gateOffset=24194,gate=10,holdOffset=24223,holdTo=21,releaseOffset=24253),
+  dict(name='tailgrab',index=118,labelOffset=24281,entryOffset=24294,gateOffset=24298,gate=13,holdOffset=24327,holdTo=23,releaseOffset=24361),
+  dict(name='melon',index=112,labelOffset=24499,entryOffset=24509,gateOffset=24513,gate=13,holdOffset=24542,holdTo=22,releaseOffset=24573),
+  dict(name='nosegrab',index=115,labelOffset=24800,entryOffset=24813,gateOffset=24817,gate=12,holdOffset=24846,holdTo=19,releaseOffset=24880)]
+ for evidence in grab_evidence:
+  offset=evidence['labelOffset'];assert tricks[offset]==0x0b and tricks[offset+1:tricks.index(0,offset+1)].decode().lower()==evidence['name']
+  offset=evidence['entryOffset'];assert tricks[offset]==1 and struct.unpack_from('<H',tricks,offset+1)[0]==evidence['index']
+  for role,opcode,value in [('gate',0x0d,evidence['gate']),('hold',0x18,evidence['holdTo']),('release',0x1d,20)]:
+   offset=evidence[role+'Offset'];assert tricks[offset]==opcode and struct.unpack_from('<H',tricks,offset+1)[0]==value
+  assert tricks[evidence['releaseOffset']+3]==3 # reverse playback
+  clip=next(c for c in clips if c['name']==evidence['name'])
+  assert clip['index']==evidence['index'] and 0<=evidence['gate']<clip['frameCount'] and 0<=evidence['holdTo']<clip['frameCount']-1
+  clip['grab']=dict(gate=evidence['gate'],holdTo=evidence['holdTo'],releaseRate=20/30)
+ (OUT/'grab-animation-evidence.json').write_text(json.dumps(dict(source='tricks.bin',sha256=hashlib.sha256(tricks).hexdigest(),scripts=grab_evidence),indent=2)+'\n')
  evidence_file=OUT/'animation-name-evidence.json'
  if evidence_file.exists():
   names_evidence=json.loads(evidence_file.read_text())

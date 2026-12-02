@@ -1,0 +1,50 @@
+{
+  "source": "tricks.bin",
+  "sha256": "3f8846a9577dd908dc59e05bfeaca79cdf0d64ca2be4321f9c48ce7528848ff7",
+  "scripts": [
+    {
+      "name": "indy",
+      "index": 15,
+      "labelOffset": 24181,
+      "entryOffset": 24190,
+      "gateOffset": 24194,
+      "gate": 10,
+      "holdOffset": 24223,
+      "holdTo": 21,
+      "releaseOffset": 24253
+    },
+    {
+      "name": "tailgrab",
+      "index": 118,
+      "labelOffset": 24281,
+      "entryOffset": 24294,
+      "gateOffset": 24298,
+      "gate": 13,
+      "holdOffset": 24327,
+      "holdTo": 23,
+      "releaseOffset": 24361
+    },
+    {
+      "name": "melon",
+      "index": 112,
+      "labelOffset": 24499,
+      "entryOffset": 24509,
+      "gateOffset": 24513,
+      "gate": 13,
+      "holdOffset": 24542,
+      "holdTo": 22,
+      "releaseOffset": 24573
+    },
+    {
+      "name": "nosegrab",
+      "index": 115,
+      "labelOffset": 24800,
+      "entryOffset": 24813,
+      "gateOffset": 24817,
+      "gate": 12,
+      "holdOffset": 24846,
+      "holdTo": 19,
+      "releaseOffset": 24880
+    }
+  ]
+}

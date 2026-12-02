@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {TrickInput} from '../dist/trick-input.js';
 import {SkaterPhysics,World} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';
 import {samplePose} from '../dist/skater-pose.js';
-import {selectSkaterAnimation} from '../dist/skater-animation.js';
+import {selectSkaterAnimation,GrabAnimation} from '../dist/skater-animation.js';
 import {grabTrickName} from '../dist/skater-animation.js';
 test('forward and back directions survive the trick buffer and choose recovered grab clips',()=>{
  for(const [direction,name] of [['push','Nosegrab'],['brake','Tailgrab']]){
@@ -50,14 +50,15 @@ test('original Marseille guided vert air supports a recovered flip or grab throu
  for(const [action,name] of [['flip','kickflip'],['grab','indy']]){
   const p=new SkaterPhysics(new World(data.collision)),t=new TrickInput(),clip=clips.find(c=>c.name===name);
   p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),Math.PI);p.speed=30;
-  let guided=false,triggered=0,phase=0,started=false,finished=false,landed=false;
+  const grab=new GrabAnimation();let guided=false,triggered=0,phase=0,started=false,finished=false,landed=false;
   for(let i=0;i<600;i++){
    const input={[action]:!!p.vertGuide&&!started};p.step(1/120,input);guided||=!!p.vertGuide;
-   if(t.update(input,1/120,!p.grounded)){triggered++;started=true;phase=0;}
+   if(t.update(input,1/120,!p.grounded)){triggered++;started=true;phase=0;if(action==='grab')grab.start(clip);}
    if(started&&!finished){
     const selected=selectSkaterAnimation({clock:i/120,grounded:p.grounded,trick:clip,trickTime:phase});
     if(!p.grounded){assert.equal(selected.name,name);assert(!selected.loop);for(const matrix of samplePose(clip,phase,false))assert(matrix.every(Number.isFinite));}
-    phase+=1/120;finished=phase>=clip.frameCount/clip.fps;
+    if(action==='grab'){grab.update(1/120,input.grab);phase=grab.time;finished=!grab.active;}
+    else{phase+=1/120;finished=phase>=clip.frameCount/clip.fps;}
    }
    if(started&&p.grounded){landed=true;break;}
   }

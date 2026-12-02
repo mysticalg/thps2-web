@@ -1,19 +1,20 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.41';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.41';
-import {OriginalAudio} from './audio.js?v=0.2.41';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.41';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.41';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.41';
-import {OllieInput} from './ollie-input.js?v=0.2.41';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation} from './skater-animation.js?v=0.2.41';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.42';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.42';
+import {OriginalAudio} from './audio.js?v=0.2.42';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.42';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.42';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.42';
+import {OllieInput} from './ollie-input.js?v=0.2.42';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.42';
 const pushAnimation=new PushAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.41';
-import {skaterOrientation,skaterRootPosition} from './skater-orientation.js?v=0.2.41';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.41';
-import {SkatingCameraRig,decompiledCameraFov,constrainSkatingCamera} from './skating-camera.js?v=0.2.41';
-import {helicopterAscent} from './level-animation.js?v=0.2.41';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.41';
+const grabAnimation=new GrabAnimation();
+import {TrickInput} from './trick-input.js?v=0.2.42';
+import {skaterOrientation,skaterRootPosition} from './skater-orientation.js?v=0.2.42';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.42';
+import {SkatingCameraRig,decompiledCameraFov,constrainSkatingCamera} from './skating-camera.js?v=0.2.42';
+import {helicopterAscent} from './level-animation.js?v=0.2.42';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.42';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -184,6 +185,7 @@ function createShadow(){
 const shadow=createShadow();
 function resetSkaterAnimation(){
   pushAnimation.reset();
+  grabAnimation.reset();
   cameraRig.reset();
   trickInput.reset();
   ollieInput.reset();animClock=0;ollieAnimation=0;landingAnimation=0;
@@ -219,8 +221,8 @@ function updateCombo(){
 function addTrick(name,points){
   const repeat=trickNames.filter(n=>n===name).length;combo+=points/Math.pow(1.45,repeat);multiplier++;trickNames.push(name);bankTime=0;$('combo-bank').textContent='';updateCombo();sound('trick');
 }
-function playTrickAnimation(name){trickClip=animations.clips.find(c=>c.name===name);trickAnimationTime=0;}
-function finishAirAnimation(){trickClip=null;trickAnimationTime=0;flipTime=0;grabTime=0;ollieAnimation=0;trickCooldown=0;}
+function playTrickAnimation(name,released=false){grabAnimation.reset();flipTime=0;grabTime=0;trickClip=animations.clips.find(c=>c.name===name);trickAnimationTime=0;if(trickClip.grab)grabAnimation.start(trickClip,released);}
+function finishAirAnimation(){grabAnimation.reset();trickClip=null;trickAnimationTime=0;flipTime=0;grabTime=0;ollieAnimation=0;trickCooldown=0;}
 function bank(){
   if(!combo)return;const amount=Math.round(combo*Math.max(1,multiplier));total+=amount;runBestCombo=Math.max(runBestCombo,amount);
   high=Math.max(high,total);save();$('combo-bank').textContent=`+ ${amount.toLocaleString()}  LANDED`;$('combo-bank').className='banked';bankTime=2.6;
@@ -237,6 +239,7 @@ function bail(message='BAIL'){
   if(bailTimer>0)return;
   const playback=bailPlayback(animations.clips,message);bailClip=playback.name;bailDuration=playback.duration;
   physics.beginBail();
+  grabAnimation.reset();
   trickInput.reset();
   ollieInput.reset();
   if(combo){$('combo-bank').textContent='COMBO LOST';$('combo-bank').className='';bankTime=2;}
@@ -306,13 +309,13 @@ function simulate(dt,input){
   for(const event of physicsEvents){
     if(event==='ollie'){firstOllie=true;ollieAnimation=.7;sound('ollie');}
     if(event==='land'||event==='sketchy'){
-      if(flipTime>.22){bail('TRICK NOT LANDED');continue;}
+      if(flipTime>.22||!grabAnimation.canLand){bail('TRICK NOT LANDED');continue;}
       finishAirAnimation();
       sound('land');const landing=landingPlayback(animations.clips,!!input.crouch);landingClip=landing.name;landingStart=landing.start;landingDuration=landing.duration;landingAnimation=landing.duration;
       const rotations=Math.floor((Math.abs(airSpin)+.18)/Math.PI);if(rotations>0&&combo){combo+=rotations*180;trickNames.push(`${rotations*180}°`);updateCombo();}landDelay=.22;
     }
     if(event==='grind'){
-      if(flipTime>.22){bail('TRICK NOT LANDED');continue;}
+      if(flipTime>.22||!grabAnimation.canLand){bail('TRICK NOT LANDED');continue;}
       finishAirAnimation();
       grindName=input.push?'Nosegrind':input.brake?'5-0':input.turn<-.3?'Boardslide':input.turn>.3?'Tailslide':'50-50';addTrick(grindName,grindName==='Nosegrind'?700:500);grindTime=0;balance=0;
       sound('grind');
@@ -322,11 +325,10 @@ function simulate(dt,input){
   if(bailTimer>0)return;
   if(wasGrind&&!physics.grind&&!physicsEvents.includes('ollie'))sound('grind-end');
   rules.step(dt,{from,to:physics.position.toArray(),speed:physics.speed,grounded:physics.grounded,grinding:!!physics.grind,grindName,input});processLevelEvents();animateLevel(dt);
-  const trick=trickInput.update(input,dt,air,trickCooldown<=0);
+  const trick=trickInput.update(input,dt,air,airTrickReady(trickCooldown,flipTime,grabAnimation));
   if(air){
     if(trick?.action==='flip'){const name=trick.turn<-.3?'Heelflip':trick.turn>.3?'Pop Shove-it':'Kickflip';addTrick(name,300);playTrickAnimation(name==='Pop Shove-it'?'shoveit':name.toLowerCase());flipTime=trickClip.frameCount/trickClip.fps;trickCooldown=.25;}
-    if(trick?.action==='grab'){const name=grabTrickName(trick);addTrick(name,400);playTrickAnimation(name.toLowerCase());grabTime=trickClip.frameCount/trickClip.fps;trickCooldown=.25;}
-    if(input.grab&&combo)combo+=dt*100;
+    if(trick?.action==='grab'){const name=grabTrickName(trick);addTrick(name,400);playTrickAnimation(name.toLowerCase(),!!trick.released);grabTime=trickClip.frameCount/trickClip.fps;trickCooldown=.25;}
   }
   if(physics.grind){grindTime+=dt;combo+=dt*140;balance+=(Math.sin(elapsed*2.2)*.20+Math.sign(balance||1)*.065-input.turn*.8)*dt;}
   const manual=input.manual&&physics.grounded&&Math.abs(physics.speed)>2;
@@ -351,7 +353,13 @@ function simulate(dt,input){
   }
   const floor=world.ground(physics.position.x,physics.position.z,physics.position.y+1,-1000);
   if(physics.position.y<(isMarseille?-265:-25)||!floor&&physics.airtime>2.8||Math.abs(physics.position.x)>300||Math.abs(physics.position.z)>300){fallTime+=dt;if(fallTime>.3)bail('BACK TO THE PARK');}else fallTime=0;
-  flipTime=Math.max(0,flipTime-dt);grabTime=Math.max(0,grabTime-dt);trickCooldown=Math.max(0,trickCooldown-dt);ollieAnimation=Math.max(0,ollieAnimation-dt);landingAnimation=Math.max(0,landingAnimation-dt);if(trickClip){trickAnimationTime+=dt;if(trickAnimationTime>=trickClip.frameCount/trickClip.fps)trickClip=null;}
+  flipTime=Math.max(0,flipTime-dt);grabTime=Math.max(0,grabTime-dt);trickCooldown=Math.max(0,trickCooldown-dt);ollieAnimation=Math.max(0,ollieAnimation-dt);landingAnimation=Math.max(0,landingAnimation-dt);
+  if(trickClip){
+    if(grabAnimation.active){
+      const heldSeconds=grabAnimation.update(dt,!!input.grab);if(combo)combo+=heldSeconds*100;
+      trickAnimationTime=grabAnimation.time;grabTime=grabAnimation.active?1:0;if(!grabAnimation.active)trickClip=null;
+    }else{trickAnimationTime+=dt;if(trickAnimationTime>=trickClip.frameCount/trickClip.fps)trickClip=null;}
+  }
   if(remaining<=0&&mode==='session'){bank();showPause(true);$('pause-title').textContent='RUN COMPLETE';$('pause-copy').textContent=`${total.toLocaleString()} points · Best combo ${runBestCombo.toLocaleString()}`;$('resume-button').hidden=true;}
   previousInput={...input};
 }
@@ -362,7 +370,7 @@ function cameraObstruction(from,to){
 function updateCamera(dt){
   const inAir=!physics.grounded&&!physics.grind,heading=inAir?airHeading:physics.heading+(physics.grounded&&physics.speed< -1?Math.PI:0);
   const up=physics.grounded?physics.normal:physics.vertGuide?.normal||worldUp;
-  cameraRig.step(skaterRootPosition(physics.position,up),heading,{dt,up,velocity:physics.velocity,grounded:physics.grounded,grinding:!!physics.grind,guide:physics.vertGuide,doingTrick:!!trickClip,bailing:bailTimer>0,high:highCamera,cast:cameraObstruction,canTilt:(a,b)=>cameraObstruction(a,b)>=a.distanceTo(b)});
+  cameraRig.step(skaterRootPosition(physics.position,up),heading,{dt,up,velocity:physics.velocity,grounded:physics.grounded,grinding:!!physics.grind,guide:physics.vertGuide,doingTrick:trickClip?.grab?grabAnimation.doingTrick:!!trickClip,bailing:bailTimer>0,high:highCamera,cast:cameraObstruction,canTilt:(a,b)=>cameraObstruction(a,b)>=a.distanceTo(b)});
 }
 function animateSkater(dt){
   if(paused&&displayPose)return;
@@ -372,7 +380,8 @@ function animateSkater(dt){
     crouching:ollieInput.crouching,holdTime:ollieInput.holdTime,landing:landingAnimation,landingClip,landingStart,landingDuration,ollie:ollieAnimation,
     grab:grabTime,holdCrouch:previousInput.crouch,push:previousInput.push,speed:physics.speed});
   const clip=animations.clips.find(c=>c.name===name);
-  let pose=samplePose(clip,time,loop);networkPose={clip:name,phase:time,loop};
+  let pose=samplePose(clip,time,loop);networkPose={clip:name,phase:time,loop,rate:grabAnimation.clip?.name===name?grabAnimation.rate:1};
+  if(grabAnimation.clip?.name===name&&grabAnimation.phase==='hold')networkPose.holdTime=grabAnimation.holdTime;
   if(name!==activeClip){previousPose=displayPose;clipBlend=0;activeClip=name;}
   clipBlend=Math.min(1,clipBlend+dt*9);
   if(previousPose&&clipBlend<1)pose=blendPose(previousPose,pose,clipBlend);

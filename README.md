@@ -14,11 +14,13 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.41
+## Current build — 0.2.42
 
-Camera collision now uses the retail routine's alternating side probes, stored pitch/yaw corrections, floor and ramp probes, paired rear checks and stopped-camera recovery. Fourteen reference cases were captured by executing the retail MIPS routine in an offline test harness; the browser port matches their ray endpoints and correction buffers. The retail air pull-in coefficient also differs from the demo and is now used. Camera tracking starts at the original model root rather than the wheel-contact point. Marseille tests include actual collision probes, the final visibility clamp and complete original-skater mesh projection at normal/fakie air apexes. Full browser acceptance and complete original object-mask/platform collision parity remain unverified.
+Indy, Melon, Nosegrab and Tailgrab now use their recovered entry gates, held ranges and reversed release instead of playing once and dropping back to an air pose while the button remains held. Release a grab before landing or catching a rail; entry/hold is unsafe at contact, while the return phase can land. Release events stay latched across entry and buffering; a queued next trick may interrupt the return once the original doing-trick flag clears. Hold scoring follows actual held-pose time. Optional peer playback fields carry reverse direction and held time, so updated peers can show the same animation phases while older states remain accepted. Automated checks cover 30/60/120Hz playback, normal/fakie Marseille landings, buffers, reset and peer sampling. Physical controls and the rendered two-browser experience remain unverified.
 
 ## Earlier build notes
+
+Camera collision now uses the retail routine's alternating side probes, stored pitch/yaw corrections, floor and ramp probes, paired rear checks and stopped-camera recovery. Fourteen reference cases were captured by executing the retail MIPS routine in an offline test harness; the browser port matches their ray endpoints and correction buffers. The retail air pull-in coefficient also differs from the demo and is now used. Camera tracking starts at the original model root rather than the wheel-contact point. Marseille tests include actual collision probes, the final visibility clamp and complete original-skater mesh projection at normal/fakie air apexes. Full browser acceptance and complete original object-mask/platform collision parity remain unverified.
 
 The air camera now uses the decompiled CAMERA.cpp ramp-relative basis, local offset, clearance-tested450-unit tilt, six-sample speed distance, quaternion interpolation and seven-tick big-air transition. This replaces the fixed22-degree body-lookAt camera, which the user confirmed was still wrong. Default preset{-140,118,386} is corroborated directly in the retail executable. Camera filters run at30Hz on the physics clock with interpolation for rendering. Portrait projection preserves the original horizontal coverage. Independent analytic fixtures cover source transforms, and original-skater mesh projection checks cover a charged Marseille air apex in normal/fakie and portrait/landscape. A local asset raster was inspected; browser acceptance remains outstanding. Full original multi-ray collision and additional physics camera states remain unported; see tools/CAMERA-DECODING.txt for the evidence and limits.
 
@@ -118,7 +120,7 @@ Remaining verification includes a complete playthrough of all ten goals through 
 | Push / brake / steer | WASD or arrow keys | Left stick / D-pad |
 | Crouch / ollie | Hold Space; release to jump | Hold A / bottom face button; release to jump |
 | Flip trick | J | X / left face button |
-| Grab | K | B / right face button |
+| Grab (hold/release) | K | B / right face button |
 | Grind | Hold L near a rail | Hold Y / top face button |
 | Manual | Hold I | Hold R3 |
 | Toggle fakie | — | L/R shoulder (LB/RB or L1/R1) |
@@ -128,7 +130,7 @@ Remaining verification includes a complete playthrough of all ten goals through 
 
 Hold the ollie button to prepare the original crouch pose, then release to jump. A brief hold produces a lower hop; a longer hold gives a stronger ollie.
 
-Use steering directions with flip/grab inputs for variations. Hold push while catching a grind to choose Nosegrind. Hold push when entering a manual to choose the original nose-manual pose. Backward landings preserve momentum and allow fakie pushing, braking and manuals. Touch controls appear on coarse-pointer devices. Physical controller compatibility still needs broader user testing.
+Use steering directions with flip/grab inputs for variations. Release a grab before landing or catching a rail. Hold push while catching a grind to choose Nosegrind. Hold push when entering a manual to choose the original nose-manual pose. Backward landings preserve momentum and allow fakie pushing, braking and manuals. Touch controls appear on coarse-pointer devices. Physical controller compatibility still needs broader user testing.
 
 ## Run locally
 

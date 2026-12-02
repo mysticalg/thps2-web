@@ -95,3 +95,34 @@ argument is the starting frame. Runtime retains the full remaining clip at
 nominal30 FPS instead of cutting every landing at0.35 seconds. Grounded push
 can interrupt ordinary landing when eligible; crouched landing completes before
 the crouch pose. Crouch preparation cannot select a grounded pose during an air.
+
+Held grab playback
+The four current grab controls now use the retail trick table's entry gates,
+hold ranges and reversed release at20/30 nominal speed. Export checks label,
+animation-set, frame-wait, ping-pong and release/reverse opcodes and records
+their offsets plus the source hash in grab-animation-evidence.json:
+  Indy15: gate10, hold22..21
+  Tailgrab118: gate13, hold25..23
+  Melon112: gate13, hold24..22
+  Nosegrab115: gate12, hold24..19
+A tap reaches the gate before returning. ActionButtonHeld scans release events
+since the action press, so an earlier release stays latched even after reholding.
+The takeoff/trick buffer preserves that release event when playback starts.
+Once return begins, reholding cannot resurrect that instance. Ground/rail
+contacts and reset clear the controller state. Scoring accrues hold time only
+while the actual held pose is active. UpdateQueue checks mDoingATrick rather
+than whether a script is still running: a queued trick may replace a return
+once opcode0x20 clears that flag. The existing flip landing tolerance is retained.
+
+Demo HandleBailOnLanding rejects a still-active trick and HandleJump runs before
+HandleTricksNew. Grab entry/hold remains unsafe at contact; release opcode0x20
+clears doing-trick while the return animation continues. The browser uses that
+distinction for ground and rail acceptance and for the camera's trick flag.
+Nominal30 FPS and smooth interpolation remain browser choices; complete retail
+trick-bytecode timing and scoring are not reproduced by this controller.
+
+Peer state has optional bounded rate and holdTime fields, preserving protocol1
+and older states. Updated peers fold held time through the same frame range and
+advance return with a negative rate. Pause and a200ms extrapolation bound are
+retained. Automated payload/pose checks cover this path; physical controls and
+the rendered two-browser experience require separate verification.

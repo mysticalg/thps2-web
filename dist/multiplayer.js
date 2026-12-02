@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.41';
-import {cleanName,validateSkateState,interpolateAngle,NETWORK_PROTOCOL} from './network-state.js?v=0.2.41';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.42';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.42';
 
 export class SharedFreeSkate {
   constructor({scene,avatar,rig,animations,onStatus,onRoster}){
@@ -49,7 +49,7 @@ export class SharedFreeSkate {
     this.connectionStatus();
   }
   update(state){
-    this.latest={v:NETWORK_PROTOCOL,seq:this.seq,p:state.p,r:state.r,clip:state.clip,phase:state.phase,loop:state.loop,paused:state.paused};
+    this.latest={v:NETWORK_PROTOCOL,seq:this.seq,p:state.p,r:state.r,clip:state.clip,phase:state.phase,loop:state.loop,paused:state.paused,rate:state.rate??1,...(state.holdTime===undefined?{}:{holdTime:state.holdTime})};
     if(this.room&&performance.now()-this.lastSent>66)this.send();
   }
   send(target){
@@ -66,8 +66,8 @@ export class SharedFreeSkate {
       const t=a===b?1:THREE.MathUtils.clamp((at-a.at)/(b.at-a.at),0,1);
       peer.group.position.set(...a.p.map((v,i)=>v+(b.p[i]-v)*t));
       peer.group.rotation.set(...a.r.map((v,i)=>interpolateAngle(v,b.r[i],t)));
-      const clip=this.animations.clips.find(c=>c.name===b.clip),advance=b.paused?0:Math.min(.2,Math.max(0,at-b.at)/1000);
-      skinSkater(peer.meshes,this.rig,samplePose(clip,b.phase+advance,b.loop));
+      const clip=this.animations.clips.find(c=>c.name===b.clip);
+      skinSkater(peer.meshes,this.rig,samplePose(clip,remoteAnimationTime(b,clip,(at-b.at)/1000),b.loop));
     }
   }
   remove(id){const peer=this.peers.get(id);if(!peer)return;this.scene.remove(peer.group);for(const m of peer.meshes)m.geometry.dispose();if(peer.label){peer.label.material.map.dispose();peer.label.material.dispose();}this.peers.delete(id);this.profiles.delete(id);this.roster();this.connectionStatus();}
