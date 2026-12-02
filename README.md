@@ -14,7 +14,13 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.46
+## Current build — 0.2.47
+
+Special now fills from landed trick scores, drains on the original 30Hz clock, replenishes while active, and clears on a bail or restart. Its meter appears beneath the score. The 3,000-point activation threshold, 750-tick reserve and two-count drain come from executed retail routines. With Special active, Tony's Air/Ollie stats become 79/50 and full jump preparation takes 9 ticks instead of 11. Replay snapshots preserve the counters and supported jump-height references.
+
+Steep-ramp launches also include the retail speed/height boost: at least 15 browser units/second and a supported rise above 500 original level units. The multiplier retains the source's integer rounding and 700-unit height clamp. Captures cover both sides of the speed, height and steepness gates. Actual normal/fakie Marseille routes verify higher Special airs with the same return into the bowl. General movement, other Special stat effects, full scoring parity, audio mix and rendered/controller acceptance remain unfinished. Browser automation refused visual inspection because it could not verify the current Windows browser URL.
+
+### Earlier build notes (0.2.46)
 
 After a long vert air, landing restores the supported travel direction and clears airborne collision history. The camera eases back into chase framing even when stopped or moving slowly, without retaining its downward direction or the airborne 45-degree floor-miss adjustment. Tests cover four headings at 30/60/120Hz, stopped/slow landings, brief guide loss, rail catches, and complete normal/fakie Marseille flights above the guide height. These are automated geometry/state checks; live browser/controller acceptance remains unverified.
 

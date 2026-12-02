@@ -1,5 +1,6 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,JUMP_CHARGE_FRAMES,retailJumpVelocity} from './skating-constants.js?v=0.2.46';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.47';
+import {SpecialMeter} from './special-meter.js?v=0.2.47';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -153,6 +154,7 @@ export class World {
 export class SkaterPhysics {
   constructor(world,rails=[]) {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
+    this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
   respawn(position,heading=Math.PI) {
@@ -163,11 +165,18 @@ export class SkaterPhysics {
     this.position.copy(position);this.heading=heading;this.velocity.set(0,0,0);this.speed=0;this.grounded=false;this.grind=null;this.normal.copy(UP);this.airtime=0;this.jumpLock=.15;this.jumpBuffer=0;this.lastJump=false;
     const floor=this.world.ground(position.x,position.z,position.y+.8,position.y-5);
     if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
+    this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;
+  }
+  get jumpChargeSeconds(){return jumpChargeFrames(this.special.active)/30;}
+  updateJumpHeightReferences(){
+    // Retail800207a8..207ec. Up is Y-down there, so its <-3800 test flips.
+    if((this.vertGuide?.normal.y??this.normal.y)>3800/4096)this.jumpUprightY=this.position.y;
+    if(this.grounded)this.jumpGroundY=this.position.y;
   }
   jump(strength=1){
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       this.takeoffGrace=0;
-      this.velocity.y+=retailJumpVelocity(JUMP_CHARGE_FRAMES*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y);this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
+      this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
     }
   }
   toggleFakie(){this.heading+=Math.PI;this.speed=-this.speed;if(this.grind)this.grind.facing=-(this.grind.facing??1);}
@@ -178,6 +187,7 @@ export class SkaterPhysics {
     }
   }
   beginBail(){
+    this.special.reset();
     this.grind=null;this.vertGuide=null;this.speed=0;this.jumpBuffer=0;this.takeoffGrace=0;
     if(this.grounded)this.velocity.projectOnPlane(this.normal);
   }
@@ -197,6 +207,7 @@ export class SkaterPhysics {
     this.world.walls(this.position);this.speed=0;
   }
   step(dt,input={}) {
+    this.special.step(dt);
     if(input.fakie&&!this.lastFakie)this.toggleFakie();this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
     if(this.grounded||this.grind){
@@ -208,7 +219,7 @@ export class SkaterPhysics {
     if(input.jump&&!this.lastJump){this.jumpBuffer=.18;this.pendingJumpStrength=Number.isFinite(input.jumpStrength)?input.jumpStrength:1;}this.lastJump=!!input.jump;
     if(this.jumpBuffer>0){if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){this.jump(this.pendingJumpStrength);this.jumpBuffer=0;}else this.jumpBuffer-=dt;}
     const turn=input.turn||0;
-    if(this.grind){this.stepGrind(dt,input);return;}
+    if(this.grind){this.stepGrind(dt,input);this.updateJumpHeightReferences();return;}
     const old=this.position.clone();
     if(this.grounded){
       const steer=turn*(1.75+Math.min(Math.abs(this.speed)/20,1)*.65)*dt;
@@ -285,6 +296,7 @@ export class SkaterPhysics {
       this.speed*=.99;
     }
     if(input.grind&&!this.grounded&&this.jumpLock<=0&&this.airtime>.08)this.tryGrind();
+    this.updateJumpHeightReferences();
     if(this.grounded&&input.manual&&Math.abs(this.speed)>2)this.events.push('manual');
     if(!Number.isFinite(this.position.x+this.position.y+this.position.z))throw Error('Non-finite physics position');
   }

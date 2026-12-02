@@ -208,5 +208,899 @@
     }
   ],
   "groundGravity": 6500,
-  "notes": "Original GetStat executes against the retail baseline stat bytes in a supplied career record. Jump captures stop immediately after the vertical velocity write; collision, animation and scoring are not simulated."
+  "notes": "Original GetStat executes against the retail baseline stat bytes in a supplied career record. Jump captures stop immediately after the vertical velocity write; collision, animation and scoring are not simulated.",
+  "specialStats": [
+    79,
+    53,
+    50,
+    75,
+    86,
+    80,
+    60,
+    60,
+    90,
+    80
+  ],
+  "specialCharge": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "specialJumps": [
+    {
+      "upY": 4096,
+      "chargeFrames": 0,
+      "verticalVelocity": -90624
+    },
+    {
+      "upY": 4096,
+      "chargeFrames": 1,
+      "verticalVelocity": -95127
+    },
+    {
+      "upY": 4096,
+      "chargeFrames": 3,
+      "verticalVelocity": -104139
+    },
+    {
+      "upY": 4096,
+      "chargeFrames": 7,
+      "verticalVelocity": -122163
+    },
+    {
+      "upY": 4096,
+      "chargeFrames": 9,
+      "verticalVelocity": -131172
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 0,
+      "verticalVelocity": -90624
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 1,
+      "verticalVelocity": -95127
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 3,
+      "verticalVelocity": -104139
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 7,
+      "verticalVelocity": -122163
+    },
+    {
+      "upY": 2500,
+      "chargeFrames": 9,
+      "verticalVelocity": -131172
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 0,
+      "verticalVelocity": -90009
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 1,
+      "verticalVelocity": -94104
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 3,
+      "verticalVelocity": -102297
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 7,
+      "verticalVelocity": -118680
+    },
+    {
+      "upY": 2499,
+      "chargeFrames": 9,
+      "verticalVelocity": -126873
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 0,
+      "verticalVelocity": -90009
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 1,
+      "verticalVelocity": -94104
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 3,
+      "verticalVelocity": -102297
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 7,
+      "verticalVelocity": -118680
+    },
+    {
+      "upY": 0,
+      "chargeFrames": 9,
+      "verticalVelocity": -126873
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 0,
+      "verticalVelocity": -90624
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 1,
+      "verticalVelocity": -95127
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 3,
+      "verticalVelocity": -104139
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 7,
+      "verticalVelocity": -122163
+    },
+    {
+      "upY": -4096,
+      "chargeFrames": 9,
+      "verticalVelocity": -131172
+    }
+  ],
+  "rampModifiers": [
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 0,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 199,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 200,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 499,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 500,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 501,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 600,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 700,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 701,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 900,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 0,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 199,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 200,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 499,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 500,
+      "verticalVelocity": -126564
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 501,
+      "verticalVelocity": -152635
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 600,
+      "verticalVelocity": -227815
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 700,
+      "verticalVelocity": -303753
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 701,
+      "verticalVelocity": -303753
+    },
+    {
+      "special": false,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 900,
+      "verticalVelocity": -303753
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 0,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 199,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 200,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 499,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 500,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 501,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 600,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 700,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 701,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 900,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 0,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 199,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 200,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 499,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 500,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 501,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 600,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 700,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 701,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": false,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 900,
+      "verticalVelocity": -125028
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 0,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 199,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 200,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 499,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 500,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 501,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 600,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 700,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 701,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163776,
+      "height": 900,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 0,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 199,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 200,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 499,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 500,
+      "verticalVelocity": -126873
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 501,
+      "verticalVelocity": -153008
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 600,
+      "verticalVelocity": -228370
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 700,
+      "verticalVelocity": -304495
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 701,
+      "verticalVelocity": -304495
+    },
+    {
+      "special": true,
+      "upY": 0,
+      "jumpSpeed": 163840,
+      "height": 900,
+      "verticalVelocity": -304495
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 0,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 199,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 200,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 499,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 500,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 501,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 600,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 700,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 701,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163776,
+      "height": 900,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 0,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 199,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 200,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 499,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 500,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 501,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 600,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 700,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 701,
+      "verticalVelocity": -131172
+    },
+    {
+      "special": true,
+      "upY": 2500,
+      "jumpSpeed": 163840,
+      "height": 900,
+      "verticalVelocity": -131172
+    }
+  ],
+  "heightReferences": [
+    {
+      "upY": -4096,
+      "state": 0,
+      "y": 40960,
+      "uprightY": 40960,
+      "groundY": 40960
+    },
+    {
+      "upY": 0,
+      "state": 0,
+      "y": -2457600,
+      "uprightY": 40960,
+      "groundY": -2457600
+    },
+    {
+      "upY": 0,
+      "state": 2,
+      "y": -3276800,
+      "uprightY": 40960,
+      "groundY": -2457600
+    },
+    {
+      "upY": -3800,
+      "state": 1,
+      "y": -409600,
+      "uprightY": 40960,
+      "groundY": -2457600
+    },
+    {
+      "upY": -3801,
+      "state": 1,
+      "y": -409600,
+      "uprightY": -409600,
+      "groundY": -2457600
+    }
+  ],
+  "specialLand": [
+    {
+      "points": 0,
+      "time": 0,
+      "landed": 0,
+      "awarded": false,
+      "resultPoints": 0,
+      "resultTime": 0
+    },
+    {
+      "points": 100,
+      "time": 100,
+      "landed": 10000,
+      "awarded": false,
+      "resultPoints": 100,
+      "resultTime": 100
+    },
+    {
+      "points": 0,
+      "time": 0,
+      "landed": 1000,
+      "awarded": true,
+      "resultPoints": 1000,
+      "resultTime": 0
+    },
+    {
+      "points": 2999,
+      "time": 0,
+      "landed": 0,
+      "awarded": true,
+      "resultPoints": 2999,
+      "resultTime": 0
+    },
+    {
+      "points": 2999,
+      "time": 0,
+      "landed": 1,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 750
+    },
+    {
+      "points": 0,
+      "time": 0,
+      "landed": 3000,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 750
+    },
+    {
+      "points": 100,
+      "time": 0,
+      "landed": 5000,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 750
+    },
+    {
+      "points": 0,
+      "time": 1,
+      "landed": 4,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 1
+    },
+    {
+      "points": 0,
+      "time": 1,
+      "landed": 5,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 2
+    },
+    {
+      "points": 0,
+      "time": 700,
+      "landed": 245,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 749
+    },
+    {
+      "points": 0,
+      "time": 700,
+      "landed": 250,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 750
+    },
+    {
+      "points": 0,
+      "time": 700,
+      "landed": 255,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 750
+    },
+    {
+      "points": 0,
+      "time": 750,
+      "landed": 10000,
+      "awarded": true,
+      "resultPoints": 0,
+      "resultTime": 750
+    }
+  ],
+  "specialDecay": [
+    {
+      "points": 0,
+      "time": 0,
+      "resultPoints": 0,
+      "resultTime": 0
+    },
+    {
+      "points": 1,
+      "time": 1,
+      "resultPoints": 0,
+      "resultTime": 0
+    },
+    {
+      "points": 2,
+      "time": 2,
+      "resultPoints": 0,
+      "resultTime": 0
+    },
+    {
+      "points": 3,
+      "time": 3,
+      "resultPoints": 1,
+      "resultTime": 1
+    },
+    {
+      "points": 1000,
+      "time": 750,
+      "resultPoints": 998,
+      "resultTime": 748
+    }
+  ]
 }

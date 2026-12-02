@@ -1,21 +1,21 @@
 import * as THREE from './vendor/three.module.js';
-import {buildRailSegments} from './rails.js?v=0.2.46';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.46';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.46';
-import {OriginalAudio} from './audio.js?v=0.2.46';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.46';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.46';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.46';
-import {OllieInput} from './ollie-input.js?v=0.2.46';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.46';
+import {buildRailSegments} from './rails.js?v=0.2.47';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.47';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.47';
+import {OriginalAudio} from './audio.js?v=0.2.47';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.47';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.47';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.47';
+import {OllieInput} from './ollie-input.js?v=0.2.47';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.47';
 const pushAnimation=new PushAnimation();
 const grabAnimation=new GrabAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.46';
-import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.46';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.46';
-import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.46';
-import {helicopterAscent} from './level-animation.js?v=0.2.46';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames,grindSoundAlias,grindLoopNames,grindHasSparks} from './skating-sounds.js?v=0.2.46';
+import {TrickInput} from './trick-input.js?v=0.2.47';
+import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.47';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.47';
+import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.47';
+import {helicopterAscent} from './level-animation.js?v=0.2.47';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames,grindSoundAlias,grindLoopNames,grindHasSparks} from './skating-sounds.js?v=0.2.47';
 let grindMaterial=0,grindSparks=false;
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
@@ -224,6 +224,7 @@ function playTrickAnimation(name,released=false){grabAnimation.reset();flipTime=
 function finishAirAnimation(){grabAnimation.reset();trickClip=null;trickAnimationTime=0;flipTime=0;grabTime=0;ollieAnimation=0;trickCooldown=0;}
 function bank(){
   if(!combo)return;const amount=Math.round(combo*Math.max(1,multiplier));total+=amount;runBestCombo=Math.max(runBestCombo,amount);
+  physics.special.land(amount,multiplier>0);
   high=Math.max(high,total);save();$('combo-bank').textContent=`+ ${amount.toLocaleString()}  LANDED`;$('combo-bank').className='banked';bankTime=2.6;
   combo=0;multiplier=0;trickNames=[];updateCombo();sound('bank');
   rules.bank();processLevelEvents();
@@ -295,7 +296,7 @@ function simulate(dt,input){
     const before=skatingSnapshot(physics);physics.stepBail(dt);skatingReplay.record({},before,physics,dt,'bail');
     bailTimer-=dt;if(bailTimer<=0){physics.respawn(safePosition,safeHeading);resetSkaterAnimation();balance=0;previousInput={};}return;
   }
-  input=ollieInput.update(input,dt,physics.grounded||!!physics.grind);
+  input=ollieInput.update(input,dt,physics.grounded||!!physics.grind,physics.jumpChargeSeconds);
   const wasGround=physics.grounded,wasGrind=!!physics.grind;
   const from=physics.position.toArray();
   const replayBefore=skatingSnapshot(physics);
@@ -408,6 +409,7 @@ function render(dt){
     for(const name of grindLoopNames){if(name===grindLoop)originalAudio.loop(name,.5);else originalAudio.stop(name);}
   }
   $('score').textContent=total.toLocaleString();$('best').textContent=`BEST ${high.toLocaleString()}`;$('mode-label').textContent=mode==='free'?'FREE SKATE':'SESSION';$('timer').textContent=mode==='free'?'∞':`${Math.floor(remaining/60)}:${Math.floor(remaining%60).toString().padStart(2,'0')}`;
+  const specialPercent=Math.round(physics.special.fraction*100);$('special-meter').classList.toggle('active',physics.special.active);$('special-meter').setAttribute('aria-valuenow',specialPercent);$('special-meter').setAttribute('aria-valuetext',physics.special.active?'Special active':'Building Special');$('special-fill').style.width=specialPercent+'%';
   $('speed').textContent=`${Math.round((physics.grind?.speed||Math.hypot(physics.velocity.x,physics.velocity.z))*3.6)} km/h`;
   $('state-label').textContent=physics.grind?'GRINDING':manualActive?(manualClip==='nose-manual'?'NOSE MANUAL':'MANUAL'):ollieInput.crouching?'CROUCHING':physics.grounded?(physics.speed< -1?'FAKIE':'SKATING'):'AIR';
   if(combo)updateCombo();

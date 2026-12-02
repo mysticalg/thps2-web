@@ -37,11 +37,12 @@ The old browser used26 for both. Bail falling uses the air value as well.
 
 The browser retains its120Hz semi-implicit integrator, current speed/steering
 solver, support tolerances and ramp-guide handling. Captured launch/gravity
-arithmetic is not proof of whole-game integer physics parity. Retail special
-speed/height launch modifiers, board/stat upgrades, push cadence, wallrides,
+arithmetic is not proof of whole-game integer physics parity. Board/stat
+upgrades, push cadence, wallrides,
 handplants and some rail/friction behavior remain unfinished. In particular,
-these fixtures cover the ordinary base launch branch with special modifier
-conditions inactive; they must not be described as the entire retail jump handler.
+the original25 fixtures cover the ordinary base launch branch. The0.2.47
+extension below captures Special and speed/height modifiers separately; this
+still is not the entire retail jump handler.
 
 High-air continuation
 The user reported leaving the bowl above the guide's finite top. Normal vert
@@ -73,3 +74,43 @@ across linked rails/replays; a shoulder toggles stance without reversing travel.
 The late coping jump branch now passes the active guide's UpY to the recovered
 jump calculator, instead of a stale grounded normal. Four regressions cover
 flat/sloped catches, normal/fakie stance, seams, toggles, replay and jump-off.
+
+0.2.47 Special and steep-ramp launch modifiers
+Retail GetStat reads the Special timer at actor1814. The per-stat additions
+come from the table at800b5b6c, scaled by30/100, with caps at800b5b94. Running
+it with the baseline record and timer750 gives effective stats
+ [79,53,50,75,86,80,60,60,90,80].
+Air79/Ollie50 change the charge limit to9 ticks. The25 Special jump captures
+execute the same original arithmetic and match retailJumpVelocity exactly.
+
+The retail-only steep branch8001c510..c5cc checks JumpSpeed(actor17d4), which
+HandleJump8001c1c8 records as sqrt(dot(Vel,Vel))<<6. It must exceed27FFFhex,
+equivalent to at least40 original units/tick, or15 browser units/second.
+Height is (actor17ec-actor17f0)>>12 in Y-down fixed point. The apparently
+redundant branch chain rejects all heights<=500. Clamp to700, multiply the
+negative base impulse by(height-300)/200 with truncation, then by120/100 with
+truncation. The modifier applies only when abs(UpY)<2500. Eighty executed
+captures cover ordinary/Special stats, flat/steep Up, both speed sides, and
+heights0,199,200,499,500,501,600,700,701,900.
+
+Reference writes800207a8..207ec record currentY to17ec whenever UpY<-3800,
+and to17f0 in ground state0. A five-step executed sequence verifies the strict
+upright gate and persistence while guided/airborne. Browser fields jumpUprightY
+and jumpGroundY store these Y-up references. The original30Hz gate is retained
+in the source formula; reference tracking uses the browser120Hz physics clock.
+
+Trick_Land80010e4c..ec4 only updates Special when a trick was awarded. Inactive:
+add landed score to1810; at3000 clear points and set1814=750. Active: add
+trunc(score/5) to time, capped750. DoPhysics8001fd28..fd60 drains each positive
+counter by2, clamped0. Trick_Bail80010f48/50 clears both. Thirteen executed
+landing cases and five countdown cases verify those rules. SpecialMeter runs
+at30Hz independently of rendering and pauses with game simulation. Game bank()
+feeds it the current reconstructed scoring result, so complete retail scoring
+and original sub-frame landing/award ordering are not established.
+
+The HUD exposes meter fill/active state. Physics uses current Special charge
+and Air/Ollie stats for actual launches; bail/respawn clear the meter. Replays
+capture counters, fractional clock and both height references. Normal/fakie
+Marseille approach tests verify a higher Special apex and matching ramp return.
+Other Special stat effects (speed, balance, animation cadence), stat upgrades,
+cheats, wallrides and full original physics integration remain unfinished.

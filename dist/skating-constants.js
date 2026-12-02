@@ -2,14 +2,21 @@
 // Fixed-point accelerations are units/tick²; the original nominal tick is30Hz.
 const SCALE=1/80,FIXED=4096,HZ=30;
 export const TONY_STATS={air:70,ollie:20};
-export const JUMP_CHARGE_FRAMES=15-Math.trunc((TONY_STATS.air+TONY_STATS.ollie)/20);
+export const TONY_SPECIAL_STATS={air:79,ollie:50};
+export const jumpChargeFrames=(special=false)=>{const stats=special?TONY_SPECIAL_STATS:TONY_STATS;return 15-Math.trunc((stats.air+stats.ollie)/20);};
+export const JUMP_CHARGE_FRAMES=jumpChargeFrames();
 export const JUMP_CHARGE_SECONDS=JUMP_CHARGE_FRAMES/HZ;
 export const GROUND_GRAVITY=6500/FIXED*HZ*HZ*SCALE;
 export const AIR_GRAVITY=13000/FIXED*HZ*HZ*SCALE;
-export function retailJumpVelocity(chargeFrames,upY=1){
- const frames=Math.max(0,Math.min(JUMP_CHARGE_FRAMES,Math.trunc(chargeFrames+1e-8)));
- const steep=Math.abs(upY)<2500/4096,stat=steep?TONY_STATS.air:TONY_STATS.ollie;
+export function retailJumpVelocity(chargeFrames,upY=1,{special=false,speed=0,rampHeight=0}={}){
+ const stats=special?TONY_SPECIAL_STATS:TONY_STATS,limit=jumpChargeFrames(special);
+ const frames=Math.max(0,Math.min(limit,Math.trunc(chargeFrames+1e-8)));
+ const steep=Math.abs(upY)<2500/4096,stat=steep?stats.air:stats.ollie;
  const max=steep?Math.trunc((27000+30*stat)/100):Math.trunc((540+stat)/2),min=Math.trunc((14700+33*stat)/100);
- const raw=3*(Math.trunc(Math.trunc(frames*(max-min)*1024/10)/JUMP_CHARGE_FRAMES)+Math.trunc(max*1024/10));
+ let raw=3*(Math.trunc(Math.trunc(frames*(max-min)*1024/10)/limit)+Math.trunc(max*1024/10));
+ // Retail8001c554..c5cc: full speed >=40 source units/tick and a supported
+ // ramp rise >500 source units. Preserve its integer gates and120% factor.
+ const height=Math.floor(rampHeight/SCALE+1e-8);
+ if(steep&&speed>=40*HZ*SCALE&&height>500){raw=Math.trunc(raw*(Math.min(height,700)-300)/200);raw=Math.trunc(raw*120/100);}
  return raw/FIXED*HZ*SCALE;
 }
