@@ -2,11 +2,20 @@
 export class OriginalAudio {
   constructor(manifest){this.manifest=manifest;this.buffers=new Map();this.loops=new Map();this.enabled=true;this.ready=false;}
   async start(){
-    if(this.context){await this.context.resume();return;}
-    this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=.45;this.master.connect(this.context.destination);
-    const paths=new Set(Object.values(this.manifest.bindings).map(b=>b.path));
-    await Promise.all([...paths].map(async path=>{const r=await fetch(path);if(!r.ok)throw Error('Sound asset missing: '+path);this.buffers.set(path,await this.context.decodeAudioData(await r.arrayBuffer()));}));
-    this.ready=true;
+    if(!this.context){this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=this.enabled ? .45 : 0;this.master.connect(this.context.destination);}
+    await this.context.resume();
+    if(this.ready)return;
+    if(this.loading)return this.loading;
+    this.loading=(async()=>{
+      const paths=new Set(Object.values(this.manifest.bindings).map(b=>b.path));
+      const results=await Promise.allSettled([...paths].filter(path=>!this.buffers.has(path)).map(async path=>{
+        const r=await fetch(path);if(!r.ok)throw Error('Sound asset missing: '+path);
+        this.buffers.set(path,await this.context.decodeAudioData(await r.arrayBuffer()));
+      }));
+      const failed=results.find(r=>r.status==='rejected');if(failed)throw failed.reason;
+      this.ready=true;
+    })();
+    try{await this.loading;}finally{this.loading=null;}
   }
   play(name,volume=.5){
     const binding=this.manifest.bindings[name],buffer=binding&&this.buffers.get(binding.path);

@@ -1,17 +1,17 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.33';
-import {OriginalAudio} from './audio.js?v=0.2.33';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.33';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.33';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.33';
-import {OllieInput} from './ollie-input.js?v=0.2.33';
-import {selectSkaterAnimation,bailPlayback,grabTrickName} from './skater-animation.js?v=0.2.33';
-import {TrickInput} from './trick-input.js?v=0.2.33';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.33';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.33';
-import {SkatingCameraRig,followAirTranslation} from './skating-camera.js?v=0.2.33';
-import {helicopterAscent} from './level-animation.js?v=0.2.33';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.33';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.34';
+import {OriginalAudio} from './audio.js?v=0.2.34';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.34';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.34';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.34';
+import {OllieInput} from './ollie-input.js?v=0.2.34';
+import {selectSkaterAnimation,bailPlayback,grabTrickName} from './skater-animation.js?v=0.2.34';
+import {TrickInput} from './trick-input.js?v=0.2.34';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.34';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.34';
+import {SkatingCameraRig,followAirTranslation} from './skating-camera.js?v=0.2.34';
+import {helicopterAscent} from './level-animation.js?v=0.2.34';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.34';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -48,7 +48,10 @@ function goal(id){if(!completed.has(id)){completed.add(id);save();updateGoals();
 function notify(message){$('notice').textContent=message;$('notice').classList.add('visible');noticeTime=3;}
 let originalAudio,audioManifest;
 function initAudio(){
-  originalAudio.start().catch(error=>{console.error(error);soundEnabled=false;});
+  $('sound-button').textContent='Sound: loading…';
+  return originalAudio.start().then(()=>{$('sound-button').textContent='Sound: '+(soundEnabled?'on':'off');}).catch(error=>{
+    console.error(error);$('sound-button').textContent='Sound: retry';notify('Sound could not load · retry from the pause menu');
+  });
 }
 function sound(kind){
   if(!soundEnabled)return;
@@ -273,7 +276,7 @@ $('save-replay').onclick=()=>{
   const link=document.createElement('a');link.href=url;link.download=`thps2-${mapId}-${version}-replay.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 $('camera-button').onclick=()=>{highCamera=!highCamera;$('camera-button').textContent='Camera: '+(highCamera?'high':'follow');};
-$('sound-button').onclick=()=>{soundEnabled=!soundEnabled;originalAudio?.mute(!soundEnabled);$('sound-button').textContent='Sound: '+(soundEnabled?'on':'off');};
+$('sound-button').onclick=()=>{if(!originalAudio?.ready){initAudio();return;}soundEnabled=!soundEnabled;originalAudio.mute(!soundEnabled);$('sound-button').textContent='Sound: '+(soundEnabled?'on':'off');};
 $('online-button').onclick=()=>{if(!isMarseille)return;if(multiplayer.room){multiplayer.leave();$('online-button').textContent='Join public free skate';}else{multiplayer.connect($('skater-name').value);$('online-button').textContent='Leave public free skate';}};
 $('players-button').onclick=()=>{$('players').hidden=!$('players').hidden;};$('close-players').onclick=()=>{$('players').hidden=true;};
 $('map-select').onchange=()=>{const url=new URL(location.href);url.searchParams.set('map',$('map-select').value);location.href=url.href;};

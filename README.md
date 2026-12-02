@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.33
+## Current build — 0.2.34
+
+Sound initialization can recover after failed WAV requests instead of remaining permanently unready with an existing audio context. Retries reuse successful decodes; concurrent starts share loading. The pause menu shows **Sound: retry** after a load failure. Automated request/decode recovery is covered; audible sample accuracy and mix remain unverified.
 
 Transfer intent is chosen before takeoff. Forward input after takeoff cannot detach the vert guide or change the air's trajectory; forward/back plus grab selects the recovered Nosegrab/Tailgrab clips. The air camera retains its chosen guide side for the flight, including brief loss of guide contact, instead of changing placement mid-air. Tests cover identical forward-held/neutral airborne trajectories and camera-side retention; rendered placement acceptance remains outstanding.
 
