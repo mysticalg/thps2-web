@@ -5,6 +5,13 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('airborne bails fall onto solid ground and slide to rest without trick events',()=>{
+ const p=new SkaterPhysics(new World(flat));p.position.set(0,6,0);p.velocity.set(10,-2,0);p.jumpBuffer=.18;p.takeoffGrace=.12;p.beginBail();
+ assert.equal(p.jumpBuffer,0);assert.equal(p.takeoffGrace,0);const initialY=p.position.y;
+ for(let i=0;i<360;i++)p.stepBail(1/120);
+ assert(p.position.y<initialY);assert(p.grounded);assert(Math.abs(p.position.y-.06)<1e-8);assert(p.position.x>1);
+ assert(p.velocity.length()<.01);assert.equal(p.speed,0);assert.deepEqual(p.events,[]);
+});
 test('fakie toggle changes board facing once per press while preserving travel',()=>{
  const p=new SkaterPhysics(new World(flat));p.respawn(new Vector3(0,.06,0),0);p.speed=10;
  p.step(1/120,{fakie:true});assert(p.speed<0);assert(p.velocity.z>0);const heading=p.heading;

@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.27
+## Current build — 0.2.28
+
+Bail animations now retain physical movement: airborne skaters fall, contact solid ground and slide with friction instead of freezing at the crash point. Rail/guide attachment and buffered jumps clear at bail entry. The existing safe-position recovery still follows the clip timer. Replay captures distinguish bail physics steps. Motion is reconstructed and not verified original bail parity; rendered recovery remains unverified.
 
 Sideways landings use the recovered side-bail clip, failed trick landings use the forward-bail clip, and other bails retain the generic clip. Recovery waits for the selected clip's frame-count duration rather than cutting every bail at 1.1 seconds. Clip choices are browser-game mappings, not verified original script parity; physical bail motion and visual recovery still need work.
 

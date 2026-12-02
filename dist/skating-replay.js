@@ -26,7 +26,7 @@ export function restoreSkatingSnapshot(p,state){
 }
 export function verifySkatingFrame(p,frame,tolerance=1e-6){
  if(!Number.isFinite(frame.dt)||frame.dt<=0||frame.dt>.05)throw Error('Invalid replay time step');
- restoreSkatingSnapshot(p,frame.before);p.step(frame.dt,frame.input);
+ restoreSkatingSnapshot(p,frame.before);if(frame.kind==='bail')p.stepBail(frame.dt);else p.step(frame.dt,frame.input);
  const actual=skatingSnapshot(p),fields=[];let maxError=0;
  function compare(a,b,path){
   if(typeof b==='number'){const error=typeof a==='number'?Math.abs(a-b):Infinity;maxError=Math.max(maxError,error);if(!Number.isFinite(error)||error>tolerance)fields.push(path);}
@@ -42,9 +42,9 @@ export function verifySkatingFrame(p,frame,tolerance=1e-6){
 export class SkatingReplay {
  constructor(capacity=1800){this.capacity=capacity;this.frames=new Array(capacity);this.count=0;this.cursor=0;}
  clear(){this.frames.fill(undefined);this.count=0;this.cursor=0;}
- record(input,before,physics,dt){
+ record(input,before,physics,dt,kind='skate'){
   const controls={};for(const key of inputKeys)if(input[key]!==undefined)controls[key]=input[key];
-  this.frames[this.cursor]={dt,input:controls,before,after:skatingSnapshot(physics),events:physics.events.slice()};
+  this.frames[this.cursor]={kind,dt,input:controls,before,after:skatingSnapshot(physics),events:physics.events.slice()};
   this.cursor=(this.cursor+1)%this.capacity;this.count=Math.min(this.count+1,this.capacity);
  }
  export(map,version){

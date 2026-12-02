@@ -116,6 +116,25 @@ export class SkaterPhysics {
     }
   }
   toggleFakie(){this.heading+=Math.PI;this.speed=-this.speed;}
+  beginBail(){
+    this.grind=null;this.vertGuide=null;this.speed=0;this.jumpBuffer=0;this.takeoffGrace=0;
+    if(this.grounded)this.velocity.projectOnPlane(this.normal);
+  }
+  stepBail(dt){
+    const old=this.position.clone();this.events.length=0;
+    if(this.grounded){
+      this.velocity.projectOnPlane(this.normal).multiplyScalar(Math.exp(-4*dt));
+      this.position.addScaledVector(this.velocity,dt);
+      const floor=this.world.ground(this.position.x,this.position.z,old.y+.6,old.y-1.5);
+      if(floor){this.position.y=floor.y+.06;this.normal.copy(floor.normal);this.groundFace=floor.face;}
+      else this.grounded=false;
+    }else{
+      this.airtime+=dt;this.velocity.y-=26*dt;this.position.addScaledVector(this.velocity,dt);
+      const floor=this.world.landing(old,this.position);
+      if(floor){this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);}
+    }
+    this.world.walls(this.position);this.speed=0;
+  }
   step(dt,input={}) {
     if(input.fakie&&!this.lastFakie)this.toggleFakie();this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);

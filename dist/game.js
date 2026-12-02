@@ -1,15 +1,15 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.27';
-import {OriginalAudio} from './audio.js?v=0.2.27';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.27';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.27';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.27';
-import {OllieInput} from './ollie-input.js?v=0.2.27';
-import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.27';
-import {TrickInput} from './trick-input.js?v=0.2.27';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.27';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.27';
-import {SkatingCameraRig} from './skating-camera.js?v=0.2.27';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.28';
+import {OriginalAudio} from './audio.js?v=0.2.28';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.28';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.28';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.28';
+import {OllieInput} from './ollie-input.js?v=0.2.28';
+import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.28';
+import {TrickInput} from './trick-input.js?v=0.2.28';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.28';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.28';
+import {SkatingCameraRig} from './skating-camera.js?v=0.2.28';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -222,6 +222,7 @@ function checkGoals(){
 function bail(message='BAIL'){
   if(bailTimer>0)return;
   const playback=bailPlayback(animations.clips,message);bailClip=playback.name;bailDuration=playback.duration;
+  physics.beginBail();
   trickInput.reset();
   ollieInput.reset();
   if(combo){$('combo-bank').textContent='COMBO LOST';$('combo-bank').className='';bankTime=2;}
@@ -274,7 +275,10 @@ $('goals-button').onclick=()=>{$('goals').hidden=false;};$('close-goals').onclic
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.classList.toggle('selected',x===b);};
 function simulate(dt,input){
   elapsed+=dt;if(mode==='session')remaining=Math.max(0,remaining-dt);
-  if(bailTimer>0){bailTimer-=dt;if(bailTimer<=0){physics.respawn(safePosition,safeHeading);resetSkaterAnimation();balance=0;previousInput={};}return;}
+  if(bailTimer>0){
+    const before=skatingSnapshot(physics);physics.stepBail(dt);skatingReplay.record({},before,physics,dt,'bail');
+    bailTimer-=dt;if(bailTimer<=0){physics.respawn(safePosition,safeHeading);resetSkaterAnimation();balance=0;previousInput={};}return;
+  }
   input=ollieInput.update(input,dt,physics.grounded||!!physics.grind);
   const wasGround=physics.grounded,wasGrind=!!physics.grind;
   const from=physics.position.toArray();
