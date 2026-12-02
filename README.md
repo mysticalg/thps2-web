@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.11
+## Current build — 0.2.12
+
+The skater aligns to the invisible air-guide normal during guided vert airs, with spin rotation around that normal. This avoids an upright board during vertical travel and a degenerate orientation when heading points into a vertical face. Ground heading convention and finite full-spin orientations are covered; visual browser verification remains outstanding.
 
 Vert airs use the original invisible collision guides (`surface & 0x40`, hidden face flag `0x80`) to constrain outward motion and return into the transition. Release Up before the lip for a guided air; hold Up straight ahead through the lip for a transfer. The distinction follows the recovered demo physics `GetFaceFlags`, `HitAirPoly` and `mJustUp` handling; exact retail tuning remains unverified. Automated checks cover an original Marseille guided return, transfer bypass, and all Hangar Hangtime routes. Browser playtesting remains outstanding.
 

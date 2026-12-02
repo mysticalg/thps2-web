@@ -156,7 +156,7 @@ export class SkaterPhysics {
     }
     if(!this.grounded){
       const guide=this.world.airGuide(old,this.position);
-      if(guide&&this.velocity.y>0&&!transfer){this.vertGuide=guide;this.position.copy(guide.point).addScaledVector(guide.normal,.04);this.velocity.projectOnPlane(guide.normal);}
+      if(guide&&this.velocity.y>0&&!transfer){guide.heading=this.vertGuide?.heading??this.heading;this.vertGuide=guide;this.position.copy(guide.point).addScaledVector(guide.normal,.04);this.velocity.projectOnPlane(guide.normal);}
       if(this.vertGuide){
         const g=this.vertGuide,near=g.face.triangle.closestPointToPoint(this.position,new Vector3());
         if(near.distanceTo(this.position)<.6){

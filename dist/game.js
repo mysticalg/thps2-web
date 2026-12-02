@@ -7,6 +7,7 @@ import {samplePose,skinSkater,blendPose} from './skater-pose.js';
 import {OllieInput} from './ollie-input.js';
 import {selectSkaterAnimation} from './skater-animation.js';
 import {TrickInput} from './trick-input.js';
+import {skaterOrientation} from './skater-orientation.js';
 const trickInput=new TrickInput();
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
@@ -315,7 +316,7 @@ function simulate(dt,input){
   previousInput={...input};
 }
 const desiredCamera=new THREE.Vector3(),cameraTarget=new THREE.Vector3(),cameraRay=new THREE.Raycaster();
-const worldUp=new THREE.Vector3(0,1,0),visualUp=worldUp.clone(),boardForward=new THREE.Vector3(),boardRight=new THREE.Vector3(),boardBasis=new THREE.Matrix4();
+const worldUp=new THREE.Vector3(0,1,0),visualUp=worldUp.clone();
 function animateSkater(dt){
   if(paused&&displayPose)return;
   if(running&&!paused)animClock+=dt;
@@ -334,11 +335,9 @@ function animateSkater(dt){
 function render(dt){
   if(!ready)return;
   const p=physics.position;
-  visualUp.lerp(physics.grounded?physics.normal:worldUp,1-Math.exp(-14*dt)).normalize();
+  visualUp.lerp(physics.grounded?physics.normal:physics.vertGuide?.normal||worldUp,1-Math.exp(-14*dt)).normalize();
   avatar.position.copy(p).addScaledVector(visualUp,34.32*SCALE);
-  boardForward.set(Math.sin(physics.heading+Math.PI),0,Math.cos(physics.heading+Math.PI)).projectOnPlane(visualUp).normalize();
-  boardRight.crossVectors(visualUp,boardForward).normalize();boardForward.crossVectors(boardRight,visualUp).normalize();
-  boardBasis.makeBasis(boardRight,visualUp,boardForward);avatar.quaternion.setFromRotationMatrix(boardBasis);
+  avatar.quaternion.copy(skaterOrientation(visualUp,physics.heading,physics.vertGuide?.heading??null));
   animateSkater(dt);
   avatar.scale.setScalar(1);
   if(multiplayer){if(running)multiplayer.update({...networkPose,p:avatar.position.toArray(),r:[avatar.rotation.x,avatar.rotation.y,avatar.rotation.z],paused:paused||(networkPose.clip==='crouch'&&ollieInput.holdTime>=.3)});multiplayer.render();}
