@@ -1,15 +1,16 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {Vector3} from '../dist/vendor/three.module.js';import {skaterOrientation} from '../dist/skater-orientation.js';
 import fs from 'node:fs';import {World,SkaterPhysics} from '../dist/physics.js';
-test('normal and fakie entry into the same Marseille guide keep opposite board-facing directions',()=>{
- const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),directions=[];
+test('normal and fakie guide entry share the native travel frame and retain opposite side-facing stances',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),directions=[],sides=[];
  for(const fakie of [false,true]){
-  const p=new SkaterPhysics(new World(data.collision));p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),fakie?0:Math.PI);p.speed=fakie?-30:30;
+  const p=new SkaterPhysics(new World(data.collision));p.respawn(new Vector3(-49.12083333333334,1,59),0);p.speed=30;p.stanceMirrored=fakie;
   for(let i=0;i<240&&!p.vertGuide;i++)p.step(1/120,{});
   assert(p.vertGuide);const q=skaterOrientation(p.vertGuide.normal,p.heading,p.vertGuide.heading);
   directions.push(new Vector3(0,0,1).applyQuaternion(q));
+  sides.push(new Vector3(p.stanceMirrored?-1:1,0,0).applyQuaternion(q));
  }
- assert(directions[0].dot(directions[1])<-.999,'entering the guide must not turn a fakie pose into a forward pose');
+ assert(directions[0].dot(directions[1])>.999);assert(sides[0].dot(sides[1])<-.999,'the native mirror must retain the fakie side-facing pose');
 });
 test('vert orientation stays finite and aligns the board to the guide through a full spin',()=>{
  for(const up of [new Vector3(0,0,1),new Vector3(1,0,0),new Vector3(.5,.1,.5).normalize()])for(let a=0;a<Math.PI*2;a+=.1){

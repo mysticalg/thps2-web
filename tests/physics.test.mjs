@@ -104,8 +104,9 @@ test('Marseille original air guides allow a ramp air and clean return while Up p
  }
 });
 test('original-style invisible air guide sends a vert air up and back into the ramp',()=>{
- const ramp=[face([-10,0,0],[10,0,0],[10,5,5]),face([-10,0,0],[10,5,5],[-10,5,5])];
- const guides=[face([-10,5,5],[10,5,5],[10,40,5],64),face([-10,5,5],[10,40,5],[-10,40,5],64)].map(f=>({...f,flags:128}));
+ const ramp=[face([-10,0,0],[10,0,0],[10,5,5],32),face([-10,0,0],[10,5,5],[-10,5,5],32)];
+ // Authored normals face the bowl (negativeZ), matching the real Marseille curtains.
+ const guides=[face([-10,5,5],[10,40,5],[10,5,5],64),face([-10,5,5],[-10,40,5],[10,40,5],64)].map(f=>({...f,flags:128}));
  const p=new SkaterPhysics(new World([...ramp,...guides]));p.respawn(new Vector3(0,1.06,1),0);p.speed=30;
  let guided=false,apex=0,landed=false;
  for(let i=0;i<600;i++){
@@ -253,8 +254,8 @@ test('landing a 180 preserves backward travel instead of reversing momentum',()=
 });
 
 test('backward rolling suppresses pushing while braking remains progressive',()=>{
- const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,0,0),0);s.speed=-10;s.step(1/120,{push:true});assert(s.speed>-10&&s.speed<0);assert.equal(s.kick.playback,null);assert(!s.events.includes('push'));
- s.speed=-10;s.step(1/120,{brake:true});assert(s.speed>-10&&s.speed<-9,'braking must decelerate without stopping instantly');
+ const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,0,0),0);s.speed=-10;s.step(1/120,{push:true,flipAfter:true});assert(s.speed>-10&&s.speed<0);assert.equal(s.kick.playback,null);assert(!s.events.includes('push'));
+ s.speed=-10;s.step(1/120,{brake:true,flipAfter:true});assert(s.speed>-10&&s.speed<-9,'braking must decelerate without stopping instantly');
  for(let i=0;i<120;i++)s.step(1/120,{brake:true});assert(Math.abs(s.speed)<.01);
 });
 

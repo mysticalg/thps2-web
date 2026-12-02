@@ -1,0 +1,21 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as THREE from '../dist/vendor/three.module.js';
+import {ParkLamps,parkLampLocations,LAMP_TEXTURE} from '../dist/park-lamps.js';
+import {ParkAtmosphere} from '../dist/park-atmosphere.js';import {environmentState} from '../dist/marseille-weather.js';
+const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url)));
+test('lamps are placed inside all twelve original illuminated housings, rather than flagpoles or fence posts',()=>{
+ const locations=parkLampLocations(data);assert.deepEqual(locations.map(l=>l.object),[195,211,212,214,216,218,220,221,223,643,644,645]);
+ for(const lamp of locations){const object=data.objects[lamp.object];for(let i=0;i<3;i++)assert(lamp.position[i]>=object.bounds[0][i]/80&&lamp.position[i]<=object.bounds[1][i]/80);assert.equal(lamp.position[1],875/80);}
+ assert.equal(data.meshes.filter(m=>m.texture===LAMP_TEXTURE).reduce((n,m)=>n+m.positions.length/9,0),216);
+});
+test('night atmosphere powers the lamp housings and local skater fill, and daylight clears emission',()=>{
+ const scene=new THREE.Scene();scene.background=new THREE.Color();scene.fog=new THREE.Fog(0,1,100);let time=Date.UTC(2026,11,2,23);
+ const weather={snapshot:()=>environmentState(null,time)},atmosphere=new ParkAtmosphere(scene,weather,{loader:{load:()=>new THREE.Texture()}});atmosphere.setPark(data);
+ const bulb=new THREE.MeshStandardMaterial();bulb.userData.parkLamp=true;const skater=new THREE.MeshBasicMaterial(),materials=new Map([['bulb',bulb],['skater',skater]]),camera=new THREE.PerspectiveCamera(),near=atmosphere.lamps.entries[0].light.position.clone().add(new THREE.Vector3(0,-7,0));
+ atmosphere.update(1/60,camera,materials,near);assert.equal(bulb.emissiveIntensity,1.8);assert(skater.color.r>.2);assert(atmosphere.lamps.entries.every(e=>e.light.visible));
+ time=Date.UTC(2026,11,2,12);atmosphere.update(1/60,camera,materials,near);assert.equal(bulb.emissiveIntensity,0);assert(atmosphere.lamps.entries.every(e=>!e.light.visible));
+});
+test('night lamps illuminate the park and nearby skater, fade through dusk, and switch off by day without shadow maps',()=>{
+ const scene=new THREE.Scene(),lamps=new ParkLamps(scene,data);assert.equal(lamps.entries.length,12);lamps.update(0);const first=lamps.entries[0];assert(first.light.isPointLight&&first.light.intensity>0&&first.glow.visible);assert(!first.light.castShadow);
+ const below=first.light.position.clone().add(new THREE.Vector3(0,-7,0));assert(lamps.fillAt(below)>.1);assert.equal(lamps.fillAt(new THREE.Vector3(1000,0,1000)),0);
+ const night=first.light.intensity;lamps.update(.4);assert(first.light.intensity>0&&first.light.intensity<night);lamps.update(1);assert.equal(first.light.intensity,0);assert(!first.glow.visible);assert.equal(lamps.fillAt(below),0);
+});

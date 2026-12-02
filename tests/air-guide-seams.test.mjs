@@ -2,6 +2,29 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {SkaterPhysics,World,SCALE} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';import {skaterOrientation} from '../dist/skater-orientation.js';
 import {skatingSnapshot,restoreSkatingSnapshot} from '../dist/skating-replay.js';
 const face=(a,b,c,flags=128,surface=64)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags,surface});
+test('an invisible guide admits its authored bowl side and never captures a back-face crossing',()=>{
+ const world=new World([face([-5,0,0],[5,0,0],[-5,10,0]),face([-5,10,0],[5,0,0],[5,10,0])]);
+ assert(world.airGuide(new Vector3(0,4,1),new Vector3(0,5,-1)));assert.equal(world.airGuide(new Vector3(0,4,-1),new Vector3(0,5,1)),null);
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),park=new World(data.collision);let checked=0;
+ for(const f of park.faces.filter(f=>(f.flags&128)&&(f.surface&64)&&Math.abs(f.normal.y)<.4)){
+  const centre=f.a.clone().add(f.b).add(f.c).multiplyScalar(1/3),front=centre.clone().addScaledVector(f.normal,.1),back=centre.clone().addScaledVector(f.normal,-.1);
+  assert.equal(park.airGuide(back,front),null,'outside entry at object '+f.object);assert(park.airGuide(front,back),'bowl entry at object '+f.object);checked++;
+ }
+ assert(checked>10);
+});
+test('an outside Marseille ollie passes through the curtain and lands on the transition without a guided-air pause',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),p=new SkaterPhysics(new World(data.collision));p.position.set(-49,8,62.3);p.velocity.set(0,5,-6);p.heading=Math.PI;p.grounded=false;let crossed=false,landed=false;
+ for(let i=0;i<360;i++){p.step(1/120,{});assert(!p.vertGuide,'an ordinary outside ollie must not attach to the air curtain');crossed||=p.position.z<62;if(p.grounded){landed=true;break;}}
+ assert(crossed&&landed);assert(p.position.z<62);
+});
+test('a rising ordinary ollie cannot arm a guide by merely crossing its front face',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
+ for(const armed of [false,true]){
+  const p=new SkaterPhysics(world);p.position.set(-49,8,61.8);p.velocity.set(0,5,6);p.heading=0;p.guideEligible=armed;
+  for(let i=0;i<8;i++)p.step(1/120,{});
+  if(armed)assert(p.vertGuide,'a takeoff armed from a tagged transition still attaches');else{assert(!p.vertGuide);assert.equal(p.velocity.z,6);assert(p.position.z>62.1);}
+ }
+});
 test('a vert air crosses the diagonal of its invisible ramp quad without flattening the board',()=>{
  const triangles=[face([-5,0,0],[5,0,0],[-5,10,0]),face([-5,10,0],[5,0,0],[5,10,0])],world=new World(triangles),p=new SkaterPhysics(world);
  p.position.set(4,.4,.04);p.velocity.set(0,12,0);p.heading=0;p.vertGuide={face:world.faces[0],point:new Vector3(4,.4,0),normal:new Vector3(0,0,1),heading:0};let changes=0;

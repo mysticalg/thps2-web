@@ -96,3 +96,77 @@ Its opening bytes are36 a2 00 52 01: source sound162, then manual mode1.
 It has no retail key-table assignment. Catalog binding=manual-button and
 nativeInput=null explicitly identify the added equipped I/R3 binding. It uses
 its original clips89/90,500 points and hold rate5, with Special still required.
+
+Grind research — 0.2.53 (not connected to gameplay selection yet)
+===============================================================
+The source header halfword at+2 points to13376. Its208 halfword entries end
+at13792, where executable helper bytecode begins. Export includes all46 unique
+ordinary roots plus20 key-table grind roots, their reachable bytecodes and45
+animation indices. The prototype StartGrind formula is corroborated by the
+retail kernel at80012750..80012900: RightOfRail +2*Parallel +4*Backwards
++8*SkaterFlipped +16*Direction. The retail GetDirection helper only returns0..8;
+source table directions9..12 can be exercised with controlled inputs but their
+retail input path is not established. Do not claim repeated-direction parity.
+
+probe_retail_grind_scripts.py executes362 classification/boundary/ledge cases,
+including the original pointer-table lookup, and152 script entry/exit cases.
+Model starts are output boundaries, but MaybeFlipAnimationTransition80011750
+executes before the harness supplies each new clip. Cursor, clips, active/doing
+flags, mirror and ledge flags, callbacks, held-score rate, sparks, awards and
+sound requests match the browser runtime. All208 table contexts and20 special
+roots exercise held playback and both exit types in CPU checks. Thirty distinct
+ordinary names resolve from the automatic table. Browser gameplay still uses
+its earlier five-way selection until physical entry context and queuing are
+connected; the new module is research support, not a published grind feature.
+
+Fakie motion — 0.2.53
+====================
+Retail FlipToVelocity is80049414. It refuses animation34, RotateAfter at+1520,
+and FlipAfter at+151c. Native Front dot Velocity must exceed0x5000 strictly.
+It negates Front/Right in the actor and orientation matrix and XORs ExtraFlags2,
+without writing velocity. The caller in grounded physics runs this before its
+subsequent manual-end checks. The prototype lacks the two extra transition
+guards, so the browser follows the retail disassembly/capture.
+
+probe_retail_fakie_motion.py captures30 guarded/boundary/mirror combinations;
+only the fixed-point dot product is a controlled arithmetic boundary. The JS
+routine matches all vector, mirror and untouched-velocity results. Its browser
+integration converts level units80/browser-unit and30Hz source velocity,
+resolves the grounded signed-speed frame and preserves the incoming direction.
+Low-speed or animation-blocked backwards pushes remain suppressed. The pending
+animation guards and guide-takeoff latch are retained in replay controls/state.
+
+Air guide admission — 0.2.53
+===========================
+Recovered grounded/landing code sets IsOnTaggedPoly from face halfword7 bit20;
+HandleJump copies it into StickToInvisible. HitAirPoly only enters its retained
+invisible state when that flag is set (subject to the source transfer/JustUp
+logic). Browser takeoff records the authored ground face tag. Rising crossings
+without an armed tagged takeoff remain ordinary flights, and ray admission uses
+only the authored guide front face. This removes the previous back-face normal
+reversal and arbitrary rising-ollie attachment. Existing guide-plane support and
+above-top extension apply only after a valid entry. Original-scene tests cover
+outside entry onto the transition, all curtain front/back pairs, unarmed rising
+crossings and complete valid flights. This remains an adapter to the browser's
+120Hz solver, not full native collision admission parity.
+
+Night lighting — 0.2.53
+======================
+The source lamp housing texture is marseille-eacbaa2f.png. It covers216 faces
+on objects195,211,212,214,216,218,220,221,223,643,644,645. Their authored bounds
+supply12 emitter centres at Y875/80. The runtime adds warm shadowless point lights
+and bulb emission, fades them against solar daylight, and supplies local fill
+for the existing unlit skater material. This is new browser lighting, not a claim
+that the retail park used these real-time point lights. GPU/audible/controller
+acceptance is still unavailable in this chat.
+
+Additional reproduction:
+  python tools/probe_retail_grind_scripts.py
+  python tools/probe_retail_fakie_motion.py
+
+720 frame adapter: source rotation matrices have no accumulated turn counter.
+On a native frame reversal, the browser chooses the equivalent heading nearest
+the absolute pointer. Grounded pointer targets are rebased to that representation.
+Air stick rotations still retain their unwrapped gesture count. Checks include
+an ollie on the same tick as the native reversal and multiple120Hz physics steps
+per30/60Hz input sample, so no old2pi target can start an involuntary spin.

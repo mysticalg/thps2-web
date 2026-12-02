@@ -34,6 +34,7 @@ def keys(index):
 
 if __name__=='__main__':
  tables=[keys(i) for i in range(20)];roots={k['script'] for table in tables for k in table}
+ grind_table=list(struct.unpack_from('<208H',D,word(2)));roots.update(grind_table)
  # Complete authored manual script immediately following One Foot Nose Manual.
  # It has no assignment in the retail key tables; expose it as an equipped
  # manual-button slot without inventing a source direction combination.
@@ -72,6 +73,17 @@ if __name__=='__main__':
   if r['op']==0x39:todo.extend(r['args'][1:])
   if r['op'] not in [7,0x3e]:todo.append(r['next'])
  manual_indices=sorted({records[p]['args'][0] for p in manual_seen if records[p]['op']==1})
+ grind_roots=sorted(set(grind_table)|{k['script'] for table in tables for k in table if k['buttons'][-1]==12 and not k['flags']&0x4000})
+ grind_seen=set();todo=list(grind_roots)
+ while todo:
+  p=todo.pop()
+  if p in grind_seen:continue
+  grind_seen.add(p);r=records[p]
+  if r['op'] in branches:todo.append(r['args'][0])
+  if r['op'] in [0x47,0x48,0x4c]:todo.append(r['args'][1])
+  if r['op']==0x39:todo.extend(r['args'][1:])
+  if r['op'] not in [7,0x3e]:todo.append(r['next'])
+ grind_indices=sorted({records[p]['args'][0] for p in grind_seen if records[p]['op']==1})
  # Retail Stats records are340 bytes apart, with the name pointer at+0x54
  # and Ability[11] at+0x167. Verify the row assignment against the executable.
  root=next(p for p in SRC.parents if (p/'work/SLUS_010.66').exists());exe=(root/'work/SLUS_010.66').read_bytes();load=struct.unpack_from('<I',exe,24)[0]
@@ -93,7 +105,7 @@ if __name__=='__main__':
    kind='manual' if row['flags']&0x2000 else 'lip' if row['flags']&0x4000 else 'grind' if row['buttons'][-1]==12 else 'air'
    catalog.append(dict(name=label,kind=kind,**row))
  catalog.append(dict(name='One Foot 5-0 Manual',kind='manual',at=extra_manual,script=extra_manual,buttons=[],flags=0x2000,window=0,special=True,binding='manual-button',nativeInput=None))
- out=dict(source='tricks.bin',sha256=hashlib.sha256(D).hexdigest(),size=len(D),skaters=skaters,keyTables=tables,catalog=catalog,airScripts=air_roots,airAnimationIndices=air_indices,manualScripts=manual_roots,manualAnimationIndices=manual_indices,defaults=dict(flip=21548,grab=24172,manual=30021,noseManual=29917),records={str(p):r for p,r in sorted(records.items())})
+ out=dict(source='tricks.bin',sha256=hashlib.sha256(D).hexdigest(),size=len(D),skaters=skaters,keyTables=tables,catalog=catalog,airScripts=air_roots,airAnimationIndices=air_indices,manualScripts=manual_roots,manualAnimationIndices=manual_indices,grindTable=grind_table,grindScripts=grind_roots,grindAnimationIndices=grind_indices,defaults=dict(flip=21548,grab=24172,manual=30021,noseManual=29917),records={str(p):r for p,r in sorted(records.items())})
  (OUT/'trick-table.json').write_text(json.dumps(out,separators=(',',':')))
  for index,table in enumerate(tables):
   print('SKATER',index,'keys',len(table))

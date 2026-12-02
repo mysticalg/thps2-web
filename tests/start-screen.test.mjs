@@ -93,11 +93,18 @@ test('Free Skate manual specials equip across characters, require Special and pl
  app.game.step({manual:true},.8);assert.equal(app.game.state().manual,1);assert.match(app.elements.get('combo-name').textContent,/One Foot 5-0 Manual/);app.game.step({},1/120);assert.equal(app.game.state().manual,0);assert.equal(app.errors.length,0);
 });
 
-test('actual backwards travel cannot request a push pose or sound in either stance',async()=>{
- const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics;
- for(const mirrored of [false,true]){
-  app.game.respawn();p.stanceMirrored=mirrored;p.speed=-9;p.velocity.set(Math.sin(p.heading)*-9,0,Math.cos(p.heading)*-9);app.audio().calls.length=0;
-  app.game.step({push:true},.2);assert(p.speed<0);assert.equal(p.kick.playback,null);assert(!app.audio().calls.some(c=>c[0]==='push'));
+test('720 X and Traditional forward inputs use the recovered fakie travel frame in the actual game loop',async()=>{
+ for(const mode of ['720','traditional']){
+  const app=await boot('hawk',mode);app.elements.get('start-button').onclick();const p=app.game.physics,buttons=Array.from({length:16},()=>({pressed:false})),pad={connected:true,axes:[0,0,0,0],buttons};if(mode==='720')buttons[2].pressed=true;else pad.axes[1]=-1;app.pad(pad);let time=0;
+  for(const mirrored of [false,true]){
+   app.game.respawn();p.stanceMirrored=mirrored;p.speed=-9;p.velocity.set(Math.sin(p.heading)*-9,0,Math.cos(p.heading)*-9);const incoming=p.velocity.clone(),heading=p.heading;app.audio().calls.length=0;
+   for(let i=0;i<26;i++){app.frame(time);time+=1000/120;}
+   assert(p.speed>0,mode);assert.equal(p.stanceMirrored,!mirrored);assert(Math.abs(p.heading-heading-Math.PI)<1e-9);assert(p.velocity.dot(incoming)>0,'kicks must follow the original incoming travel');assert(p.kick.playback);assert.equal(app.errors.length,0);
+  }
  }
- app.game.respawn();p.speed=9;app.game.step({push:true},.2);assert(p.kick.playback,'forward rolling still permits the original kick');assert.equal(app.errors.length,0);
+});
+
+test('Marseille builds actual point lights at the authored lamps and links their bulb textures to emission',async()=>{
+ const app=await boot('hawk'),lights=app.game.scene.children.filter(o=>o.isPointLight);assert.equal(lights.length,12);assert(lights.every(o=>!o.castShadow&&o.name.startsWith('park-lamp-')));
+ const bulbs=[];app.game.scene.traverse(o=>{if(o.isMesh&&o.material?.userData.parkLamp)bulbs.push(o.material);});assert(bulbs.length);assert(bulbs.every(m=>m.isMeshStandardMaterial&&m.emissiveMap===m.map));assert.equal(app.errors.length,0);
 });

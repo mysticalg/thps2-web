@@ -69,10 +69,9 @@ test('landing reset clears grab playback without making a held button trigger an
 test('a released grab can land the original Marseille air while a grab held through contact is unsafe',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
  for(const release of [false,true])for(const fakie of [false,true]){
-  const p=new SkaterPhysics(world),jump=new OllieInput(),g=new GrabAnimation();p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);let started=false,safe=null,heldPose=false;
+  const p=new SkaterPhysics(world),jump=new OllieInput(),g=new GrabAnimation();p.respawn(new Vector3(-49.12083333333334,1,50),0);p.stanceMirrored=fakie;let started=false,safe=null,heldPose=false;
   for(let i=0;i<720;i++){
-   if(fakie&&p.position.z<=67.05&&p.speed>0){p.heading=0;p.speed=-p.speed;}
-   p.step(dt,jump.update({push:p.position.z>67.05,crouch:p.position.z>63.05},dt,p.grounded));
+   p.step(dt,jump.update({push:p.position.z<58,crouch:p.position.z<60.8},dt,p.grounded));
    if(!started&&p.vertGuide&&p.airtime>.1){g.start(clips.find(c=>c.name==='indy'));started=true;}
    if(started&&p.grounded){safe=g.canLand;g.reset();break;}
    if(started){g.update(dt,!release||p.airtime<.9);heldPose||=g.phase==='hold';}

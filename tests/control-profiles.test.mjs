@@ -30,10 +30,10 @@ test('720 steering changes the actual rolling direction while standing direction
  const standing=p.position.clone();for(let i=0;i<120;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(p.position.distanceTo(standing)<1e-8);assert.equal(p.kick.playback,null);
  controller.buttons[2].pressed=true;for(let i=0;i<120;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(p.position.x< -1);assert(Math.abs(p.position.z)<1e-8);
 });
-test('a backward roll cannot kick; pointing back toward actual travel turns the body around without reversing momentum',()=>{
+test('720 resolves the native fakie frame and follows a new point direction instead of pinning backward momentum',()=>{
  const p=new SkaterPhysics(new World(flat));p.respawn(new Vector3(),0);p.speed=-10;p.velocity.set(0,0,-10);
- p.step(1/120,{absolute:true,aimHeading:0,push:true});assert(p.speed<0);assert.equal(p.kick.playback,null);assert(p.velocity.z<0);
- for(let i=0;i<60;i++)p.step(1/120,{absolute:true,aimHeading:Math.PI});assert(p.speed>0);assert(p.velocity.z<0);assert(Math.abs(p.velocity.x)<.01);
+ p.step(1/120,{absolute:true,aimHeading:Math.PI});assert(p.speed>0);assert(p.stanceMirrored);assert(p.velocity.z<0);
+ for(let i=0;i<60;i++)p.step(1/120,{absolute:true,aimHeading:0});assert(p.speed>0);assert(p.velocity.z>0);assert(Math.abs(p.velocity.x)<.01);
 });
 test('point steering resets at the centre and mode changes do not carry a queued spin',()=>{
  const s=new PointSteering();assert.equal(s.update(0,-1,0),0);s.update(1,0,0);assert.equal(s.update(0,0,0),undefined);assert.equal(s.update(0,-1,8*Math.PI),8*Math.PI);
@@ -46,4 +46,22 @@ test('the 720 follow view keeps a stable compass through body movement and retur
 test('absolute inputs, kick choice and applied air rotation reproduce through physics replay',()=>{
  const p=new SkaterPhysics(new World([]));p.respawn(new Vector3(0,100,0),0);p.grounded=false;const before=skatingSnapshot(p),input={absolute:true,aimHeading:-Math.PI/2,push:false,transfer:false,roll:true,spinRate:0};p.step(1/120,input);
  assert(verifySkatingFrame(new SkaterPhysics(new World([])),{before,input,dt:1/120,after:skatingSnapshot(p),events:p.events.slice()}).matches);
+});
+test('both profiles steer the same world path after a backwards landing, and720 carries no extra full turn into the next ollie',()=>{
+ for(const mode of ['720','traditional']){
+  const normal=new SkaterPhysics(new World(flat)),fakie=new SkaterPhysics(new World(flat)),a=new ControlProfile(mode),b=new ControlProfile(mode),controller=pad();normal.respawn(new Vector3(),0);fakie.respawn(new Vector3(),Math.PI);normal.speed=10;normal.velocity.set(0,0,10);fakie.speed=-10;fakie.velocity.set(0,0,10);controller.axes=[0,-1,0,0];
+  const input=(p,c)=>c.read({pad:controller,heading:p.heading,reference:0,grounded:p.grounded});
+  for(let i=0;i<60;i++){normal.step(1/120,input(normal,a));fakie.step(1/120,input(fakie,b));assert(normal.position.distanceTo(fakie.position)<1e-8);}
+  assert(fakie.stanceMirrored);assert(fakie.speed>0);
+  controller.axes=[.6,-.8,0,0];for(let i=0;i<60;i++){normal.step(1/120,input(normal,a));fakie.step(1/120,input(fakie,b));assert(normal.position.distanceTo(fakie.position)<1e-8);}
+  controller.axes=[0,-1,0,0];for(let i=0;i<60;i++){normal.step(1/120,input(normal,a));fakie.step(1/120,input(fakie,b));}
+  fakie.jumpLock=0;fakie.jump();const heading=fakie.heading;for(let i=0;i<20;i++)fakie.step(1/120,input(fakie,b));assert(Math.abs(fakie.heading-heading)<1e-8,'a frame rebase must not queue a360 in '+mode);
+ }
+});
+test('720 can ollie on the same tick as native fakie resolution without an extra spin between input samples',()=>{
+ for(const hz of [30,60,120]){
+  const p=new SkaterPhysics(new World(flat)),profile=new ControlProfile(),controller=pad();p.respawn(new Vector3(),Math.PI);p.speed=-10;p.velocity.set(0,0,10);p.jumpLock=0;controller.axes[1]=-1;
+  const input=profile.read({pad:controller,heading:p.heading,reference:0,grounded:true});p.step(1/120,{...input,jump:true});assert(!p.grounded);assert(p.stanceMirrored);const heading=p.heading;
+  for(let i=0;i<120/hz;i++)p.step(1/120,input);assert(Math.abs(p.heading-heading)<1e-9,'one input packet must not carry a hidden360 at '+hz+'Hz');
+ }
 });

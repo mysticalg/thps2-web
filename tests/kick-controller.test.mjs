@@ -39,12 +39,12 @@ test('kick interruption cannot carry a force or stale sound into an air, manual 
   k.step(0,input);assert.equal(k.playback.time,0);
  }
 });
-test('holding push during actual backward travel cannot animate, accelerate or play footsteps',()=>{
+test('holding push while native frame reversal is inhibited cannot animate, accelerate or play footsteps',()=>{
  for(const speed of [-.001,-.2,-2,-15]){
   const a=new SkaterPhysics(new World(flat)),b=new SkaterPhysics(new World(flat));a.respawn(new Vector3(),0);b.respawn(new Vector3(),0);a.speed=b.speed=speed;
   // Interrupt an already active impulse, as on a ramp changing travel direction.
   a.kick.step(.58,input);
-  for(let i=0;i<240;i++){a.events.length=0;a.step(1/120,{push:true});b.step(1/120,{});assert(a.position.distanceTo(b.position)<1e-9);assert.equal(a.kick.playback,null);assert(!a.events.includes('push'));}
+  for(let i=0;i<240;i++){a.events.length=0;a.step(1/120,{push:true,flipAfter:true});b.step(1/120,{flipAfter:true});assert(a.position.distanceTo(b.position)<1e-9);assert.equal(a.kick.playback,null);assert(!a.events.includes('push'));}
  }
 });
 const face=(a,b,c)=>({a:a.map(x=>x*80),b:b.map(x=>x*80),c:c.map(x=>x*80)});

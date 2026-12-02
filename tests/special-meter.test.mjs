@@ -50,11 +50,10 @@ test('high-ramp boosts require supported height and retain their source impulse 
 test('Special boosts a charged original Marseille air and retains its bowl return in normal and fakie',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
  const flight=(special,fakie)=>{
-  const p=new SkaterPhysics(world),input=new OllieInput(),dt=1/120;p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);if(special)p.special.land(3000);
+  const p=new SkaterPhysics(world),input=new OllieInput(),dt=1/120;p.respawn(new Vector3(-49.12083333333334,1,50),0);p.stanceMirrored=fakie;if(special)p.special.land(3000);
   let apex=-Infinity,entered=false,landed=false,guideLost=false,started=false;
   for(let i=0;i<1000;i++){
-   if(fakie&&p.position.z<=67.05&&p.speed>0&&!started){p.heading=0;p.speed=-p.speed;}
-   p.step(dt,input.update({push:p.position.z>67.05,crouch:p.position.z>63.05},dt,p.grounded,p.jumpChargeSeconds));
+   p.step(dt,input.update({push:p.position.z<58,crouch:p.position.z<60.8},dt,p.grounded,p.jumpChargeSeconds));
    if(p.vertGuide)entered=true;
    if(entered&&!p.grounded){started=true;apex=Math.max(apex,p.position.y);guideLost||=!p.vertGuide;}
    if(entered&&p.grounded){landed=true;break;}

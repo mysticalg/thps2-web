@@ -3,9 +3,9 @@ import {SkatingReplay,skatingSnapshot} from '../dist/skating-replay.js';import {
 import {verifySkatingFrame} from '../dist/skating-replay.js';import fs from 'node:fs';import {Vector3} from '../dist/vendor/three.module.js';
 test('captured original Marseille approach and guided air reproduce each physics step',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),p=new SkaterPhysics(new World(data.collision)),r=new SkatingReplay();
- p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);
+ p.respawn(new Vector3(-49.12083333333334,1,50),0);
  let guided=false;for(let i=0;i<500;i++){
-  const input={turn:0,push:p.position.z>67.05},before=skatingSnapshot(p);p.events.length=0;p.step(1/120,input);guided||=!!p.vertGuide;r.record(input,before,p,1/120);
+  const input={turn:0,push:p.position.z<58},before=skatingSnapshot(p);p.events.length=0;p.step(1/120,input);guided||=!!p.vertGuide;r.record(input,before,p,1/120);
  }
  assert(guided);const frames=r.export('marseille','test').frames,q=new SkaterPhysics(new World(data.collision));
  for(const frame of frames)assert(verifySkatingFrame(q,frame).matches);

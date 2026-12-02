@@ -6,10 +6,10 @@ const flat=[f([-50,0,-50],[50,0,-50],[50,0,50]),f([-50,0,-50],[50,0,50],[-50,0,5
 test('release just before Marseille coping adds height over the same unboosted approach',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),apex=[];
  for(const boost of [false,true]){
-  const p=new SkaterPhysics(new World(data.collision)),c=new OllieInput();p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);
+  const p=new SkaterPhysics(new World(data.collision)),c=new OllieInput();p.respawn(new Vector3(-49.12083333333334,1,50),0);
   let high=p.position.y,air=false,landed=false;
   for(let i=0;i<720;i++){
-   const raw={push:p.position.z>67.05,crouch:boost&&p.position.z>63.05};
+   const raw={push:p.position.z<58,crouch:boost&&p.position.z<60.8};
    p.step(1/120,c.update(raw,1/120,p.grounded||!!p.grind));high=Math.max(high,p.position.y);air||=!p.grounded;
    if(air&&p.grounded){landed=true;break;}
   }

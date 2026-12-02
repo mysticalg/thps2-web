@@ -95,11 +95,10 @@ test('above-guide Marseille airs return to ordinary chase framing after normal a
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
  for(const fakie of [false,true]){
   const p=new SkaterPhysics(world),r=new SkatingCameraRig(),jump=new OllieInput(),dt=1/120;
-  p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);
+  p.respawn(new Vector3(-49.12083333333334,1,50),0);p.stanceMirrored=fakie;
   let boosted=false,extended=false,landed=false,reference=null,recovery=0;
   for(let i=0;i<1600;i++){
-   if(fakie&&p.position.z<=67.05&&p.speed>0&&!boosted){p.heading=0;p.speed=-p.speed;}
-   p.step(dt,jump.update({push:!boosted&&p.position.z>67.05,crouch:!boosted&&p.position.z>63.05},dt,p.grounded));
+   p.step(dt,jump.update({push:!boosted&&p.position.z<58,crouch:!boosted&&p.position.z<60.8},dt,p.grounded));
    if(p.vertGuide&&!boosted){p.velocity.y=60;boosted=true;}
    extended||=!!p.vertGuide?.extended;
    const up=skaterSupportUp(p,new Vector3(0,1,0)),root=skaterRootPosition(p.position,up),heading=p.heading+(p.speed<0?Math.PI:0);

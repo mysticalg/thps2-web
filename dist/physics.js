@@ -1,8 +1,9 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.52';
-import {SpecialMeter} from './special-meter.js?v=0.2.52';
-import {KickController} from './retail-kick.js?v=0.2.52';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.52';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.53';
+import {SpecialMeter} from './special-meter.js?v=0.2.53';
+import {KickController} from './retail-kick.js?v=0.2.53';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.53';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.53';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -94,9 +95,10 @@ export class World {
     const ray=new Ray(from,delta.clone().divideScalar(length));let best=null;
     for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,Math.hypot(delta.x,delta.z)/2+.1)){
       if(!this.enabled(f)||!(f.flags&128)||!(f.surface&64)||Math.abs(f.normal.y)>.4)continue;
-      const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
+      if(f.normal.dot(delta)>=-1e-9)continue;
+      const point=ray.intersectTriangle(f.a,f.b,f.c,true,new Vector3());if(!point)continue;
       const distance=point.distanceTo(from);if(distance>length+1e-7||best&&distance>=best.distance)continue;
-      const normal=f.normal.clone();if(normal.dot(delta)>0)normal.negate();best={face:f,normal,point,distance};
+      const normal=f.normal.clone();best={face:f,normal,point,distance};
     }
     return best;
   }
@@ -158,7 +160,7 @@ export class SkaterPhysics {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
     this.kick=new KickController();
-    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;
+    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
   respawn(position,heading=Math.PI) {
@@ -169,7 +171,7 @@ export class SkaterPhysics {
     this.position.copy(position);this.heading=heading;this.velocity.set(0,0,0);this.speed=0;this.grounded=false;this.grind=null;this.normal.copy(UP);this.airtime=0;this.jumpLock=.15;this.jumpBuffer=0;this.lastJump=false;
     const floor=this.world.ground(position.x,position.z,position.y+.8,position.y-5);
     if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
-    this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;
+    this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;this.guideEligible=!!(this.groundFace?.surface&32);
     this.kick.reset();
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;
   }
@@ -227,7 +229,21 @@ export class SkaterPhysics {
   }
   step(dt,input={}) {
     this.inputSpinDelta=0;
+    if(this.grounded)this.guideEligible=!!(this.groundFace?.surface&32);
     this.special.step(dt);
+    if(this.grounded){
+      const direction=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
+      if(this.normal.y>.001)direction.y=-(this.normal.x*direction.x+this.normal.z*direction.z)/this.normal.y;direction.normalize();
+      const velocity=this.velocity.lengthSq()>.001?this.velocity:direction.clone().multiplyScalar(this.speed),unit=4096*80/30;
+      const flip=retailFlipToVelocity({front:[-direction.x*4096,direction.y*4096,-direction.z*4096],velocity:[velocity.x*unit,-velocity.y*unit,velocity.z*unit],mirrored:this.stanceMirrored,clip:input.animationClip??0,flipAfter:input.flipAfter,rotateAfter:input.rotateAfter});
+      if(flip.flipped){
+        this.heading+=Math.PI;
+        // Source matrices have no accumulated turns. Keep the equivalent720
+        // heading beside the current pointer, including a same-tick ollie.
+        if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.round((input.aimHeading-this.heading)/(Math.PI*2))*Math.PI*2;
+        this.speed=Math.abs(this.speed);this.stanceMirrored=flip.mirrored;
+      }
+    }
     this.fakieCooldown=Math.max(0,this.fakieCooldown-dt);
     if(this.stancePending&&!this.fakieCooldown)this.finishStanceSwitch();
     if(input.fakie&&!this.lastFakie)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2});this.lastFakie=!!input.fakie;
@@ -246,7 +262,7 @@ export class SkaterPhysics {
     if(this.grounded){
       const previousVelocity=this.velocity.lengthSq()>.001?this.velocity.clone():new Vector3(Math.sin(this.heading),0,Math.cos(this.heading)).multiplyScalar(this.speed);
       const steer=turn*(1.75+Math.min(Math.abs(this.speed)/20,1)*.65)*dt;
-      if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else this.heading-=steer;
+      if(input.absolute&&Number.isFinite(input.aimHeading)){const delta=Math.atan2(Math.sin(input.aimHeading-this.heading),Math.cos(input.aimHeading-this.heading));this.heading+=Math.max(-24*dt,Math.min(24*dt,delta));}else this.heading-=steer;
       const dir=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
       if(input.absolute&&this.speed<0&&previousVelocity.lengthSq()>.001){
         const travel=previousVelocity.clone().projectOnPlane(this.normal).normalize();
@@ -308,7 +324,7 @@ export class SkaterPhysics {
     }
     if(!this.grounded){
       const guide=this.world.airGuide(old,this.position);
-      if(guide&&this.velocity.y>0&&!transfer&&!this.vertGuide){
+      if(guide&&this.guideEligible&&this.velocity.y>0&&!transfer&&!this.vertGuide){
         const backwards=this.velocity.x*Math.sin(this.heading)+this.velocity.z*Math.cos(this.heading)<0;
         guide.heading=this.vertGuide?.heading??(this.heading+(backwards?Math.PI:0));
         const entrySpeed=this.velocity.length(),entering=!this.vertGuide;

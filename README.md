@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.52
+## Current build — 0.2.53
+
+Rolling fakie now uses the retail **FlipToVelocity** transition: reverse the orientation frame, toggle the local stance mirror, and retain world velocity. It runs above the source 0x5000 dot-product threshold and respects the animation34, pending-flip and pending-rotation guards. This replaces a permanently negative travel frame that interfered with both point steering and Traditional controls. After resolution, pushing follows the incoming travel direction; unresolved slow or animation-blocked backwards motion still suppresses kicks. Thirty executed retail cases check the routine, and simulated controller input exercises both profiles through the actual game loop. Grounded720 targets are rebased to the equivalent source orientation, including an immediate ollie, so the frame transition cannot queue an unwanted360 between input samples.
+
+Marseille's twelve original lamp housings now emit warm light after dusk. Point lights illuminate the park, the original bulb texture supplies emission, and nearby lamps supply local skater fill. Intensity fades with Marseille daylight. The lights use the recovered housing positions and add no shadow maps. GPU appearance and physical controller feel remain unverified: local browser access is unavailable for this chat.
+
+An ordinary ollie from outside a bowl now crosses the invisible air curtain and lands on the transition without snapping into a guided air. Guide admission uses the authored front face and a takeoff latch from the original tagged ramp surface (bit0x20), following the recovered IsOnTaggedPoly/StickToInvisible distinction. Regressions cover outside crossings, unarmed rising ollies, valid ramp attachment, coping boosts, Special boosts, high-air extension/return and camera recovery. Standing charged-air fixtures now approach from inside the actual bowl.
+
+The grind table and VM research also advance:208 source table slots,362 executed classifier cases, and152 executed entry/exit script cases cover66 roots. They are not yet connected to gameplay selection. Full grind and lip variants remain unfinished; the existing playable grind selection remains in use. See [trick research](tools/TRICK-SCRIPT-DECODING.txt).
+
+### Earlier build notes (0.2.52)
 
 The original manual scripts now run for Manual, Nose Manual, Muska Nose Manual, One Foot Nose Manual, One Foot 5-0 Manual, Casper and Casper to 360 Flip. Up → Down starts a manual; Down → Up starts a nose manual. I / R3 remains a hold-to-manual shortcut. Use the startup/pause **Trick list** to equip a manual special across characters in Free Skate; specials still require the Special meter. Brake with Shift / LT or release an ollie to exit. In Traditional controls, the direction stick remains available for balance without immediately braking out of the manual.
 

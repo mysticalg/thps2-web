@@ -1,6 +1,7 @@
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.52';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.52';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.53';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.53';
+import {ParkLamps} from './park-lamps.js?v=0.2.53';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader()}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -22,17 +23,20 @@ export class ParkAtmosphere {
   this.rain=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({color:0xb4cbdc,transparent:true,opacity:.5,depthWrite:false,fog:true}));this.rain.frustumCulled=false;scene.add(this.rain);
   this.snow=new THREE.Points(geometry,new THREE.PointsMaterial({color:0xe4eef6,size:.11,transparent:true,opacity:.85,depthWrite:false,fog:true}));this.snow.frustumCulled=false;scene.add(this.snow);
  }
- update(dt,camera,materials){
+ setPark(data){this.lamps=new ParkLamps(this.scene,data);}
+ update(dt,camera,materials,skaterPosition=camera.position){
   const e=this.weather.snapshot();this.clock+=dt;this.sky.position.copy(camera.position);
   const uniforms=this.sky.material.uniforms;uniforms.daylight.value=e.daylight;uniforms.cloud.value=e.cloud;uniforms.warmth.value=e.warmth;
   const fog=new THREE.Color(0x091020).lerp(new THREE.Color(0xb5c6d2).lerp(new THREE.Color(0x969ca1),e.cloud*.7),e.daylight);fog.lerp(new THREE.Color(0xb3987b),e.warmth*.35);
   this.scene.background.copy(fog);this.scene.fog.color.copy(fog);this.scene.fog.near=e.fogNear;this.scene.fog.far=e.fogFar;uniforms.fogColour.value.copy(fog);
   this.ambient.intensity=.22+e.daylight*1.3;this.sun.intensity=Math.max(0,e.sun.direction[1])*(1-e.cloud*.9)*1.6;
+  this.lamps?.update(e.daylight);
   this.sun.color.setHex(0xfff5e3).lerp(new THREE.Color(0xffb36b),e.warmth);this.sun.position.copy(camera.position).add(new THREE.Vector3(...e.sun.direction).multiplyScalar(150));this.sun.target.position.copy(camera.position);
   const tint=new THREE.Color(0x9baed4).lerp(new THREE.Color(0xffffff),e.daylight).multiplyScalar(e.brightness);tint.lerp(new THREE.Color(0xffdbb5).multiplyScalar(e.brightness),e.warmth*.25);
+  if(this.lamps)tint.add(new THREE.Color(0xffdfaf).multiplyScalar(this.lamps.fillAt(skaterPosition)));
   for(const material of materials.values()){
    if(material.isMeshBasicMaterial&&!material.transparent)material.color.copy(tint);
-   if(material.isMeshStandardMaterial){material.color.setScalar(1-e.wet*.18);material.roughness=.92-e.wet*.3;}
+   if(material.isMeshStandardMaterial){material.color.setScalar(1-e.wet*.18);material.roughness=.92-e.wet*.3;if(material.userData.parkLamp)material.emissiveIntensity=(this.lamps?.level??0)*1.8;}
   }
   const count=Math.floor(e.precipitation*this.drops.length),attribute=this.rain.geometry.attributes.position,a=attribute.array,wind=e.windDirection*Math.PI/180,wx=-Math.sin(wind)*e.windSpeed*.2,wz=-Math.cos(wind)*e.windSpeed*.2;
   this.rain.visible=e.rain;this.snow.visible=e.snow;this.rain.position.copy(camera.position);this.snow.position.copy(camera.position);

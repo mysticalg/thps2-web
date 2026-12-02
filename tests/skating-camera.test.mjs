@@ -57,12 +57,11 @@ test('close camera obstructions cannot force the camera past the wall',()=>{
 test('original Marseille air and fakie return keep recovered camera state finite through ascent and landing',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
  for(const fakie of [false,true]){
-  const p=new SkaterPhysics(world),r=new SkatingCameraRig();p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);
+  const p=new SkaterPhysics(world),r=new SkatingCameraRig();p.respawn(new Vector3(-49.12083333333334,1,50),0);p.stanceMirrored=fakie;
   let guided=false,falling=false,airFrames=0;
   for(let i=0;i<720;i++){
-   if(fakie&&p.position.z<=67.05&&p.speed>0){p.heading=0;p.speed=-p.speed;}
-   p.step(1/120,{push:p.position.z>67.05});
-   const guide=p.vertGuide,up=p.grounded?p.normal:guide?.normal||new Vector3(0,1,0);r.step(skaterRootPosition(p.position,up),Math.PI,{up,grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.3,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)});
+   p.step(1/120,{push:p.position.z<58});
+   const guide=p.vertGuide,up=p.grounded?p.normal:guide?.normal||new Vector3(0,1,0);r.step(skaterRootPosition(p.position,up),0,{up,grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.3,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)});
    guided||=!!guide;if(!p.grounded){airFrames++;falling||=p.velocity.y<0;}
    const f=r.frame(true);assert(f.camera.toArray().every(Number.isFinite));assert(f.quaternion.toArray().every(Number.isFinite));assert(Math.abs(f.quaternion.length()-1)<1e-8);
    if(guided&&falling&&p.grounded)break;
@@ -73,15 +72,14 @@ test('original Marseille air and fakie return keep recovered camera state finite
 test('the original skater mesh fits the recovered camera at a charged Marseille air apex in normal and fakie',()=>{
  const read=name=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+name+'.json',import.meta.url))),world=new World(read('marseille').collision),rig=read('skater-animation-rig'),clip=read('animations').clips.find(c=>c.name==='air'),pose=samplePose(clip,.2);
  for(const fakie of [false,true])for(const high of [false,true]){
-  const p=new SkaterPhysics(world),r=new SkatingCameraRig(),jump=new OllieInput(),up=new Vector3(0,1,0);p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);let apex=null,launchY=null,boosted=false;
+  const p=new SkaterPhysics(world),r=new SkatingCameraRig(),jump=new OllieInput(),up=new Vector3(0,1,0);p.respawn(new Vector3(-49.12083333333334,1,50),0);p.stanceMirrored=fakie;let apex=null,launchY=null,boosted=false;
   for(let i=0;i<720;i++){
-   if(fakie&&p.position.z<=67.05&&p.speed>0){p.heading=0;p.speed=-p.speed;}
-   p.step(1/120,jump.update({push:p.position.z>67.05,crouch:p.position.z>63.05},1/120,p.grounded));const guide=p.vertGuide;
+   p.step(1/120,jump.update({push:p.position.z<58,crouch:p.position.z<60.8},1/120,p.grounded));const guide=p.vertGuide;
    if(high&&guide&&!boosted){p.velocity.y=60;boosted=true;}
    up.lerp(p.grounded?p.normal:guide?.normal||new Vector3(0,1,0),1-Math.exp(-14/120)).normalize();
    if(!p.grounded&&launchY===null)launchY=p.position.y;
    const cameraUp=p.grounded?p.normal:guide?.normal||new Vector3(0,1,0);
-   r.step(skaterRootPosition(p.position,cameraUp),Math.PI,{up:cameraUp,grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.1&&p.airtime<.7,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)});
+   r.step(skaterRootPosition(p.position,cameraUp),0,{up:cameraUp,grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.1&&p.airtime<.7,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)});
    if(!p.grounded&&(!apex||p.position.y>apex.p.y)){
     const view=r.frame(true),body=skaterRootPosition(p.position,up);resolveCameraVisibility(view,body,(a,b)=>world.cameraBlocker(a,b));
     apex={p:p.position.clone(),up:up.clone(),heading:p.heading,guideHeading:guide?.heading??null,extended:!!guide?.extended,view};

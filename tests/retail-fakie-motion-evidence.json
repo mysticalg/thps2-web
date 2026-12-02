@@ -1,0 +1,1297 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "0x80049414",
+  "method": "Execute retail FlipToVelocity, including its extra retail transition guards.",
+  "cases": [
+    {
+      "input": {
+        "dot": -100000,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": -100000,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 0,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 0,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 20479,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 20479,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 20480,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 20480,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 20481,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": true,
+        "front": [
+          0,
+          0,
+          4096
+        ],
+        "right": [
+          -4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 20481,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": true,
+        "front": [
+          0,
+          0,
+          4096
+        ],
+        "right": [
+          -4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": true,
+        "front": [
+          0,
+          0,
+          4096
+        ],
+        "right": [
+          -4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": true,
+        "front": [
+          0,
+          0,
+          4096
+        ],
+        "right": [
+          -4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 0,
+        "flipAfter": true,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 0,
+        "flipAfter": true,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": true,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 0,
+        "flipAfter": false,
+        "rotateAfter": true,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 0,
+        "flipAfter": true,
+        "rotateAfter": true,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 0,
+        "flipAfter": true,
+        "rotateAfter": true,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 34,
+        "flipAfter": true,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 34,
+        "flipAfter": true,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 34,
+        "flipAfter": false,
+        "rotateAfter": true,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 34,
+        "flipAfter": false,
+        "rotateAfter": true,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 34,
+        "flipAfter": true,
+        "rotateAfter": true,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 34,
+        "flipAfter": true,
+        "rotateAfter": true,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 130,
+        "flipAfter": true,
+        "rotateAfter": false,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 130,
+        "flipAfter": true,
+        "rotateAfter": false,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 130,
+        "flipAfter": false,
+        "rotateAfter": true,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 130,
+        "flipAfter": false,
+        "rotateAfter": true,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 130,
+        "flipAfter": true,
+        "rotateAfter": true,
+        "mirrored": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": false
+      }
+    },
+    {
+      "input": {
+        "dot": 100000,
+        "clip": 130,
+        "flipAfter": true,
+        "rotateAfter": true,
+        "mirrored": true,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ]
+      },
+      "output": {
+        "flipped": false,
+        "front": [
+          0,
+          0,
+          -4096
+        ],
+        "right": [
+          4096,
+          0,
+          0
+        ],
+        "velocity": [
+          1200,
+          -300,
+          4200
+        ],
+        "mirrored": true
+      }
+    }
+  ]
+}

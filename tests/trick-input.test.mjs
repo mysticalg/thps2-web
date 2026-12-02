@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {TrickInput} from '../dist/trick-input.js';
+import {OllieInput} from '../dist/ollie-input.js';
 import {SkaterPhysics,World} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';
 import {samplePose} from '../dist/skater-pose.js';
 import {selectSkaterAnimation,GrabAnimation} from '../dist/skater-animation.js';
@@ -31,12 +32,12 @@ test('forward grab from the first airborne frame preserves normal and fakie Mars
   assert.deepEqual(flights[0],flights[1],'forward trick input cannot change the flight or cancel its return');
  }
 });
-test('standing start can build speed, release forward, kickflip above Marseille ramp and return',()=>{
- const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),p=new SkaterPhysics(new World(data.collision)),t=new TrickInput();
- p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);assert.equal(p.speed,0);
+test('standing start can build speed, release a charged ollie, kickflip above Marseille ramp and return',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),p=new SkaterPhysics(new World(data.collision)),t=new TrickInput(),jump=new OllieInput();
+ p.respawn(new Vector3(-49.12083333333334,1,50),0);assert.equal(p.speed,0);
  let guided=false,triggered=false,trickTime=0,landed=false,release=false;
  for(let i=0;i<720;i++){
-  const input={push:p.position.z>67.05,flip:!!p.vertGuide&&!triggered};
+  const input=jump.update({push:p.position.z<58,crouch:p.position.z<60.8,flip:!!p.vertGuide&&!triggered},1/120,p.grounded);
   if(!input.push)release=true;p.step(1/120,input);guided||=!!p.vertGuide;
   if(t.update(input,1/120,!p.grounded)){triggered=true;trickTime=0;}
   if(triggered)trickTime+=1/120;
