@@ -3,6 +3,20 @@ import {TrickInput} from '../dist/trick-input.js';
 import {SkaterPhysics,World} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';
 import {samplePose} from '../dist/skater-pose.js';
 import {selectSkaterAnimation} from '../dist/skater-animation.js';
+test('standing start can build speed, release forward, kickflip above Marseille ramp and return',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),p=new SkaterPhysics(new World(data.collision)),t=new TrickInput();
+ p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);assert.equal(p.speed,0);
+ let guided=false,triggered=false,trickTime=0,landed=false,release=false;
+ for(let i=0;i<720;i++){
+  const input={push:p.position.z>67.05,flip:!!p.vertGuide&&!triggered};
+  if(!input.push)release=true;p.step(1/120,input);guided||=!!p.vertGuide;
+  if(t.update(input,1/120,!p.grounded)){triggered=true;trickTime=0;}
+  if(triggered)trickTime+=1/120;
+  if(triggered&&p.grounded){landed=true;break;}
+ }
+ assert(release);assert(guided,'air guide must be reached with ordinary acceleration from rest');assert(triggered);assert(landed);
+ assert(trickTime>.6,'the recovered kickflip must have time to finish');assert(!p.events.includes('bail'));
+});
 test('original Marseille guided vert air supports a recovered flip or grab through a clean return',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
  for(const [action,name] of [['flip','kickflip'],['grab','indy']]){
