@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {Vector3} from '../dist/vendor/three.module.js';
+import {SkatingCameraRig} from '../dist/skating-camera.js';
+import {World,SkaterPhysics} from '../dist/physics.js';
+import {OllieInput} from '../dist/ollie-input.js';
+import {skaterRootPosition,skaterSupportUp} from '../dist/skater-orientation.js';
+const floor=(a,b)=>a.y>=0&&b.y<=0?a.distanceTo(b)*a.y/(a.y-b.y):Infinity;
+
+test('long vert airs recover the chase side after stopped and slow landings in every heading',()=>{
+ for(const hz of [30,60,120])for(const heading of [0,Math.PI/2,Math.PI,-Math.PI/2])for(const speed of [0,.5]){
+  const r=new SkatingCameraRig(),dt=1/hz,p=new Vector3(0,1,0),travel=new Vector3(Math.sin(heading),0,Math.cos(heading));
+  for(let i=0;i<hz*2;i++){p.addScaledVector(travel,20*dt);r.step(p,heading,{dt,velocity:travel.clone().multiplyScalar(20),cast:floor});}
+  for(let i=0;i<hz*4;i++){
+   p.y=1+40*Math.sin(Math.PI*(i+1)/(hz*4));
+   r.step(p,heading,{dt,grounded:false,up:new Vector3(0,0,1),guide:{},doingTrick:true,cast:floor});
+  }
+  assert(r.airRecoveryPending);const before=r.frame().quaternion;
+  const reference=new SkatingCameraRig(),velocity=travel.clone().multiplyScalar(speed);reference.step(p,heading,{dt:0});
+  for(let i=0;i<hz*5;i++){
+   p.addScaledVector(velocity,dt);const options={dt,velocity,cast:floor};r.step(p,heading,options);reference.step(p,heading,options);
+   if(i===hz/30-1)assert(before.angleTo(r.frame().quaternion)<.4,'landing eases rather than snapping to chase');
+   if(i===hz*3-1)assert(r.frame().quaternion.angleTo(reference.frame().quaternion)<.05,'chase framing must settle within three seconds');
+  }
+  assert.equal(r.airRecoveryPending,false);assert.equal(r.recovering,false);assert.equal(r.bigAirTimer,0);
+  assert(r.frame().quaternion.angleTo(reference.frame().quaternion)<.03,'must recover the ordinary chase angle');
+  assert(r.frame().camera.distanceTo(reference.frame().camera)<.2,'must recover the ordinary chase position');
+  assert(r.frame().camera.clone().sub(p).dot(travel)<-3,'camera must finish behind the travel heading');
+ }
+});
+
+test('brief guide loss does not restore ground framing until the skater actually lands',()=>{
+ const r=new SkatingCameraRig(),p=new Vector3(0,40,0),up=new Vector3(0,0,1);
+ for(let i=0;i<150;i++){p.y+=.1;r.step(p,1,{dt:1/30,grounded:false,up,guide:{},doingTrick:true});}
+ const before=r.front.clone();r.step(p,2,{dt:1/30,grounded:false});
+ assert.equal(r.airRecoveryPending,true);assert(r.front.distanceTo(before)<1e-10);
+ r.step(p,2,{dt:1/30,grounded:false,up,guide:{}});assert.equal(r.airRecoveryPending,true);
+ r.step(p,2,{dt:1/30,grinding:true,grounded:false,velocity:new Vector3(8,0,0)});
+ assert.equal(r.airRecoveryPending,false);assert(r.front.x>.99,'a rail catch restores the travel frame too');
+ r.reset();assert.equal(r.airRecoveryPending,false);
+});
+
+test('above-guide Marseille airs return to ordinary chase framing after normal and fakie landings',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
+ for(const fakie of [false,true]){
+  const p=new SkaterPhysics(world),r=new SkatingCameraRig(),jump=new OllieInput(),dt=1/120;
+  p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);
+  let boosted=false,extended=false,landed=false,reference=null,recovery=0;
+  for(let i=0;i<1600;i++){
+   if(fakie&&p.position.z<=67.05&&p.speed>0&&!boosted){p.heading=0;p.speed=-p.speed;}
+   p.step(dt,jump.update({push:!boosted&&p.position.z>67.05,crouch:!boosted&&p.position.z>63.05},dt,p.grounded));
+   if(p.vertGuide&&!boosted){p.velocity.y=60;boosted=true;}
+   extended||=!!p.vertGuide?.extended;
+   const up=skaterSupportUp(p,new Vector3(0,1,0)),root=skaterRootPosition(p.position,up),heading=p.heading+(p.speed<0?Math.PI:0);
+   const options={dt,up,grounded:p.grounded,velocity:p.velocity,guide:p.vertGuide,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)};
+   if(boosted&&p.grounded&&!landed){landed=true;reference=new SkatingCameraRig();reference.step(root,heading,{...options,dt:0});}
+   r.step(root,heading,options);
+   if(reference){reference.step(root,heading,options);if(++recovery>=600)break;}
+  }
+  assert(extended&&landed&&recovery===600,'must test a complete flight above the authored guide');
+  assert.equal(r.airRecoveryPending,false);assert.equal(r.bigAirTimer,0);
+  assert.equal(r.collision.angles[2],0,'airborne floor-miss pitch must not survive a supported landing');
+  assert(r.frame().quaternion.angleTo(reference.frame().quaternion)<.05,'Marseille landing must return to the ordinary chase angle');
+  assert(r.frame().camera.distanceTo(reference.frame().camera)<.4);
+ }
+});

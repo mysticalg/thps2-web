@@ -14,7 +14,13 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.45
+## Current build — 0.2.46
+
+After a long vert air, landing restores the supported travel direction and clears airborne collision history. The camera eases back into chase framing even when stopped or moving slowly, without retaining its downward direction or the airborne 45-degree floor-miss adjustment. Tests cover four headings at 30/60/120Hz, stopped/slow landings, brief guide loss, rail catches, and complete normal/fakie Marseille flights above the guide height. These are automated geometry/state checks; live browser/controller acceptance remains unverified.
+
+Ramp-to-rail catches also clear the guide immediately and rebuild the skater/camera support frame from the rail direction, following the decompiled AlignHeadingOnRail construction. Fakie stance persists across rail seams and shoulder toggles without reversing travel. Late coping boosts use the active ramp's Up vector.
+
+### Earlier build notes (0.2.45)
 
 High vert airs now retain the ramp plane above the invisible guide's upper edge and rejoin its real geometry on descent. The extension stays within the connected curtain's horizontal footprint; side exits and pre-takeoff transfers still work. Tests cover both normal/fakie original Marseille flights above the authored guide height, plus straight and diagonal synthetic approaches.
 

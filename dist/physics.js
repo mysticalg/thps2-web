@@ -1,5 +1,5 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,JUMP_CHARGE_FRAMES,retailJumpVelocity} from './skating-constants.js?v=0.2.45';
+import {AIR_GRAVITY,GROUND_GRAVITY,JUMP_CHARGE_FRAMES,retailJumpVelocity} from './skating-constants.js?v=0.2.46';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -167,10 +167,10 @@ export class SkaterPhysics {
   jump(strength=1){
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       this.takeoffGrace=0;
-      this.velocity.y+=retailJumpVelocity(JUMP_CHARGE_FRAMES*Math.max(0,Math.min(1,strength)),this.normal.y);this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
+      this.velocity.y+=retailJumpVelocity(JUMP_CHARGE_FRAMES*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y);this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
     }
   }
-  toggleFakie(){this.heading+=Math.PI;this.speed=-this.speed;}
+  toggleFakie(){this.heading+=Math.PI;this.speed=-this.speed;if(this.grind)this.grind.facing=-(this.grind.facing??1);}
   removeRailNodes(nodeIds){
     const removed=new Set(nodeIds);this.rails=this.rails.filter(r=>!r.id?.split(':').some(id=>removed.has(Number(id))));
     if(this.grind&&!this.rails.includes(this.grind.rail)){
@@ -297,17 +297,23 @@ export class SkaterPhysics {
       if(distance<1.25&&(!nearest||distance<nearest.distance))nearest={rail,t,p,length,distance,ab};
     }
     if(nearest){
-      const dir=nearest.ab.normalize();let sign=this.velocity.dot(dir)>=0?1:-1;
-      this.grind={...nearest,sign,speed:Math.max(8,this.velocity.length())};this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
+      const dir=nearest.ab.normalize(),facing=this.velocity.x*Math.sin(this.heading)+this.velocity.z*Math.cos(this.heading)<0?-1:1;let sign=this.velocity.dot(dir)>=0?1:-1;
+      this.grind={...nearest,sign,facing,speed:Math.max(8,this.velocity.length())};this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
+      this.vertGuide=null;this.speed=this.grind.speed*facing;this.alignGrindFrame(dir.clone().multiplyScalar(sign),facing);
       this.events.push('grind');
     }
+  }
+  alignGrindFrame(direction,facing=1){
+    // AlignHeadingOnRail rebuilds Up from the rail Front and world Up.
+    this.normal.copy(UP).projectOnPlane(direction);if(this.normal.lengthSq()<1e-8)this.normal.copy(UP);else this.normal.normalize();
+    this.heading=Math.atan2(direction.x,direction.z)+(facing<0?Math.PI:0);
   }
   stepGrind(dt,input){
     let g=this.grind;
     const speed=Math.max(5,g.speed-dt*.8);let travel=dt*speed;
     const direction=()=>g.rail.b.clone().sub(g.rail.a).normalize().multiplyScalar(g.sign);
     const release=()=>{this.grind=null;this.grounded=false;this.airtime=0;this.jumpLock=.2;this.velocity.y+=1;};
-    this.velocity.copy(direction()).multiplyScalar(speed);this.speed=speed;
+    this.velocity.copy(direction()).multiplyScalar(speed);this.speed=speed*(g.facing??1);
     if(!input.grind){release();return;}
     for(let crossing=0;crossing<128;crossing++){
       const available=(g.sign>0?1-g.t:g.t)*g.length;
@@ -322,7 +328,7 @@ export class SkaterPhysics {
         const length=rail.a.distanceTo(rail.b);if(length<.001)continue;
         const dir=rail.b.clone().sub(rail.a).normalize().multiplyScalar(sign),alignment=dir.dot(forward);
         if(alignment<-.15||next&&alignment<=next.alignment)continue;
-        next={rail,sign,t:sign>0?0:1,speed,length,alignment};
+        next={rail,sign,t:sign>0?0:1,speed,length,alignment,facing:g.facing??1};
       }
       if(!next){
         this.position.copy(end).addScaledVector(UP,.12).addScaledVector(forward,travel);
@@ -331,6 +337,6 @@ export class SkaterPhysics {
       g=next;this.grind=g;this.velocity.copy(direction()).multiplyScalar(speed);
     }
     this.position.lerpVectors(g.rail.a,g.rail.b,g.t).addScaledVector(UP,.12);
-    this.heading=Math.atan2(this.velocity.x,this.velocity.z);
+    this.alignGrindFrame(direction(),g.facing??1);
   }
 }

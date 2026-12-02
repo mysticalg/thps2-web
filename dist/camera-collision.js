@@ -4,7 +4,7 @@ const turn=(q,axis,angle)=>q.multiply(new Quaternion().setFromAxisAngle(axis,-an
 export class CameraCollision {
  constructor(){this.reset();}
  reset(){this.index=0;this.cycle=0;this.angles=[0,0,0,0];this.previous=[0,0,0,0];this.down=0;this.stopped=null;}
- react(desired,{boom,tripod,oldTripod,orientation,distance,mph=0,airborne=false,tagged=false,grinding=false,bailing=false,bigAirTimer=0,cast=()=>Infinity}){
+ react(desired,{boom,tripod,oldTripod,orientation,distance,mph=0,airborne=false,tagged=false,grinding=false,bailing=false,bigAirTimer=0,recovering=false,cast=()=>Infinity}){
   const q=desired.clone(),base=desired.clone(),d=distance*UNIT;
   const probe=(from,to)=>{
    const extent=from.distanceTo(to),length=Math.max(1,Math.floor(extent/UNIT+1e-7)),hit=cast(from,to);
@@ -43,7 +43,7 @@ export class CameraCollision {
    const down=new Vector3(0,-1,0).applyQuaternion(base),front=new Vector3(0,0,-1).applyQuaternion(this.stopped);
    if(this.down<0||Math.abs(down.dot(front))>0x76c/4096)this.stopped=null;
   }
-  if(mph<4||tripod.distanceToSquared(oldTripod)<1e-12||bailing){
+  if(!recovering&&(mph<4||tripod.distanceToSquared(oldTripod)<1e-12||bailing)){
    if(!this.stopped&&this.down>=0)this.stopped=orientation.clone().slerp(q,0x600/4096);
    if(this.stopped){
     if(average(0)===0&&average(1)===0&&average(3)===0)this.stopped=orientation.clone().slerp(q,0x5e7/4096);

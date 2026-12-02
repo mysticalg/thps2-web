@@ -62,3 +62,14 @@ Rendered GPU/controller feel and complete original physics parity are unverified
 Reproduce with a private Unicorn2.1.4 installation:
  python tools/probe_retail_jump.py --executable PATH/SLUS_010.66 --runtime PATH/python-packages
  npm test
+
+0.2.46 ramp/rail support transition
+PHYSICS.cpp AlignHeadingOnRail (demo80014e7c) rebuilds Right from rail Front
+cross world Up, then Up from Right cross Front. The browser uses the equivalent
+world-Up projection onto the rail's perpendicular plane. A catch clears the
+vert guide immediately, updates heading/normal in the same tick, and supplies
+that support to both the rendered skater and the camera. Signed facing persists
+across linked rails/replays; a shoulder toggles stance without reversing travel.
+The late coping jump branch now passes the active guide's UpY to the recovered
+jump calculator, instead of a stale grounded normal. Four regressions cover
+flat/sloped catches, normal/fakie stance, seams, toggles, replay and jump-off.

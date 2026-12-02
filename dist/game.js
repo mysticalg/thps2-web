@@ -1,21 +1,21 @@
 import * as THREE from './vendor/three.module.js';
-import {buildRailSegments} from './rails.js?v=0.2.45';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.45';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.45';
-import {OriginalAudio} from './audio.js?v=0.2.45';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.45';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.45';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.45';
-import {OllieInput} from './ollie-input.js?v=0.2.45';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.45';
+import {buildRailSegments} from './rails.js?v=0.2.46';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.46';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.46';
+import {OriginalAudio} from './audio.js?v=0.2.46';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.46';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.46';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.46';
+import {OllieInput} from './ollie-input.js?v=0.2.46';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.46';
 const pushAnimation=new PushAnimation();
 const grabAnimation=new GrabAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.45';
-import {skaterOrientation,skaterRootPosition} from './skater-orientation.js?v=0.2.45';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.45';
-import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.45';
-import {helicopterAscent} from './level-animation.js?v=0.2.45';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames,grindSoundAlias,grindLoopNames,grindHasSparks} from './skating-sounds.js?v=0.2.45';
+import {TrickInput} from './trick-input.js?v=0.2.46';
+import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.46';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.46';
+import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.46';
+import {helicopterAscent} from './level-animation.js?v=0.2.46';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames,grindSoundAlias,grindLoopNames,grindHasSparks} from './skating-sounds.js?v=0.2.46';
 let grindMaterial=0,grindSparks=false;
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
@@ -193,7 +193,7 @@ function resetSkaterAnimation(){
   manualActive=false;manualTime=0;grindTime=0;airSpin=0;airHeading=physics.heading;
   activeClip='';previousPose=null;displayPose=null;clipBlend=1;
   networkPose={clip:'ride',phase:0,loop:true};
-  visualUp.copy(physics.grounded?physics.normal:worldUp);
+  visualUp.copy(skaterSupportUp(physics,worldUp));
 }
 function respawn(name='Start'){
   const start=triggers.restarts.find(r=>r.name===name)||triggers.restarts[0];physics.respawn(new THREE.Vector3(...start.position).multiplyScalar(SCALE),Math.PI-start.angles[1]*Math.PI/2048);
@@ -368,7 +368,7 @@ function cameraObstruction(from,to){
 }
 function updateCamera(dt){
   const inAir=!physics.grounded&&!physics.grind,heading=inAir?airHeading:physics.heading+(physics.grounded&&physics.speed< -1?Math.PI:0);
-  const up=physics.grounded?physics.normal:physics.vertGuide?.normal||worldUp;
+  const up=skaterSupportUp(physics,worldUp);
   cameraRig.step(skaterRootPosition(physics.position,up),heading,{dt,up,velocity:physics.velocity,grounded:physics.grounded,grinding:!!physics.grind,guide:physics.vertGuide,doingTrick:trickClip?.grab?grabAnimation.doingTrick:!!trickClip,bailing:bailTimer>0,high:highCamera,cast:cameraObstruction,canTilt:(a,b)=>cameraObstruction(a,b)>=a.distanceTo(b)});
 }
 function animateSkater(dt){
@@ -390,7 +390,7 @@ function animateSkater(dt){
 function render(dt){
   if(!ready)return;
   const p=physics.position;
-  visualUp.lerp(physics.grounded?physics.normal:physics.vertGuide?.normal||worldUp,1-Math.exp(-14*dt)).normalize();
+  visualUp.lerp(skaterSupportUp(physics,worldUp),1-Math.exp(-14*dt)).normalize();
   avatar.position.copy(skaterRootPosition(p,visualUp));
   avatar.quaternion.copy(skaterOrientation(visualUp,physics.heading,physics.vertGuide?.heading??null));
   animateSkater(dt);

@@ -114,3 +114,28 @@ that none is hidden behind park geometry. An independent textured CPU raster
 was inspected. No live GPU/browser or physical controller acceptance is claimed.
 Reproduce camera capture with Unicorn2.1.4 and NumPy in a private Python runtime:
  python tools/probe_retail_camera_motion.py --executable PATH/SLUS_010.66 --runtime PATH/python-packages
+
+0.2.46 supported landing recovery
+CM_Normal converges VFront toward Down during a long guided vert flight. Its
+small-motion branch retains that direction. The floating-point browser basis
+eventually loses its horizontal tangent and falls back to world +Z regardless
+of the actual travel heading. Separately, ReactToCollision retains its previous
+floor correction when a grounded floor probe misses: the airborne no-floor
+512-angle correction can therefore survive landing, tilting the view by45deg.
+Both failures were reproduced with the original Marseille geometry.
+
+On the first supported landing/rail catch after guided vert flight, rebuild
+Front from the support-plane travel velocity (heading at low speed) and reset
+collision probe history. ResetOrientation provides the recovered construction
+of a fresh actor-relative Front/cache; the landing trigger here is a browser
+adaptation, not an established retail call site. Preserve the current camera
+orientation and recovered big-air offset decay. Temporarily bypass the stopped
+orientation cache and use the existing moving-camera interpolation rate until
+the orientation is within0.01rad of its collision-corrected target. All scene
+collision probes remain active during recovery. Brief guide loss in flight
+does not trigger recovery, and initialization/reset clears pending flight state.
+
+camera-landing.test.mjs checks stopped/slow recovery in four headings at
+30/60/120Hz, smooth transition and settling within three seconds, brief guide
+loss, rail catches, and full normal/fakie Marseille flights above the guide top.
+The76 retail motion ticks and16 retail collision contracts remain unchanged.

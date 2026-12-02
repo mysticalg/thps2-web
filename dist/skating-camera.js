@@ -1,5 +1,5 @@
 import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
-import {CameraCollision} from './camera-collision.js?v=0.2.45';
+import {CameraCollision} from './camera-collision.js?v=0.2.46';
 // CAMERA.cpp Presets[2]/[1], corroborated in the supplied retail executable.
 export const CAMERA_PRESETS={normal:{yOffset:-140,pitch:118,distance:386},high:{yOffset:-268,pitch:0,distance:946}};
 const UNIT=1/80,ANGLE=2*Math.PI/4096,TICK=1/30,UP=new Vector3(0,1,0),DOWN=new Vector3(0,-1,0),X=new Vector3(1,0,0);
@@ -17,7 +17,7 @@ export function decompiledCameraFov(aspect){
 }
 export class SkatingCameraRig {
  constructor(){this.reset();}
- reset(){this.initialized=false;this.accumulator=0;this.timer=12;this.turnDelay=0;this.inPool=1000;this.bigAirTimer=0;this.bigAirEndTimer=0;this.bigAirMph=0;this.bigAir=false;this.speedBuffer=Array(6).fill(0);this.mph=0;this.collision=new CameraCollision();}
+ reset(){this.initialized=false;this.accumulator=0;this.timer=12;this.turnDelay=0;this.inPool=1000;this.bigAirTimer=0;this.bigAirEndTimer=0;this.bigAirMph=0;this.bigAir=false;this.airRecoveryPending=false;this.recovering=false;this.speedBuffer=Array(6).fill(0);this.mph=0;this.collision=new CameraCollision();}
  step(position,heading,{dt=1/120,up=UP,velocity=new Vector3(),grounded=true,grinding=false,guide=null,doingTrick=false,bailing=false,high=false,canTilt=()=>true,cast=null}={}){
   const preset=CAMERA_PRESETS[high?'high':'normal'];
   if(!this.initialized){
@@ -25,14 +25,24 @@ export class SkatingCameraRig {
    this.current=output(this.tripod,this.orientation,this.speedLag,preset.yOffset);this.boom=output(this.tripod,this.orientation,this.speedLag,0).camera;this.previous=this.current;this.initialized=true;
   }
   this.accumulator+=Math.max(0,dt);
-  while(this.accumulator+1e-10>=TICK){this.accumulator=Math.max(0,this.accumulator-TICK);this.tick(position,{up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt,cast});}
+  while(this.accumulator+1e-10>=TICK){this.accumulator=Math.max(0,this.accumulator-TICK);this.tick(position,{heading,up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt,cast});}
  }
- tick(position,{up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt,cast}){
+ tick(position,{heading=0,up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt,cast}){
   this.previous=this.current;this.timer++;
   const old=this.tripod.clone();this.tripod.multiplyScalar(1/3).addScaledVector(position,2/3);
   const movement=this.tripod.clone().sub(old),moving=movement.lengthSq()>1e-12;
+  // CM_Normal intentionally converges VFront to Down during vert flight. On a
+  // long flight its tangent can vanish. Reacquire the supported travel frame
+  // like ResetOrientation, but retain the source orientation/offset easing.
+  // This landing trigger is a browser adaptation, not a recovered retail call.
+  if(this.airRecoveryPending&&(grounded||grinding)&&!guide){
+   const direction=velocity.clone().addScaledVector(up,-velocity.dot(up));
+   if(direction.lengthSq()<(5*UNIT/TICK)**2){direction.set(Math.sin(heading),0,Math.cos(heading));direction.addScaledVector(up,-direction.dot(up));}
+   if(direction.lengthSq()>1e-10){this.front.copy(direction.normalize());this.airRecoveryPending=false;this.recovering=true;this.collision.reset();}
+  }
   let preferred=this.front.clone();this.inPool++;
   this.bigAir=!!guide&&Math.abs(up.y)<0xdf4/4096;
+  if(this.bigAir){this.airRecoveryPending=true;this.recovering=false;}
   if(this.bigAir){this.turnDelay++;this.inPool=0;preferred=this.turnDelay>=4?DOWN.clone():moving?movement.clone().normalize():preferred;}
   else{
    this.turnDelay=0;
@@ -49,7 +59,7 @@ export class SkatingCameraRig {
    if(canTilt(this.tripod,end))desired=tilted;
   }
   let distance=this.speedLag,yOffset=preset.yOffset,blend;
-  const react=q=>cast?this.collision.react(q,{boom:this.boom,tripod:this.tripod,oldTripod:old,orientation:this.orientation,distance:preset.distance,mph:this.mph,airborne:!grounded&&!grinding,tagged:!!(guide?.face?.surface&32),grinding,bailing,bigAirTimer:this.bigAirTimer,cast}):q;
+  const react=q=>cast?this.collision.react(q,{boom:this.boom,tripod:this.tripod,oldTripod:old,orientation:this.orientation,distance:preset.distance,mph:this.mph,airborne:!grounded&&!grinding,tagged:!!(guide?.face?.surface&32),grinding,bailing,bigAirTimer:this.bigAirTimer,recovering:this.recovering,cast}):q;
   if((this.bigAir&&doingTrick)||this.bigAirTimer>0){
    desired=react(desired);
    if(this.bigAirTimer===0)this.bigAirMph=this.mph;
@@ -72,7 +82,11 @@ export class SkatingCameraRig {
    if(!grounded&&!grinding&&!guide)rotatePitch(desired,200);
    blend=this.inPool>=2&&this.inPool<20||bailing?0x137/4096:!moving||this.mph<4||(!grounded&&!grinding&&!guide&&this.timer>=18)?0x97/4096:0x137/4096;
   }
-  this.orientation.slerp(desired,blend).normalize();this.boom=output(this.tripod,this.orientation,distance,0).camera;this.current=output(this.tripod,this.orientation,distance,yOffset);
+  // Don't let the stopped-orientation cache freeze the view halfway home.
+  if(this.recovering)blend=Math.max(blend,0x137/4096);
+  this.orientation.slerp(desired,blend).normalize();
+  if(this.recovering&&this.bigAirTimer===0&&this.orientation.angleTo(desired)<.01)this.recovering=false;
+  this.boom=output(this.tripod,this.orientation,distance,0).camera;this.current=output(this.tripod,this.orientation,distance,yOffset);
  }
  frame(interpolate=false){
   if(!this.initialized)return null;
