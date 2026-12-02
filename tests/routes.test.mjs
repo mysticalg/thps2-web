@@ -3,6 +3,15 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';import {HangarRules
 const read=n=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+n+'.json',import.meta.url)));
 const d=read('hangar'),data=read('interactions'),triggers=read('triggers');
 const evidence=JSON.parse(fs.readFileSync(new URL('./gap-route-evidence.json',import.meta.url)));
+test('helicopter script removes original rail-node links and releases an attached grind',()=>{
+ const nodes=new Map(triggers.rails.map(n=>[n.id,n])),rails=[];
+ for(const n of nodes.values())for(const id of n.links)if(nodes.has(id))rails.push({a:new Vector3(...n.position).multiplyScalar(SCALE),b:new Vector3(...nodes.get(id).position).multiplyScalar(SCALE),id:[n.id,id].sort((a,b)=>a-b).join(':')});
+ const removed=new Set(data.mechanisms.helicopter.removedRailNodes),affected=rails.find(r=>r.id.split(':').some(id=>removed.has(Number(id))));assert(affected);
+ const p=new SkaterPhysics(new World(d.collision),rails.slice());p.grind={rail:affected,t:.5,sign:1,speed:15,length:affected.a.distanceTo(affected.b)};p.velocity.set(1,0,15);
+ p.removeRailNodes([...removed]);assert.equal(p.grind,null);assert(!p.grounded);assert(p.rails.length<rails.length);
+ assert(p.rails.every(r=>r.id.split(':').every(id=>!removed.has(Number(id)))));assert.deepEqual(p.velocity.toArray(),[1,0,15]);
+ assert(rails.includes(affected),'the original library must remain available for restarting');
+});
 for(const route of evidence)test(`physics can clear and land original Hangtime gap ${route.gapId}`,()=>{
  assert(!route.failed);const w=new World(d.collision),rules=new HangarRules(data,d.collision),p=new SkaterPhysics(w);
  if(route.gapId===2710)for(const id of data.mechanisms.helicopter.removedStaticObjects)w.disable('hangar',id);

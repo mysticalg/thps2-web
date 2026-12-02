@@ -116,6 +116,12 @@ export class SkaterPhysics {
     }
   }
   toggleFakie(){this.heading+=Math.PI;this.speed=-this.speed;}
+  removeRailNodes(nodeIds){
+    const removed=new Set(nodeIds);this.rails=this.rails.filter(r=>!r.id?.split(':').some(id=>removed.has(Number(id))));
+    if(this.grind&&!this.rails.includes(this.grind.rail)){
+      this.grind=null;this.grounded=false;this.airtime=0;this.jumpLock=.2;
+    }
+  }
   beginBail(){
     this.grind=null;this.vertGuide=null;this.speed=0;this.jumpBuffer=0;this.takeoffGrace=0;
     if(this.grounded)this.velocity.projectOnPlane(this.normal);

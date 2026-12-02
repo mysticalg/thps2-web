@@ -1,15 +1,15 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.28';
-import {OriginalAudio} from './audio.js?v=0.2.28';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.28';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.28';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.28';
-import {OllieInput} from './ollie-input.js?v=0.2.28';
-import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.28';
-import {TrickInput} from './trick-input.js?v=0.2.28';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.28';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.28';
-import {SkatingCameraRig} from './skating-camera.js?v=0.2.28';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.29';
+import {OriginalAudio} from './audio.js?v=0.2.29';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.29';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.29';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.29';
+import {OllieInput} from './ollie-input.js?v=0.2.29';
+import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.29';
+import {TrickInput} from './trick-input.js?v=0.2.29';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.29';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.29';
+import {SkatingCameraRig} from './skating-camera.js?v=0.2.29';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -24,7 +24,7 @@ const level=new THREE.Group(),avatar=new THREE.Group();scene.add(level,avatar);
 const textureLoader=new THREE.TextureLoader(),textures=new Map(),materials=new Map();
 const keys={},touch={},edges={};let running=false,paused=false,ready=false,mode='free',remaining=120,elapsed=0,last=0,accumulator=0;
 const ollieInput=new OllieInput();
-let physics,world,triggers,skaterData,worldData,objectsData,pickupModels,animations,animationRig,rails=[],pickups=[],parts=new Map(),skaterMeshes=[];
+let physics,world,triggers,skaterData,worldData,objectsData,pickupModels,animations,animationRig,rails=[],railLibrary=[],pickups=[],parts=new Map(),skaterMeshes=[];
 let interactions,rules;const staticObjects=new Map(),actors=new Map(),debris=[];
 let multiplayer,networkPose={clip:'ride',phase:0,loop:true};
 let animClock=0,ollieAnimation=0,landingAnimation=0,activeClip='',clipBlend=1,previousPose=null,displayPose=null,trickClip=null,trickAnimationTime=0;
@@ -98,6 +98,7 @@ function buildLevel(){
   for(const id of actorIds)createActor(interactions.actors.find(a=>a.node===id));
 }
 function resetLevel(){
+  rails=railLibrary.slice();physics.rails=rails;
   rules.reset();world.disabled.clear();for(const g of staticObjects.values())g.visible=true;
   for(const [id,g] of actors){if(g.userData.debris){level.remove(g);actors.delete(id);}else{g.visible=true;g.position.copy(g.userData.start);g.rotation.copy(g.userData.rotation);}}
   debris.length=0;
@@ -115,6 +116,10 @@ function processLevelEvents(){
       addTrick('Barrel Hunt',100);notify(`BARRELS · ${event.count}/5`);sound('land');
     }
     if(event.type==='mechanism'){
+      if(event.mechanism.removedRailNodes){
+        physics.removeRailNodes(event.mechanism.removedRailNodes);rails=physics.rails;
+        if(!physics.grind)airHeading=Math.atan2(physics.velocity.x,physics.velocity.z);
+      }
       for(const id of event.mechanism.removedStaticObjects){staticObjects.get(id).visible=false;world.disable('hangar',id);}
       notify(event.name==='helicopter'?'HELICOPTER ACTIVATED · SECRET ROOM OPEN':'PROPELLER ACTIVATED · WIND TUNNEL OPEN');
       if(event.name==='helicopter')sound('helicopter-start');else sound('land');
@@ -164,6 +169,7 @@ function makeRails(){
     const a=new THREE.Vector3(...n.position).multiplyScalar(SCALE),b=new THREE.Vector3(...nodes.get(link).position).multiplyScalar(SCALE);
     if(a.distanceTo(b)<.2)continue;rails.push({a,b,id:key});
   }
+  railLibrary=rails.slice();
 }
 function createShadow(){
   const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(32,32,3,32,32,31);g.addColorStop(0,'#0009');g.addColorStop(1,'#0000');ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
