@@ -194,3 +194,41 @@ SFX tables with bullring.vab and school2.vab respectively, not the loaded
 Marseille/Hangar bank. They remain unavailable rather than using unrelated
 samples from those levels. Native full input sequencing/double-tap ordinary
 table extensions, physical control feel and lip tricks remain unfinished.
+
+0.2.55 retail lip integration
+----------------------------
+The prototype handplant handler differs materially from this retail disc.
+Retail HandleStickToRail80012cb4..12d38 admits a lip candidate only while
+rising, abs(Up.y)<3000, Front.y>2048, abs(groundNormal.y)<1500 and
+abs(Right.y)<2048. StartGrind permits a queued0x4000 lip entry only for this
+candidate. The browser records the pre-alignment support/velocity frame and
+uses the attached guide frame (including its stored facing) or current ramp
+frame to check these gates, never converting an ordinary outside flat-deck ollie.
+
+Opcode73 at80021788 enters state8, clears OnRail, zeroes horizontal velocity,
+negates vertical velocity, seats at RailPos+Up*30 and clears DoingTrick.
+DoHandplant8001ad64 holds position while rebuilding orientation. Opcode74
+selects supported state0 when a ledge was found, otherwise air state1, then
+sets downward velocity (40+trunc(3*holdTicks/2))*4096. Browser contact uses
+its existing surface support; this is not a complete trajectory parity claim.
+
+Opcode23's second word supplies accelerating points:
+base+trunc(acceleration*holdTicks^2/1000). Trick_HoldTrick80010a64 increments
+the counter and bails above trunc(limit*(2000+113*stat8)/10000). Opcode72
+branches after its target frame or animation completion. Opcode79 reads four
+material aliases; source sound volume8192 and pitch0 are preserved. Script
+entry, hold and release execute the original MaybeFlipAnimationTransition.
+
+probe_retail_lip_scripts.py captures96 script executions across12 roots,
+mirrors and material/ledge states,750 admission boundaries and50 source
+hold-limit boundaries. Geometry/model/scoring/SFX and stat8 are controlled
+output boundaries; it is not a browser, full game emulator or rendered test.
+All12 entries run through actual game.js/Marseille coping with DOM/WebGL/audio
+stubs. The unassigned One Foot Invert root12279 is explicitly equipped on
+Grind/Y, with no invented native direction assignment or special requirement.
+
+MaybeTriggerTrick80013b9c masks timing with0x3ff;0x400 is a separate flag.
+StartGrind calls UpdateScript before choosing contact SFX with new Sparks.
+The native table's spare directions9..12 are not inferred as live GetDirection
+outputs. Their four blunt names remain reachable through authored repeated
+Up/Down key scripts and the UI now shows those hints.

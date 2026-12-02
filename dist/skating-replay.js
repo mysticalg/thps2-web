@@ -1,7 +1,7 @@
 import {Vector3,Triangle} from './vendor/three.module.js';
 const inputKeys=['turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','flipAfter','rotateAfter'];
 const stateKeys=['heading','grounded','speed','airtime','jumpLock','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible'];
-const copyEntry=e=>({...e,position:e.position.slice(),ground:e.ground.slice()});
+const copyEntry=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Array.isArray(v)?v.slice():v]));
 export function skatingSnapshot(p){
  const state={};
  for(const key of stateKeys)state[key]=p[key]??0;
@@ -9,6 +9,7 @@ export function skatingSnapshot(p){
  state.special={points:p.special.points,time:p.special.time,accumulator:p.special.accumulator};
  state.kick={};for(const key of ['clip','frame','finished','rate','lockout','maxSpeed','footSound','force','accumulator','initialized'])state.kick[key]=p.kick[key];
  for(const key of ['position','velocity','normal','lastGroundPosition'])state[key]=p[key].toArray();
+ state.lip=p.lip?{entry:copyEntry(p.lip.entry)}:null;
  state.grind=p.grind?{a:p.grind.rail.a.toArray(),b:p.grind.rail.b.toArray(),t:p.grind.t,sign:p.grind.sign,speed:p.grind.speed,facing:p.grind.facing??1,...(p.grind.entry?{entry:copyEntry(p.grind.entry)}:{})}:null;
  const g=p.vertGuide;state.guide=g?{point:g.point.toArray(),normal:g.normal.toArray(),heading:g.heading,a:g.face.a.toArray(),b:g.face.b.toArray(),c:g.face.c.toArray(),...(g.face.object===undefined?{}:{object:g.face.object}),...(g.face.source===undefined?{}:{source:g.face.source})}:null;
  return state;
@@ -19,6 +20,7 @@ export function restoreSkatingSnapshot(p,state){
  p.kick.reset();if(state.kick)Object.assign(p.kick,state.kick);
  for(const key of ['position','velocity','normal'])p[key].fromArray(state[key]);
  p.lastGroundPosition.fromArray(state.lastGroundPosition??state.position);
+ p.lip=state.lip?{entry:copyEntry(state.lip.entry)}:null;
  p.world.disabled=new Set(state.disabled||[]);p.events.length=0;p.grind=null;p.vertGuide=null;
  if(state.grind){
   const g=state.grind,a=new Vector3(...g.a),b=new Vector3(...g.b);

@@ -153,7 +153,7 @@ if __name__=='__main__':
  out=dict(source='sk2anim.psx',format='Each frame has 19 model-indexed matrices; each [9 row-major rotation cells,3 absolute translations], all Y up and translation /16',modelToAnimationBone=[0,2,3,1,5,6,4,7,8,9,10,11,12,13,14,15,16,17,18],clips=clips)
  table=OUT/'trick-table.json'
  if table.exists():
-  bank=json.loads(table.read_text());indices=(set(bank['airAnimationIndices'])|set(bank.get('manualAnimationIndices',[]))|set(bank.get('grindAnimationIndices',[])))-{c['index'] for c in clips}
+  bank=json.loads(table.read_text());indices=(set(bank['airAnimationIndices'])|set(bank.get('manualAnimationIndices',[]))|set(bank.get('grindAnimationIndices',[]))|set(bank.get('lipAnimationIndices',[])))-{c['index'] for c in clips}
   clips.extend(dict(allclips[i]) for i in sorted(indices))
  (OUT/'animations.json').write_text(json.dumps(out,separators=(',',':')))
  (OUT/'animations-all.json').write_text(json.dumps(dict(out,clips=allclips),separators=(',',':')))

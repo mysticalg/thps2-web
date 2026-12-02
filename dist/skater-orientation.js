@@ -1,5 +1,5 @@
 import {Vector3,Matrix4,Quaternion} from './vendor/three.module.js';
-export function skaterSupportUp(physics,fallback){return physics.grounded||physics.grind?physics.normal:physics.vertGuide?.normal||fallback;}
+export function skaterSupportUp(physics,fallback){return physics.grounded||physics.grind||physics.lip?physics.normal:physics.vertGuide?.normal||fallback;}
 export function skaterRootPosition(position,up){return position.clone().addScaledVector(up,34.32/80);}
 // Recovered skater meshes face opposite the gameplay heading.
 export function skaterOrientation(up,heading,guideHeading=null){

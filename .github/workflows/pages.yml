@@ -58,6 +58,7 @@ jobs:
           node --check dist/fakie-motion.js
           node --check dist/park-lamps.js
           node --check dist/grind-tricks.js
+          node --check dist/lip-tricks.js
       - name: Test physics, assets and original level routes
         run: npm test
       - uses: actions/configure-pages@v5

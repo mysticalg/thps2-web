@@ -1,9 +1,9 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.54';
-import {SpecialMeter} from './special-meter.js?v=0.2.54';
-import {KickController} from './retail-kick.js?v=0.2.54';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.54';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.54';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.55';
+import {SpecialMeter} from './special-meter.js?v=0.2.55';
+import {KickController} from './retail-kick.js?v=0.2.55';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.55';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.55';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -159,11 +159,12 @@ export class SkaterPhysics {
   constructor(world,rails=[]) {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
-    this.kick=new KickController();this.lastGroundPosition=new Vector3();
+    this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
   respawn(position,heading=Math.PI) {
+    this.lip=null;
     this.lastFakie=false;
     this.takeoffGrace=0;
     this.vertGuide=null;this.straightPushTime=0;this.airTransfer=false;
@@ -206,6 +207,7 @@ export class SkaterPhysics {
     }
   }
   beginBail(){
+    this.lip=null;
     this.special.reset();
     this.kick.reset();
     this.finishStanceSwitch();
@@ -232,6 +234,8 @@ export class SkaterPhysics {
     if(this.grounded&&!this.grind)this.lastGroundPosition.copy(this.position);
     if(this.grounded)this.guideEligible=!!(this.groundFace?.surface&32);
     this.special.step(dt);
+    // Retail state8 holds position while its lip script owns entry/release.
+    if(this.lip){this.kick.interrupt();return;}
     if(this.grounded){
       const direction=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
       if(this.normal.y>.001)direction.y=-(this.normal.x*direction.x+this.normal.z*direction.z)/this.normal.y;direction.normalize();
@@ -362,7 +366,7 @@ export class SkaterPhysics {
     }
     if(nearest){
       const dir=nearest.ab.normalize(),facing=this.velocity.x*Math.sin(this.heading)+this.velocity.z*Math.cos(this.heading)<0?-1:1;let sign=this.velocity.dot(dir)>=0?1:-1;
-      const entry={heading:this.heading,mirrored:!!this.stanceMirrored,position:nearest.p.toArray(),ground:this.lastGroundPosition.toArray()};
+      const entry={heading:this.heading,mirrored:!!this.stanceMirrored,position:nearest.p.toArray(),ground:this.lastGroundPosition.toArray(),normal:(this.vertGuide?.normal??this.normal).toArray(),groundNormal:(this.vertGuide?.normal??this.groundFace?.normal??UP).toArray(),velocity:this.velocity.toArray(),...(this.vertGuide?{guideHeading:this.vertGuide.heading}:{})};
       this.grind={...nearest,sign,facing,entry,speed:Math.max(8,this.velocity.length())};this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
       this.vertGuide=null;this.speed=this.grind.speed*facing;this.alignGrindFrame(dir.clone().multiplyScalar(sign),facing);
       this.events.push('grind');
@@ -372,6 +376,19 @@ export class SkaterPhysics {
     // AlignHeadingOnRail rebuilds Up from the rail Front and world Up.
     this.normal.copy(UP).projectOnPlane(direction);if(this.normal.lengthSq()<1e-8)this.normal.copy(UP);else this.normal.normalize();
     this.heading=Math.atan2(direction.x,direction.z)+(facing<0?Math.PI:0);
+  }
+  beginLip(){
+    const g=this.grind;if(!g)return;
+    this.lip={entry:g.entry};this.grind=null;this.vertGuide=null;this.grounded=false;this.airtime=0;this.jumpLock=.2;this.guideEligible=false;this.kick.interrupt();
+    this.normal.fromArray(g.entry.normal);this.heading=g.entry.heading;
+    this.position.fromArray(g.entry.position).addScaledVector(this.normal,30/80);
+    this.velocity.set(0,-g.entry.velocity[1],0);this.speed=0;
+  }
+  endLip({grounded,downSpeed}){
+    this.lip=null;this.grounded=false;this.airtime=0;this.jumpLock=.2;this.velocity.set(0,-downSpeed,0);
+    const floor=grounded&&this.world.ground(this.position.x,this.position.z,this.position.y+.8,this.position.y-3);
+    if(floor){this.position.y=floor.y+.06;this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);}
+    this.speed=this.velocity.x*Math.sin(this.heading)+this.velocity.z*Math.cos(this.heading);
   }
   stepGrind(dt,input){
     let g=this.grind;

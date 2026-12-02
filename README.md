@@ -14,7 +14,15 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.54
+## Current build — 0.2.55
+
+All12 recovered lip scripts now run on steep coping entries: Handplant, Eggplant, Mute Invert, BS Disaster, Nosestall, FS Nosepick, Rock n Roll, BS Axle Stall, Gymnast Plant,180 BS Rock n Roll, Ho Ho Handplant and One Foot Invert. Select one in the Trick list, use its direction sequence, then hold Grind / Y at the coping while riding up the transition. Release to return. Ho Ho still requires Special. One Foot Invert has no retail key-table assignment; equipping it assigns Grind / Y at eligible coping as an explicit browser addition.
+
+The lip scripts own the stationary entry/hold/release, source poses, mirror/heading commits, points, accelerating held scores and material-specific cues. Their source hold limit bails rather than allowing an indefinite stall. Ninety-six executed retail script cases,750 admission boundary cases and50 hold-limit cases establish those decisions. All12 entries also exercise actual Marseille north-bowl coping through the game loop, including release into the bowl, meter gating and overhold bails. A standing ride up the bowl verifies input-driven entry through its real air guide; the support frame comes from that guide while attached. Ride up and hold Grind at the coping; a boosted ollie may carry you above the catch. The physics still uses the port's baseline Tony stats (lip balance60,90 during Special); general per-character stat parity and the complete original physics/animation scheduler remain unfinished.
+
+Grind contact sound now follows the entry script's new sparks flag, matching retail StartGrind ordering. Input windows use the retail10-bit time mask. The four blunt variants in the ordinary table have explicit repeated-direction hints matching their authored key entries. All current air, manual, grind and lip categories are available in Free Skate. Rendered/GPU appearance, audible mix and physical controller feel remain unverified because local browser access is unavailable for this chat.
+
+### Earlier build notes (0.2.54)
 
 Grinds now use the recovered208-slot approach/direction table instead of the five-way placeholder. Thirty named ordinary variants include frontside/backside, crooked, overcrook, smith, feeble and blunt slides. The approach frame and last supported position are captured before rail alignment; the travel-signed rail vector and source ledge probes choose the original branch. Twenty key-bound grinds, including18 specials, queue for the next rail catch with the source one-second expiry. Free Skate exposes them in the Trick list; equip one to resolve overlapping inputs. Specials still require the meter.
 
@@ -44,7 +52,7 @@ Choose **720 style** or **Traditional** in the startup Controls selector. The ch
 
 Backward travel now suppresses the push pose, force and footstep until the skater faces their travel direction or stops. The source kick ABI labels are corrected and the native capture expands to 98 cases. Grounded mirrored-stance pushing remains available.
 
-The recovered trick bytecode now supplies 63 air entries, including 28 specials, nollie variants, held grab phases, native points, intrinsic rotations and original sound aliases with pitch offsets. Free Skate unlocks all these air entries across characters; use **Air trick list** to equip a move when input sequences overlap. Specials still require the filled Special meter. Seven scripts are compared with executed retail MIPS results, and all 63 roots exercise normal/guided, mirrored and nollie paths. Manual, grind and lip variants remain unfinished; this release does not unlock every category or establish complete retail parity. See [trick research](tools/TRICK-SCRIPT-DECODING.txt).
+The recovered trick bytecode now supplies 63 air entries, including 28 specials, nollie variants, held grab phases, native points, intrinsic rotations and original sound aliases with pitch offsets. Free Skate unlocks all these air entries across characters; use **Trick list** to equip a move when input sequences overlap. Specials still require the filled Special meter. Seven scripts are compared with executed retail MIPS results, and all 63 roots exercise normal/guided, mirrored and nollie paths. Air, manual, grind and lip scripts are now connected; complete retail physics, scoring and animation-scheduler parity remains in progress. See [trick research](tools/TRICK-SCRIPT-DECODING.txt).
 
 HD materials replace five texture slots covering the main concrete, bowl, grass and wall surfaces, with generated clear, overcast and night skies. Other original textures, geometry and UVs remain. Select **Original textures** at startup to retain the source materials. The images were created with built-in imagegen; saved assets and generation briefs are in [HD texture prompts](tools/HD-TEXTURE-PROMPTS.md).
 

@@ -49,3 +49,13 @@ test('every special and advanced grind queues for the next rail catch with a one
   if(row.special){sequence.reset();perform(false);assert.notEqual(sequence.takeGrind()?.script,row.script,'meter '+row.name);}
  }
 });
+
+test('lip requests keep their original inputs, meter gate, expiry and steep-coping requirement',()=>{
+ for(const row of bank.catalog.filter(r=>r.kind==='lip')){
+  const sequence=new TrickSequences(bank);sequence.unlocked=true;sequence.grindOverride=row;
+  const perform=special=>{for(const direction of row.buttons.slice(0,-1)){sequence.update({},1/120,false,true,special);sequence.update({direction},1/120,false,true,special);}sequence.update({direction:row.buttons.at(-2)??0,grind:true},1/120,true,true,special);};
+  perform(true);assert.equal(sequence.takeGrind(false),null,row.name+' ordinary rail');assert.equal(sequence.takeGrind(true)?.script,row.script,row.name+' coping');
+  sequence.reset();perform(true);sequence.update({grind:true},1,false);assert.equal(sequence.takeGrind(true),null,row.name+' expired');
+  if(row.special){sequence.reset();perform(false);assert.notEqual(sequence.takeGrind(true)?.script,row.script,row.name+' meter');}
+ }
+});

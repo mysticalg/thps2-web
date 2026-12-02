@@ -137,3 +137,33 @@ test('all20 key-bound grinds equip in Free Skate and enter their recovered scrip
  }
  assert(app.audio().calls.some(c=>c[0]==='trick-162'));assert(app.audio().calls.some(c=>c[0]==='trick-231'));
 });
+
+function approachCoping(app){
+ const p=app.game.physics,floor=app.game.world.ground(-49.12,61.7,6,-5);assert(floor.normal.y<1500/4096);p.position.set(-49.12,3.4,61.7);p.velocity.set(0,12,4);p.heading=0;p.normal.copy(floor.normal);p.groundFace=floor.face;p.grounded=false;p.grind=null;p.vertGuide=null;p.airtime=.3;p.jumpLock=0;p.lastGroundPosition.set(-49.12,floor.y+.06,61.7);
+}
+test('all12 lip moves equip, hold their source pose on actual Marseille coping and return into the bowl',async()=>{
+ const app=await boot('hawk'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist)));
+ for(const row of bank.catalog.filter(r=>r.kind==='lip')){
+  app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · '+row.name+(row.special?' · SPECIAL':''));assert(item,row.name);item.children[2].onclick();app.elements.get('close-tricks').onclick();app.game.respawn();app.elements.get('start-button').onclick();
+  for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}
+  approachCoping(app);const p=app.game.physics;p.special.land(3000);app.game.step({direction:row.buttons.at(-2)??0,grind:true},1/120);assert(app.game.state().lip,row.name);assert(!p.grind,row.name);assert.equal(app.game.state().trick,row.name);const held=p.position.clone();
+  for(let i=0;app.game.state().lipTicks<3&&i<100;i++)app.game.step({grind:true},1/30);
+  assert(app.game.state().lip,row.name+' held');assert(p.position.distanceTo(held)<1e-9,row.name+' stationary');assert(app.game.state().combo>0,row.name+' scored');
+  for(let i=0;app.game.state().lip&&i<100;i++)app.game.step({},1/30);
+  assert(!app.game.state().lip,row.name+' released');assert(p.position.z<62.04,row.name+' returns inside');assert(!p.vertGuide,row.name+' no curtain snap');assert(app.game.state().combo>0||app.game.state().total>0,row.name+' no false bail');assert.equal(app.errors.length,0,row.name);
+ }
+ assert(app.audio().calls.some(c=>c[0]==='trick-6'));assert(app.audio().calls.some(c=>c[0]==='trick-5'));
+});
+
+test('lip specials require Special, flat/outside approaches keep rolling, and holding too long bails',async()=>{
+ const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Ho Ho Handplant · SPECIAL');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
+ const input=()=>{app.game.step({direction:3},1/120);app.game.step({direction:0},1/120);app.game.step({direction:4},1/120);};input();approachCoping(app);app.game.step({direction:4,grind:true},1/120);assert.notEqual(app.game.state().trick,'Ho Ho Handplant');
+ app.game.respawn();input();approachRail(app);app.game.physics.special.land(3000);app.game.step({direction:4,grind:true},1/120);assert(!app.game.state().lip);assert(app.game.physics.grind,'a flat approach remains a grind');
+ app.game.respawn();input();approachCoping(app);app.game.physics.special.land(3000);app.game.step({direction:4,grind:true},1/120);assert(app.game.state().lip);app.game.step({grind:true},3);assert(!app.game.state().lip);assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LIP HOLD TOO LONG/);assert.equal(app.errors.length,0);
+});
+
+test('a standing ride up the north bowl can enter a lip from the actual air guide',async()=>{
+ const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Gymnast Plant');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.respawn(new THREE.Vector3(-49.1208333333,1,50),0);let holding=false;
+ for(let i=0;i<900&&!app.game.state().lip;i++){holding||=!!p.vertGuide;app.game.step({push:p.position.z<58,crouch:false,grind:holding,direction:holding?1:0},1/120);}
+ assert(app.game.state().lip,'standing ramp approach must reach the lip state');assert.equal(app.game.state().trick,'Gymnast Plant');assert(p.lip.entry.guideHeading!==undefined);assert.equal(app.errors.length,0);
+});

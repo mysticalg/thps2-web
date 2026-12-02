@@ -1,0 +1,17 @@
+import {Vector3} from './vendor/three.module.js';
+// Retail HandleStickToRail80012cb4..12d38; fixed-point vectors are4096=1.
+export function nativeLipEligible({velocityY,upY,frontY,normalY,rightY}){
+ return velocityY<0&&Math.abs(upY)<3000&&frontY>2048&&Math.abs(normalY)<1500&&Math.abs(rightY)<2048;
+}
+export function approachFrame(entry){
+ const up=new Vector3(...entry.normal).normalize(),front=new Vector3(Math.sin(entry.heading),0,Math.cos(entry.heading)).projectOnPlane(up);
+ if(entry.guideHeading!==undefined)front.set(0,1,0).projectOnPlane(up).applyAxisAngle(up,entry.heading-entry.guideHeading);
+ if(front.lengthSq()<1e-8)front.set(0,1,0).projectOnPlane(up);front.normalize();
+ const right=new Vector3().crossVectors(up,front).normalize();
+ return {up,front,right};
+}
+export function lipEntryEligible(entry){
+ if(!entry?.normal||!entry.velocity||!entry.groundNormal)return false;
+ const {up,front,right}=approachFrame(entry);
+ return nativeLipEligible({velocityY:-entry.velocity[1],upY:Math.round(up.y*4096),frontY:Math.round(front.y*4096),normalY:Math.round(entry.groundNormal[1]*4096),rightY:Math.round(right.y*4096)});
+}

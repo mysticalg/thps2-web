@@ -7,7 +7,7 @@ export class TrickSequences {
  constructor(bank,character='hawk'){this.bank=bank;this.character=character;this.unlocked=false;this.override=null;this.reset();}
  reset(){this.time=0;this.previous={};this.events=[];this.pending=[];this.manualPending=null;this.grindPending=null;this.serial=0;}
  get table(){const index=this.bank.skaters[this.character]?.index??0,rows=this.unlocked?[...this.bank.keyTables[index],...this.bank.keyTables.flat()]:this.bank.keyTables[index];return [this.override,this.manualOverride,this.grindOverride,...rows].filter(Boolean);}
- takeGrind(){const request=this.grindPending;this.grindPending=null;return request&&this.time-request.time<1?request:null;}
+ takeGrind(lipEligible=false){const request=this.grindPending;if(!request||this.time-request.time>=1-1e-9){this.grindPending=null;return null;}if(request.kind==='lip'&&!lipEligible)return null;this.grindPending=null;return request;}
  update(input,dt,air,ready=true,special=false,context={}){
   this.time+=Math.max(0,dt);const direction=trickDirection(input);
   this.pending=this.pending.filter(p=>(p.remaining-=dt)>0);
@@ -32,8 +32,9 @@ export class TrickSequences {
   for(const [action,button] of [['flip',10],['grab',9],['grind',12]])if(input[action]&&!this.previous[action]){
    const press={button,time:this.time,serial:++this.serial};this.events.push(press);
    if(action==='grind'){
-    const row=this.table.find(k=>k.buttons.at(-1)===button&&!(k.flags&0x4000)&&!(k.special&&!special)&&matches(k,press));
-    if(row){this.grindPending={...row,kind:'grind',action,time:this.time};this.manualPending=null;this.events=[];}
+    const shortcut=this.grindOverride?.binding==='lip-button'?this.grindOverride:null;
+    const row=shortcut??this.table.find(k=>k.buttons.at(-1)===button&&!(k.special&&!special)&&matches(k,press));
+    if(row){this.grindPending={...row,kind:row.flags&0x4000?'lip':'grind',action,time:this.time};this.manualPending=null;this.events=[];}
     continue;
    }
    const manual=this.table.find(k=>k.flags&0x2000&&k.buttons.at(-1)===button&&!(k.special&&!special)&&matches(k,press));

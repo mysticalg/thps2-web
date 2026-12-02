@@ -3,7 +3,7 @@
 const signed=n=>(n<<16)>>16,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export class AirTrickScript {
  constructor(bank,clips,{random=Math.random}={}){this.bank=bank;this.clips=new Map(clips.map(c=>[c.index,c]));this.random=random;this.reset();}
- reset(){this.waitingRail=false;this.railTicks=0;this.railFlip=1;this.sparks=false;this.manual=0;this.kind='air';this.offCursor=this.jumpCursor=null;this.holdRate=1;this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
+ reset(){this.railBail=0;this.lipBail=0;this.lip=false;this.lipLimit=0;this.tweakTicks=0;this.waitingRail=false;this.railTicks=0;this.railFlip=1;this.sparks=false;this.manual=0;this.kind='air';this.offCursor=this.jumpCursor=null;this.holdRate=1;this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
  start(request,context={}){this.reset();this.kind=request.kind??'air';this.manual=0;this.offCursor=this.jumpCursor=null;this.holdRate=context.holdRate??(this.kind==='grind'?0:1);this.active=this.doingTrick=true;this.cursor=request.script;this.action=request.action;this.released=!!request.released;this.context={state:2,mirrored:false,naturalMirrored:false,backwards:false,nollie:false,...context};this.railTicks=context.railTicks??0;this.animation=context.initialClip??14;this.beginClip();this.frame=clamp(context.initialFrame??0,0,this.target);this.run();}
  get playing(){return this.active||!!this.manual;}
  leaveGrind(jump=false){
@@ -40,13 +40,13 @@ export class AirTrickScript {
     case 12:this.events.push({type:'award',name:(this.usedNollie?'Nollie ':'')+this.name,points:this.points});break;
     case 13:if(this.frame*this.dir+1e-8<this.scriptFrame(a[0])*this.dir){this.cursor=r.at;return;}break;
     case 16:if(!this.released&&this.frame*this.dir+1e-8<this.scriptFrame(a[0])*this.dir){this.cursor=r.at;return;}break;
-    case 17:if(!this.released){this.events.push({type:'hold',points:signed(a[0])});this.cursor=r.at;return;}break;
+    case 17:if(!this.released){this.hold(signed(a[0]));this.cursor=r.at;return;}break;
     case 18:branch(!this.released);break;
     case 19:this.mode=2;break;
     case 20:this.mode=0;break;
     case 21:this.cursor=a[0];break;
     case 22:return;
-    case 23:this.events.push({type:'hold',points:signed(a[0])});break;
+    case 23:this.hold(signed(a[0])+Math.trunc(signed(a[1]??0)*this.tweakTicks**2/1000));break;
     case 24:this.pingStart=this.frame;this.pingEnd=this.scriptFrame(a[0]);this.pingDirection=Math.sign(this.pingEnd-this.pingStart)||1;this.mode=3;break;
     case 25:this.offCursor=a[0];break;
     case 26:if(this.context.onRail){this.waitingRail=true;this.cursor=r.at;return;}this.waitingRail=false;break;
@@ -66,7 +66,7 @@ export class AirTrickScript {
     case 42:this.jumpCursor=a[0];break;
     case 43:{const axis=a[0];if(axis>2)throw Error('Invalid rotation axis');this.rotations[axis]={remaining:a[1],speed:signed(a[2])};this.rotation[axis]=0;break;}
     case 44:if(this.rotations.some(r=>r.remaining)){this.cursor=r.at;return;}break;
-    case 45:case 64:case 81:case 88:break; // slack, bail selection and unused retail point fields
+    case 45:case 81:case 88:break; // slack, bail selection and unused retail point fields
     case 47:branch(this.context.state===1||this.context.state===2);break;
     case 52:branch(!!this.context.badLedge);this.context.badLedge=false;break;
     case 53:this.flipAfter=true;break;
@@ -80,14 +80,19 @@ export class AirTrickScript {
     case 61:this.returnCursor=r.next;this.cursor=a[0];break;
     case 62:if(this.returnCursor===null)throw Error('Trick return without call');this.cursor=this.returnCursor;this.returnCursor=null;break;
     case 63:this.railBail=signed(a[0]);break;
+    case 64:this.lipBail=signed(a[0]);break;
     case 65:branch(!!this.context.ledge);break;
     case 67:branch(this.context.mirrored);break;
     case 68:this.bailLimit=signed(a[0]);break;
     case 71:if((this.context.speedUnits??0)>signed(a[0]))this.cursor=a[1];break;
+    case 72:if(this.frame*this.dir>=this.scriptFrame(a[0])*this.dir||this.mode===0&&this.frame*this.dir>=this.target*this.dir)this.cursor=a[1];break;
+    case 73:this.lip=true;this.lipLimit=signed(a[0]);this.tweakTicks=0;this.context.onRail=false;this.context.state=8;this.events.push({type:'lip-start'});this.doingTrick=false;break;
+    case 74:this.lip=false;this.context.state=this.context.ledge?0:1;this.events.push({type:'lip-end',grounded:!!this.context.ledge,downSpeed:(40+Math.trunc(this.tweakTicks*3/2))*30/80});break;
     case 75:branch(this.context.backwards);break;
     case 76:if(this.context.state===a[0])this.cursor=a[1];break;
     case 77:this.rotateAfter=true;break;
     case 78:if(this.context.nollie)this.usedNollie=true;branch(this.context.nollie);this.context.nollie=false;break;
+    case 79:this.sound(a[this.context.railType??0]);break;
     case 80:break; // embedded display hint, not an award
     case 82:this.manual=a[0];this.events.push({type:'manual',mode:this.manual});break;
     case 83:branch(!!this.context.fromGround);break;
@@ -100,6 +105,11 @@ export class AirTrickScript {
    }
   }
   if(this.active)throw Error('Original trick script failed to yield');
+ }
+ hold(points){
+  this.tweakTicks++;const limit=this.lipLimit?Math.trunc(this.lipLimit*(2000+113*(this.context.lipBalance??50))/10000):0;
+  if(this.lipLimit&&this.tweakTicks>limit){this.events.push({type:'bail',number:this.lipBail});return;}
+  this.events.push({type:'hold',points});
  }
  advance(dt,held=true){
   if(!this.playing)return;
