@@ -178,7 +178,8 @@ export class SkaterPhysics {
     if(!this.grounded){
       const guide=this.world.airGuide(old,this.position);
       if(guide&&this.velocity.y>0&&!transfer){
-        guide.heading=this.vertGuide?.heading??this.heading;
+        const backwards=this.velocity.x*Math.sin(this.heading)+this.velocity.z*Math.cos(this.heading)<0;
+        guide.heading=this.vertGuide?.heading??(this.heading+(backwards?Math.PI:0));
         const entrySpeed=this.velocity.length(),entering=!this.vertGuide;
         this.vertGuide=guide;this.position.copy(guide.point).addScaledVector(guide.normal,.04);this.velocity.projectOnPlane(guide.normal);
         // Rotate travel onto the vert guide without discarding the approach energy.

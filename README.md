@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.18
+## Current build — 0.2.19
+
+Fakie entries retain the opposite board-facing reference during vert airs. The visible vertical-ramp orientation fallback also distinguishes forward from backward approaches rather than choosing the same pose for both. Original Marseille guide-entry and vertical-basis regressions cover the distinction; visual playtesting is still outstanding.
 
 Forward input no longer applies ground-kick acceleration while airborne. This preserves incoming horizontal momentum during fakie airs instead of accelerating against backward travel. Ground pushing, forward-held rolling and transfer selection remain separate. The three Hangar gap routes were reverified without airborne kick acceleration.
 
