@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.16
+## Current build — 0.2.17
+
+Holding forward follows supported gentle crests and bowl bumps instead of automatically launching off them. Explicit ollies still launch, and releasing forward retains natural lip airs. Drops without support and steep vert transitions remain airborne cases. Regression checks separate grounded bump traversal from deliberate jumping and forward-released ramp airs.
 
 Charged ollie releases survive a 120 ms coping-contact grace period and add lift once to existing upward travel. Entering a vert guide preserves approach speed instead of discarding its normal component. A same-approach Marseille regression now verifies over two additional world units of height from a charged release before the coping; normal and fakie late-release checks reject a second boost. Exact original tuning and hands-on acceptance remain unverified.
 

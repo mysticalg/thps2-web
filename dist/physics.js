@@ -148,7 +148,8 @@ export class SkaterPhysics {
         const dn=floor.normal;
         // Carry momentum off abrupt lips instead of gluing the board to a falling surface.
         const leavingLip=this.velocity.y>4&&this.velocity.dot(dn)>2&&dn.y>this.normal.y+.12;
-        if(leavingLip||this.velocity.y>4&&floor.y<this.position.y-.22){this.grounded=false;this.airtime=0;}
+        const rollOver=input.push&&this.normal.y>.5&&dn.y>.5;
+        if(!rollOver&&(leavingLip||this.velocity.y>4&&floor.y<this.position.y-.22)){this.grounded=false;this.airtime=0;}
         else {this.position.y=floor.y+.06;this.normal.copy(dn);this.groundFace=floor.face;}
       }else {this.grounded=false;this.airtime=0;}
     }else{

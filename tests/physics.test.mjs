@@ -5,6 +5,15 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('holding forward rolls over a small crest while an explicit ollie still launches',()=>{
+ const section=(z0,y0,z1,y1)=>[face([-10,y0,z0],[10,y0,z0],[10,y1,z1]),face([-10,y0,z0],[10,y1,z1],[-10,y1,z1])];
+ const faces=[...section(-20,0,0,0),...section(0,0,2,1),...section(2,1,4,0),...section(4,0,30,0)];
+ for(const jump of [false,true]){
+  const p=new SkaterPhysics(new World(faces));p.respawn(new Vector3(0,.06,-2),0);p.speed=24;let air=false;
+  for(let i=0;i<100;i++){p.step(1/120,{push:true,jump:jump&&i===12});air||=!p.grounded;}
+  assert.equal(air,jump,'forward-held terrain following must not suppress a deliberate ollie');assert(p.position.z>5);
+ }
+});
 test('a curved transition continues up its visible vertical section before launching',()=>{
  const faces=[face([-10,0,0],[10,0,0],[10,5,5]),face([-10,0,0],[10,5,5],[-10,5,5]),
  face([-10,5,5],[10,5,5],[10,9,5]),face([-10,5,5],[10,9,5],[-10,9,5])];
@@ -63,13 +72,13 @@ test('riding up a ramp carries upward momentum into an air above its flat deck',
  let air=false,apex=0;for(let i=0;i<180;i++){p.step(1/120,{});if(!p.grounded&&p.position.z>=5)air=true;apex=Math.max(apex,p.position.y);}
  assert(air,'flattening at a ramp lip must release the board into the air');assert(apex>6,'retain sufficient upward momentum to perform an air');
 });
-test('Marseille ramp approach launches a long enough air for the original kickflip and lands',()=>{
+test('releasing forward on Marseille ramp approach launches enough air for the original kickflip and lands',()=>{
  const d=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url)));
  const p=new SkaterPhysics(new World(d.collision));
  p.respawn(new Vector3(91.8375,4.418333333333333,6.683333333333334),-2.4137422013463454);p.speed=30;
  let airborne=0,longest=0,landed=false;
  for(let i=0;i<480;i++){
-  p.step(1/120,{push:true});
+  p.step(1/120,{push:false});
   if(!p.grounded)airborne+=1/120;
   else{if(airborne>.8){longest=airborne;landed=true;break;}airborne=0;}
  }

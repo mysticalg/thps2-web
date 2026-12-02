@@ -6,7 +6,7 @@ const evidence=JSON.parse(fs.readFileSync(new URL('./gap-route-evidence.json',im
 for(const route of evidence)test(`physics can clear and land original Hangtime gap ${route.gapId}`,()=>{
  assert(!route.failed);const w=new World(d.collision),rules=new HangarRules(data,d.collision),p=new SkaterPhysics(w);
  if(route.gapId===2710)for(const id of data.mechanisms.helicopter.removedStaticObjects)w.disable('hangar',id);
- const g=data.gaps.find(g=>g.gapId===route.gapId),a=g.sourceObjects[0].position,b=g.targetObjects[0].position,heading=Math.atan2(b[0]-a[0],b[2]-a[2]);
+ const g=data.gaps.find(g=>g.gapId===route.gapId),a=(route.reverse?g.targetObjects:g.sourceObjects)[0].position,b=(route.reverse?g.sourceObjects:g.targetObjects)[0].position,heading=Math.atan2(b[0]-a[0],b[2]-a[2]);
  p.respawn(new Vector3(...route.start),heading);p.speed=34;p.jumpLock=0;let landed=false;
  for(let i=0;i<480;i++){const from=p.position.toArray(),t=i/120;p.step(1/120,{push:true,jump:t>=route.delay&&t<route.delay+.06});rules.step(1/120,{from,to:p.position.toArray(),speed:p.speed,grounded:p.grounded,grinding:false,input:{}});if(p.grounded&&rules.pendingGaps.has(route.gapId)){rules.bank();landed=true;break;}}
  assert(landed,'must cross both original polygons AND return to solid geometry');assert(rules.landedGaps.has(route.gapId));

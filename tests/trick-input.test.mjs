@@ -51,7 +51,7 @@ test('Marseille ramp tap triggers one kickflip with enough air to finish and lan
  p.respawn(new Vector3(91.8375,4.418333333333333,6.683333333333334),-2.4137422013463454);p.speed=30;
  let tricks=0,trickTime=-1,landTime=-1;
  for(let i=0;i<360;i++){
-  const input={push:true,flip:i>=14&&i<18};p.step(1/120,input);
+  const input={push:false,flip:i>=14&&i<18};p.step(1/120,input);
   if(t.update(input,1/120,!p.grounded)){tricks++;trickTime=i/120;}
   if(tricks&&p.grounded){landTime=i/120;break;}
  }
