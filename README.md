@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.17
+## Current build — 0.2.18
+
+Forward input no longer applies ground-kick acceleration while airborne. This preserves incoming horizontal momentum during fakie airs instead of accelerating against backward travel. Ground pushing, forward-held rolling and transfer selection remain separate. The three Hangar gap routes were reverified without airborne kick acceleration.
 
 Holding forward follows supported gentle crests and bowl bumps instead of automatically launching off them. Explicit ollies still launch, and releasing forward retains natural lip airs. Drops without support and steep vert transitions remain airborne cases. Regression checks separate grounded bump traversal from deliberate jumping and forward-released ramp airs.
 

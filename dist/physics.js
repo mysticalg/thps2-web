@@ -154,7 +154,6 @@ export class SkaterPhysics {
       }else {this.grounded=false;this.airtime=0;}
     }else{
       this.airtime+=dt;this.heading-=turn*5.2*dt;
-      if(input.push){this.velocity.x+=Math.sin(this.heading)*1.8*dt;this.velocity.z+=Math.cos(this.heading)*1.8*dt;}
       this.velocity.y-=26*dt;this.position.addScaledVector(this.velocity,dt);
       if(this.velocity.y>0){
         const ceiling=this.world.ground(this.position.x,this.position.z,this.position.y+2.5,old.y+2.5);

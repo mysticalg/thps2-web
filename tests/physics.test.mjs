@@ -5,6 +5,13 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('forward input in an air does not kick against incoming fakie momentum',()=>{
+ for(const speed of [-10,10]){
+  const p=new SkaterPhysics(new World([]));p.position.set(0,10,0);p.heading=0;p.velocity.set(0,12,speed);
+  for(let i=0;i<60;i++)p.step(1/120,{push:true});
+  assert.equal(p.velocity.z,speed,'ground kick acceleration must not act while airborne');assert.equal(p.velocity.x,0);
+ }
+});
 test('holding forward rolls over a small crest while an explicit ollie still launches',()=>{
  const section=(z0,y0,z1,y1)=>[face([-10,y0,z0],[10,y0,z0],[10,y1,z1]),face([-10,y0,z0],[10,y1,z1],[-10,y1,z1])];
  const faces=[...section(-20,0,0,0),...section(0,0,2,1),...section(2,1,4,0),...section(4,0,30,0)];
