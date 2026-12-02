@@ -1,0 +1,96 @@
+HANGAR ORIGINAL INTERACTION DATA
+Recovered from supplied SLUS_010.66 disc; 2026-12-02.
+
+assets/interactions.json preserves the original TRG node graph and binary
+positions with object/model checksum matches. Positions use original integer
+level mesh units, Y up. Angles retain raw PSX4096/revolution values. Mesh
+objectIds arrays and objects metadata let the runtime separate selected
+triangles from merged static texture batches.
+
+ACTOR PLACEMENT
+skhan_o.psx is a prototype library, not a scene. Do not render its 20 objects
+at their stored editor positions. Each actor contains a prototype object ID,
+source position, and original TRG position/angles. Recenter prototype mesh
+vertices by prototype.position, apply the script actor orientation, and place
+at actor.position. Multiple actors can reuse a prototype independently.
+81 actor nodes are preserved, including geometry actors and script-only logic.
+
+HELICOPTER
+Static trigger object25 (model25) checksum BB62E280, TRG node129.
+The linked signal node108 activates body node7/model52F8D856 and rotor nodes
+399/F9F70545,400/BE9C821F. Their scene positions are in actors[].
+Body waits95 frames after signal, then ascends in original staged speeds:
+4 for25 frames;8,12,16,24,32,48 for30 frames each (Y up in browser).
+Rotor accelerates about original Y by4 for95 frames, then continues spinning.
+Node261 kills crate631 (static helicopter collision object397/AFFBA04A) and
+crate425 (secret-room door object173/C4E27279).
+Node109 receives the signal and kills obsolete rail nodes through110.
+The secret tape is pickup node149 at [11009,1004,-3182], beyond that door.
+The trigger checksum is associated with grinding the helicopter rotor; the
+original generic pulse graph is preserved rather than assumed proximity.
+
+WIND TUNNEL / PROPELLER
+Static trigger object24 (model24) checksum538139A1, TRG node104.
+Signal node107 activates propeller-blade actors96/9EDCFC51 and105/07D5ADEB.
+Both spin about original X by48 for96 frames, then24 for62 frames, then0.
+Node106 kills crate424: static door object172 checksum5667BAE5.
+The linked spawn nodes also create the tunnel fan and sound actors167,470,
+440,539,472,473 and make relevant geometry visible using node547.
+Alternative entrance graph659 is also preserved.
+
+BARREL HUNT
+Five distinct static barrel-stack collision objects trigger one-shot counters:
+TRG257 -> object100, checksumE2571CEE, dynamic nodes240,256,239.
+TRG258 -> object101, checksum7B5E4D54, dynamic nodes247,248,246.
+TRG259 -> object102, checksum923DE861, dynamic nodes222,245,223.
+TRG260 -> object103, checksumE53AD8F7, dynamic nodes244,254,243.
+TRG410 -> object163, checksum7C33894D, dynamic nodes242,255,241.
+Each event kills its three bouncy barrel actors and pulses goal counter336.
+Count each stack once, not each individual barrel.
+
+COLLECTIBLES
+Five pilot wings use original prototype object8 checksumD0C4F2DA and pickup
+nodes319..323. Their exact Y-up coordinates are in pickups[].
+Letters:311..315. Cash:328..335 (six50 and two100 pickups). Tape:149.
+19 original pickups total. Do not substitute guessed positions.
+
+GAPS AND GOALS
+46 GapPolyHit records include source and target model checksums and resolved
+main object IDs. These are paired polygon/object events, not radius regions.
+Preserve their ordering/trick-state conditions in the gameplay implementation.
+Original gap labels, scores, and metadata were read from the retail executable
+pointer table at file offsets0xADF74..0xAE088 (PS-X EXE load base80010000).
+
+The three Hangtime goal gaps, each marked metadata0x10000:
+2701 HALFPIPE HANGTIME (500)
+2709 WINGTIP HANGTIME (500)
+2710 SKYCRANE HANGTIME (500)
+
+Nosegrind Over The Pipe: original goal table type5 points to stringNOSEGRIND.
+Gap2702 HALFPIPE GRIND (250) uniquely carries metadata0x20000 and pairs
+object21/hash0108955F with object22/hash9801C4E5 via TRG92/93. This is strong
+data evidence that the goal requires a Nosegrind while completing this gap;
+the goal-condition executable branch has not been traced. Gap2700 is instead
+INSTRUMENT LANDING (500), not one of the three Hangtime gaps.
+
+VISIBILITY
+34 SetVisibilityInBox commands were decoded including original inside/outside
+selection, visible state, bounds, and selected static object IDs. These are
+render-visibility operations; do not automatically remove collision for every
+visibility change. Explicit killed crate/object IDs above identify doors.
+
+REPRODUCIBILITY / LIMITATIONS
+export_interactions.py consumes the extracted skhan_t.trg, retail executable,
+research disassembly work/hangar-trg.txt and current geometry JSON metadata.
+The graph/script parameter recovery is direct from original data. High-level
+mechanism names are identified from wiring, geometry checksums, positions,
+and recognizable behavior. Script speed/timing execution in the browser still
+needs comparison to original hardware/emulator playback for exact parity.
+
+References used to interpret the command payload formats:
+https://github.com/JayFoxRox/thps2-tools (TRG disassembler)
+https://github.com/emoluvjd2/thps2-demo-decomp (TRIG/DECOMP/UTILS semantics)
+
+Rotation coordinate conversion: after reflecting Y, raw PSX Euler axis signs
+become(-X,+Y,-Z). The legacy doorActorNodes field aliases the propeller actors;
+prefer propellerActorNodes. Static object172 is the removed obstruction.

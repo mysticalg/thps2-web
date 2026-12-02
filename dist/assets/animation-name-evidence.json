@@ -1,0 +1,250 @@
+[
+  {
+    "index": 0,
+    "name": "ride",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 1,
+    "name": "push",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 3,
+    "name": "push-recover",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 4,
+    "name": "ollie",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 5,
+    "name": "landing",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 8,
+    "name": "crouch",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 14,
+    "name": "air",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 15,
+    "name": "indy",
+    "originalScriptLabel": "Indy",
+    "tricksByteOffset": 24182,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 20,
+    "name": "kickflip",
+    "originalScriptLabel": "Kickflip",
+    "tricksByteOffset": 21564,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 21,
+    "name": "heelflip",
+    "originalScriptLabel": "HeelFlip",
+    "tricksByteOffset": 21620,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 26,
+    "name": "air-crouched",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 27,
+    "name": "air-upright",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 40,
+    "name": "manual",
+    "originalScriptLabel": "MANUAL / Nosegrind",
+    "tricksByteOffset": 30024,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 41,
+    "name": "nose-manual",
+    "originalScriptLabel": "NOSE MANUAL",
+    "tricksByteOffset": 29920,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 42,
+    "name": "fifty-fifty",
+    "originalScriptLabel": "FS 50-50 / BS 50-50",
+    "tricksByteOffset": 20184,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 46,
+    "name": "bail-side",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 53,
+    "name": "360-shoveit",
+    "originalScriptLabel": "360 Shove It",
+    "tricksByteOffset": 21841,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 54,
+    "name": "bail",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 56,
+    "name": "bail-forward",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 65,
+    "name": "manual-enter",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 66,
+    "name": "nose-manual-enter",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 68,
+    "name": "fifty-fifty-enter",
+    "originalScriptLabel": "FS 50-50 / BS 50-50 entry",
+    "tricksByteOffset": 20184,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 99,
+    "name": "backside-noseslide",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 107,
+    "name": "frontside-shoveit",
+    "originalScriptLabel": "FS Shove It",
+    "tricksByteOffset": 21788,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 108,
+    "name": "shoveit",
+    "originalScriptLabel": "Pop Shove It",
+    "tricksByteOffset": 21734,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 112,
+    "name": "melon",
+    "originalScriptLabel": "Melon",
+    "tricksByteOffset": 24500,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 114,
+    "name": "mute",
+    "originalScriptLabel": "Mute",
+    "tricksByteOffset": null,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 115,
+    "name": "nosegrab",
+    "originalScriptLabel": "Nosegrab",
+    "tricksByteOffset": 24801,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 118,
+    "name": "tailgrab",
+    "originalScriptLabel": "Tailgrab",
+    "tricksByteOffset": 24282,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 128,
+    "name": "backside-boardslide",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo state-code usage or bail-script header; role name is descriptive",
+    "isOriginalEnumName": false
+  },
+  {
+    "index": 40,
+    "name": "nosegrind",
+    "originalScriptLabel": "MANUAL / Nosegrind",
+    "tricksByteOffset": 30024,
+    "evidence": "tricks.bin original label and animation-set opcode",
+    "isOriginalEnumName": false
+  }
+]

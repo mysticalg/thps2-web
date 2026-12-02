@@ -1,0 +1,102 @@
+"""THPS2 PS1 compressed animation extractor.
+Channel decoder adapted from MIT neversoft-multitool PsxAnimDecompressor.cs.
+See THIRD-PARTY-ANIMATION-LICENSE.txt. Data/PSH mapping read from supplied disc.
+Outputs model-indexed absolute part matrices, Y up, in level mesh units.
+"""
+import pathlib,struct,json,math,sys
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+from convert_hangar_assets import PSX,SRC,OUT
+
+def s16(x):return (x+32768)%65536-32768
+
+def stream(d,p,frames):
+ header=d[p];p+=1;interval=(header>>4)+1;mode=header&15
+ if mode==15:return [0]*frames,p
+ val=struct.unpack_from('<h',d,p)[0];p+=2
+ if mode==14:return [val]*frames,p
+ samples=[val];n=(frames-1)//interval;remainder=(frames-1)%interval;bit=0
+ for span in [interval]*n+([remainder] if remainder else []):
+  if mode==0:endpoint=struct.unpack_from('<h',d,p)[0];p+=2;delta=endpoint-val
+  else:
+   width=mode+1;window=int.from_bytes(d[p:p+3],'big');delta=(window>>(24-bit-width))&((1<<width)-1)
+   if delta&(1<<(width-1)):delta-=1<<width
+   bit+=width;p+=bit//8;bit%=8;endpoint=s16(val+delta)
+  inc=int(delta/span)
+  for _ in range(span-1):val=s16(val+inc);samples.append(val)
+  val=endpoint;samples.append(val)
+ if bit:p+=1
+ if len(samples)!=frames:raise ValueError('Incorrect decoded sample count')
+ return samples,p
+
+def mul(a,b):return [[sum(a[i][k]*b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+def rotate(r,v):return [sum(r[i][k]*v[k] for k in range(3)) for i in range(3)]
+def rotation(x,y,z):
+ x,y,z=[v*math.tau/4096 for v in [x,y,z]];sx,cx=math.sin(x),math.cos(x);sy,cy=math.sin(y),math.cos(y);sz,cz=math.sin(z),math.cos(z)
+ rx=[[1,0,0],[0,cx,-sx],[0,sx,cx]];ry=[[cy,0,sy],[0,1,0],[-sy,0,cy]];rz=[[cz,-sz,0],[sz,cz,0],[0,0,1]]
+ return mul(mul(ry,rx),rz)
+
+def decode(index,a):
+ base,size=a.tags[44];off,n=struct.unpack_from('<II',a.d,base+4+8*index);p=base+off;channels=[]
+ for bone in range(a.nm):
+  bc=[]
+  for c in range(6):samples,p=stream(a.d,p,n);bc.append(samples)
+  channels.append(bc)
+ nextoff=struct.unpack_from('<I',a.d,base+4+8*(index+1))[0] if index+1<a.u(base) else size
+ if p!=base+nextoff and not (index+1==a.u(base) and base+nextoff-p<=3 and not any(a.d[p:base+nextoff])):raise ValueError(f'Animation {index} extent mismatch {p-base} != {nextoff}')
+ return channels,n,p-base-off
+
+def matrices(channels,n,parents):
+ frames=[]
+ model_to_anim=[0,2,3,1,5,6,4,7,8,9,10,11,12,13,14,15,16,17,18]
+ for frame in range(n):
+  rots=[rotation(*(channels[b][c][frame] for c in range(3))) for b in range(19)];ts=[None]*19
+  def world(b):
+   if ts[b] is not None:return ts[b]
+   t=[channels[b][c][frame] for c in range(3,6)];parent=parents[b]
+   if parent!=b:
+    pt=world(parent);rt=rotate(rots[parent],t);t=[rt[i]+pt[i] for i in range(3)]
+   ts[b]=t;return t
+  pose=[]
+  for model,anim in enumerate(model_to_anim):
+   r=rots[anim];t=world(anim);flip=[1,-1,1]
+   pose.append([round(r[i][j]*flip[i]*flip[j],6) for i in range(3) for j in range(3)]+[round(t[i]/16*flip[i],6) for i in range(3)])
+  frames.append(pose)
+ return frames
+
+def export_rig():
+ s=PSX(SRC/'hawk2b.psx');models=s.models();anchors=[]
+ for mi,m in enumerate(models):
+  for vi,v in enumerate(m['vertices']):
+   if v[3]==1:anchors.append((mi,v))
+ groups={}
+ for oi,o in enumerate(s.objects):
+  mi=o[6];m=models[mi]
+  for face in m['faces']:
+   if face['flags']&0x80:continue
+   key=s.texture_names[face['texture']] if face['texture'] is not None else None
+   texture=f'assets/hawk-{key:08x}.png' if key is not None else None
+   groupkey=(oi,texture)
+   if groupkey not in groups:groups[groupkey]=dict(object=oi,model=mi,texture=texture,localPositions=[],joints=[])
+   group=groups[groupkey]
+   for tri in ([[0,1,2]] if face['count']==3 else [[0,1,2],[2,1,3]]):
+    for k in tri:
+     v=m['vertices'][face['indices'][k]];joint=mi
+     if v[3]==2:joint,v=anchors[v[1]]
+     group['localPositions'].extend([v[0]/16,-v[1]/16,v[2]/16]);group['joints'].append(joint)
+ rig=dict(source='hawk2b.psx',units='level integer mesh units; Y up',meshes=list(groups.values()))
+ (OUT/'skater-animation-rig.json').write_text(json.dumps(rig,separators=(',',':')))
+
+if __name__=='__main__':
+ a=PSX(SRC/'sk2anim.psx');p,n=a.tags[0x52454948];parents=list(struct.unpack_from('<19H',a.d,p));clips=[];allclips=[];audit=[]
+ names={0:'ride',1:'push',3:'push-recover',4:'ollie',5:'landing',8:'crouch',14:'air',26:'air-crouched',27:'air-upright',20:'kickflip',21:'heelflip',108:'shoveit',107:'frontside-shoveit',53:'360-shoveit',15:'indy',112:'melon',114:'mute',115:'nosegrab',118:'tailgrab',40:'manual',41:'nose-manual',42:'fifty-fifty',65:'manual-enter',66:'nose-manual-enter',68:'fifty-fifty-enter',54:'bail',46:'bail-side',56:'bail-forward',99:'backside-noseslide',128:'backside-boardslide'}
+ for i in range(a.u(a.tags[44][0])):
+  ch,n,consumed=decode(i,a);audit.append(dict(index=i,frames=n,compressedBytes=consumed))
+  clip=dict(index=i,name=names.get(i,f'clip-{i}'),frameCount=n,fps=30,frames=matrices(ch,n,parents));allclips.append(clip)
+  if i in names:clips.append(clip)
+ out=dict(source='sk2anim.psx',format='Each frame has 19 model-indexed matrices; each [9 row-major rotation cells,3 absolute translations], all Y up and translation /16',modelToAnimationBone=[0,2,3,1,5,6,4,7,8,9,10,11,12,13,14,15,16,17,18],clips=clips)
+ # Original Nosegrind script uses slot40 for its on-rail pose; keep a named alias.
+ clips.append(dict(next(c for c in clips if c['index']==40),name='nosegrind'))
+ (OUT/'animations.json').write_text(json.dumps(out,separators=(',',':')))
+ (OUT/'animations-all.json').write_text(json.dumps(dict(out,clips=allclips),separators=(',',':')))
+ (OUT/'animation-audit.json').write_text(json.dumps(audit,indent=2));export_rig()
+ print('Decoded',len(audit),'slots;',sum(x['frames'] for x in audit),'frames; exported',[(x['index'],x['name'],x['frameCount']) for x in clips])

@@ -1,0 +1,32 @@
+TEXTURE COORDINATE / ALPHA CORRECTION
+2026-12-02
+
+PSX UV rows run top down (v=0 is top). The decoded PNG rows likewise run top
+down. Three TextureLoader uses Texture.flipY=true by default, so normalized
+Three UVs must be U=u/width, V=1-v/height. A second raw v/height mapping flips
+images. Source Mullet face vertices prove the orientation: worldY1600 maps
+PSXv0 and worldY850 mapsPSXv62 on its64-pixel texture. Corrected exported UVs
+are respectively1.0 and0.03125. LOGO sign faces use the same convention.
+No face flag requires a separate Y inversion. Quad indices retain PSX strip
+order [0,1,2] and [2,1,3], with UVs attached to the corresponding source vertex.
+The included texture-orientation-proof.png shows the source and mappings.
+
+Transparent-key source colors include exact magenta plus quantized near-key
+variants: plane texture4C716D9E contains six(255,8,255) pixels; engine texture
+D875D30E contains two(247,0,247) pixels. Those account for fine colored lines
+left after removing exact(255,0,255). The key policy now treats RGB555 R/B>=30
+andG<=1 as transparent, alongside zero. This removes these eight near-key
+source texels and their prototype-library duplicate.
+
+Fully transparent pixels have nearest opaque RGB bled into them while alpha
+remains0. This prevents generated GPU mipmaps from mixing invisible magenta
+RGB into partially visible edge samples. Visible non-key source texels are
+unchanged. Texture dimensions, palette-to-RGB conversion and mesh coordinates
+remain unchanged.
+
+mesh.faceFlags and mesh.surfaceFlags now contain original values per triangle,
+parallel to mesh.objectIds. All actor/object metadata remains in place.
+
+Checks: Mullet top/bottomUV assertion passed; all mesh metadata array counts
+match triangle counts; no opaque high-red/high-blue/low-green key texels remain
+in the decoded PNG set. Browser confirmation is owned by the main agent.

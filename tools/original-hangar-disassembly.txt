@@ -1,0 +1,3819 @@
+# Disassembly of outputs\thps2-research\extracted\assets\skhan_t.trg
+.header 0x4752545F 0x00000002
+
+# node 0 at 2864 (assumed size: 102): type 8
+2902
+0      Restart: 'Start' [2, 250, 157, 532, 540, 238, 556, 550] -0.244385 -0.525879 0.683838 0x0000 0x0000 0x0000
+SetReverbType(1)
+SetCheatRestarts("Start", "Heli Side")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("SkHan")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SendPulse()
+SetSkyColor(0x0004080A)
+EndCommandList()
+
+# node 1 at 2966 (assumed size: 66): type 4
+AutoExec:
+SetFadeColor(0x80000000)
+SetRestart("Start")
+SetRestart2("2P Start 1")
+SetGameLevel(0)
+SpoolIn("SkHan_l")
+SpoolIn("SkHan_O")
+SetObjFile("SkHan_O")
+EndCommandList()
+
+# node 2 at 3032 (assumed size: 44): type 6
+CommandPoint: [137, 177, 232, 231, 233, 236, 237, 235, 234, 379, 382, 380, 381], 0x00000000
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 3 at 3076 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [300] 0x60659EF4
+
+# node 4 at 3088 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xBBBC41ED
+
+# node 5 at 3096 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [302] 0x1762AE62
+
+# node 6 at 3108 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [301] 0x8869912D
+
+# node 7 at 3120 (assumed size: 184): type 1
+  7: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.071044921875, -0.09521484375, -0.890380859375, '0x0000', '0x0000', '0x0000'] # []
+1   3156 V_MODEL_CHECKSUM(0x52F8D856)
+1   3158 C_WAIT_FOR_SIGNAL()
+1   3162 C_PLAY_SFX(305)
+1   3166 C_WAIT(95)
+1   3170 C_PLAY_LOOPING_SFX(360)
+1   3178 V_VELOCITY(0, -4, 0)
+1   3186 V_ANGULAR_ACCELERATION(0, 2, 0)
+1   3190 C_WAIT(25)
+1   3198 V_VELOCITY(0, -8, 0)
+1   3206 V_ANGULAR_ACCELERATION(0, -3, 0)
+1   3210 C_WAIT(30)
+1   3218 V_VELOCITY(0, -12, 0)
+1   3226 V_ANGULAR_ACCELERATION(0, 4, 0)
+1   3230 C_WAIT(30)
+1   3238 V_VELOCITY(0, -16, 0)
+1   3246 V_ANGULAR_ACCELERATION(0, -2, 0)
+1   3250 C_WAIT(30)
+1   3258 V_VELOCITY(0, -24, 0)
+1   3266 V_ANGULAR_ACCELERATION(0, -2, 0)
+1   3270 C_WAIT(30)
+1   3278 V_VELOCITY(0, -32, 0)
+1   3282 C_WAIT(30)
+1   3290 V_VELOCITY(0, -48, 0)
+1   3294 C_WAIT(30)
+1   3296 C_STOP_LOOPING_SFX()
+1   3300 C_PLAY_SFX(306)
+1   3302 C_DIE_QUIETLY()
+1   3304 C_DONE()
+
+# node 8 at 3304 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['1.084717 -0.108154 -0.646973'], 1, 'UNK/THPS2']
+
+# node 9 at 3322 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[401], '    ', ['1.084717 -0.108154 -1.106689'], 1, 'UNK/THPS2']
+
+# node 10 at 3342 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[11], '    ', ['1.084717 -0.127197 -0.876709'], 1, 'UNK/THPS2']
+
+# node 11 at 3362 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['1.286133 -0.107666 -0.760498'], 1, 'UNK/THPS2']
+
+# node 12 at 3382 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[10], '    ', ['0.887939 -0.107666 -0.990479'], 1, 'UNK/THPS2']
+
+# node 13 at 3402 (assumed size: 10): type 12
+TrickOb:      THPS2=0: [302] 0xF96CCF4E
+
+# node 14 at 3412 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [302] 0x100F6A7B
+
+# node 15 at 3424 (assumed size: 8): type 2
+Crate 0x0000      0x0769D0EB
+
+# node 16 at 3432 (assumed size: 16): type 6
+CommandPoint: [441], 0x0CD90B6D
+SendKillLoudly()
+EndCommandList()
+
+# node 17 at 3448 (assumed size: 16): type 6
+CommandPoint: [443], 0xE2D76A41
+SendKillLoudly()
+EndCommandList()
+
+# node 18 at 3464 (assumed size: 16): type 6
+CommandPoint: [442], 0x95D05AD7
+SendKillLoudly()
+EndCommandList()
+
+# node 19 at 3480 (assumed size: 16): type 6
+CommandPoint: [454], 0x0BB4CF74
+SendKillLoudly()
+EndCommandList()
+
+# node 20 at 3496 (assumed size: 16): type 6
+CommandPoint: [452], 0x7CB3FFE2
+SendKillLoudly()
+EndCommandList()
+
+# node 21 at 3512 (assumed size: 16): type 6
+CommandPoint: [445], 0xE5BAAE58
+SendKillLoudly()
+EndCommandList()
+
+# node 22 at 3528 (assumed size: 16): type 6
+CommandPoint: [444], 0x92BD9ECE
+SendKillLoudly()
+EndCommandList()
+
+# node 23 at 3544 (assumed size: 16): type 6
+CommandPoint: [15], 0x0202835F
+SendKillLoudly()
+EndCommandList()
+
+# node 24 at 3560 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[30], '0000', ['-0.366455 -0.190186 -0.780029'], 1, 'UNK/THPS2']
+
+# node 25 at 3582 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[24], '    ', ['-0.366455 -0.196777 -0.827881'], 1, 'UNK/THPS2']
+
+# node 26 at 3602 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[25], '    ', ['-0.366455 -0.196777 -0.875732'], 1, 'UNK/THPS2']
+
+# node 27 at 3622 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[26], '    ', ['-0.366455 -0.190186 -0.923584'], 1, 'UNK/THPS2']
+
+# node 28 at 3642 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[27], '    ', ['-0.366455 -0.161865 -0.971436'], 1, 'UNK/THPS2']
+
+# node 29 at 3662 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[28, 199], '0000', ['-0.366455 -0.107666 -1.019043'], 1, 'UNK/THPS2']
+
+# node 30 at 3686 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[31], '    ', ['-0.366455 -0.161865 -0.732178'], 1, 'UNK/THPS2']
+
+# node 31 at 3706 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.366455 -0.107666 -0.681885'], 1, 'UNK/THPS2']
+
+# node 32 at 3726 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[35], '    ', ['-0.244385 -0.161865 -0.971436'], 1, 'UNK/THPS2']
+
+# node 33 at 3746 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[36], '    ', ['-0.244385 -0.196777 -0.827881'], 1, 'UNK/THPS2']
+
+# node 34 at 3766 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[33], '    ', ['-0.244385 -0.196777 -0.875732'], 1, 'UNK/THPS2']
+
+# node 35 at 3786 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[34], '    ', ['-0.244385 -0.190186 -0.923584'], 1, 'UNK/THPS2']
+
+# node 36 at 3806 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[38], '    ', ['-0.244385 -0.190186 -0.780029'], 1, 'UNK/THPS2']
+
+# node 37 at 3826 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[32, 199], '0000', ['-0.244385 -0.107666 -1.019043'], 1, 'UNK/THPS2']
+
+# node 38 at 3850 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[39], '    ', ['-0.244385 -0.161865 -0.732178'], 1, 'UNK/THPS2']
+
+# node 39 at 3870 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.244385 -0.107666 -0.681885'], 1, 'UNK/THPS2']
+
+# node 40 at 3890 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[51], '    ', ['-0.488525 -0.161865 -0.971436'], 1, 'UNK/THPS2']
+
+# node 41 at 3910 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[48], '    ', ['-0.610596 -0.196777 -0.827881'], 1, 'UNK/THPS2']
+
+# node 42 at 3930 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[41], '    ', ['-0.610596 -0.196777 -0.875732'], 1, 'UNK/THPS2']
+
+# node 43 at 3950 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[42], '    ', ['-0.610596 -0.190186 -0.923584'], 1, 'UNK/THPS2']
+
+# node 44 at 3970 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[43], '    ', ['-0.610596 -0.161865 -0.971436'], 1, 'UNK/THPS2']
+
+# node 45 at 3990 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[44, 199], '0000', ['-0.610596 -0.107666 -1.019043'], 1, 'UNK/THPS2']
+
+# node 46 at 4014 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[47], '    ', ['-0.610596 -0.161865 -0.732178'], 1, 'UNK/THPS2']
+
+# node 47 at 4034 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.610596 -0.107666 -0.681885'], 1, 'UNK/THPS2']
+
+# node 48 at 4054 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[46], '    ', ['-0.610596 -0.190186 -0.780029'], 1, 'UNK/THPS2']
+
+# node 49 at 4074 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[52], '    ', ['-0.488525 -0.196777 -0.827881'], 1, 'UNK/THPS2']
+
+# node 50 at 4094 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[49], '    ', ['-0.488525 -0.196777 -0.875732'], 1, 'UNK/THPS2']
+
+# node 51 at 4114 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[50], '    ', ['-0.488525 -0.190186 -0.923584'], 1, 'UNK/THPS2']
+
+# node 52 at 4134 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[54], '    ', ['-0.488525 -0.190186 -0.780029'], 1, 'UNK/THPS2']
+
+# node 53 at 4154 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[40, 199], '0000', ['-0.488525 -0.107666 -1.019043'], 1, 'UNK/THPS2']
+
+# node 54 at 4178 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[55], '    ', ['-0.488525 -0.161865 -0.732178'], 1, 'UNK/THPS2']
+
+# node 55 at 4198 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.488525 -0.107666 -0.681885'], 1, 'UNK/THPS2']
+
+# node 56 at 4218 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[59], '    ', ['-0.976807 -0.161865 -0.971436'], 1, 'UNK/THPS2']
+
+# node 57 at 4238 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[60], '    ', ['-0.976807 -0.196777 -0.827881'], 1, 'UNK/THPS2']
+
+# node 58 at 4258 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[57], '    ', ['-0.976807 -0.196777 -0.875732'], 1, 'UNK/THPS2']
+
+# node 59 at 4278 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[58], '    ', ['-0.976807 -0.190186 -0.923584'], 1, 'UNK/THPS2']
+
+# node 60 at 4298 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[62], '    ', ['-0.976807 -0.190186 -0.780029'], 1, 'UNK/THPS2']
+
+# node 61 at 4318 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[56, 199], '0000', ['-0.976807 -0.107666 -1.019043'], 1, 'UNK/THPS2']
+
+# node 62 at 4342 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[63], '    ', ['-0.976807 -0.161865 -0.732178'], 1, 'UNK/THPS2']
+
+# node 63 at 4362 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.976807 -0.107666 -0.681885'], 1, 'UNK/THPS2']
+
+# node 64 at 4382 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[75], '    ', ['-0.732666 -0.161865 -0.971436'], 1, 'UNK/THPS2']
+
+# node 65 at 4402 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[72], '    ', ['-0.854736 -0.196777 -0.827881'], 1, 'UNK/THPS2']
+
+# node 66 at 4422 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[65], '    ', ['-0.854736 -0.196777 -0.875732'], 1, 'UNK/THPS2']
+
+# node 67 at 4442 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[66], '    ', ['-0.854736 -0.190186 -0.923584'], 1, 'UNK/THPS2']
+
+# node 68 at 4462 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[67], '    ', ['-0.854736 -0.161865 -0.971436'], 1, 'UNK/THPS2']
+
+# node 69 at 4482 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[68, 199], '0000', ['-0.854736 -0.107666 -1.019043'], 1, 'UNK/THPS2']
+
+# node 70 at 4506 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[71], '    ', ['-0.854736 -0.161865 -0.732178'], 1, 'UNK/THPS2']
+
+# node 71 at 4526 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.854736 -0.107666 -0.681885'], 1, 'UNK/THPS2']
+
+# node 72 at 4546 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[70], '    ', ['-0.854736 -0.190186 -0.780029'], 1, 'UNK/THPS2']
+
+# node 73 at 4566 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[76], '    ', ['-0.732666 -0.196777 -0.827881'], 1, 'UNK/THPS2']
+
+# node 74 at 4586 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[73], '    ', ['-0.732666 -0.196777 -0.875732'], 1, 'UNK/THPS2']
+
+# node 75 at 4606 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[74], '    ', ['-0.732666 -0.190186 -0.923584'], 1, 'UNK/THPS2']
+
+# node 76 at 4626 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[78], '    ', ['-0.732666 -0.190186 -0.780029'], 1, 'UNK/THPS2']
+
+# node 77 at 4646 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[64, 199], '0000', ['-0.732666 -0.107666 -1.019043'], 1, 'UNK/THPS2']
+
+# node 78 at 4670 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[79], '    ', ['-0.732666 -0.161865 -0.732178'], 1, 'UNK/THPS2']
+
+# node 79 at 4690 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.732666 -0.107666 -0.681885'], 1, 'UNK/THPS2']
+
+# node 80 at 4710 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x73700204
+
+# node 81 at 4720 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [421] 0x4369CA85
+
+# node 82 at 4732 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[83, 219], '    ', ['0.519531 -0.057373 -1.342773'], 1, 'UNK/THPS2']
+
+# node 83 at 4754 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.519531 -0.057373 -0.366211'], 1, 'UNK/THPS2']
+
+# node 84 at 4774 (assumed size: 28): type 6
+CommandPoint: [], 0x9993CE12
+GapPolyHit(0x009A9FA8, 2700)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 85 at 4802 (assumed size: 28): type 6
+CommandPoint: [], 0x009A9FA8
+GapPolyHit(0x9993CE12, 2700)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 86 at 4830 (assumed size: 10): type 12
+TrickOb:      THPS2=0: [303] 0x647CC1E2
+
+# node 87 at 4840 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['0.121582 -0.390381 -1.708008'], 1, 'UNK/THPS2']
+
+# node 88 at 4858 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[86, 87], '0000', ['-0.610596 -0.390381 -1.708008'], 1, 'UNK/THPS2']
+
+# node 89 at 4882 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0xF1A217B0
+
+# node 90 at 4892 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['-0.357422 -0.512451 0.059570'], 1, 'UNK/THPS2']
+
+# node 91 at 4910 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[90, 478], '0000', ['-0.946533 -0.512451 0.059570'], 1, 'UNK/THPS2']
+
+# node 92 at 4934 (assumed size: 28): type 6
+CommandPoint: [], 0x0108955F
+GapPolyHit(0x9801C4E5, 2702)
+SetInitialPulses(1)
+SendKillLoudly()
+EndCommandList()
+
+# node 93 at 4962 (assumed size: 28): type 6
+CommandPoint: [], 0x9801C4E5
+GapPolyHit(0x0108955F, 2702)
+SetInitialPulses(1)
+SendKillLoudly()
+EndCommandList()
+
+# node 94 at 4990 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.609863 -0.512451 0.059570'], 1, 'UNK/THPS2']
+
+# node 95 at 5010 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[94, 579], '0000', ['-0.138672 -0.512451 0.059570'], 1, 'UNK/THPS2']
+
+# node 96 at 5034 (assumed size: 86): type 1
+ 96: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -1.09765625, -0.102783203125, -0.851318359375, '0x0000', '0x0000', '0x0000'] # []
+1   5072 V_MODEL_CHECKSUM(0x9EDCFC51)
+1   5076 C_LABEL(0)
+1   5078 C_WAIT_FOR_SIGNAL()
+1   5082 C_PLAY_POSITIONAL_SFX(310)
+1   5090 V_ANGULAR_VELOCITY(48, 0, 0)
+1   5094 C_WAIT(96)
+1   5102 V_ANGULAR_VELOCITY(24, 0, 0)
+1   5106 C_WAIT(62)
+1   5114 V_ANGULAR_VELOCITY(0, 0, 0)
+1   5118 C_GOTO_BREAK(0)
+1   5120 C_DONE()
+
+# node 97 at 5120 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['-1.093994 -0.107666 -1.014648'], 1, 'UNK/THPS2']
+
+# node 98 at 5138 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[97], '    ', ['-1.092529 -0.111816 -0.941406'], 1, 'UNK/THPS2']
+
+# node 99 at 5158 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[98], '    ', ['-1.093994 -0.107666 -0.868164'], 1, 'UNK/THPS2']
+
+# node 100 at 5178 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[101, 103], '0000', ['-1.093994 -0.107666 -0.688232'], 1, 'UNK/THPS2']
+
+# node 101 at 5202 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[102], '    ', ['-1.092529 -0.111816 -0.761475'], 1, 'UNK/THPS2']
+
+# node 102 at 5222 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[99], '    ', ['-1.093994 -0.107666 -0.834717'], 1, 'UNK/THPS2']
+
+# node 103 at 5242 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x71FB3E92
+
+# node 104 at 5252 (assumed size: 48): type 6
+CommandPoint: [107, 106, 167, 355, 440, 470, 472, 473, 539, 547, 633, 329, 332, 331, 334], 0x538139A1
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 105 at 5300 (assumed size: 84): type 1
+105: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -1.09765625, -0.102783203125, -0.851318359375, '0x0000', '0x0000', '0x0000'] # []
+1   5336 V_MODEL_CHECKSUM(0x07D5ADEB)
+1   5340 C_LABEL(0)
+1   5342 C_WAIT_FOR_SIGNAL()
+1   5346 C_PLAY_POSITIONAL_SFX(310)
+1   5354 V_ANGULAR_VELOCITY(48, 0, 0)
+1   5358 C_WAIT(96)
+1   5366 V_ANGULAR_VELOCITY(24, 0, 0)
+1   5370 C_WAIT(62)
+1   5378 V_ANGULAR_VELOCITY(0, 0, 0)
+1   5382 C_GOTO_BREAK(0)
+1   5384 C_DONE()
+
+# node 106 at 5384 (assumed size: 16): type 6
+CommandPoint: [424], 0x00000000
+SendKillLoudly()
+EndCommandList()
+
+# node 107 at 5400 (assumed size: 16): type 6
+CommandPoint: [96, 105], 0x00000000
+SendSignal()
+EndCommandList()
+
+# node 108 at 5416 (assumed size: 24): type 6
+CommandPoint: [7, 109, 399, 400, 496], 0x00000000
+SendSignal()
+EndCommandList()
+
+# node 109 at 5440 (assumed size: 54): type 1
+109: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage: 0000 ['0x0201', '0xFF04', 1.4111328125, -0.09814453125, -1.017578125, '0x0000', '0x0000', '0x0000'] # [110]
+1   5478 C_LABEL(0)
+1   5480 C_WAIT_FOR_SIGNAL()
+1   5486 C_IF_LT(V_INPUT_SIGNAL(), 1)
+2     5490 C_GOTO_BREAK(0)
+1   5492 C_ENDIF()
+1   5494 C_DONE()
+
+# node 110 at 5494 (assumed size: 26): type 6
+CommandPoint: [12, 9, 404, 10, 403, 401], 0x00000000
+SendKill()
+EndCommandList()
+
+# node 111 at 5520 (assumed size: 154): type 1
+111: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 0.345458984375, -0.005859375, -2.601318359375, '0x0000', '0x0000', '0x0000'] # []
+1   5556 V_MODEL_CHECKSUM(0xBE9C821F)
+1   5560 C_LABEL(0)
+1   5562 C_WAIT_FOR_SIGNAL()
+1   5570 V_ANGULAR_ACCELERATION(0, 4, 0)
+1   5574 C_WAIT(95)
+1   5582 V_ANGULAR_ACCELERATION(0, 0, 0)
+1   5586 C_PLAY_LOOPING_SFX(360)
+1   5594 V_VELOCITY(0, -4, 0)
+1   5598 C_WAIT(25)
+1   5606 V_VELOCITY(0, -8, 0)
+1   5610 C_WAIT(30)
+1   5618 V_VELOCITY(0, -12, 0)
+1   5622 C_WAIT(30)
+1   5630 V_VELOCITY(0, -16, 0)
+1   5634 C_WAIT(30)
+1   5642 V_VELOCITY(0, -24, 0)
+1   5646 C_WAIT(30)
+1   5654 V_VELOCITY(0, -32, 0)
+1   5658 C_WAIT(30)
+1   5666 V_VELOCITY(0, -48, 0)
+1   5670 C_WAIT(30)
+1   5672 C_DIE_QUIETLY()
+1   5674 C_DONE()
+
+# node 112 at 5674 (assumed size: 122): type 1
+112: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.519287109375, -1.2451171875, -1.458984375, '0x0000', '0x0000', '0x0000'] # []
+1   5712 V_MODEL_CHECKSUM(0x58E547FE)
+1   5716 C_WAIT(290)
+1   5722 C_WAIT(V_RANDOM(30))
+1   5730 V_ANGULAR_VELOCITY(2, 3, 4)
+1   5738 V_VELOCITY(0, 100, 0)
+1   5742 C_WAIT(49)
+1   5750 V_VELOCITY(0, 0, 0)
+1   5754 C_SHAKE_CAMERA(1)
+1   5756 C_SHATTER()
+1   5764 V_REGISTER(0, V_RANDOM(2))
+1   5772 C_IF_EQ(V_REGISTER(0), 0)
+2     5776 C_PLAY_SFX(308)
+1   5778 C_ENDIF()
+1   5786 C_IF_EQ(V_REGISTER(0), 1)
+2     5790 C_PLAY_SFX(309)
+1   5792 C_ENDIF()
+1   5794 C_DIE_QUIETLY()
+1   5796 C_DONE()
+
+# node 113 at 5796 (assumed size: 120): type 1
+113: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.466064453125, -1.2451171875, -1.249267578125, '0x0000', '0x0000', '0x0000'] # []
+1   5832 V_MODEL_CHECKSUM(0x58E547FE)
+1   5836 C_WAIT(290)
+1   5842 C_WAIT(V_RANDOM(30))
+1   5850 V_ANGULAR_VELOCITY(2, 3, 4)
+1   5858 V_VELOCITY(0, 100, 0)
+1   5862 C_WAIT(49)
+1   5870 V_VELOCITY(0, 0, 0)
+1   5874 C_SHAKE_CAMERA(1)
+1   5876 C_SHATTER()
+1   5884 V_REGISTER(0, V_RANDOM(2))
+1   5892 C_IF_EQ(V_REGISTER(0), 0)
+2     5896 C_PLAY_SFX(308)
+1   5898 C_ENDIF()
+1   5906 C_IF_EQ(V_REGISTER(0), 1)
+2     5910 C_PLAY_SFX(309)
+1   5912 C_ENDIF()
+1   5914 C_DIE_QUIETLY()
+1   5916 C_DONE()
+
+# node 114 at 5916 (assumed size: 120): type 1
+114: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.36474609375, -1.2451171875, -1.0234375, '0x0000', '0x0000', '0x0000'] # []
+1   5952 V_MODEL_CHECKSUM(0x58E547FE)
+1   5956 C_WAIT(290)
+1   5962 C_WAIT(V_RANDOM(30))
+1   5970 V_ANGULAR_VELOCITY(2, 3, 4)
+1   5978 V_VELOCITY(0, 100, 0)
+1   5982 C_WAIT(49)
+1   5990 V_VELOCITY(0, 0, 0)
+1   5994 C_SHAKE_CAMERA(1)
+1   5996 C_SHATTER()
+1   6004 V_REGISTER(0, V_RANDOM(2))
+1   6012 C_IF_EQ(V_REGISTER(0), 0)
+2     6016 C_PLAY_SFX(308)
+1   6018 C_ENDIF()
+1   6026 C_IF_EQ(V_REGISTER(0), 1)
+2     6030 C_PLAY_SFX(309)
+1   6032 C_ENDIF()
+1   6034 C_DIE_QUIETLY()
+1   6036 C_DONE()
+
+# node 115 at 6036 (assumed size: 120): type 1
+115: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.105224609375, -1.2451171875, -1.405517578125, '0x0000', '0x0000', '0x0000'] # []
+1   6072 V_MODEL_CHECKSUM(0x58E547FE)
+1   6076 C_WAIT(290)
+1   6082 C_WAIT(V_RANDOM(30))
+1   6090 V_ANGULAR_VELOCITY(2, 3, 4)
+1   6098 V_VELOCITY(0, 100, 0)
+1   6102 C_WAIT(49)
+1   6110 V_VELOCITY(0, 0, 0)
+1   6114 C_SHAKE_CAMERA(1)
+1   6116 C_SHATTER()
+1   6124 V_REGISTER(0, V_RANDOM(2))
+1   6132 C_IF_EQ(V_REGISTER(0), 0)
+2     6136 C_PLAY_SFX(308)
+1   6138 C_ENDIF()
+1   6146 C_IF_EQ(V_REGISTER(0), 1)
+2     6150 C_PLAY_SFX(309)
+1   6152 C_ENDIF()
+1   6154 C_DIE_QUIETLY()
+1   6156 C_DONE()
+
+# node 116 at 6156 (assumed size: 120): type 1
+116: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 0.942138671875, -1.2451171875, -0.6826171875, '0x0000', '0x0000', '0x0000'] # []
+1   6192 V_MODEL_CHECKSUM(0x58E547FE)
+1   6196 C_WAIT(290)
+1   6202 C_WAIT(V_RANDOM(30))
+1   6210 V_ANGULAR_VELOCITY(2, 3, 4)
+1   6218 V_VELOCITY(0, 100, 0)
+1   6222 C_WAIT(49)
+1   6230 V_VELOCITY(0, 0, 0)
+1   6234 C_SHAKE_CAMERA(1)
+1   6236 C_SHATTER()
+1   6244 V_REGISTER(0, V_RANDOM(2))
+1   6252 C_IF_EQ(V_REGISTER(0), 0)
+2     6256 C_PLAY_SFX(308)
+1   6258 C_ENDIF()
+1   6266 C_IF_EQ(V_REGISTER(0), 1)
+2     6270 C_PLAY_SFX(309)
+1   6272 C_ENDIF()
+1   6274 C_DIE_QUIETLY()
+1   6276 C_DONE()
+
+# node 117 at 6276 (assumed size: 120): type 1
+117: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.56005859375, -1.2451171875, -0.57080078125, '0x0000', '0x0000', '0x0000'] # []
+1   6312 V_MODEL_CHECKSUM(0x58E547FE)
+1   6316 C_WAIT(290)
+1   6322 C_WAIT(V_RANDOM(30))
+1   6330 V_ANGULAR_VELOCITY(2, 3, 4)
+1   6338 V_VELOCITY(0, 100, 0)
+1   6342 C_WAIT(49)
+1   6350 V_VELOCITY(0, 0, 0)
+1   6354 C_SHAKE_CAMERA(1)
+1   6356 C_SHATTER()
+1   6364 V_REGISTER(0, V_RANDOM(2))
+1   6372 C_IF_EQ(V_REGISTER(0), 0)
+2     6376 C_PLAY_SFX(308)
+1   6378 C_ENDIF()
+1   6386 C_IF_EQ(V_REGISTER(0), 1)
+2     6390 C_PLAY_SFX(309)
+1   6392 C_ENDIF()
+1   6394 C_DIE_QUIETLY()
+1   6396 C_DONE()
+
+# node 118 at 6396 (assumed size: 120): type 1
+118: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.107421875, -1.2451171875, -0.31982421875, '0x0000', '0x0000', '0x0000'] # []
+1   6432 V_MODEL_CHECKSUM(0x58E547FE)
+1   6436 C_WAIT(290)
+1   6442 C_WAIT(V_RANDOM(30))
+1   6450 V_ANGULAR_VELOCITY(2, 3, 4)
+1   6458 V_VELOCITY(0, 100, 0)
+1   6462 C_WAIT(49)
+1   6470 V_VELOCITY(0, 0, 0)
+1   6474 C_SHAKE_CAMERA(1)
+1   6476 C_SHATTER()
+1   6484 V_REGISTER(0, V_RANDOM(2))
+1   6492 C_IF_EQ(V_REGISTER(0), 0)
+2     6496 C_PLAY_SFX(308)
+1   6498 C_ENDIF()
+1   6506 C_IF_EQ(V_REGISTER(0), 1)
+2     6510 C_PLAY_SFX(309)
+1   6512 C_ENDIF()
+1   6514 C_DIE_QUIETLY()
+1   6516 C_DONE()
+
+# node 119 at 6516 (assumed size: 120): type 1
+119: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 0.892578125, -1.2451171875, -0.306884765625, '0x0000', '0x0000', '0x0000'] # []
+1   6552 V_MODEL_CHECKSUM(0x58E547FE)
+1   6556 C_WAIT(290)
+1   6562 C_WAIT(V_RANDOM(30))
+1   6570 V_ANGULAR_VELOCITY(2, 3, 4)
+1   6578 V_VELOCITY(0, 100, 0)
+1   6582 C_WAIT(49)
+1   6590 V_VELOCITY(0, 0, 0)
+1   6594 C_SHAKE_CAMERA(1)
+1   6596 C_SHATTER()
+1   6604 V_REGISTER(0, V_RANDOM(2))
+1   6612 C_IF_EQ(V_REGISTER(0), 0)
+2     6616 C_PLAY_SFX(308)
+1   6618 C_ENDIF()
+1   6626 C_IF_EQ(V_REGISTER(0), 1)
+2     6630 C_PLAY_SFX(309)
+1   6632 C_ENDIF()
+1   6634 C_DIE_QUIETLY()
+1   6636 C_DONE()
+
+# node 120 at 6636 (assumed size: 120): type 1
+120: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.548095703125, -1.2451171875, -0.86083984375, '0x0000', '0x0000', '0x0000'] # []
+1   6672 V_MODEL_CHECKSUM(0x58E547FE)
+1   6676 C_WAIT(290)
+1   6682 C_WAIT(V_RANDOM(30))
+1   6690 V_ANGULAR_VELOCITY(2, 3, 4)
+1   6698 V_VELOCITY(0, 100, 0)
+1   6702 C_WAIT(49)
+1   6710 V_VELOCITY(0, 0, 0)
+1   6714 C_SHAKE_CAMERA(1)
+1   6716 C_SHATTER()
+1   6724 V_REGISTER(0, V_RANDOM(2))
+1   6732 C_IF_EQ(V_REGISTER(0), 0)
+2     6736 C_PLAY_SFX(308)
+1   6738 C_ENDIF()
+1   6746 C_IF_EQ(V_REGISTER(0), 1)
+2     6750 C_PLAY_SFX(309)
+1   6752 C_ENDIF()
+1   6754 C_DIE_QUIETLY()
+1   6756 C_DONE()
+
+# node 121 at 6756 (assumed size: 120): type 1
+121: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.028564453125, -1.2451171875, -0.96240234375, '0x0000', '0x0000', '0x0000'] # []
+1   6792 V_MODEL_CHECKSUM(0x58E547FE)
+1   6796 C_WAIT(290)
+1   6802 C_WAIT(V_RANDOM(30))
+1   6810 V_ANGULAR_VELOCITY(2, 3, 4)
+1   6818 V_VELOCITY(0, 100, 0)
+1   6822 C_WAIT(49)
+1   6830 V_VELOCITY(0, 0, 0)
+1   6834 C_SHAKE_CAMERA(1)
+1   6836 C_SHATTER()
+1   6844 V_REGISTER(0, V_RANDOM(2))
+1   6852 C_IF_EQ(V_REGISTER(0), 0)
+2     6856 C_PLAY_SFX(308)
+1   6858 C_ENDIF()
+1   6866 C_IF_EQ(V_REGISTER(0), 1)
+2     6870 C_PLAY_SFX(309)
+1   6872 C_ENDIF()
+1   6874 C_DIE_QUIETLY()
+1   6876 C_DONE()
+
+# node 122 at 6876 (assumed size: 120): type 1
+122: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.321533203125, -1.2451171875, -1.475830078125, '0x0000', '0x0000', '0x0000'] # []
+1   6912 V_MODEL_CHECKSUM(0x58E547FE)
+1   6916 C_WAIT(290)
+1   6922 C_WAIT(V_RANDOM(30))
+1   6930 V_ANGULAR_VELOCITY(2, 3, 4)
+1   6938 V_VELOCITY(0, 100, 0)
+1   6942 C_WAIT(49)
+1   6950 V_VELOCITY(0, 0, 0)
+1   6954 C_SHAKE_CAMERA(1)
+1   6956 C_SHATTER()
+1   6964 V_REGISTER(0, V_RANDOM(2))
+1   6972 C_IF_EQ(V_REGISTER(0), 0)
+2     6976 C_PLAY_SFX(308)
+1   6978 C_ENDIF()
+1   6986 C_IF_EQ(V_REGISTER(0), 1)
+2     6990 C_PLAY_SFX(309)
+1   6992 C_ENDIF()
+1   6994 C_DIE_QUIETLY()
+1   6996 C_DONE()
+
+# node 123 at 6996 (assumed size: 120): type 1
+123: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.108642578125, -1.2451171875, -0.661376953125, '0x0000', '0x0000', '0x0000'] # []
+1   7032 V_MODEL_CHECKSUM(0x58E547FE)
+1   7036 C_WAIT(290)
+1   7042 C_WAIT(V_RANDOM(30))
+1   7050 V_ANGULAR_VELOCITY(2, 3, 4)
+1   7058 V_VELOCITY(0, 100, 0)
+1   7062 C_WAIT(49)
+1   7070 V_VELOCITY(0, 0, 0)
+1   7074 C_SHAKE_CAMERA(1)
+1   7076 C_SHATTER()
+1   7084 V_REGISTER(0, V_RANDOM(2))
+1   7092 C_IF_EQ(V_REGISTER(0), 0)
+2     7096 C_PLAY_SFX(308)
+1   7098 C_ENDIF()
+1   7106 C_IF_EQ(V_REGISTER(0), 1)
+2     7110 C_PLAY_SFX(309)
+1   7112 C_ENDIF()
+1   7114 C_DIE_QUIETLY()
+1   7116 C_DONE()
+
+# node 124 at 7116 (assumed size: 124): type 1
+124: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.1103515625, -1.250732421875, -0.8154296875, '0x0000', '0x0000', '0x0000'] # [552]
+1   7156 V_MODEL_CHECKSUM(0x58E547FE)
+1   7160 C_WAIT(290)
+1   7166 C_WAIT(V_RANDOM(30))
+1   7174 V_ANGULAR_VELOCITY(9, 21, 34)
+1   7182 V_VELOCITY(0, 100, 0)
+1   7186 C_WAIT(49)
+1   7194 V_VELOCITY(0, 0, 0)
+1   7198 C_SHAKE_CAMERA(1)
+1   7200 C_SHATTER()
+1   7208 V_REGISTER(0, V_RANDOM(2))
+1   7216 C_IF_EQ(V_REGISTER(0), 0)
+2     7220 C_PLAY_SFX(308)
+1   7222 C_ENDIF()
+1   7230 C_IF_EQ(V_REGISTER(0), 1)
+2     7234 C_PLAY_SFX(309)
+1   7236 C_ENDIF()
+1   7238 C_DIE_QUIETLY()
+1   7240 C_DONE()
+
+# node 125 at 7240 (assumed size: 120): type 1
+125: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.537841796875, -1.250732421875, -0.412109375, '0x0000', '0x0000', '0x0000'] # []
+1   7276 V_MODEL_CHECKSUM(0xC1C1F17E)
+1   7280 C_WAIT(290)
+1   7286 C_WAIT(V_RANDOM(30))
+1   7294 V_ANGULAR_VELOCITY(-30, 54, 25)
+1   7302 V_VELOCITY(0, 100, 0)
+1   7306 C_WAIT(49)
+1   7314 V_VELOCITY(0, 0, 0)
+1   7318 C_SHAKE_CAMERA(1)
+1   7320 C_SHATTER()
+1   7328 V_REGISTER(0, V_RANDOM(2))
+1   7336 C_IF_EQ(V_REGISTER(0), 0)
+2     7340 C_PLAY_SFX(308)
+1   7342 C_ENDIF()
+1   7350 C_IF_EQ(V_REGISTER(0), 1)
+2     7354 C_PLAY_SFX(309)
+1   7356 C_ENDIF()
+1   7358 C_DIE_QUIETLY()
+1   7360 C_DONE()
+
+# node 126 at 7360 (assumed size: 120): type 1
+126: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.35791015625, -1.08642578125, -0.718505859375, '0x0000', '0x0000', '0x02E3'] # []
+1   7396 V_MODEL_CHECKSUM(0xC1C1F17E)
+1   7400 C_WAIT(290)
+1   7406 C_WAIT(V_RANDOM(30))
+1   7414 V_ANGULAR_VELOCITY(20, -30, -45)
+1   7422 V_VELOCITY(0, 100, 0)
+1   7426 C_WAIT(49)
+1   7434 V_VELOCITY(0, 0, 0)
+1   7438 C_SHAKE_CAMERA(1)
+1   7440 C_SHATTER()
+1   7448 V_REGISTER(0, V_RANDOM(2))
+1   7456 C_IF_EQ(V_REGISTER(0), 0)
+2     7460 C_PLAY_SFX(308)
+1   7462 C_ENDIF()
+1   7470 C_IF_EQ(V_REGISTER(0), 1)
+2     7474 C_PLAY_SFX(309)
+1   7476 C_ENDIF()
+1   7478 C_DIE_QUIETLY()
+1   7480 C_DONE()
+
+# node 127 at 7480 (assumed size: 120): type 1
+127: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.12890625, -1.250732421875, -1.180419921875, '0x0000', '0x0000', '0x0000'] # []
+1   7516 V_MODEL_CHECKSUM(0xC1C1F17E)
+1   7520 C_WAIT(290)
+1   7526 C_WAIT(V_RANDOM(30))
+1   7534 V_ANGULAR_VELOCITY(47, 29, 50)
+1   7542 V_VELOCITY(0, 100, 0)
+1   7546 C_WAIT(49)
+1   7554 V_VELOCITY(0, 0, 0)
+1   7558 C_SHAKE_CAMERA(1)
+1   7560 C_SHATTER()
+1   7568 V_REGISTER(0, V_RANDOM(2))
+1   7576 C_IF_EQ(V_REGISTER(0), 0)
+2     7580 C_PLAY_SFX(308)
+1   7582 C_ENDIF()
+1   7590 C_IF_EQ(V_REGISTER(0), 1)
+2     7594 C_PLAY_SFX(309)
+1   7596 C_ENDIF()
+1   7598 C_DIE_QUIETLY()
+1   7600 C_DONE()
+
+# node 128 at 7600 (assumed size: 120): type 1
+128: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.45654296875, -1.155517578125, -1.005126953125, '0x0000', '0x0000', '0x0000'] # []
+1   7636 V_MODEL_CHECKSUM(0xC1C1F17E)
+1   7640 C_WAIT(290)
+1   7646 C_WAIT(V_RANDOM(30))
+1   7654 V_ANGULAR_VELOCITY(42, -34, 36)
+1   7662 V_VELOCITY(0, 100, 0)
+1   7666 C_WAIT(49)
+1   7674 V_VELOCITY(0, 0, 0)
+1   7678 C_SHAKE_CAMERA(1)
+1   7680 C_SHATTER()
+1   7688 V_REGISTER(0, V_RANDOM(2))
+1   7696 C_IF_EQ(V_REGISTER(0), 0)
+2     7700 C_PLAY_SFX(308)
+1   7702 C_ENDIF()
+1   7710 C_IF_EQ(V_REGISTER(0), 1)
+2     7714 C_PLAY_SFX(309)
+1   7716 C_ENDIF()
+1   7718 C_DIE_QUIETLY()
+1   7720 C_DONE()
+
+# node 129 at 7720 (assumed size: 68): type 6
+CommandPoint: [108, 261, 551, 119, 118, 138, 125, 117, 116, 123, 124, 126, 121, 127, 115, 122, 112, 113, 114, 128, 120, 632, 496, 634, 636, 333], 0xBB62E280
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 130 at 7788 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [310] 0x6EBE16C6
+
+# node 131 at 7800 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [665] 0x19B92650
+
+# node 132 at 7812 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [646] 0x85725276
+
+# node 133 at 7824 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [665] 0xF27562E0
+
+# node 134 at 7836 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [646] 0x6B7C335A
+
+# node 135 at 7848 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [665] 0x1C7B03CC
+
+# node 136 at 7860 (assumed size: 50): type 8
+7886
+2 0000 Restart: 'Dummy' [540] 0.976074 -0.177002 -1.708984 0x0000 0x0801 0x0000
+SetReverbType(1)
+SetCheatRestarts("Start")
+SendPulse()
+EndCommandList()
+
+# node 137 at 7910 (assumed size: 16): type 6
+CommandPoint: [509], 0x00000000
+SendVisible(0)
+EndCommandList()
+
+# node 138 at 7926 (assumed size: 122): type 1
+138: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.12158203125, -1.250732421875, -0.382080078125, '0x0000', '0x0000', '0x0000'] # []
+1   7964 V_MODEL_CHECKSUM(0xC1C1F17E)
+1   7968 C_WAIT(290)
+1   7974 C_WAIT(V_RANDOM(30))
+1   7982 V_ANGULAR_VELOCITY(47, 29, 50)
+1   7990 V_VELOCITY(0, 100, 0)
+1   7994 C_WAIT(49)
+1   8002 V_VELOCITY(0, 0, 0)
+1   8006 C_SHAKE_CAMERA(1)
+1   8008 C_SHATTER()
+1   8016 V_REGISTER(0, V_RANDOM(2))
+1   8024 C_IF_EQ(V_REGISTER(0), 0)
+2     8028 C_PLAY_SFX(308)
+1   8030 C_ENDIF()
+1   8038 C_IF_EQ(V_REGISTER(0), 1)
+2     8042 C_PLAY_SFX(309)
+1   8044 C_ENDIF()
+1   8046 C_DIE_QUIETLY()
+1   8048 C_DONE()
+
+# node 139 at 8048 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xA1CDC929
+
+# node 140 at 8056 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xD6CAF9BF
+
+# node 141 at 8064 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xC10A40CC
+
+# node 142 at 8072 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xB160B443
+
+# node 143 at 8080 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xC66784D5
+
+# node 144 at 8088 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [309] 0x2869E5F9
+
+# node 145 at 8100 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['0.609863 -0.291016 -0.366211'], 1, 'UNK/THPS2']
+
+# node 146 at 8118 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[148, 144], '0000', ['-0.000244 -0.291016 -0.855225'], 1, 'UNK/THPS2']
+
+# node 147 at 8142 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.609863 -0.291016 -1.342529'], 1, 'UNK/THPS2']
+
+# node 148 at 8162 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.609863 -0.291016 -0.855225'], 1, 'UNK/THPS2']
+
+# node 149 at 8182 (assumed size: 24): type 5
+18
+THPS2
+['2.687744 -0.245117 -0.776855', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      16 ['2.687744 -0.245117 -0.776855', '0x0000:0x0001', '0xFFFF'] # TapePickup
+
+# node 150 at 8206 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[145, 144], '0000', ['-0.610596 -0.291016 -0.366211'], 1, 'UNK/THPS2']
+
+# node 151 at 8230 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[147, 144], '0000', ['-0.610596 -0.291016 -1.343506'], 1, 'UNK/THPS2']
+
+# node 152 at 8254 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.000244 -0.291016 -0.855225'], 1, 'UNK/THPS2']
+
+# node 153 at 8274 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['2.687744 -0.207520 -0.516113'], 1, 'UNK/THPS2']
+
+# node 154 at 8294 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[153, 475], '0000', ['2.687744 -0.207520 -1.037598'], 1, 'UNK/THPS2']
+
+# node 155 at 8318 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 156 at 8370 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 157 at 8422 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 158 at 8474 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 159 at 8526 (assumed size: 104): type 8
+8562
+0      Restart: 'Heli Side' [2, 158, 157, 238, 250, 540, 550] 1.732666 -0.092773 -0.854736 0x0000 0x0400 0x0000
+SetReverbType(1)
+SetCheatRestarts("Start", "Heli Side")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("SkHan")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SetSkyColor(0x0004080A)
+SendPulse()
+EndCommandList()
+
+# node 160 at 8630 (assumed size: 104): type 8
+8662
+0      Restart: 'Control Room' [158, 2, 157, 540, 550] 2.687988 -0.275879 -0.888916 0x0000 0x0400 0x0000
+SetReverbType(1)
+SetCheatRestarts("Start", "Heli Side")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("SkHan")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SendPulse()
+SetSkyColor(0x0004080A)
+EndCommandList()
+
+# node 161 at 8734 (assumed size: 18): type 6
+CommandPoint: [156], 0x89E18CD3
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 162 at 8752 (assumed size: 20): type 6
+CommandPoint: [157], 0xA1B00AD6
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 163 at 8772 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[648, 530], '    ', ['1.631104 -0.085449 -0.854736'], 1, 'UNK/THPS2']
+
+# node 164 at 8794 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[163, 132], '0000', ['1.631104 -0.085449 -1.089844'], 1, 'UNK/THPS2']
+
+# node 165 at 8818 (assumed size: 18): type 6
+CommandPoint: [155], 0x4C20DA62
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 166 at 8836 (assumed size: 20): type 6
+CommandPoint: [158], 0x64715C67
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 167 at 8856 (assumed size: 62): type 1
+167: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -1.40625, -0.15087890625, -0.09765625, '0x0F01', '0x0000', '0x0000'] # []
+1   8892 V_MODEL_CHECKSUM(0x70D29D7D)
+1   8900 V_ANGULAR_VELOCITY(0, 0, 103)
+1   8904 C_LABEL(0)
+1   8908 C_PLAY_POSITIONAL_SFX(313)
+1   8912 C_WAIT(5)
+1   8916 C_GOTO_BREAK(0)
+1   8918 C_DONE()
+
+# node 168 at 8918 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-1.633057 -0.146240 -0.143311'], 1, 'UNK/THPS2']
+
+# node 169 at 8938 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[430, 168], '0000', ['-1.633057 -0.146240 -1.562988'], 1, 'UNK/THPS2']
+
+# node 170 at 8962 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[171], '    ', ['-1.178223 -0.146240 -0.611084'], 1, 'UNK/THPS2']
+
+# node 171 at 8982 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-1.178223 -0.146240 -0.143311'], 1, 'UNK/THPS2']
+
+# node 172 at 9002 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[435, 170], '0000', ['-1.141602 -0.146240 -0.611084'], 1, 'UNK/THPS2']
+
+# node 173 at 9026 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[437, 174], '0000', ['-1.141602 -0.146240 -1.099365'], 1, 'UNK/THPS2']
+
+# node 174 at 9050 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[175], '    ', ['-1.178223 -0.146240 -1.099365'], 1, 'UNK/THPS2']
+
+# node 175 at 9070 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-1.178223 -0.146240 -1.562988'], 1, 'UNK/THPS2']
+
+# node 176 at 9090 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 177 at 9142 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 178 at 9194 (assumed size: 18): type 6
+CommandPoint: [177], 0xE2C6EA54
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 179 at 9212 (assumed size: 20): type 6
+CommandPoint: [176], 0xCA976C51
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 180 at 9232 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[14, 181], '    ', ['-1.046875 -0.146484 -1.709717'], 1, 'UNK/THPS2']
+
+# node 181 at 9254 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[5, 189], '0000', ['0.610107 -0.146484 -1.708984'], 1, 'UNK/THPS2']
+
+# node 182 at 9278 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[3, 298], '0000', ['0.610840 -0.146484 0.060059'], 1, 'UNK/THPS2']
+
+# node 183 at 9302 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[3, 689], '0000', ['-1.053955 -0.146484 0.060059'], 1, 'UNK/THPS2']
+
+# node 184 at 9326 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[182, 3], '0000', ['0.625488 -0.146484 0.060059'], 1, 'UNK/THPS2']
+
+# node 185 at 9350 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[184, 530], '0000', ['1.439209 -0.146484 0.060059'], 1, 'UNK/THPS2']
+
+# node 186 at 9374 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[185, 133], '0000', ['1.647461 -0.146484 -0.147949'], 1, 'UNK/THPS2']
+
+# node 187 at 9398 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[649, 133], '0000', ['1.647461 -0.146484 -1.562256'], 1, 'UNK/THPS2']
+
+# node 188 at 9422 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[187, 133], '0000', ['1.500244 -0.146484 -1.708984'], 1, 'UNK/THPS2']
+
+# node 189 at 9446 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[188, 132], '0000', ['0.628662 -0.146484 -1.708984'], 1, 'UNK/THPS2']
+
+# node 190 at 9470 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x22B51057
+
+# node 191 at 9480 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x55B220C1
+
+# node 192 at 9488 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [643] 0xCBD6B562
+
+# node 193 at 9500 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xBCD185F4
+
+# node 194 at 9508 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x25D8D44E
+
+# node 195 at 9516 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [665] 0x6C11F743
+
+# node 196 at 9528 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [665] 0x1B16C7D5
+
+# node 197 at 9540 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [302] 0x8BA9DA44
+
+# node 198 at 9552 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xEA7953BE
+
+# node 199 at 9560 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [305] 0x741DC61D
+
+# node 200 at 9572 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x031AF68B
+
+# node 201 at 9580 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x9A13A731
+
+# node 202 at 9588 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x7DAB8A36
+
+# node 203 at 9596 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x38DCB5F6
+
+# node 204 at 9604 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x4FDB8560
+
+# node 205 at 9612 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xA1D5E44C
+
+# node 206 at 9620 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x48B64179
+
+# node 207 at 9628 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xD1BF10C3
+
+# node 208 at 9636 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x36073DC4
+
+# node 209 at 9644 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x13F1E635
+
+# node 210 at 9652 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x64F6D6A3
+
+# node 211 at 9660 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x8AF8B78F
+
+# node 212 at 9668 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x639B12BA
+
+# node 213 at 9676 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xFA924300
+
+# node 214 at 9684 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x1D2A6E07
+
+# node 215 at 9692 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x0AEAD774
+
+# node 216 at 9700 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x7DEDE7E2
+
+# node 217 at 9708 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x93E386CE
+
+# node 218 at 9716 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [421] 0xDA609B3F
+
+# node 219 at 9728 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [421] 0xAD67ABA9
+
+# node 220 at 9740 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [327] 0x8B6CD788
+
+# node 221 at 9752 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [327] 0x12658632
+
+# node 222 at 9764 (assumed size: 46): type 1
+222: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -0.3759765625, -0.0009765625, -0.826416015625, '0x0000', '0x0000', '0x0000'] # []
+1   9796 C_READ_LABELS()
+1   9804 V_MODEL_CHECKSUM(0x4EB2C689)
+1   9808 C_IS_BOUNCY(3)
+1   9810 C_DONE()
+
+# node 223 at 9810 (assumed size: 48): type 1
+223: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.37353515625, -0.0009765625, -0.851806640625, '0x0000', '0x0BE4', '0x0000'] # []
+1   9844 C_READ_LABELS()
+1   9852 V_MODEL_CHECKSUM(0x4EB2C689)
+1   9856 C_IS_BOUNCY(3)
+1   9858 C_DONE()
+
+# node 224 at 9858 (assumed size: 48): type 1
+224: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.2744140625, 2.416259765625, -1.504150390625, '0x0000', '0x0000', '0x0000'] # []
+1   9892 C_READ_LABELS()
+1   9900 V_MODEL_CHECKSUM(0x548FB2F8)
+1   9904 C_IS_BOUNCY(2)
+1   9906 C_DONE()
+
+# node 225 at 9906 (assumed size: 48): type 1
+225: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.192138671875, 2.416259765625, -1.503173828125, '0x0000', '0x0000', '0x0000'] # []
+1   9940 C_READ_LABELS()
+1   9948 V_MODEL_CHECKSUM(0x548FB2F8)
+1   9952 C_IS_BOUNCY(2)
+1   9954 C_DONE()
+
+# node 226 at 9954 (assumed size: 48): type 1
+226: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.192138671875, 2.455078125, -0.88037109375, '0x0000', '0x0000', '0x0000'] # []
+1   9988 C_READ_LABELS()
+1   9996 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10000 C_IS_BOUNCY(2)
+1   10002 C_DONE()
+
+# node 227 at 10002 (assumed size: 48): type 1
+227: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.267822265625, 2.455078125, -0.847900390625, '0x0000', '0x0000', '0x0000'] # []
+1   10036 C_READ_LABELS()
+1   10044 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10048 C_IS_BOUNCY(2)
+1   10050 C_DONE()
+
+# node 228 at 10050 (assumed size: 48): type 1
+228: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.408447265625, 2.416259765625, -0.305908203125, '0x0000', '0x0000', '0x0000'] # []
+1   10084 C_READ_LABELS()
+1   10092 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10096 C_IS_BOUNCY(2)
+1   10098 C_DONE()
+
+# node 229 at 10098 (assumed size: 48): type 1
+229: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.325927734375, 2.416259765625, -0.306884765625, '0x0000', '0x0000', '0x0000'] # []
+1   10132 C_READ_LABELS()
+1   10140 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10144 C_IS_BOUNCY(2)
+1   10146 C_DONE()
+
+# node 230 at 10146 (assumed size: 48): type 1
+230: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.239501953125, 2.416259765625, -0.28271484375, '0x0000', '0x0000', '0x0000'] # []
+1   10180 C_READ_LABELS()
+1   10188 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10192 C_IS_BOUNCY(2)
+1   10194 C_DONE()
+
+# node 231 at 10194 (assumed size: 48): type 1
+231: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.8798828125, 2.416259765625, -1.269287109375, '0x0000', '0x0000', '0x0000'] # []
+1   10228 C_READ_LABELS()
+1   10236 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10240 C_IS_BOUNCY(2)
+1   10242 C_DONE()
+
+# node 232 at 10242 (assumed size: 48): type 1
+232: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.79736328125, 2.416259765625, -1.268310546875, '0x0000', '0x0000', '0x0000'] # []
+1   10276 C_READ_LABELS()
+1   10284 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10288 C_IS_BOUNCY(2)
+1   10290 C_DONE()
+
+# node 233 at 10290 (assumed size: 48): type 1
+233: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.322021484375, 2.416259765625, -0.10205078125, '0x0000', '0x0000', '0x0000'] # []
+1   10324 C_READ_LABELS()
+1   10332 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10336 C_IS_BOUNCY(2)
+1   10338 C_DONE()
+
+# node 234 at 10338 (assumed size: 48): type 1
+234: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.6328125, 2.355224609375, -0.9404296875, '0x0000', '0x0000', '0x0000'] # []
+1   10372 C_READ_LABELS()
+1   10380 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10384 C_IS_BOUNCY(2)
+1   10386 C_DONE()
+
+# node 235 at 10386 (assumed size: 48): type 1
+235: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.633544921875, 2.355224609375, -0.754150390625, '0x0000', '0x0000', '0x0000'] # []
+1   10420 C_READ_LABELS()
+1   10428 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10432 C_IS_BOUNCY(2)
+1   10434 C_DONE()
+
+# node 236 at 10434 (assumed size: 48): type 1
+236: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.634033203125, 2.355224609375, -0.828125, '0x0000', '0x0000', '0x0000'] # []
+1   10468 C_READ_LABELS()
+1   10476 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10480 C_IS_BOUNCY(2)
+1   10482 C_DONE()
+
+# node 237 at 10482 (assumed size: 48): type 1
+237: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.6376953125, 2.355224609375, -0.890625, '0x0000', '0x0000', '0x0000'] # []
+1   10516 C_READ_LABELS()
+1   10524 V_MODEL_CHECKSUM(0x548FB2F8)
+1   10528 C_IS_BOUNCY(2)
+1   10530 C_DONE()
+
+# node 238 at 10530 (assumed size: 90): type 6
+CommandPoint: [224, 225, 223, 222, 227, 226, 228, 229, 230, 242, 241, 240, 239, 244, 243, 245, 246, 248, 247, 254, 255, 256, 311, 312, 313, 314, 315, 319, 320, 321, 322, 323, 351, 177, 335, 328, 330], 0x00000000
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 239 at 10620 (assumed size: 46): type 1
+239: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.682861328125, -0.1005859375, -0.8564453125, '0x0000', '0x030B', '0x0000'] # []
+1   10652 C_READ_LABELS()
+1   10660 V_MODEL_CHECKSUM(0x4EB2C689)
+1   10664 C_IS_BOUNCY(3)
+1   10666 C_DONE()
+
+# node 240 at 10666 (assumed size: 48): type 1
+240: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.701904296875, -0.1005859375, -0.843994140625, '0x0000', '0x058E', '0x0000'] # []
+1   10700 C_READ_LABELS()
+1   10708 V_MODEL_CHECKSUM(0x4EB2C689)
+1   10712 C_IS_BOUNCY(3)
+1   10714 C_DONE()
+
+# node 241 at 10714 (assumed size: 48): type 1
+241: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.286865234375, -0.03955078125, -1.319091796875, '0x0000', '0x068E', '0x0000'] # []
+1   10748 C_READ_LABELS()
+1   10756 V_MODEL_CHECKSUM(0x4EB2C689)
+1   10760 C_IS_BOUNCY(3)
+1   10762 C_DONE()
+
+# node 242 at 10762 (assumed size: 48): type 1
+242: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.26171875, -0.03955078125, -1.324462890625, '0x0000', '0x00CC', '0x0000'] # []
+1   10796 C_READ_LABELS()
+1   10804 V_MODEL_CHECKSUM(0x4EB2C689)
+1   10808 C_IS_BOUNCY(3)
+1   10810 C_DONE()
+
+# node 243 at 10810 (assumed size: 48): type 1
+243: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.256591796875, -0.03955078125, -0.18310546875, '0x0000', '0x0160', '0x0000'] # []
+1   10844 C_READ_LABELS()
+1   10852 V_MODEL_CHECKSUM(0x4EB2C689)
+1   10856 C_IS_BOUNCY(3)
+1   10858 C_DONE()
+
+# node 244 at 10858 (assumed size: 48): type 1
+244: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.281005859375, -0.03955078125, -0.16943359375, '0x0000', '0x0000', '0x0000'] # []
+1   10892 C_READ_LABELS()
+1   10900 V_MODEL_CHECKSUM(0x4EB2C689)
+1   10904 C_IS_BOUNCY(3)
+1   10906 C_DONE()
+
+# node 245 at 10906 (assumed size: 48): type 1
+245: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.367919921875, -0.031494140625, -0.839111328125, '0x0000', '0x0249', '0x0000'] # []
+1   10940 C_READ_LABELS()
+1   10948 V_MODEL_CHECKSUM(0x4EB2C689)
+1   10952 C_IS_BOUNCY(3)
+1   10954 C_DONE()
+
+# node 246 at 10954 (assumed size: 48): type 1
+246: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.8193359375, -0.03955078125, -0.176513671875, '0x0000', '0x02C7', '0x0000'] # []
+1   10988 C_READ_LABELS()
+1   10996 V_MODEL_CHECKSUM(0x4EB2C689)
+1   11000 C_IS_BOUNCY(3)
+1   11002 C_DONE()
+
+# node 247 at 11002 (assumed size: 48): type 1
+247: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.843505859375, -0.03955078125, -0.1865234375, '0x0000', '0x0E7E', '0x0000'] # []
+1   11036 C_READ_LABELS()
+1   11044 V_MODEL_CHECKSUM(0x4EB2C689)
+1   11048 C_IS_BOUNCY(3)
+1   11050 C_DONE()
+
+# node 248 at 11050 (assumed size: 48): type 1
+248: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.833251953125, -0.070068359375, -0.175537109375, '0x0000', '0x048E', '0x0000'] # []
+1   11084 C_READ_LABELS()
+1   11092 V_MODEL_CHECKSUM(0x4EB2C689)
+1   11096 C_IS_BOUNCY(3)
+1   11098 C_DONE()
+
+# node 249 at 11098 (assumed size: 22): type 6
+CommandPoint: [466, 467], 0x3E7E85AB
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 250 at 11120 (assumed size: 36): type 6
+CommandPoint: [96, 105, 353, 498, 501, 548, 652, 667, 666, 668], 0x00000000
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 251 at 11156 (assumed size: 72): type 15
+AutoExec2:
+SetFadeColor(0x80000000)
+SetRestart("Start")
+SetRestart2("2P Start 1")
+SetGameLevel(0)
+SpoolIn("SkHan_l2")
+SpoolIn("SkHan_O2")
+SetObjFile("SkHan_O2")
+EndCommandList()
+
+# node 252 at 11228 (assumed size: 26): type 6
+CommandPoint: [], 0x456D4FE2
+GapPolyHit(0xDC641E58, 2701)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 253 at 11254 (assumed size: 28): type 6
+CommandPoint: [], 0xDC641E58
+GapPolyHit(0x456D4FE2, 2701)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 254 at 11282 (assumed size: 48): type 1
+254: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.2705078125, -0.070068359375, -0.180908203125, '0x0000', '0x0BEA', '0x0000'] # []
+1   11316 C_READ_LABELS()
+1   11324 V_MODEL_CHECKSUM(0x4EB2C689)
+1   11328 C_IS_BOUNCY(3)
+1   11330 C_DONE()
+
+# node 255 at 11330 (assumed size: 48): type 1
+255: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.27783203125, -0.070068359375, -1.326171875, '0x0000', '0x0000', '0x0000'] # []
+1   11364 C_READ_LABELS()
+1   11372 V_MODEL_CHECKSUM(0x4EB2C689)
+1   11376 C_IS_BOUNCY(3)
+1   11378 C_DONE()
+
+# node 256 at 11378 (assumed size: 48): type 1
+256: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.6943359375, -0.131103515625, -0.855712890625, '0x0000', '0x0F01', '0x0000'] # []
+1   11412 C_READ_LABELS()
+1   11420 V_MODEL_CHECKSUM(0x4EB2C689)
+1   11424 C_IS_BOUNCY(3)
+1   11426 C_DONE()
+
+# node 257 at 11426 (assumed size: 22): type 6
+CommandPoint: [339, 336], 0xE2571CEE
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 258 at 11448 (assumed size: 20): type 6
+CommandPoint: [341, 336], 0x7B5E4D54
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 259 at 11468 (assumed size: 20): type 6
+CommandPoint: [337, 336], 0x923DE861
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 260 at 11488 (assumed size: 20): type 6
+CommandPoint: [338, 336], 0xE53AD8F7
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 261 at 11508 (assumed size: 16): type 6
+CommandPoint: [631, 425], 0x00000000
+SendKillLoudly()
+EndCommandList()
+
+# node 262 at 11524 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x346DF89F
+
+# node 263 at 11532 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x742653CA
+
+# node 264 at 11540 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['-0.356934 -0.349609 0.059570'], 1, 'UNK/THPS2']
+
+# node 265 at 11558 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[264, 478], '0000', ['-0.945312 -0.349609 0.059570'], 1, 'UNK/THPS2']
+
+# node 266 at 11582 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.609863 -0.350830 0.059570'], 1, 'UNK/THPS2']
+
+# node 267 at 11602 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[266, 579], '0000', ['-0.138672 -0.350830 0.059570'], 1, 'UNK/THPS2']
+
+# node 268 at 11626 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[86, 269], '0000', ['-0.610596 -0.209229 -1.708008'], 1, 'UNK/THPS2']
+
+# node 269 at 11650 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.121582 -0.209229 -1.708008'], 1, 'UNK/THPS2']
+
+# node 270 at 11670 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0xAD64A925
+
+# node 271 at 11680 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xDA6399B3
+
+# node 272 at 11688 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x4ADC8422
+
+# node 273 at 11696 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x3DDBB4B4
+
+# node 274 at 11704 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [635] 0x5D1C3D51
+
+# node 275 at 11716 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x7087BDAE
+
+# node 276 at 11724 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[278, 274], '    ', ['-1.056396 -0.349609 -0.555664'], 1, 'UNK/THPS2']
+
+# node 277 at 11746 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[279, 274], '0000', ['-1.056641 -0.512451 -0.554688'], 1, 'UNK/THPS2']
+
+# node 278 at 11770 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-1.056641 -0.349609 0.072998'], 1, 'UNK/THPS2']
+
+# node 279 at 11790 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-1.056641 -0.512451 0.071533'], 1, 'UNK/THPS2']
+
+# node 280 at 11810 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x2A1B0DC7
+
+# node 281 at 11820 (assumed size: 26): type 6
+CommandPoint: [], 0xF29C8BC9
+GapPolyHit(0xC791F28B, 2703)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 282 at 11846 (assumed size: 28): type 6
+CommandPoint: [], 0xC791F28B
+GapPolyHit(0xF29C8BC9, 2703)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 283 at 11874 (assumed size: 28): type 6
+CommandPoint: [], 0xFE559093
+GapPolyHit(0x4C23837A, 2704)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 284 at 11902 (assumed size: 28): type 6
+CommandPoint: [], 0x4C23837A
+GapPolyHit(0xFE559093, 2704)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 285 at 11930 (assumed size: 28): type 6
+CommandPoint: [], 0xB5E36482
+GapPolyHit(0x876D070F, 2705)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 286 at 11958 (assumed size: 28): type 6
+CommandPoint: [], 0x876D070F
+GapPolyHit(0xB5E36482, 2705)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 287 at 11986 (assumed size: 28): type 6
+CommandPoint: [], 0xC9D42E42
+GapPolyHit(0xBDC0E086, 2706)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 288 at 12014 (assumed size: 28): type 6
+CommandPoint: [], 0xBDC0E086
+GapPolyHit(0xC9D42E42, 2706)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 289 at 12042 (assumed size: 28): type 6
+CommandPoint: [], 0x4C14AEA8
+GapPolyHit(0xFD9A2B60, 2707)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 290 at 12070 (assumed size: 28): type 6
+CommandPoint: [], 0xFD9A2B60
+GapPolyHit(0x4C14AEA8, 2707)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 291 at 12098 (assumed size: 28): type 6
+CommandPoint: [], 0xD3870FE8
+GapPolyHit(0xD86B0AF0, 2708)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 292 at 12126 (assumed size: 28): type 6
+CommandPoint: [], 0x8BD9F951
+GapPolyHit(0x6BA7EA29, 2708)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 293 at 12154 (assumed size: 22): type 6
+CommandPoint: [], 0xD86B0AF0
+GapPolyHit(0x00000000, 0)
+EndCommandList()
+
+# node 294 at 12176 (assumed size: 20): type 6
+CommandPoint: [], 0x6BA7EA29
+GapPolyHit(0x00000000, 0)
+EndCommandList()
+
+# node 295 at 12196 (assumed size: 28): type 6
+CommandPoint: [427, 429, 430, 436, 434, 426], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 296 at 12224 (assumed size: 28): type 6
+CommandPoint: [427, 429, 430, 295, 426], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 297 at 12252 (assumed size: 24): type 6
+CommandPoint: [433, 435, 432], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 298 at 12276 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['-0.122314 -0.146484 0.060059'], 1, 'UNK/THPS2']
+
+# node 299 at 12294 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[3, 183], '0000', ['-0.366455 -0.146484 0.060059'], 1, 'UNK/THPS2']
+
+# node 300 at 12318 (assumed size: 22): type 6
+CommandPoint: [422, 589, 3], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 301 at 12340 (assumed size: 32): type 6
+CommandPoint: [614, 371, 615, 622, 623, 372, 6, 613], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 302 at 12372 (assumed size: 24): type 6
+CommandPoint: [13, 197, 14, 5], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 303 at 12396 (assumed size: 36): type 6
+CommandPoint: [262, 593, 594, 592, 591, 590, 595, 596, 270], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 304 at 12432 (assumed size: 40): type 6
+CommandPoint: [398, 395, 390, 662, 558, 559, 560, 561, 562, 563, 571], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 305 at 12472 (assumed size: 32): type 6
+CommandPoint: [307, 308, 80, 198, 199, 200, 201, 306], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 306 at 12504 (assumed size: 32): type 6
+CommandPoint: [203, 204, 205, 206, 207, 208, 202], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 307 at 12536 (assumed size: 28): type 6
+CommandPoint: [210, 211, 212, 213, 214, 209], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 308 at 12564 (assumed size: 24): type 6
+CommandPoint: [216, 217, 215], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 309 at 12588 (assumed size: 40): type 6
+CommandPoint: [141, 139, 140, 142, 143, 597, 603, 604, 642, 489, 144], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 310 at 12628 (assumed size: 24): type 6
+CommandPoint: [530, 506, 130], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 311 at 12652 (assumed size: 26): type 5
+18
+THPS2
+['-0.244385 -0.185059 -0.855225', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 6 PowrUp: 0000 05 ['-0.244385 -0.185059 -0.855225', '0x0000:0x0001', '0xFFFF'] # SPickup
+
+# node 312 at 12678 (assumed size: 24): type 5
+18
+THPS2
+['0.096924 -0.241455 -1.708008', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      04 ['0.096924 -0.241455 -1.708008', '0x0000:0x0001', '0xFFFF'] # KPickup
+
+# node 313 at 12702 (assumed size: 24): type 5
+18
+THPS2
+['0.337646 -0.158447 -0.855225', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      06 ['0.337646 -0.158447 -0.855225', '0x0000:0x0001', '0xFFFF'] # APickup
+
+# node 314 at 12726 (assumed size: 24): type 5
+18
+THPS2
+['0.682617 -0.271729 0.060059', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      15 ['0.682617 -0.271729 0.060059', '0x0000:0x0001', '0xFFFF'] # TPickup
+
+# node 315 at 12750 (assumed size: 24): type 5
+18
+THPS2
+['1.638428 -0.286377 -0.855957', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      10 ['1.638428 -0.286377 -0.855957', '0x0000:0x0001', '0xFFFF'] # EPickup
+
+# node 316 at 12774 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[144, 146], '0000', ['-0.203857 -0.331787 -0.855225'], 1, 'UNK/THPS2']
+
+# node 317 at 12798 (assumed size: 28): type 6
+CommandPoint: [], 0x8E8A2336
+GapPolyHit(0x1783728C, 2709)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 318 at 12826 (assumed size: 28): type 6
+CommandPoint: [], 0x1783728C
+GapPolyHit(0x8E8A2336, 2709)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 319 at 12854 (assumed size: 24): type 5
+18
+THPS2
+['-0.244385 -0.369629 0.062012', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      33 ['-0.244385 -0.369629 0.062012', '0x0000:0x0001', '0xFFFF'] # LevelPickup
+
+# node 320 at 12878 (assumed size: 24): type 5
+18
+THPS2
+['-1.092285 -0.139648 -0.842529', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      33 ['-1.092285 -0.139648 -0.842529', '0x0000:0x0001', '0xFFFF'] # LevelPickup
+
+# node 321 at 12902 (assumed size: 24): type 5
+18
+THPS2
+['0.682617 -0.271729 -1.708984', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      33 ['0.682617 -0.271729 -1.708984', '0x0000:0x0001', '0xFFFF'] # LevelPickup
+
+# node 322 at 12926 (assumed size: 24): type 5
+18
+THPS2
+['0.740234 -0.155762 -0.855225', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      33 ['0.740234 -0.155762 -0.855225', '0x0000:0x0001', '0xFFFF'] # LevelPickup
+
+# node 323 at 12950 (assumed size: 24): type 5
+18
+THPS2
+['0.520264 -0.086426 -0.832275', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      33 ['0.520264 -0.086426 -0.832275', '0x0000:0x0001', '0xFFFF'] # LevelPickup
+
+# node 324 at 12974 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x4E4AD39B
+
+# node 325 at 12984 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['0.944336 -0.072998 -1.074219'], 0, 'UNK/THPS2']
+
+# node 326 at 13002 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[220, 325], '0000', ['0.944336 -0.072998 -0.640869'], 1, 'UNK/THPS2']
+
+# node 327 at 13026 (assumed size: 26): type 6
+CommandPoint: [324, 220, 587, 221], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 328 at 13052 (assumed size: 26): type 5
+18
+THPS2
+['0.264893 -0.391113 -1.714355', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 6 PowrUp: 0000 25 ['0.264893 -0.391113 -1.714355', '0x0000:0x0001', '0xFFFF'] # MoneyPickup50
+
+# node 329 at 13078 (assumed size: 24): type 5
+18
+THPS2
+['-1.630127 -0.269531 -0.497314', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      25 ['-1.630127 -0.269531 -0.497314', '0x0000:0x0001', '0xFFFF'] # MoneyPickup50
+
+# node 330 at 13102 (assumed size: 24): type 5
+18
+THPS2
+['1.647705 -0.288574 -0.853760', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      25 ['1.647705 -0.288574 -0.853760', '0x0000:0x0001', '0xFFFF'] # MoneyPickup50
+
+# node 331 at 13126 (assumed size: 24): type 5
+18
+THPS2
+['-1.190430 -0.243652 -0.854736', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      25 ['-1.190430 -0.243652 -0.854736', '0x0000:0x0001', '0xFFFF'] # MoneyPickup50
+
+# node 332 at 13150 (assumed size: 24): type 5
+18
+THPS2
+['-1.627197 -0.269531 -1.223633', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      25 ['-1.627197 -0.269531 -1.223633', '0x0000:0x0001', '0xFFFF'] # MoneyPickup50
+
+# node 333 at 13174 (assumed size: 24): type 5
+18
+THPS2
+['0.940674 -0.101807 -0.874756', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      25 ['0.940674 -0.101807 -0.874756', '0x0000:0x0001', '0xFFFF'] # MoneyPickup50
+
+# node 334 at 13198 (assumed size: 24): type 5
+18
+THPS2
+['-1.624512 -0.269531 -0.854736', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      26 ['-1.624512 -0.269531 -0.854736', '0x0000:0x0001', '0xFFFF'] # MoneyPickup100
+
+# node 335 at 13222 (assumed size: 24): type 5
+18
+THPS2
+['-0.273438 -0.399658 -0.855713', '0x0000:0x0001']
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 PowrUp:      26 ['-0.273438 -0.399658 -0.855713', '0x0000:0x0001', '0xFFFF'] # MoneyPickup100
+
+# node 336 at 13246 (assumed size: 38): type 1
+336: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.193603515625, 0.0, -2.60400390625, '0x0000', '0x0000', '0x0000'] # []
+1   13282 C_GOALCOUNTER(0)
+1   13284 C_DONE()
+
+# node 337 at 13284 (assumed size: 20): type 6
+CommandPoint: [222, 245, 223], 0x00000000
+SendKillLoudly()
+EndCommandList()
+
+# node 338 at 13304 (assumed size: 20): type 6
+CommandPoint: [244, 254, 243], 0x00000000
+SendKillLoudly()
+EndCommandList()
+
+# node 339 at 13324 (assumed size: 20): type 6
+CommandPoint: [240, 256, 239], 0x00000000
+SendKillLoudly()
+EndCommandList()
+
+# node 340 at 13344 (assumed size: 20): type 6
+CommandPoint: [242, 255, 241], 0x00000000
+SendKillLoudly()
+EndCommandList()
+
+# node 341 at 13364 (assumed size: 20): type 6
+CommandPoint: [247, 248, 246], 0x00000000
+SendKillLoudly()
+EndCommandList()
+
+# node 342 at 13384 (assumed size: 36): type 1
+342: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 0.447021484375, 0.0, -2.60205078125, '0x0000', '0x0000', '0x0000'] # []
+1   13418 C_GOALCOUNTER(0)
+1   13420 C_DONE()
+
+# node 343 at 13420 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['0.628662 -0.115967 -1.666748'], 0, 'UNK/THPS2']
+
+# node 344 at 13438 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[345, 192], '0000', ['0.609863 -0.115967 -1.666748'], 0, 'UNK/THPS2']
+
+# node 345 at 13462 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.609863 -0.115967 0.040039'], 0, 'UNK/THPS2']
+
+# node 346 at 13482 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[415, 192], '0000', ['0.628662 -0.115967 0.040039'], 0, 'UNK/THPS2']
+
+# node 347 at 13506 (assumed size: 18): type 6
+CommandPoint: [], 0x7FB61138
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 348 at 13524 (assumed size: 20): type 6
+CommandPoint: [466, 467], 0x30A50D99
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 349 at 13544 (assumed size: 50): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 350 at 13594 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 351 at 13646 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 352 at 13698 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 353 at 13750 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 354 at 13802 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 355 at 13854 (assumed size: 38): type 1
+355: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -1.73681640625, -0.41064453125, -1.20947265625, '0x0200', '0x0000', '0x0000'] # [356]
+1   13890 C_WAIT(240)
+1   13892 C_DONE()
+
+# node 356 at 13892 (assumed size: 12): type 6
+CommandPoint: [], 0x00000000
+SendKill()
+EndCommandList()
+
+# node 357 at 13904 (assumed size: 20): type 13
+CamPt: 0      0.566650 -0.148438 -0.852783, 0x0001, 0x0001
+
+# node 358 at 13924 (assumed size: 20): type 13
+CamPt: 0      -0.075195 -0.148438 -0.178467, 0x0001, 0x0001
+
+# node 359 at 13944 (assumed size: 20): type 13
+CamPt: 0      -0.917969 -0.286377 -0.845459, 0x0001, 0x0001
+
+# node 360 at 13964 (assumed size: 20): type 13
+CamPt: 0      -0.444092 -0.321289 -0.845459, 0x0001, 0x0001
+
+# node 361 at 13984 (assumed size: 20): type 13
+CamPt: 0      -0.633057 -0.385254 -1.668213, 0x0001, 0x0001
+
+# node 362 at 14004 (assumed size: 20): type 13
+CamPt: 0      0.165283 -0.070312 -1.494385, 0x0001, 0x0001
+
+# node 363 at 14024 (assumed size: 20): type 13
+CamPt: 0      1.082764 -0.148438 -0.062256, 0x0001, 0x0001
+
+# node 364 at 14044 (assumed size: 20): type 13
+CamPt: 0      1.079102 -0.148438 -1.608887, 0x0001, 0x0001
+
+# node 365 at 14064 (assumed size: 20): type 13
+CamPt: 0      1.466064 -0.271729 -0.850586, 0x0001, 0x0001
+
+# node 366 at 14084 (assumed size: 20): type 13
+CamPt: 0      -1.478271 -0.134033 -0.504150, 0x0001, 0x0001
+
+# node 367 at 14104 (assumed size: 20): type 13
+CamPt: 0      -1.327393 -0.134033 -1.210449, 0x0001, 0x0001
+
+# node 368 at 14124 (assumed size: 104): type 8
+14146
+0      Restart: 'Re_2P' [] -0.292480 -0.525879 0.683838 0x0000 0x0000 0x0000
+SetCheatRestarts("Re_Start_Skate", "Re_Start_2P", "h", "\n", "\x88\x13", "\xc8", "q", "\xdd\xb8\xca", "\xdd", "q\xb8\x9d")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SpoolIn("SkMar_2")
+SendPulse()
+EndCommandList()
+
+# node 369 at 14228 (assumed size: 98): type 8
+14254
+2 0000 Restart: 'Re_Start_2P_NY' [540] -0.215088 0.034180 0.630859 0x0000 0x0000 0x0000
+SetCheatRestarts("Re_Start_2P_NY")
+SetFoggingParams(10, 4750, 0.250000)
+SpoolIn("SkNY_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SendPulse()
+SetSkyColor(0x00000919)
+EndCommandList()
+
+# node 370 at 14326 (assumed size: 108): type 8
+14366
+0      Restart: '2P Start 1' [250, 155, 156, 540, 532, 137, 177, 556, 550] -0.191895 -0.525879 0.683838 0x0000 0x0000 0x0000
+SetReverbType(1)
+SetCheatRestarts("2P Start 1")
+SetFoggingParams(10, 4500, 0.250000)
+SpoolIn("SkHan_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SendPulse()
+SetSkyColor(0x0004080A)
+EndCommandList()
+
+# node 371 at 14434 (assumed size: 10): type 12
+TrickOb:      THPS2=0: [301] 0x610A3418
+
+# node 372 at 14444 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [301] 0x1160C097
+
+# node 373 at 14456 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [638] 0x6667F001
+
+# node 374 at 14468 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [637] 0x821F966F
+
+# node 375 at 14480 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [638] 0xFF6EA1BB
+
+# node 376 at 14492 (assumed size: 8): type 2
+Crate 0x0000      0x66E2F78C
+
+# node 377 at 14500 (assumed size: 8): type 2
+Crate 0x0000      0x581ACFC8
+
+# node 378 at 14508 (assumed size: 8): type 2
+Crate 0x0000      0x88EC96A0
+
+# node 379 at 14516 (assumed size: 46): type 1
+379: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -0.8212890625, -0.0244140625, -0.199951171875, '0x0000', '0x0433', '0x0000'] # []
+1   14548 C_READ_LABELS()
+1   14556 V_MODEL_CHECKSUM(0xE2883AEF)
+1   14560 C_IS_BOUNCY(3)
+1   14562 C_DONE()
+
+# node 380 at 14562 (assumed size: 48): type 1
+380: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.818359375, -0.0244140625, -0.170654296875, '0x0000', '0x0093', '0x0000'] # []
+1   14596 C_READ_LABELS()
+1   14604 V_MODEL_CHECKSUM(0xE2883AEF)
+1   14608 C_IS_BOUNCY(3)
+1   14610 C_DONE()
+
+# node 381 at 14610 (assumed size: 48): type 1
+381: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.828857421875, -0.0244140625, -0.146484375, '0x0000', '0x0FDE', '0x0000'] # []
+1   14644 C_READ_LABELS()
+1   14652 V_MODEL_CHECKSUM(0xE2883AEF)
+1   14656 C_IS_BOUNCY(3)
+1   14658 C_DONE()
+
+# node 382 at 14658 (assumed size: 48): type 1
+382: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -0.782470703125, -0.029541015625, -0.144775390625, '0x0F72', '0x0000', '0x0C00'] # []
+1   14692 C_READ_LABELS()
+1   14700 V_MODEL_CHECKSUM(0xE2883AEF)
+1   14704 C_IS_BOUNCY(3)
+1   14706 C_DONE()
+
+# node 383 at 14706 (assumed size: 10): type 2
+Crate 0x0000 0000 0x618F3395
+
+# node 384 at 14716 (assumed size: 8): type 2
+Crate 0x0000      0xF886622F
+
+# node 385 at 14724 (assumed size: 8): type 2
+Crate 0x0000      0xB614AEE4
+
+# node 386 at 14732 (assumed size: 46): type 1
+386: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -1.078857421875, -0.0244140625, 0.48974609375, '0x0000', '0x0433', '0x0000'] # []
+1   14764 C_READ_LABELS()
+1   14772 V_MODEL_CHECKSUM(0x648403F0)
+1   14776 C_IS_BOUNCY(3)
+1   14778 C_DONE()
+
+# node 387 at 14778 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x59C03237
+
+# node 388 at 14788 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x7A57A88B
+
+# node 389 at 14796 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xEB61A2EB
+
+# node 390 at 14804 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x23DFDBC3
+
+# node 391 at 14812 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['0.275146 -0.119385 -0.871338'], 1, 'UNK/THPS2']
+
+# node 392 at 14830 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[391, 559], '0000', ['0.275146 -0.038818 -0.976074'], 1, 'UNK/THPS2']
+
+# node 393 at 14854 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.313965 -0.119385 -0.871338'], 1, 'UNK/THPS2']
+
+# node 394 at 14874 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[393, 559], '0000', ['0.313965 -0.038818 -0.976074'], 1, 'UNK/THPS2']
+
+# node 395 at 14898 (assumed size: 10): type 12
+TrickOb:      THPS2=0: [304] 0xC1EC706F
+
+# node 396 at 14908 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0xA0E18893
+
+# node 397 at 14920 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x1C042434
+
+# node 398 at 14932 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x6DE20B19
+
+# node 399 at 14944 (assumed size: 154): type 1
+399: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.083984375, -0.1171875, -0.87451171875, '0x0000', '0x0000', '0x0000'] # []
+1   14980 V_MODEL_CHECKSUM(0xF9F70545)
+1   14984 C_LABEL(0)
+1   14986 C_WAIT_FOR_SIGNAL()
+1   14994 V_ANGULAR_ACCELERATION(0, 4, 0)
+1   14998 C_WAIT(95)
+1   15006 V_ANGULAR_ACCELERATION(0, 0, 0)
+1   15010 C_PLAY_LOOPING_SFX(360)
+1   15018 V_VELOCITY(0, -4, 0)
+1   15022 C_WAIT(25)
+1   15030 V_VELOCITY(0, -8, 0)
+1   15034 C_WAIT(30)
+1   15042 V_VELOCITY(0, -12, 0)
+1   15046 C_WAIT(30)
+1   15054 V_VELOCITY(0, -16, 0)
+1   15058 C_WAIT(30)
+1   15066 V_VELOCITY(0, -24, 0)
+1   15070 C_WAIT(30)
+1   15078 V_VELOCITY(0, -32, 0)
+1   15082 C_WAIT(30)
+1   15090 V_VELOCITY(0, -48, 0)
+1   15094 C_WAIT(30)
+1   15096 C_DIE_QUIETLY()
+1   15098 C_DONE()
+
+# node 400 at 15098 (assumed size: 84): type 1
+400: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.08642578125, -0.0244140625, -0.87451171875, '0x0000', '0x0000', '0x0000'] # []
+1   15136 V_MODEL_CHECKSUM(0xBE9C821F)
+1   15140 C_LABEL(0)
+1   15142 C_WAIT_FOR_SIGNAL()
+1   15146 C_PLAY_POSITIONAL_SFX(188)
+1   15150 C_PLAY_POSITIONAL_SFX(190)
+1   15154 C_PLAY_POSITIONAL_SFX(222)
+1   15162 V_ANGULAR_ACCELERATION(0, 4, 0)
+1   15166 C_WAIT(95)
+1   15174 V_ANGULAR_ACCELERATION(0, 0, 0)
+1   15178 C_WAIT(85)
+1   15180 C_DIE_QUIETLY()
+1   15182 C_DONE()
+
+# node 401 at 15182 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[8], '    ', ['1.084717 -0.127197 -0.876709'], 1, 'UNK/THPS2']
+
+# node 402 at 15202 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0xE98EEC14
+
+# node 403 at 15212 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[405], '0000', ['1.084717 -0.127197 -0.876709'], 1, 'UNK/THPS2']
+
+# node 404 at 15234 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[403], '    ', ['0.885742 -0.108887 -0.761719'], 1, 'UNK/THPS2']
+
+# node 405 at 15254 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['1.283936 -0.108887 -0.991699'], 1, 'UNK/THPS2']
+
+# node 406 at 15274 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[693], '    ', ['-0.122314 -0.107666 -1.019043'], 2, 'UNK/THPS2']
+
+# node 407 at 15294 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[406, 372], '0000', ['-1.060059 -0.107666 -1.019043'], 1, 'UNK/THPS2']
+
+# node 408 at 15318 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[409, 373], '0000', ['-1.060059 -0.107666 -0.681885'], 1, 'UNK/THPS2']
+
+# node 409 at 15342 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[692], '    ', ['-0.122314 -0.107666 -0.681885'], 2, 'UNK/THPS2']
+
+# node 410 at 15362 (assumed size: 22): type 6
+CommandPoint: [340, 336], 0x7C33894D
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 411 at 15384 (assumed size: 26): type 6
+CommandPoint: [], 0x3201CAD0
+GapPolyHit(0xAB089B6A, 2710)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 412 at 15410 (assumed size: 28): type 6
+CommandPoint: [], 0xAB089B6A
+GapPolyHit(0x3201CAD0, 2710)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 413 at 15438 (assumed size: 10): type 12
+TrickOb:      THPS2=0: [644] 0xFCAEEAD2
+
+# node 414 at 15448 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[343, 192], '    ', ['0.628662 -0.115967 -0.976562'], 0, 'UNK/THPS2']
+
+# node 415 at 15470 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.628662 -0.115967 -0.732422'], 0, 'UNK/THPS2']
+
+# node 416 at 15490 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[417], '    ', ['0.699707 -0.115967 -0.732422'], 1, 'UNK/THPS2']
+
+# node 417 at 15510 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[419], '    ', ['0.699707 -0.115967 -0.976562'], 1, 'UNK/THPS2']
+
+# node 418 at 15530 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[416, 413], '0000', ['0.699707 -0.024414 -0.610352'], 1, 'UNK/THPS2']
+
+# node 419 at 15554 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.699707 -0.024414 -1.098633'], 1, 'UNK/THPS2']
+
+# node 420 at 15574 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x4DE6682A
+
+# node 421 at 15584 (assumed size: 24): type 6
+CommandPoint: [81, 218, 219], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 422 at 15608 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [300] 0x8E6BFFD8
+
+# node 423 at 15620 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [637] 0x67085AED
+
+# node 424 at 15632 (assumed size: 8): type 2
+Crate 0x0000      0x5667BAE5
+
+# node 425 at 15640 (assumed size: 8): type 2
+Crate 0x0000      0xC4E27279
+
+# node 426 at 15648 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [295] 0xB487317A
+
+# node 427 at 15660 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [295] 0x2AE3A4D9
+
+# node 428 at 15672 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [296] 0x5DE4944F
+
+# node 429 at 15684 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [295] 0xC4EDC5F5
+
+# node 430 at 15696 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [295] 0xB3EAF563
+
+# node 431 at 15708 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [296] 0x5452D864
+
+# node 432 at 15720 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [296] 0xA3E68924
+
+# node 433 at 15732 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [296] 0xD4E1B9B2
+
+# node 434 at 15744 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [295] 0x4DE8E808
+
+# node 435 at 15756 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [296] 0x3AEFD89E
+
+# node 436 at 15768 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [295] 0xAA50C50F
+
+# node 437 at 15780 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [297] 0xDD57F599
+
+# node 438 at 15792 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [297] 0x8FA61EFE
+
+# node 439 at 15804 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [297] 0xF8A12E68
+
+# node 440 at 15816 (assumed size: 262): type 1
+440: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -1.40576171875, -0.531494140625, -0.829833984375, '0x0000', '0x0000', '0x0000'] # []
+1   15852 V_MODEL_CHECKSUM(0x6B8A616D)
+1   15860 V_ANGULAR_VELOCITY(0, 0, 6)
+1   15864 C_WAIT(12)
+1   15872 V_ANGULAR_VELOCITY(0, 0, 4)
+1   15876 C_WAIT(6)
+1   15884 V_ANGULAR_VELOCITY(0, 0, 2)
+1   15888 C_WAIT(1)
+1   15896 V_ANGULAR_VELOCITY(0, 0, 1)
+1   15900 C_WAIT(2)
+1   15904 C_LABEL(0)
+1   15912 V_ANGULAR_VELOCITY(0, 0, -1)
+1   15916 C_WAIT(2)
+1   15924 V_ANGULAR_VELOCITY(0, 0, -2)
+1   15928 C_WAIT(4)
+1   15936 V_ANGULAR_VELOCITY(0, 0, -4)
+1   15940 C_WAIT(6)
+1   15948 V_ANGULAR_VELOCITY(0, 0, -6)
+1   15952 C_WAIT(24)
+1   15960 V_ANGULAR_VELOCITY(0, 0, -4)
+1   15964 C_WAIT(6)
+1   15972 V_ANGULAR_VELOCITY(0, 0, -2)
+1   15976 C_WAIT(4)
+1   15984 V_ANGULAR_VELOCITY(0, 0, -1)
+1   15988 C_WAIT(2)
+1   15996 V_ANGULAR_VELOCITY(0, 0, 1)
+1   16000 C_WAIT(2)
+1   16008 V_ANGULAR_VELOCITY(0, 0, 2)
+1   16012 C_WAIT(4)
+1   16020 V_ANGULAR_VELOCITY(0, 0, 4)
+1   16024 C_WAIT(6)
+1   16032 V_ANGULAR_VELOCITY(0, 0, 6)
+1   16036 C_WAIT(24)
+1   16044 V_ANGULAR_VELOCITY(0, 0, 4)
+1   16048 C_WAIT(6)
+1   16056 V_ANGULAR_VELOCITY(0, 0, 2)
+1   16060 C_WAIT(4)
+1   16068 V_ANGULAR_VELOCITY(0, 0, 1)
+1   16072 C_WAIT(2)
+1   16076 C_GOTO_BREAK(0)
+1   16078 C_DONE()
+
+# node 441 at 16078 (assumed size: 10): type 2
+Crate 0x0000 0000 0xBA3951B4
+
+# node 442 at 16088 (assumed size: 8): type 2
+Crate 0x0000      0x245DC417
+
+# node 443 at 16096 (assumed size: 8): type 2
+Crate 0x0000      0x535AF481
+
+# node 444 at 16104 (assumed size: 8): type 2
+Crate 0x0000      0xCA53A53B
+
+# node 445 at 16112 (assumed size: 8): type 2
+Crate 0x0000      0xBD5495AD
+
+# node 446 at 16120 (assumed size: 8): type 2
+Crate 0x0000      0x2DEB883C
+
+# node 447 at 16128 (assumed size: 8): type 2
+Crate 0x0000      0x5AECB8AA
+
+# node 448 at 16136 (assumed size: 8): type 2
+Crate 0x0000      0x3A2B314F
+
+# node 449 at 16144 (assumed size: 8): type 2
+Crate 0x0000      0x4D2C01D9
+
+# node 450 at 16152 (assumed size: 8): type 2
+Crate 0x0000      0xD4255063
+
+# node 451 at 16160 (assumed size: 8): type 2
+Crate 0x0000      0xA32260F5
+
+# node 452 at 16168 (assumed size: 8): type 2
+Crate 0x0000      0x3D46F556
+
+# node 453 at 16176 (assumed size: 8): type 2
+Crate 0x0000      0x4A41C5C0
+
+# node 454 at 16184 (assumed size: 8): type 2
+Crate 0x0000      0xD348947A
+
+# node 455 at 16192 (assumed size: 8): type 2
+Crate 0x0000      0xA44FA4EC
+
+# node 456 at 16200 (assumed size: 16): type 6
+CommandPoint: [448], 0x6C0A4CE6
+SendKillLoudly()
+EndCommandList()
+
+# node 457 at 16216 (assumed size: 16): type 6
+CommandPoint: [447], 0x0CCDC503
+SendKillLoudly()
+EndCommandList()
+
+# node 458 at 16232 (assumed size: 16): type 6
+CommandPoint: [453], 0x7BCAF595
+SendKillLoudly()
+EndCommandList()
+
+# node 459 at 16248 (assumed size: 16): type 6
+CommandPoint: [451], 0xE2C3A42F
+SendKillLoudly()
+EndCommandList()
+
+# node 460 at 16264 (assumed size: 16): type 6
+CommandPoint: [450], 0x95C494B9
+SendKillLoudly()
+EndCommandList()
+
+# node 461 at 16280 (assumed size: 16): type 6
+CommandPoint: [449], 0x0BA0011A
+SendKillLoudly()
+EndCommandList()
+
+# node 462 at 16296 (assumed size: 16): type 6
+CommandPoint: [455], 0x7CA7318C
+SendKillLoudly()
+EndCommandList()
+
+# node 463 at 16312 (assumed size: 16): type 6
+CommandPoint: [446], 0xE5AE6036
+SendKillLoudly()
+EndCommandList()
+
+# node 464 at 16328 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x422F5432
+
+# node 465 at 16336 (assumed size: 12): type 6
+CommandPoint: [], 0x00000000
+SendKill()
+EndCommandList()
+
+# node 466 at 16348 (assumed size: 36): type 1
+466: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -0.88134765625, -0.146484375, -0.072265625, '0x0000', '0x0000', '0x0000'] # []
+1   16382 C_PLAY_SFX(300)
+1   16384 C_DONE()
+
+# node 467 at 16384 (assumed size: 12): type 6
+CommandPoint: [], 0x00000000
+SendKill()
+EndCommandList()
+
+# node 468 at 16396 (assumed size: 20): type 6
+CommandPoint: [466, 465], 0x5062847C
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 469 at 16416 (assumed size: 20): type 6
+CommandPoint: [466, 465], 0x2765B4EA
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 470 at 16436 (assumed size: 62): type 1
+470: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -1.40625, 0.094482421875, -0.09765625, '0x0F01', '0x0000', '0x0000'] # []
+1   16472 V_MODEL_CHECKSUM(0xEEB608DE)
+1   16480 V_ANGULAR_VELOCITY(0, 0, -103)
+1   16484 C_LABEL(0)
+1   16488 C_PLAY_POSITIONAL_SFX(313)
+1   16492 C_WAIT(5)
+1   16496 C_GOTO_BREAK(0)
+1   16498 C_DONE()
+
+# node 471 at 16498 (assumed size: 46): type 1
+471: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 2.233154296875, -0.153076171875, -0.774658203125, '0x0000', '0x0E01', '0x0000'] # []
+1   16534 C_PLAY_LOOPING_SFX(348)
+1   16538 C_LABEL(0)
+1   16542 C_GOTO_BREAK(0)
+1   16544 C_DONE()
+
+# node 472 at 16544 (assumed size: 46): type 1
+472: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -1.396728515625, -0.05419921875, -0.43212890625, '0x0000', '0x0000', '0x0000'] # []
+1   16580 C_PLAY_LOOPING_POSITIONAL_SFX(314, 20)
+1   16584 C_LABEL(0)
+1   16588 C_GOTO_BREAK(0)
+1   16590 C_DONE()
+
+# node 473 at 16590 (assumed size: 48): type 1
+473: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -1.396728515625, -0.05419921875, -1.2080078125, '0x0000', '0x0000', '0x0000'] # []
+1   16628 C_PLAY_LOOPING_POSITIONAL_SFX(314, 20)
+1   16632 C_LABEL(0)
+1   16636 C_GOTO_BREAK(0)
+1   16638 C_DONE()
+
+# node 474 at 16638 (assumed size: 18): type 6
+CommandPoint: [], 0xBB03E716
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 475 at 16656 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [583] 0xAE5F01B5
+
+# node 476 at 16668 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xB3125C7D
+
+# node 477 at 16676 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x07808D38
+
+# node 478 at 16684 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [640] 0xC4156CEB
+
+# node 479 at 16696 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['1.630127 -0.450439 -0.610352'], 1, 'UNK/THPS2']
+
+# node 480 at 16714 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[479, 481], '0000', ['1.630127 -0.450439 -1.098633'], 1, 'UNK/THPS2']
+
+# node 481 at 16738 (assumed size: 10): type 12
+TrickOb:      THPS2=0: [647] 0x5A71F948
+
+# node 482 at 16748 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[483, 481], '    ', ['1.630127 -0.269287 -1.098633'], 1, 'UNK/THPS2']
+
+# node 483 at 16770 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['1.630127 -0.269287 -0.610352'], 1, 'UNK/THPS2']
+
+# node 484 at 16790 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x2D76C9DE
+
+# node 485 at 16800 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x0EB331FD
+
+# node 486 at 16808 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xB8D6F868
+
+# node 487 at 16816 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xCFD1C8FE
+
+# node 488 at 16824 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [309] 0x9D202399
+
+# node 489 at 16836 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [309] 0xEA27130F
+
+# node 490 at 16848 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[491, 488], '    ', ['1.286377 -0.291016 -0.367920'], 1, 'UNK/THPS2']
+
+# node 491 at 16870 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.702393 -0.291016 -0.367920'], 1, 'UNK/THPS2']
+
+# node 492 at 16890 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[493, 488], '0000', ['1.286377 -0.291016 -1.343018'], 1, 'UNK/THPS2']
+
+# node 493 at 16914 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.702393 -0.291016 -1.343018'], 1, 'UNK/THPS2']
+
+# node 494 at 16934 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['1.345703 -0.291016 -0.428223'], 1, 'UNK/THPS2']
+
+# node 495 at 16954 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[494, 488], '0000', ['1.345703 -0.291016 -1.292725'], 1, 'UNK/THPS2']
+
+# node 496 at 16978 (assumed size: 228): type 1
+496: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.6865234375, -1.281982421875, -0.41162109375, '0x0000', '0x0000', '0x0000'] # [630, 691, 517, 520]
+1   17024 V_MODEL_CHECKSUM(0x9775A4C0)
+1   17028 C_WAIT(230)
+1   17034 C_WAIT(V_RANDOM(80))
+1   17042 V_VELOCITY(0, 100, 0)
+1   17046 C_WAIT(49)
+1   17054 V_VELOCITY(0, 0, 0)
+1   17062 V_ANGULAR_VELOCITY(0, 0, 0)
+1   17066 C_SHAKE_CAMERA(2)
+1   17074 V_REGISTER(0, V_RANDOM(2))
+1   17082 C_IF_EQ(V_REGISTER(0), 0)
+2     17086 C_PLAY_SFX(308)
+1   17088 C_ENDIF()
+1   17096 C_IF_EQ(V_REGISTER(0), 1)
+2     17100 C_PLAY_SFX(309)
+1   17102 C_ENDIF()
+1   17110 V_VELOCITY(0, -10, 0)
+1   17114 C_WAIT(5)
+1   17122 V_VELOCITY(0, -5, 0)
+1   17126 C_WAIT(2)
+1   17134 V_VELOCITY(0, 5, 0)
+1   17138 C_WAIT(1)
+1   17146 V_VELOCITY(0, 10, 0)
+1   17150 C_WAIT(5)
+1   17158 V_VELOCITY(0, 0, 0)
+1   17162 C_SHAKE_CAMERA(1)
+1   17170 V_REGISTER(0, V_RANDOM(2))
+1   17178 C_IF_EQ(V_REGISTER(0), 0)
+2     17182 C_PLAY_SFX(308)
+1   17184 C_ENDIF()
+1   17192 C_IF_EQ(V_REGISTER(0), 1)
+2     17196 C_PLAY_SFX(309)
+1   17198 C_ENDIF()
+1   17202 C_SEND_PULSE_TO_LINKS(V_MY_NODE())
+1   17204 C_DIE_QUIETLY()
+1   17206 C_DONE()
+
+# node 497 at 17206 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 498 at 17258 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 499 at 17310 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0xB47F9864
+
+# node 500 at 17320 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x0428D045
+
+# node 501 at 17328 (assumed size: 68): type 1
+501: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 0.431640625, -0.32421875, 1.058837890625, '0x0000', '0x0000', '0x0000'] # []
+1   17362 C_LABEL(0)
+1   17366 C_SEND_PULSE_TO_NODE(504)
+1   17370 C_SEND_PULSE_TO_NODE(502)
+1   17376 C_WAIT(V_RANDOM(9))
+1   17380 C_SEND_PULSE_TO_NODE(503)
+1   17384 C_SEND_PULSE_TO_NODE(505)
+1   17390 C_WAIT(V_RANDOM(3))
+1   17394 C_GOTO_BREAK(0)
+1   17396 C_DONE()
+
+# node 502 at 17396 (assumed size: 44): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+EndCommandList()
+
+# node 503 at 17440 (assumed size: 44): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+EndCommandList()
+
+# node 504 at 17484 (assumed size: 44): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+EndCommandList()
+
+# node 505 at 17528 (assumed size: 44): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+EndCommandList()
+
+# node 506 at 17572 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [310] 0x2EC47D90
+
+# node 507 at 17584 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x8F66542E
+
+# node 508 at 17592 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x61683502
+
+# node 509 at 17604 (assumed size: 8): type 2
+Crate 0x0000      0x5A723FC5
+
+# node 510 at 17612 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [511] 0x50F624CD
+
+# node 511 at 17624 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x27F1145B
+
+# node 512 at 17632 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xBEF845E1
+
+# node 513 at 17640 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [512] 0xC9FF7577
+
+# node 514 at 17652 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[496], '0000', ['0.695312 -0.057861 -0.374756'], 65, 'UNK/THPS2']
+
+# node 515 at 17674 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[514, 496], '0000', ['0.657959 -0.099365 -0.373291'], 65, 'UNK/THPS2']
+
+# node 516 at 17698 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[515, 496], '0000', ['0.622559 -0.134277 -0.371338'], 65, 'UNK/THPS2']
+
+# node 517 at 17722 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[516, 656], '0000', ['0.583984 -0.149658 -0.367188'], 65, 'UNK/THPS2']
+
+# node 518 at 17746 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[496], '    ', ['0.708496 -0.057861 -0.479492'], 65, 'UNK/THPS2']
+
+# node 519 at 17766 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[518, 496], '0000', ['0.669434 -0.089844 -0.482910'], 65, 'UNK/THPS2']
+
+# node 520 at 17790 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[519, 656], '0000', ['0.625244 -0.125000 -0.487061'], 65, 'UNK/THPS2']
+
+# node 521 at 17814 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[522, 513], '0000', ['1.894287 -0.123779 -0.590820'], 0, 'UNK/THPS2']
+
+# node 522 at 17838 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[524, 513], '0000', ['2.171875 -0.123779 -0.434570'], 0, 'UNK/THPS2']
+
+# node 523 at 17862 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['2.428223 -0.123779 -0.499756'], 1, 'UNK/THPS2']
+
+# node 524 at 17882 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[523, 513], '0000', ['2.181152 -0.123779 -0.433838'], 0, 'UNK/THPS2']
+
+# node 525 at 17906 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[526, 510], '0000', ['1.809082 -0.123779 -1.029785'], 0, 'UNK/THPS2']
+
+# node 526 at 17930 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[527, 510], '0000', ['2.001465 -0.123779 -1.107422'], 0, 'UNK/THPS2']
+
+# node 527 at 17954 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[528, 510], '0000', ['2.255859 -0.123779 -1.111816'], 0, 'UNK/THPS2']
+
+# node 528 at 17978 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['2.419434 -0.123779 -1.064697'], 1, 'UNK/THPS2']
+
+# node 529 at 17998 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[521, 513], '0000', ['1.888428 -0.123779 -0.597412'], 0, 'UNK/THPS2']
+
+# node 530 at 18022 (assumed size: 10): type 12
+TrickOb:      THPS2=0: [310] 0xF518A6F9
+
+# node 531 at 18032 (assumed size: 186): type 8
+18074
+2 0000 Restart: 'Ho_Rollin' [532, 157, 250, 353, 177, 137, 540, 556, 550] -0.258545 -0.525879 0.683838 0x0000 0x0000 0x0000
+SetReverbType(1)
+SetCheatRestarts("Ho_Rollin", "Ho_HalfPipe", "Ho_Coping", "Ho_Wind_Tunnel", "Ho_Heli_Ramp01", "Ho_Heli_Ramp02", "Ho_Rotor")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("skhan_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SetSkyColor(0x0004080A)
+SendPulse()
+EndCommandList()
+
+# node 532 at 18218 (assumed size: 18): type 6
+CommandPoint: [], 0x00000000
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 533 at 18236 (assumed size: 188): type 8
+18278
+2 0000 Restart: 'Ho_HalfPipe' [532, 155, 156, 250, 353, 177, 137, 540, 550] -0.669922 -0.114990 -0.682861 0x0000 0x0000 0x0000
+SetReverbType(1)
+SetCheatRestarts("Ho_Rollin", "Ho_HalfPipe", "Ho_Coping", "Ho_Wind_Tunnel", "Ho_Heli_Ramp01", "Ho_Heli_Ramp02", "Ho_Rotor")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("skhan_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SetSkyColor(0x0004080A)
+SendPulse()
+EndCommandList()
+
+# node 534 at 18424 (assumed size: 186): type 8
+18466
+2 0000 Restart: 'Ho_Coping' [155, 532, 250, 157, 353, 177, 137, 540, 550] -0.854492 -0.153809 -1.717285 0x0000 0x0C00 0x0000
+SetReverbType(1)
+SetCheatRestarts("Ho_Rollin", "Ho_HalfPipe", "Ho_Coping", "Ho_Wind_Tunnel", "Ho_Heli_Ramp01", "Ho_Heli_Ramp02", "Ho_Rotor")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("skhan_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SetSkyColor(0x0004080A)
+SendPulse()
+EndCommandList()
+
+# node 535 at 18610 (assumed size: 198): type 8
+18658
+0      Restart: 'Ho_Wind_Tunnel' [155, 532, 250, 156, 177, 137, 470, 167, 354, 539, 540, 547, 556] -1.632812 -0.153564 -1.220703 0x0000 0x0C00 0x0000
+SetReverbType(1)
+SetCheatRestarts("Ho_Rollin", "Ho_HalfPipe", "Ho_Coping", "Ho_Wind_Tunnel", "Ho_Heli_Ramp01", "Ho_Heli_Ramp02", "Ho_Rotor")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("skhan_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SetSkyColor(0x0004080A)
+SendPulse()
+EndCommandList()
+
+# node 536 at 18808 (assumed size: 192): type 8
+18850
+0      Restart: 'Ho_Heli_Ramp01' [353, 158, 157, 250, 177, 497, 550, 629, 630, 632] 1.647705 -0.153564 -1.316162 0x0000 0x0400 0x0000
+SetReverbType(1)
+SetCheatRestarts("Ho_Rollin", "Ho_HalfPipe", "Ho_Coping", "Ho_Wind_Tunnel", "Ho_Heli_Ramp01", "Ho_Heli_Ramp02", "Ho_Rotor")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("skhan_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SetSkyColor(0x0004080A)
+SendPulse()
+EndCommandList()
+
+# node 537 at 19000 (assumed size: 188): type 8
+19038
+0      Restart: 'Ho_Heli_Ramp02' [177, 250, 157, 158, 353, 497, 550, 632] 1.647705 -0.153564 -0.854492 0x0000 0x0400 0x0000
+SetReverbType(1)
+SetCheatRestarts("Ho_Rollin", "Ho_HalfPipe", "Ho_Coping", "Ho_Wind_Tunnel", "Ho_Heli_Ramp01", "Ho_Heli_Ramp02", "Ho_Rotor")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("skhan_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SetSkyColor(0x0004080A)
+SendPulse()
+EndCommandList()
+
+# node 538 at 19188 (assumed size: 182): type 8
+19226
+0      Restart: 'Ho_Rotor' [353, 250, 157, 158, 177, 540, 137, 550] 1.084961 -0.153564 -1.708984 0x0000 0x0801 0x0000
+SetReverbType(1)
+SetCheatRestarts("Ho_Rollin", "Ho_HalfPipe", "Ho_Coping", "Ho_Wind_Tunnel", "Ho_Heli_Ramp01", "Ho_Heli_Ramp02", "Ho_Rotor")
+SetFoggingParams(10, 5500, 0.250000)
+SpoolIn("skhan_2")
+SetOTPushback(1024)
+SetOTPushback2(128)
+SetSkyColor(0x0004080A)
+SendPulse()
+EndCommandList()
+
+# node 539 at 19370 (assumed size: 264): type 1
+539: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', -1.40576171875, 0.500244140625, -0.829833984375, '0x0000', '0x0000', '0x0801'] # []
+1   19408 V_MODEL_CHECKSUM(0x88398038)
+1   19416 V_ANGULAR_VELOCITY(0, 0, -6)
+1   19420 C_WAIT(12)
+1   19428 V_ANGULAR_VELOCITY(0, 0, -4)
+1   19432 C_WAIT(6)
+1   19440 V_ANGULAR_VELOCITY(0, 0, -2)
+1   19444 C_WAIT(1)
+1   19452 V_ANGULAR_VELOCITY(0, 0, -1)
+1   19456 C_WAIT(2)
+1   19460 C_LABEL(0)
+1   19468 V_ANGULAR_VELOCITY(0, 0, 1)
+1   19472 C_WAIT(2)
+1   19480 V_ANGULAR_VELOCITY(0, 0, 2)
+1   19484 C_WAIT(4)
+1   19492 V_ANGULAR_VELOCITY(0, 0, 4)
+1   19496 C_WAIT(6)
+1   19504 V_ANGULAR_VELOCITY(0, 0, 6)
+1   19508 C_WAIT(24)
+1   19516 V_ANGULAR_VELOCITY(0, 0, 4)
+1   19520 C_WAIT(6)
+1   19528 V_ANGULAR_VELOCITY(0, 0, 2)
+1   19532 C_WAIT(4)
+1   19540 V_ANGULAR_VELOCITY(0, 0, 1)
+1   19544 C_WAIT(2)
+1   19552 V_ANGULAR_VELOCITY(0, 0, -1)
+1   19556 C_WAIT(2)
+1   19564 V_ANGULAR_VELOCITY(0, 0, -2)
+1   19568 C_WAIT(4)
+1   19576 V_ANGULAR_VELOCITY(0, 0, -4)
+1   19580 C_WAIT(6)
+1   19588 V_ANGULAR_VELOCITY(0, 0, -6)
+1   19592 C_WAIT(24)
+1   19600 V_ANGULAR_VELOCITY(0, 0, -4)
+1   19604 C_WAIT(6)
+1   19612 V_ANGULAR_VELOCITY(0, 0, -2)
+1   19616 C_WAIT(4)
+1   19624 V_ANGULAR_VELOCITY(0, 0, -1)
+1   19628 C_WAIT(2)
+1   19632 C_GOTO_BREAK(0)
+1   19634 C_DONE()
+
+# node 540 at 19634 (assumed size: 22): type 6
+CommandPoint: [400, 399, 7], 0x00000000
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 541 at 19656 (assumed size: 20): type 6
+CommandPoint: [349], 0x834E4337
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 542 at 19676 (assumed size: 20): type 6
+CommandPoint: [350], 0x5B71F5DC
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 543 at 19696 (assumed size: 20): type 6
+CommandPoint: [351], 0xEF58D4C2
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 544 at 19716 (assumed size: 20): type 6
+CommandPoint: [352], 0x37676229
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 545 at 19736 (assumed size: 20): type 6
+CommandPoint: [549], 0xF00DF6C0
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 546 at 19756 (assumed size: 20): type 6
+CommandPoint: [550], 0x25FB0F12
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 547 at 19776 (assumed size: 50): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 548 at 19826 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 549 at 19878 (assumed size: 76): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 550 at 19954 (assumed size: 76): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 551 at 20030 (assumed size: 26): type 6
+CommandPoint: [149, 497, 669, 670], 0x00000000
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 552 at 20056 (assumed size: 18): type 6
+CommandPoint: [509], 0x00000000
+SendVisible(1)
+EndCommandList()
+
+# node 553 at 20074 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x9775A4C0
+
+# node 554 at 20084 (assumed size: 20): type 6
+CommandPoint: [557], 0xC512FBA3
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 555 at 20104 (assumed size: 20): type 6
+CommandPoint: [556], 0xE18B59F2
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 556 at 20124 (assumed size: 50): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 557 at 20174 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 558 at 20226 (assumed size: 10): type 12
+TrickOb:      THPS2=0: [304] 0x3CF8F171
+
+# node 559 at 20236 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0xA5F1A0CB
+
+# node 560 at 20248 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xD2F6905D
+
+# node 561 at 20256 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x4C9205FE
+
+# node 562 at 20268 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x3B953568
+
+# node 563 at 20280 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0xA29C64D2
+
+# node 564 at 20292 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0xD59B5444
+
+# node 565 at 20304 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x452449D5
+
+# node 566 at 20316 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x32237943
+
+# node 567 at 20328 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x52E4F0A6
+
+# node 568 at 20340 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x25E3C030
+
+# node 569 at 20352 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0xBCEA918A
+
+# node 570 at 20364 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0xCBEDA11C
+
+# node 571 at 20376 (assumed size: 40): type 6
+CommandPoint: [565, 566, 567, 568, 569, 570, 661, 663, 598, 639, 564], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 572 at 20416 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xAA096D3C
+
+# node 573 at 20424 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xDD0E5DAA
+
+# node 574 at 20432 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x436AC809
+
+# node 575 at 20440 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xC378A8F2
+
+# node 576 at 20448 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x53C7B563
+
+# node 577 at 20456 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x24C085F5
+
+# node 578 at 20464 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x76316E92
+
+# node 579 at 20472 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [641] 0x01365E04
+
+# node 580 at 20484 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x983F0FBE
+
+# node 581 at 20492 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xEF383F28
+
+# node 582 at 20500 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [583] 0x750AC602
+
+# node 583 at 20512 (assumed size: 20): type 6
+CommandPoint: [582, 475], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 584 at 20532 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x715CAA8B
+
+# node 585 at 20540 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x065B9A1D
+
+# node 586 at 20548 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [309] 0xD811718D
+
+# node 587 at 20560 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xD7438221
+
+# node 588 at 20568 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [644] 0x020DF694
+
+# node 589 at 20580 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [300] 0xD9583123
+
+# node 590 at 20592 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x9F52CBA7
+
+# node 591 at 20600 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xE855FB31
+
+# node 592 at 20608 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x78EAE6A0
+
+# node 593 at 20616 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [303] 0x97BA6047
+
+# node 594 at 20628 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x0FEDD636
+
+# node 595 at 20636 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x6F2A5FD3
+
+# node 596 at 20644 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x182D6F45
+
+# node 597 at 20652 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x41182037
+
+# node 598 at 20660 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x824A2BBB
+
+# node 599 at 20672 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x1B437A01
+
+# node 600 at 20684 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x6C444A97
+
+# node 601 at 20696 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0xF220DF34
+
+# node 602 at 20708 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x8527EFA2
+
+# node 603 at 20720 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x361F10A1
+
+# node 604 at 20728 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xDF7CB594
+
+# node 605 at 20736 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [638] 0x4FCE9292
+
+# node 606 at 20748 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [638] 0xA1C0F3BE
+
+# node 607 at 20760 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0x81243EFF
+
+# node 608 at 20768 (assumed size: 8): type 12
+TrickOb: 0000 THPS1=0: 0xF6230E69
+
+# node 609 at 20776 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [638] 0xD6C7C328
+
+# node 610 at 20788 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [638] 0x4678DEB9
+
+# node 611 at 20800 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [638] 0x317FEE2F
+
+# node 612 at 20812 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [638] 0x51B867CA
+
+# node 613 at 20824 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [301] 0x26BF575C
+
+# node 614 at 20836 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [301] 0xBFB606E6
+
+# node 615 at 20848 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [301] 0xC8B13670
+
+# node 616 at 20860 (assumed size: 20): type 6
+CommandPoint: [618], 0xD11F20FE
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 617 at 20880 (assumed size: 20): type 6
+CommandPoint: [619], 0xF94EA6FB
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 618 at 20900 (assumed size: 50): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 619 at 20950 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 620 at 21002 (assumed size: 18): type 6
+CommandPoint: [353], 0xFF392835
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 621 at 21020 (assumed size: 20): type 6
+CommandPoint: [354], 0xD768AE30
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 622 at 21040 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [301] 0x56D5A3D3
+
+# node 623 at 21052 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [301] 0x21D29345
+
+# node 624 at 21064 (assumed size: 26): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0x647CC1E2, 2711)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 625 at 21090 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0x5D1C3D51, 2711)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 626 at 21118 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0xC4156CEB, 2711)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 627 at 21146 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0x01365E04, 2711)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 628 at 21174 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0x5A71F948, 2711)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 629 at 21202 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 630 at 21254 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 631 at 21306 (assumed size: 10): type 2
+Crate 0x0000 0000 0xAFFBA04A
+
+# node 632 at 21316 (assumed size: 36): type 1
+632: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 1.783203125, -0.33154296875, -1.18359375, '0x0000', '0x0000', '0x0000'] # []
+1   21350 C_SEND_PULSE_TO_NODE(658)
+1   21352 C_DONE()
+
+# node 633 at 21352 (assumed size: 40): type 1
+633: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', -1.389404296875, -0.33154296875, 0.656005859375, '0x0000', '0x0000', '0x0000'] # []
+1   21386 C_SEND_PULSE_TO_NODE(549)
+1   21390 C_SEND_PULSE_TO_NODE(354)
+1   21392 C_DONE()
+
+# node 634 at 21392 (assumed size: 36): type 1
+634: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 2.85791015625, -0.32421875, 1.403076171875, '0x0000', '0x0000', '0x0000'] # []
+1   21426 C_SEND_PULSE_TO_NODE(176)
+1   21428 C_DONE()
+
+# node 635 at 21428 (assumed size: 24): type 6
+CommandPoint: [608, 273, 275, 607], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 636 at 21452 (assumed size: 222): type 1
+636: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x0192', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.821533203125, -1.271240234375, -1.278076171875, '0x0000', '0x0000', '0x0000'] # [629]
+1   21492 V_MODEL_CHECKSUM(0x0E7CF57A)
+1   21496 C_WAIT(230)
+1   21502 C_WAIT(V_RANDOM(80))
+1   21510 V_VELOCITY(0, 100, 0)
+1   21514 C_WAIT(49)
+1   21522 V_VELOCITY(0, 0, 0)
+1   21530 V_ANGULAR_VELOCITY(0, 0, 0)
+1   21534 C_SHAKE_CAMERA(2)
+1   21542 V_REGISTER(0, V_RANDOM(2))
+1   21550 C_IF_EQ(V_REGISTER(0), 0)
+2     21554 C_PLAY_SFX(308)
+1   21556 C_ENDIF()
+1   21564 C_IF_EQ(V_REGISTER(0), 1)
+2     21568 C_PLAY_SFX(309)
+1   21570 C_ENDIF()
+1   21578 V_VELOCITY(0, -10, 0)
+1   21582 C_WAIT(5)
+1   21590 V_VELOCITY(0, -5, 0)
+1   21594 C_WAIT(2)
+1   21602 V_VELOCITY(0, 5, 0)
+1   21606 C_WAIT(1)
+1   21614 V_VELOCITY(0, 10, 0)
+1   21618 C_WAIT(5)
+1   21626 V_VELOCITY(0, 0, 0)
+1   21630 C_SHAKE_CAMERA(1)
+1   21638 V_REGISTER(0, V_RANDOM(2))
+1   21646 C_IF_EQ(V_REGISTER(0), 0)
+2     21650 C_PLAY_SFX(308)
+1   21652 C_ENDIF()
+1   21660 C_IF_EQ(V_REGISTER(0), 1)
+2     21664 C_PLAY_SFX(309)
+1   21666 C_ENDIF()
+1   21670 C_SEND_PULSE_TO_LINKS(V_MY_NODE())
+1   21672 C_DIE_QUIETLY()
+1   21674 C_DONE()
+
+# node 637 at 21674 (assumed size: 22): type 6
+CommandPoint: [374, 423], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 638 at 21696 (assumed size: 32): type 6
+CommandPoint: [373, 375, 605, 610, 609, 611, 612, 606], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 639 at 21728 (assumed size: 36): type 6
+CommandPoint: [601, 507, 600, 664, 508, 602, 387, 389, 388, 599], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 640 at 21764 (assumed size: 36): type 6
+CommandPoint: [280, 572, 575, 573, 263, 476, 477, 89, 574], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 641 at 21800 (assumed size: 32): type 6
+CommandPoint: [581, 272, 271, 576, 577, 578, 402, 580], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 642 at 21832 (assumed size: 24): type 6
+CommandPoint: [486, 487, 500, 586], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 643 at 21856 (assumed size: 28): type 6
+CommandPoint: [190, 193, 4, 191, 194], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 644 at 21884 (assumed size: 20): type 6
+CommandPoint: [588, 413], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 645 at 21904 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [665] 0x40516099
+
+# node 646 at 21916 (assumed size: 20): type 6
+CommandPoint: [134, 132], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 647 at 21936 (assumed size: 24): type 6
+CommandPoint: [584, 484, 485, 585], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 648 at 21960 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[132], '0000', ['1.631104 -0.085449 -0.621094'], 1, 'UNK/THPS2']
+
+# node 649 at 21982 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[186, 133], '0000', ['1.647461 -0.146484 -0.853760'], 1, 'UNK/THPS2']
+
+# node 650 at 22006 (assumed size: 22): type 6
+CommandPoint: [654, 655], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 651 at 22028 (assumed size: 20): type 6
+CommandPoint: [657, 656], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 652 at 22048 (assumed size: 74): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 653 at 22122 (assumed size: 10): type 12
+TrickOb: 0000 THPS2=0: [] 0x0E7CF57A
+
+# node 654 at 22132 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [650] 0xADA67013
+
+# node 655 at 22144 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [650] 0xDDCC849C
+
+# node 656 at 22156 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [651] 0x44C5D526
+
+# node 657 at 22168 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [651] 0xDAA14085
+
+# node 658 at 22180 (assumed size: 50): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 659 at 22230 (assumed size: 30): type 6
+CommandPoint: [167, 633, 547, 472, 473, 107, 106], 0x78AC6A62
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 660 at 22260 (assumed size: 8): type 2
+Crate 0x0000      0x4CAE680D
+
+# node 661 at 22268 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x850D758E
+
+# node 662 at 22280 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x2786722A
+
+# node 663 at 22292 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0x166F0594
+
+# node 664 at 22304 (assumed size: 12): type 12
+TrickOb: 0000 THPS2=0: [304] 0xFF0CA0A1
+
+# node 665 at 22316 (assumed size: 32): type 6
+CommandPoint: [135, 195, 196, 133, 131, 499, 645], 0x00000000
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 666 at 22348 (assumed size: 46): type 1
+666: outputs\thps2-research\extracted\assets\skhan_t.trg 2 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage:      ['0x0200', '0xFF04', 0.006591796875, -0.290771484375, -1.338134765625, '0x0000', '0x0000', '0x0000'] # []
+1   22384 C_PLAY_LOOPING_POSITIONAL_SFX(245, 20)
+1   22388 C_LABEL(0)
+1   22392 C_GOTO_BREAK(0)
+1   22394 C_DONE()
+
+# node 667 at 22394 (assumed size: 48): type 1
+667: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 0.068359375, -0.290771484375, -0.358154296875, '0x0000', '0x0000', '0x0000'] # []
+1   22432 C_PLAY_LOOPING_POSITIONAL_SFX(245, 20)
+1   22436 C_LABEL(0)
+1   22440 C_GOTO_BREAK(0)
+1   22442 C_DONE()
+
+# node 668 at 22442 (assumed size: 48): type 1
+668: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 1.346923828125, -0.290771484375, -0.85107421875, '0x0000', '0x0000', '0x0000'] # []
+1   22480 C_PLAY_LOOPING_POSITIONAL_SFX(245, 20)
+1   22484 C_LABEL(0)
+1   22488 C_GOTO_BREAK(0)
+1   22490 C_DONE()
+
+# node 669 at 22490 (assumed size: 56): type 1
+669: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 2.280029296875, -0.153076171875, -1.2041015625, '0x0000', '0x0E01', '0x0000'] # []
+1   22526 C_LABEL(0)
+1   22530 C_WAIT(450)
+1   22536 C_WAIT(V_RANDOM(300))
+1   22540 C_PLAY_POSITIONAL_SFX(361)
+1   22544 C_GOTO_BREAK(0)
+1   22546 C_DONE()
+
+# node 670 at 22546 (assumed size: 56): type 1
+670: outputs\thps2-research\extracted\assets\skhan_t.trg 0 Baddy: ['0x00CB', '0x1000'] 6
+Script-garbage: 0000 ['0x0200', '0xFF04', 2.27001953125, -0.153076171875, -0.411376953125, '0x0000', '0x0E01', '0x0000'] # []
+1   22582 C_LABEL(0)
+1   22586 C_WAIT(450)
+1   22592 C_WAIT(V_RANDOM(300))
+1   22596 C_PLAY_POSITIONAL_SFX(361)
+1   22600 C_GOTO_BREAK(0)
+1   22602 C_DONE()
+
+# node 671 at 22602 (assumed size: 18): type 6
+CommandPoint: [471], 0xD67A494C
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 672 at 22620 (assumed size: 16): type 6
+CommandPoint: [471], 0x13B43997
+SendKill()
+EndCommandList()
+
+# node 673 at 22636 (assumed size: 26): type 6
+CommandPoint: [], 0x89D903EC
+GapPolyHit(0x10D05256, 2712)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 674 at 22662 (assumed size: 28): type 6
+CommandPoint: [], 0x10D05256
+GapPolyHit(0x89D903EC, 2712)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 675 at 22690 (assumed size: 28): type 6
+CommandPoint: [], 0xDBFD3AB5
+GapPolyHit(0x42F46B0F, 2713)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 676 at 22718 (assumed size: 28): type 6
+CommandPoint: [], 0x42F46B0F
+GapPolyHit(0xDBFD3AB5, 2713)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 677 at 22746 (assumed size: 28): type 6
+CommandPoint: [], 0x5287482C
+GapPolyHit(0xCB8E1996, 2714)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 678 at 22774 (assumed size: 28): type 6
+CommandPoint: [], 0xCB8E1996
+GapPolyHit(0x5287482C, 2714)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 679 at 22802 (assumed size: 28): type 6
+CommandPoint: [], 0xBC892900
+GapPolyHit(0x22EDBCA3, 2714)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 680 at 22830 (assumed size: 28): type 6
+CommandPoint: [], 0x22EDBCA3
+GapPolyHit(0xBC892900, 2714)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 681 at 22858 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0x6667F001, 2716)
+SetInitialPulses(1)
+SendKillLoudly()
+EndCommandList()
+
+# node 682 at 22886 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0x1160C097, 2717)
+SetInitialPulses(1)
+SendKillLoudly()
+EndCommandList()
+
+# node 683 at 22914 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0xB3EAF563, 2718)
+SetInitialPulses(1)
+SendKillLoudly()
+EndCommandList()
+
+# node 684 at 22942 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0xDD57F599, 2719)
+SetInitialPulses(1)
+SendKillLoudly()
+EndCommandList()
+
+# node 685 at 22970 (assumed size: 28): type 6
+CommandPoint: [], 0x00000000
+GapPolyHit(0x3AEFD89E, 2720)
+SetInitialPulses(1)
+SendKillLoudly()
+EndCommandList()
+
+# node 686 at 22998 (assumed size: 28): type 6
+CommandPoint: [], 0x3F06B343
+GapPolyHit(0x0B082D1C, 2721)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 687 at 23026 (assumed size: 22): type 6
+CommandPoint: [], 0x0B082D1C
+GapPolyHit(0x00000000, 0)
+EndCommandList()
+
+# node 688 at 23048 (assumed size: 22): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[14, 180], '    ', ['-1.058594 -0.146484 -1.699707'], 1, 'UNK/THPS2']
+
+# node 689 at 23070 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-1.065674 -0.146484 0.051025'], 1, 'UNK/THPS2']
+
+# node 690 at 23090 (assumed size: 22): type 13
+CamPt: 0 0000 2.242676 -0.100098 -0.768066, 0x0001, 0x0001
+
+# node 691 at 23112 (assumed size: 16): type 6
+CommandPoint: [443], 0x00000000
+SendKillLoudly()
+EndCommandList()
+
+# node 692 at 23128 (assumed size: 18): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[], '    ', ['-0.122314 -0.024414 -0.553711'], 2, 'UNK/THPS2']
+
+# node 693 at 23146 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.122070 -0.024414 -1.147461'], 2, 'UNK/THPS2']
+
+# node 694 at 23166 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.121582 -0.390381 -1.754883'], 1, 'UNK/THPS2']
+
+# node 695 at 23186 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[86, 694], '0000', ['-0.610596 -0.390381 -1.754883'], 1, 'UNK/THPS2']
+
+# node 696 at 23210 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[699, 478], '0000', ['-0.939697 -0.512451 0.106445'], 1, 'UNK/THPS2']
+
+# node 697 at 23234 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.366211 -0.512451 0.106445'], 1, 'UNK/THPS2']
+
+# node 698 at 23254 (assumed size: 24): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[697, 478], '0000', ['-0.610352 -0.512451 0.106445'], 1, 'UNK/THPS2']
+
+# node 699 at 23278 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['-0.651611 -0.512451 0.106445'], 1, 'UNK/THPS2']
+
+# node 700 at 23298 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 0 RailPoint: [[701], '    ', ['-0.122070 -0.512451 0.106445'], 1, 'UNK/THPS2']
+
+# node 701 at 23318 (assumed size: 20): type 10
+outputs\thps2-research\extracted\assets\skhan_t.trg 2 RailPoint: [[], '0000', ['0.609863 -0.512451 0.106445'], 1, 'UNK/THPS2']
+
+# node 702 at 23338 (assumed size: 18): type 6
+CommandPoint: [706], 0xEF22A70A
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 703 at 23356 (assumed size: 20): type 6
+CommandPoint: [707], 0xC773210F
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 704 at 23376 (assumed size: 20): type 6
+CommandPoint: [708], 0xF9B90807
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 705 at 23396 (assumed size: 20): type 6
+CommandPoint: [709], 0x8015F206
+SetInitialPulses(-1)
+SendPulse()
+EndCommandList()
+
+# node 706 at 23416 (assumed size: 50): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 707 at 23466 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 708 at 23518 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(0, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 709 at 23570 (assumed size: 52): type 6
+CommandPoint: [], 0x00000000
+SetVisibilityInBox(1, )
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 710 at 23622 (assumed size: 28): type 6
+CommandPoint: [], 0x2FF9390C
+GapPolyHit(0xFE559093, 2704)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+
+# node 711 at 23650 (assumed size: 28): type 6
+CommandPoint: [], 0x24FB8201
+GapPolyHit(0x2FF9390C, 2704)
+SetInitialPulses(1)
+SendPulse()
+EndCommandList()
+outputs\thps2-research\extracted\assets\skhan_t.trg: Review sizes in the following types: []

@@ -1,0 +1,159 @@
+import {Vector3, Triangle} from './vendor/three.module.js';
+export const SCALE=1/80;
+const UP=new Vector3(0,1,0), closest=new Vector3();
+export class World {
+  constructor(faces) {
+    this.cells=new Map();this.size=12;this.faces=[];this.disabled=new Set();
+    for(const f of faces){
+      if ((f.flags&128) && !(f.surface&64)) continue;
+      const a=new Vector3(...f.a).multiplyScalar(SCALE),b=new Vector3(...f.b).multiplyScalar(SCALE),c=new Vector3(...f.c).multiplyScalar(SCALE);
+      const triangle=new Triangle(a,b,c),normal=triangle.getNormal(new Vector3());
+      if(normal.lengthSq()<.1) continue;
+      const face={...f,a,b,c,triangle,normal,minY:Math.min(a.y,b.y,c.y),maxY:Math.max(a.y,b.y,c.y)};
+      this.faces.push(face);
+      for(let x=Math.floor(Math.min(a.x,b.x,c.x)/this.size);x<=Math.floor(Math.max(a.x,b.x,c.x)/this.size);x++)
+        for(let z=Math.floor(Math.min(a.z,b.z,c.z)/this.size);z<=Math.floor(Math.max(a.z,b.z,c.z)/this.size);z++) {
+          const key=x+','+z;if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(face);
+        }
+    }
+  }
+  disable(source,object){this.disabled.add(source+':'+object);}
+  enable(source,object){this.disabled.delete(source+':'+object);}
+  enabled(face){return !this.disabled.has((face.source||'hangar')+':'+face.object);}
+  nearby(x,z,r=.8){
+    const set=new Set();for(let ix=Math.floor((x-r)/this.size);ix<=Math.floor((x+r)/this.size);ix++)for(let iz=Math.floor((z-r)/this.size);iz<=Math.floor((z+r)/this.size);iz++)for(const f of this.cells.get(ix+','+iz)||[])set.add(f);
+    return set;
+  }
+  ground(x,z,cap=Infinity,bottom=-Infinity) {
+    let best=null;
+    for(const f of this.nearby(x,z,0)) {
+      if(!this.enabled(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || f.minY>cap || f.maxY<bottom)continue;
+      const {a,b,c}=f,den=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
+      if(Math.abs(den)<1e-9)continue;
+      const u=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/den;
+      const v=((c.z-a.z)*(x-c.x)+(a.x-c.x)*(z-c.z))/den,w=1-u-v;
+      if(u<-.001||v<-.001||w<-.001)continue;
+      const y=u*a.y+v*b.y+w*c.y;
+      if(y>cap+.001||y<bottom||best&&y<=best.y)continue;
+      const normal=f.normal.clone();if(normal.y<0)normal.negate();best={y,normal,face:f};
+    }
+    return best;
+  }
+  walls(position,radius=.43) {
+    let hit=false;
+    for(const f of this.nearby(position.x,position.z,1.2)) {
+      if(!this.enabled(f)||(f.flags&128)||Math.abs(f.normal.y)>.38||f.maxY<position.y+.3||f.minY>position.y+2.5)continue;
+      for(const height of [.65,1.8]){
+        const center=new Vector3(position.x,position.y+height,position.z);
+        f.triangle.closestPointToPoint(center,closest);
+        const delta=center.sub(closest);delta.y=0;const dist=delta.length();
+        if(dist<radius&&dist>.0001){position.addScaledVector(delta,(radius-dist)/dist);hit=true;}
+      }
+    }
+    return hit;
+  }
+}
+
+export class SkaterPhysics {
+  constructor(world,rails=[]) {
+    this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
+    this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.lastJump=false;this.events=[];
+  }
+  respawn(position,heading=Math.PI) {
+    this.position.copy(position);this.heading=heading;this.velocity.set(0,0,0);this.speed=0;this.grounded=false;this.grind=null;this.normal.copy(UP);this.airtime=0;this.jumpLock=.15;this.jumpBuffer=0;this.lastJump=false;
+    const floor=this.world.ground(position.x,position.z,position.y+.8,position.y-5);
+    if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
+  }
+  jump(){
+    if((this.grounded||this.grind)&&this.jumpLock<=0){
+      this.velocity.y=Math.max(this.velocity.y,0)+12.5;this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
+    }
+  }
+  step(dt,input={}) {
+    this.jumpLock=Math.max(0,this.jumpLock-dt);
+    if(input.jump&&!this.lastJump)this.jumpBuffer=.18;this.lastJump=!!input.jump;
+    if(this.jumpBuffer>0){if((this.grounded||this.grind)&&this.jumpLock<=0){this.jump();this.jumpBuffer=0;}else this.jumpBuffer-=dt;}
+    const turn=input.turn||0;
+    if(this.grind){this.stepGrind(dt,input);return;}
+    const old=this.position.clone();
+    if(this.grounded){
+      const steer=turn*(1.75+Math.min(Math.abs(this.speed)/20,1)*.65)*dt;
+      this.heading-=steer*(this.speed>=0?1:-1);
+      this.speed+=((input.push?15:0)-(input.brake?26:0))*dt;
+      if(input.brake&&this.speed<0)this.speed=0;
+      this.speed*=Math.exp(-.10*dt);this.speed=Math.max(-18,Math.min(34,this.speed));
+      const dir=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
+      dir.y=-(this.normal.x*dir.x+this.normal.z*dir.z)/Math.max(.13,this.normal.y);dir.normalize();
+      this.speed=Math.max(-18,Math.min(34,this.speed-26*dir.y*dt));
+      this.velocity.copy(dir).multiplyScalar(this.speed);
+      this.position.addScaledVector(this.velocity,dt);
+      const allowance=Math.max(.9,Math.abs(this.velocity.y*dt)+.45);
+      const floor=this.world.ground(this.position.x,this.position.z,old.y+allowance,old.y-allowance-1);
+      if(floor&&floor.y>this.position.y-1.35){
+        const dn=floor.normal;
+        // Carry momentum off abrupt lips instead of gluing the board to a falling surface.
+        if(this.velocity.y>4&&floor.y<this.position.y-.22){this.grounded=false;this.airtime=0;}
+        else {this.position.y=floor.y+.06;this.normal.copy(dn);this.groundFace=floor.face;}
+      }else {this.grounded=false;this.airtime=0;}
+    }else{
+      this.airtime+=dt;this.heading-=turn*5.2*dt;
+      if(input.push){this.velocity.x+=Math.sin(this.heading)*1.8*dt;this.velocity.z+=Math.cos(this.heading)*1.8*dt;}
+      this.velocity.y-=26*dt;this.position.addScaledVector(this.velocity,dt);
+      if(this.velocity.y>0){
+        const ceiling=this.world.ground(this.position.x,this.position.z,this.position.y+2.5,old.y+2.5);
+        if(ceiling){this.position.y=ceiling.y-2.5;this.velocity.y=0;}
+      }
+      const floor=this.world.ground(this.position.x,this.position.z,Math.max(old.y,this.position.y)+.12,this.position.y-.12);
+      if(floor&&this.velocity.y<=0){
+        this.position.y=floor.y+.06;this.normal.copy(floor.normal);this.grounded=true;this.groundFace=floor.face;
+        this.speed=Math.min(34,Math.hypot(this.velocity.x,this.velocity.z));
+        const landingAngle=Math.atan2(this.velocity.x,this.velocity.z),diff=Math.atan2(Math.sin(this.heading-landingAngle),Math.cos(this.heading-landingAngle));
+        const alignment=Math.abs(Math.cos(diff));
+        if(this.speed>12&&alignment<.35){this.speed*=.15;this.events.push('bail');}
+        else if(this.speed>8&&alignment<.65){this.speed*=.65;this.events.push('sketchy');}
+        else this.events.push('land');
+        this.airtime=0;
+      }
+    }
+    if(this.world.walls(this.position)){
+      // Prevent tunneling without making contact permanently stop steering.
+      this.speed*=.99;
+    }
+    if(input.grind&&!this.grounded&&this.jumpLock<=0&&this.airtime>.08)this.tryGrind();
+    if(this.grounded&&input.manual&&this.speed>2)this.events.push('manual');
+    if(!Number.isFinite(this.position.x+this.position.y+this.position.z))throw Error('Non-finite physics position');
+  }
+  tryGrind(){
+    let nearest=null;
+    for(const rail of this.rails){
+      const ab=rail.b.clone().sub(rail.a),length=ab.length();if(length<.1)continue;
+      const t=Math.max(0,Math.min(1,this.position.clone().sub(rail.a).dot(ab)/(length*length)));
+      const p=rail.a.clone().addScaledVector(ab,t),distance=p.distanceTo(this.position);
+      if(distance<1.25&&(!nearest||distance<nearest.distance))nearest={rail,t,p,length,distance,ab};
+    }
+    if(nearest){
+      const dir=nearest.ab.normalize();let sign=this.velocity.dot(dir)>=0?1:-1;
+      this.grind={...nearest,sign,speed:Math.max(8,this.velocity.length())};this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
+      this.events.push('grind');
+    }
+  }
+  stepGrind(dt,input){
+    const g=this.grind;g.t+=dt*g.speed*g.sign/g.length;g.speed=Math.max(5,g.speed-dt*.8);
+    if((g.t<0||g.t>1)&&input.grind){
+      const end=g.t<0?g.rail.a:g.rail.b;
+      for(const rail of this.rails){
+        if(rail===g.rail)continue;
+        let sign=rail.a.distanceTo(end)<.08?1:rail.b.distanceTo(end)<.08?-1:0;
+        if(!sign)continue;
+        const ab=rail.b.clone().sub(rail.a),length=ab.length(),dir=ab.clone().normalize().multiplyScalar(sign);
+        if(dir.dot(this.velocity.clone().normalize())<-.15)continue;
+        this.grind={rail,sign,t:sign>0?0:1,speed:g.speed,length};this.velocity.copy(dir).multiplyScalar(g.speed);return;
+      }
+    }
+    if(!input.grind||g.t<0||g.t>1){
+      this.grind=null;this.grounded=false;this.jumpLock=.2;this.velocity.y+=1;return;
+    }
+    this.position.lerpVectors(g.rail.a,g.rail.b,g.t).addScaledVector(UP,.12);
+    this.heading=Math.atan2(this.velocity.x,this.velocity.z);this.speed=g.speed;
+  }
+}

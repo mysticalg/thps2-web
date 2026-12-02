@@ -1,0 +1,73 @@
+ORIGINAL THPS2 PS1 SKATER ANIMATION DECODING
+
+Sources
+- Supplied disc sk2anim.psx, hawk2b.psx, sk2anim.psh and hawk2b.psh.
+- Animation codec adapted from MIT-licensed PsxAnimDecompressor.cs in
+  https://github.com/slfx77/neversoft-multitool
+  The corresponding license is preserved beside this document.
+- Corroborating format evidence: https://github.com/emoluvjd2/thps2-demo-decomp
+  src/DECOMP.cpp describes independent model rotations and hierarchical pivots.
+
+Validation
+All 218 animation slots decode with exact next-stream byte boundaries.
+The final slot ends with two zero alignment bytes. Total: 6,860 frames.
+Side-view silhouettes of ride/push/ollie/landing/crouch/air were rendered and
+inspected; the model remains coherent and attached through each sampled pose.
+These checks establish asset decoding, not original timing or physics parity.
+
+Output
+assets/animations.json contains 9 selected clips:
+0 ride (12 frames), 1 push (10), 3 push-recover (31), 4 ollie (21),
+5 landing (36), 8 crouch (27), 14 air (12), 26 air-crouched (11),
+27 air-upright (12).
+Names infer intended use from the original animation-state code. FPS30 is
+an initial playback default; the game varies clip speed per state.
+
+Each frames[frame][model] has 12 numbers:
+R00 R01 R02 R10 R11 R12 R20 R21 R22 Tx Ty Tz.
+Rotation is a row-major 3x3 matrix in Y-up coordinates. Translation is an
+absolute part pivot in original level integer mesh units, already /16 from
+the animation stream. Rotations are independent model-space orientations;
+do not multiply their parent rotation chains. Only translations are solved
+through the original animation hierarchy.
+
+assets/skater-animation-rig.json has meshes in exactly the same iteration
+order as assets/skater.json. Each mesh has localPositions and joints arrays.
+Each vertex's localPosition is already /16 and Y-flipped. The joint value
+is the controlling skater model index, including attachment seam vertices.
+For vertex v, use matrix = pose[mesh.joints[v]] and compute:
+worldPartPosition = matrix.R * mesh.localPositions[v] + matrix.T.
+Then apply the browser game's world scale and avatar placement. This is
+CPU skinning of ~561 triangles and avoids seam artifacts when limbs move.
+
+The bone map is explicitly recovered from supplied PSH part declarations:
+skater model -> animation bone
+[0,2,3,1,5,6,4,7,8,9,10,11,12,13,14,15,16,17,18].
+Matrices in animations.json are already remapped into skater model order.
+No runtime remapping is needed.
+
+Suggested state use
+Ride: loop slot0. Push: slot1 then slot3. Crouch: play slot8 frames0..19,
+then hold or use frames19..26 as a small crouched idle. Ollie: play slot4,
+then use slot14 until landing. Landing: slot5, then ride/crouch.
+These are initial state choices, not a claim of byte-exact original playback.
+
+Reproduce
+Install Pillow for texture conversion. From the tools directory, run:
+python convert_hangar_assets.py
+python decode_hangar_animations.py
+Scripts find the research assets in the ancestor Codex workspace. The mesh
+converter also accepts --source and --output for a relocated asset directory.
+
+2026-12-02 expansion
+animations-all.json now includes all218 original clips, 6,860 frames (~15MB).
+The smaller animations.json includes31 records for common actions (one alias).
+Original trick-script label/animation mappings and evidence offsets are in
+animation-name-evidence.json. These are semantic roles from original scripts,
+not original animation enum names: the supplied .PSH headers name body parts
+only. Unknown all-bank clips retain numeric clip-N names.
+Original script-derived actions include Kickflip20,HeelFlip21,Pop Shove It108,
+FS Shove It107,Indy15,Melon112,Nosegrab115,Tailgrab118; manual40/nose-manual41,
+50-50 pose42 and entry68. Nosegrind uses the same slot40 pose and is exported
+as an alias. Clip selection and timing within those clips are still runtime
+state choices; the entire original trick bytecode interpreter is not ported.

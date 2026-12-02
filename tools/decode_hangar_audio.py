@@ -1,0 +1,57 @@
+"""Decode local THPS2 PS1 VAB + compact SFX aliases into browser WAV assets.
+Usage: python decode_hangar_audio.py <extracted-assets-dir> <browser-assets-dir>
+No third-party Python packages. ADPCM follows standard PlayStation SPU codec.
+"""
+import argparse,pathlib,struct,json,wave,math,hashlib
+COEFFICIENTS=[(0,0),(60,0),(115,-52),(98,-55),(122,-60)]
+BANKS={'skate2': '8cb4b956.bin','skate2g':'ece7e226.bin','skate2p':'68be6e2e.bin','hangar':'bb1c956d.bin'}
+NAMES={0:'rolling-default',1:'rolling-terrain2',0x37:'rolling-terrain12',0x38:'rolling-terrain4',5:'land-default',6:'grind-off',0xb:'grind-metal',0xc:'grind-rail1',0xce:'grind-metal-sparks',0xcf:'grind-rail2',0xd1:'grind-rail1-nosparks',0xd3:'grind-rail2-nosparks',0xf:'wallride-loop',0x14:'letter-pickup',0x12:'bonus-pickup',0x22:'foot-push',0x1c:'bail-grunt-a',0x1d:'bail-grunt-b',0x1e:'bail-grunt-c',0x131:'helicopter-start',0x132:'helicopter-end',0x168:'helicopter-loop',0x17:'board-pop-candidate',2:'board-pop-high-candidate'}
+def decode_adpcm(data):
+ out=[];s1=s2=0;loop_start=0;loop_end=None;bad=0
+ for off in range(0,len(data)-15,16):
+  head,flag=data[off:off+2];shift=head&15;filt=head>>4
+  if filt>4:bad+=1;filt=0
+  if shift>12:shift=9
+  if flag&4:loop_start=len(out)
+  a,b=COEFFICIENTS[filt]
+  for byte in data[off+2:off+16]:
+   for n in [byte&15,byte>>4]:
+    if n>=8:n-=16
+    sample=((n<<12)>>shift)+((s1*a+s2*b+32)>>6)
+    sample=max(-32768,min(32767,sample));out.append(sample);s2=s1;s1=sample
+  if flag&1:
+   loop_end=len(out)
+   break
+ return out,loop_start,loop_end,bad
+
+def convert(src,dest):
+ audio=dest/'audio';audio.mkdir(parents=True,exist_ok=True);manifest={'format':'PCM16 mono WAV decoded from original local VAB banks; aliases and nominal pitch from original SFX+tone records','effects':{},'banks':[],'bindings':{}}
+ for bank,sfxname in BANKS.items():
+  v=(src/(bank+'.vab')).read_bytes();sfx=(src/sfxname).read_bytes();magic,version,ident,size,reserved,programs,tones,samples=struct.unpack_from('<4sIIIHHHH',v)
+  assert magic==b'pBAV' and size==len(v)
+  table=2080+programs*512;lengths=struct.unpack_from('<256H',v,table);body=table+512;decoded={};offset=body
+  for index in range(1,samples+1):
+   length=lengths[index]*8;d=v[offset:offset+length];assert len(d)==length;offset+=length
+   decoded[index]=decode_adpcm(d)
+  assert offset==len(v),(bank,offset,len(v))
+  records=[]
+  for pos in range(0,len(sfx)-4,16):
+   value,vol,alias,unknown=struct.unpack_from('<4I',sfx,pos)
+   if value==0xffffffff:break
+   program=(value>>8)&255;tone=(value>>16)&255;note=value>>24;loop=(value&255)==254
+   toneoff=2080+(program*16+tone)*32;center=v[toneoff+4];shift=v[toneoff+5];sample=struct.unpack_from('<H',v,toneoff+22)[0]
+   pcm,loopstart,loopend,bad=decoded[sample]
+   rate=round(44100*2**((note-center+shift/128)/12))
+   filename=f'{bank}-{alias:03x}.wav';path=audio/filename
+   with wave.open(str(path),'wb') as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(rate);f.writeframes(struct.pack('<'+'h'*len(pcm),*pcm))
+   label=NAMES.get(alias,'unmapped-'+str(alias))
+   entry=dict(bank=bank,alias=alias,aliasHex=f'{alias:03x}',name=label,path='assets/audio/'+filename,sample=sample,program=program,tone=tone,note=note,center=center,rate=rate,duration=round(len(pcm)/rate,6),loop=loop,loopStart=round(loopstart/rate,6),loopEnd=round((loopend or len(pcm))/rate,6),invalidPredictors=bad,peak=max(map(abs,pcm),default=0),samples=len(pcm),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),mappingConfidence='candidate' if 'candidate' in label else 'demo-code-correlated' if alias in NAMES else 'unmapped')
+   records.append(entry)
+   if bank in ['skate2g','hangar']:manifest['effects'][f'{bank}:{alias}']=entry
+  manifest['banks'].append(dict(name=bank,sampleCount=samples,aliasCount=len(records),entries=records))
+ bindings={'rolling':('hangar',0),'rolling-metal':('hangar',1),'land':('hangar',5),'grind':('hangar',0xb),'grind-start':('hangar',5),'grind-end':('hangar',6),'wallride':('skate2g',0xf),'letter':('skate2g',0x14),'pickup':('skate2g',0x12),'push':('skate2g',0x22),'bail':('skate2g',0x1c),'ollie':('skate2g',0x17),'helicopter-start':('hangar',0x131),'helicopter-loop':('hangar',0x168),'helicopter-end':('hangar',0x132)}
+ for name,(bank,alias) in bindings.items():manifest['bindings'][name]=manifest['effects'][f'{bank}:{alias}']
+ (dest/'audio.json').write_text(json.dumps(manifest,separators=(',',':')))
+ print(json.dumps({'banks':len(manifest['banks']),'aliases':sum(b['aliasCount'] for b in manifest['banks']),'bytes':sum(p.stat().st_size for p in audio.glob('*.wav')),'invalidPredictors':sum(e['invalidPredictors'] for b in manifest['banks'] for e in b['entries'])}))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('source',type=pathlib.Path);p.add_argument('destination',type=pathlib.Path);a=p.parse_args();convert(a.source,a.destination)

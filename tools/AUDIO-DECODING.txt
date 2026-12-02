@@ -1,0 +1,74 @@
+ORIGINAL HANGAR AUDIO RECOVERY
+
+Decoded sources (all from the user's local disc image):
+- skate2.vab + hash 8cb4b956 = skate2.sfx
+- skate2g.vab + hash ece7e226 = skate2g.sfx
+- skate2p.vab + hash 68be6e2e = skate2p.sfx
+- hangar.vab + hash bb1c956d = hangar.sfx
+
+The decoder validates the VAB header size, program/tone table dimensions,
+all sample-size-table extents, and the final body boundary. All four banks
+pass with zero invalid ADPCM predictors. 195 sound aliases are exported
+as PCM16 mono WAV files, around 3.3 MB combined. Silent placeholder samples
+are retained when their original alias references them.
+
+Each WAV is written at the nominal SPU playback rate from its original
+SFX note and VAB tone center/fine-shift. Most samples therefore play at
+11.025 kHz rather than an assumed 22.05 kHz. The rolling-default alias has
+a deliberately much higher original pitch. Browser decodeAudioData will
+resample to the audio device rate. LoopStart and LoopEnd are in SECONDS
+and are derived from original SPU loop flags. Loop flags do not implement
+ADSR envelopes; the runtime should ramp gain to avoid clicks at stops.
+
+RUNTIME CONTRACT
+assets/audio.json.bindings maps semantic event names to entries with
+path, loop, loopStart, loopEnd, rate, duration, original sample number,
+program/tone, alias, and mappingConfidence. Suggested:
+  rolling       hangar alias 0
+  rolling-metal hangar alias 1
+  land          hangar alias 5
+  grind         hangar alias 0x0B
+  grind-start   hangar alias 5
+  grind-end     hangar alias 6
+  wallride      skate2g alias 0x0F
+  letter        skate2g alias 0x14
+  pickup        skate2g alias 0x12
+  push          skate2g alias 0x22
+  bail          skate2g alias 0x1C
+  ollie         skate2g alias 0x17 (CANDIDATE, not exact event verified)
+  helicopter-start/loop/end  hangar aliases 0x131 / 0x168 / 0x132
+
+Confidence: the physical alias->program/tone->sample lookup is recovered
+directly from retail binary tables. Semantic mapping is cross-correlated
+with the THPS2 competition-demo decompilation's PHYSICS.cpp,
+POWERUP.cpp and MECH.cpp; this does not establish retail event timing or
+mix parity. The board-pop candidate is not proven to be retail ollie's
+exact alias. Source waveforms have not been audibly reviewed here.
+
+VALIDATION
+50+50+52+46 ADPCM sample streams validated. 195 SFX aliases exported.
+A representative grind sample independently decoded with ffmpeg has
+exactly matching sample count, max 35 PCM16 steps difference and mean
+2.66 steps, arising from predictor rounding conventions. No corrupt
+predictor or out-of-bounds sample blocks were encountered.
+
+MUSIC
+COMPILED.XA was inspected, but no soundtrack is delivered. The image's
+XA sector subheaders are zeroed (including channel/coding fields), so
+safe channel/music reconstruction needs executable XA track tables and
+additional validation. Guessing channel interleaving could splice
+unrelated tracks. Existing VAB effects are ready independently.
+
+REFERENCES
+https://github.com/emoluvjd2/thps2-demo-decomp
+  src/SFX.cpp SFX_ParseSFXFile and playSFX: alias/voice mapping.
+  src/PHYSICS.cpp HandleContinuousSounds, StartGrind,
+  HandleGrindOffSound and landing: physical sound IDs.
+  src/POWERUP.cpp PowerUpLetterSound=0x14, PowerUpBonusSound=0x12.
+  src/MECH.cpp SFX_Grunt: bail grunt IDs 0x1c..0x1e.
+https://gist.github.com/iamgreaser/ee48ac4adb0a18fc8928eb8494703730
+  Original THPS2 PS1 filename/checksum list confirms SFX filenames.
+
+REPRODUCE
+python tools/decode_hangar_audio.py <extracted-assets-folder> dist/assets
+Requires Python 3 standard library only. No source disc is modified.
