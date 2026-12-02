@@ -1,11 +1,12 @@
+import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.57';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.56';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.56';
-import {ParkLamps} from './park-lamps.js?v=0.2.56';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.57';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.57';
+import {ParkLamps} from './park-lamps.js?v=0.2.57';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader()}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
-  this.ambient=new THREE.HemisphereLight(0xc8ddff,0x68604f,1.5);this.sun=new THREE.DirectionalLight(0xffe9cb,.8);scene.add(this.ambient,this.sun,this.sun.target);
+  this.ambient=new THREE.HemisphereLight(0xc8ddff,0x68604f,1.5);this.sun=new THREE.DirectionalLight(0xffe9cb,.8);scene.add(this.ambient,this.sun,this.sun.target);configureSunShadow(this.sun);
   const load=path=>{const texture=loader.load(releaseAssetUrl(path));texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.wrapS=THREE.RepeatWrapping;return texture;};
   const uniforms={clearSky:{value:load(SKY_TEXTURES.clear)},overcastSky:{value:load(SKY_TEXTURES.overcast)},nightSky:{value:load(SKY_TEXTURES.night)},daylight:{value:1},cloud:{value:0},warmth:{value:0},fogColour:{value:new THREE.Color(0xaac4d6)}};
   const material=new THREE.ShaderMaterial({uniforms,side:THREE.BackSide,depthWrite:false,fog:false,
@@ -31,7 +32,7 @@ export class ParkAtmosphere {
   this.scene.background.copy(fog);this.scene.fog.color.copy(fog);this.scene.fog.near=e.fogNear;this.scene.fog.far=e.fogFar;uniforms.fogColour.value.copy(fog);
   this.ambient.intensity=.22+e.daylight*1.3;this.sun.intensity=Math.max(0,e.sun.direction[1])*(1-e.cloud*.9)*1.6;
   this.lamps?.update(e.daylight);
-  this.sun.color.setHex(0xfff5e3).lerp(new THREE.Color(0xffb36b),e.warmth);this.sun.position.copy(camera.position).add(new THREE.Vector3(...e.sun.direction).multiplyScalar(150));this.sun.target.position.copy(camera.position);
+  this.sun.color.setHex(0xfff5e3).lerp(new THREE.Color(0xffb36b),e.warmth);updateParkShadows(this.sun,this.lamps,skaterPosition,e.sun.direction);
   const tint=new THREE.Color(0x9baed4).lerp(new THREE.Color(0xffffff),e.daylight).multiplyScalar(e.brightness);tint.lerp(new THREE.Color(0xffdbb5).multiplyScalar(e.brightness),e.warmth*.25);
   if(this.lamps)tint.add(new THREE.Color(0xffdfaf).multiplyScalar(this.lamps.fillAt(skaterPosition)));
   for(const material of materials.values()){

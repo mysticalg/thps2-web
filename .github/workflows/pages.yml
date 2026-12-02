@@ -47,6 +47,7 @@ jobs:
           node --check dist/characters.js
           node --check dist/render-surfaces.js
           node --check dist/skater-shadow.js
+          node --check dist/park-shadows.js
           node --check dist/ollie-input.js
           node --check dist/trick-input.js
           node --check dist/control-profiles.js

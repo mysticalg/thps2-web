@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.56';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.56';
-import {characterId} from './characters.js?v=0.2.56';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.57';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.57';
+import {characterId} from './characters.js?v=0.2.57';
 
 export class SharedFreeSkate {
   constructor({scene,avatar,rig,animations,buildCharacter,onStatus,onRoster}){

@@ -50,6 +50,48 @@
       "height": 1254,
       "bytes": 3690530,
       "sha256": "de7e6b1e8a308e9c437316a16fab4cee49f8b769af6cc9c1ee3942a00385bfd0"
+    },
+    {
+      "path": "graffiti-atlas-1.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3822216,
+      "sha256": "fd9cc3657a36252ebad9cd00522d488b46b5b0d959def924b62f5b58362853d2"
+    },
+    {
+      "path": "graffiti-atlas-2.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 4026100,
+      "sha256": "b7418f095664703ae8be2a36f4ca36c622af25b1ddcd7a92ca6ec3885e019917"
+    },
+    {
+      "path": "graffiti-atlas-3.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3680292,
+      "sha256": "40ac41cd6ea32f439ca9aa59167a31a30f0990c813b4077651badc63b15fabdd"
+    },
+    {
+      "path": "ramp-panel.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3210506,
+      "sha256": "a36ca4eb4a6474d6c866d712a58e0be92aa7aa82a577e343e9f57379e18dc188"
+    },
+    {
+      "path": "plywood.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2563997,
+      "sha256": "7aedbe3cf76024f64623e16bc7443a0918b3f03c334b093b125ffb558786fef8"
+    },
+    {
+      "path": "coping-metal.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2309117,
+      "sha256": "29a7f390b5dce178b349b9e9cb664914f6840274ccc6da35daf5138276d48c1c"
     }
   ]
 }

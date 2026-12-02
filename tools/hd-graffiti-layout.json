@@ -1,0 +1,347 @@
+[
+  {
+    "source": "assets/marseille-a2fa42a9.png",
+    "atlas": 0,
+    "slot": 0
+  },
+  {
+    "source": "assets/marseille-ebf507c7.png",
+    "atlas": 0,
+    "slot": 1
+  },
+  {
+    "source": "assets/marseille-e0efa962.png",
+    "atlas": 0,
+    "slot": 2
+  },
+  {
+    "source": "assets/marseille-df45a672.png",
+    "atlas": 0,
+    "slot": 3
+  },
+  {
+    "source": "assets/marseille-b26e5483.png",
+    "atlas": 0,
+    "slot": 4
+  },
+  {
+    "source": "assets/marseille-7e562cee.png",
+    "atlas": 0,
+    "slot": 5
+  },
+  {
+    "source": "assets/marseille-72db42a9.png",
+    "atlas": 0,
+    "slot": 6
+  },
+  {
+    "source": "assets/marseille-356370a8.png",
+    "atlas": 0,
+    "slot": 7
+  },
+  {
+    "source": "assets/marseille-f3de18f6.png",
+    "atlas": 0,
+    "slot": 8
+  },
+  {
+    "source": "assets/marseille-5acbd8e3.png",
+    "atlas": 0,
+    "slot": 9
+  },
+  {
+    "source": "assets/marseille-ec7db491.png",
+    "atlas": 0,
+    "slot": 10
+  },
+  {
+    "source": "assets/marseille-03038017.png",
+    "atlas": 0,
+    "slot": 11
+  },
+  {
+    "source": "assets/marseille-c9dbbd76.png",
+    "atlas": 0,
+    "slot": 12
+  },
+  {
+    "source": "assets/marseille-ad053fd2.png",
+    "atlas": 0,
+    "slot": 13
+  },
+  {
+    "source": "assets/marseille-99dd64a3.png",
+    "atlas": 0,
+    "slot": 14
+  },
+  {
+    "source": "assets/marseille-9d4c88e6.png",
+    "atlas": 0,
+    "slot": 15
+  },
+  {
+    "source": "assets/marseille-6f3b7e45.png",
+    "atlas": 0,
+    "slot": 16
+  },
+  {
+    "source": "assets/marseille-eb8fa3a4.png",
+    "atlas": 0,
+    "slot": 17
+  },
+  {
+    "source": "assets/marseille-af2c2d19.png",
+    "atlas": 0,
+    "slot": 18
+  },
+  {
+    "source": "assets/marseille-fbe36de7.png",
+    "atlas": 0,
+    "slot": 19
+  },
+  {
+    "source": "assets/marseille-cbc44899.png",
+    "atlas": 0,
+    "slot": 20
+  },
+  {
+    "source": "assets/marseille-9bace80e.png",
+    "atlas": 0,
+    "slot": 21
+  },
+  {
+    "source": "assets/marseille-2049a0be.png",
+    "atlas": 0,
+    "slot": 22
+  },
+  {
+    "source": "assets/marseille-6de46573.png",
+    "atlas": 0,
+    "slot": 23
+  },
+  {
+    "source": "assets/marseille-7f5da800.png",
+    "atlas": 0,
+    "slot": 24
+  },
+  {
+    "source": "assets/marseille-55ac3a7f.png",
+    "atlas": 1,
+    "slot": 0
+  },
+  {
+    "source": "assets/marseille-0d21fffe.png",
+    "atlas": 1,
+    "slot": 1
+  },
+  {
+    "source": "assets/marseille-61b4ec23.png",
+    "atlas": 1,
+    "slot": 2
+  },
+  {
+    "source": "assets/marseille-77a3da98.png",
+    "atlas": 1,
+    "slot": 3
+  },
+  {
+    "source": "assets/marseille-e1d7a285.png",
+    "atlas": 1,
+    "slot": 4
+  },
+  {
+    "source": "assets/marseille-b19f9ad6.png",
+    "atlas": 1,
+    "slot": 5
+  },
+  {
+    "source": "assets/marseille-0b88a4dc.png",
+    "atlas": 1,
+    "slot": 6
+  },
+  {
+    "source": "assets/marseille-2854e064.png",
+    "atlas": 1,
+    "slot": 7
+  },
+  {
+    "source": "assets/marseille-70c9cce7.png",
+    "atlas": 1,
+    "slot": 8
+  },
+  {
+    "source": "assets/marseille-c9da2b47.png",
+    "atlas": 1,
+    "slot": 9
+  },
+  {
+    "source": "assets/marseille-d8d7f74b.png",
+    "atlas": 1,
+    "slot": 10
+  },
+  {
+    "source": "assets/marseille-733b58d7.png",
+    "atlas": 1,
+    "slot": 11
+  },
+  {
+    "source": "assets/marseille-cb0ad848.png",
+    "atlas": 1,
+    "slot": 12
+  },
+  {
+    "source": "assets/marseille-c53a5319.png",
+    "atlas": 1,
+    "slot": 13
+  },
+  {
+    "source": "assets/marseille-d6aafadb.png",
+    "atlas": 1,
+    "slot": 14
+  },
+  {
+    "source": "assets/marseille-c36d2047.png",
+    "atlas": 1,
+    "slot": 15
+  },
+  {
+    "source": "assets/marseille-021c13b8.png",
+    "atlas": 1,
+    "slot": 16
+  },
+  {
+    "source": "assets/marseille-1e5a3d34.png",
+    "atlas": 1,
+    "slot": 17
+  },
+  {
+    "source": "assets/marseille-d0ccbb97.png",
+    "atlas": 1,
+    "slot": 18
+  },
+  {
+    "source": "assets/marseille-1799571e.png",
+    "atlas": 1,
+    "slot": 19
+  },
+  {
+    "source": "assets/marseille-1ec26e97.png",
+    "atlas": 1,
+    "slot": 20
+  },
+  {
+    "source": "assets/marseille-81a1ae05.png",
+    "atlas": 1,
+    "slot": 21
+  },
+  {
+    "source": "assets/marseille-2b63d97e.png",
+    "atlas": 1,
+    "slot": 22
+  },
+  {
+    "source": "assets/marseille-13b24a19.png",
+    "atlas": 1,
+    "slot": 23
+  },
+  {
+    "source": "assets/marseille-4c4e093a.png",
+    "atlas": 1,
+    "slot": 24
+  },
+  {
+    "source": "assets/marseille-ac84a96e.png",
+    "atlas": 2,
+    "slot": 0
+  },
+  {
+    "source": "assets/marseille-17a86c40.png",
+    "atlas": 2,
+    "slot": 1
+  },
+  {
+    "source": "assets/marseille-3d13eac8.png",
+    "atlas": 2,
+    "slot": 2
+  },
+  {
+    "source": "assets/marseille-7233aa8c.png",
+    "atlas": 2,
+    "slot": 3
+  },
+  {
+    "source": "assets/marseille-cdecb04b.png",
+    "atlas": 2,
+    "slot": 4
+  },
+  {
+    "source": "assets/marseille-ad60ae48.png",
+    "atlas": 2,
+    "slot": 5
+  },
+  {
+    "source": "assets/marseille-97f27e3d.png",
+    "atlas": 2,
+    "slot": 6
+  },
+  {
+    "source": "assets/marseille-8462f553.png",
+    "atlas": 2,
+    "slot": 7
+  },
+  {
+    "source": "assets/marseille-99946e11.png",
+    "atlas": 2,
+    "slot": 8
+  },
+  {
+    "source": "assets/marseille-4ec5b8af.png",
+    "atlas": 2,
+    "slot": 9
+  },
+  {
+    "source": "assets/marseille-2c39a5a1.png",
+    "atlas": 2,
+    "slot": 10
+  },
+  {
+    "source": "assets/marseille-9179a880.png",
+    "atlas": 2,
+    "slot": 11
+  },
+  {
+    "source": "assets/marseille-954cc7af.png",
+    "atlas": 2,
+    "slot": 12
+  },
+  {
+    "source": "assets/marseille-a7810bc9.png",
+    "atlas": 2,
+    "slot": 13
+  },
+  {
+    "source": "assets/marseille-8ec7ba8e.png",
+    "atlas": 2,
+    "slot": 14
+  },
+  {
+    "source": "assets/marseille-cf114db7.png",
+    "atlas": 2,
+    "slot": 15
+  },
+  {
+    "source": "assets/marseille-3ee4f26e.png",
+    "atlas": 2,
+    "slot": 16
+  },
+  {
+    "source": "assets/marseille-0fcc769d.png",
+    "atlas": 2,
+    "slot": 17
+  },
+  {
+    "source": "assets/marseille-68430d42.png",
+    "atlas": 2,
+    "slot": 18
+  }
+]

@@ -1,3 +1,4 @@
+import {configureLampShadow} from './park-shadows.js?v=0.2.57';
 import * as THREE from './vendor/three.module.js';
 export const LAMP_TEXTURE='assets/marseille-eacbaa2f.png';
 export function parkLampLocations(data){
@@ -13,7 +14,7 @@ export class ParkLamps {
  constructor(scene,data){
   this.level=0;this.entries=[];const texture=glowTexture();
   for(const lamp of parkLampLocations(data)){
-   const light=new THREE.PointLight(0xffdfaf,0,38,2);light.position.fromArray(lamp.position);light.castShadow=false;light.name='park-lamp-'+lamp.object;
+   const light=new THREE.PointLight(0xffdfaf,0,38,2);light.position.fromArray(lamp.position);light.castShadow=false;configureLampShadow(light);light.name='park-lamp-'+lamp.object;
    const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,color:0xffe2b5,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));glow.position.copy(light.position);glow.scale.set(2,2,1);glow.name=light.name+'-glow';scene.add(light,glow);this.entries.push({...lamp,light,glow});
   }
  }
