@@ -1,16 +1,17 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.31';
-import {OriginalAudio} from './audio.js?v=0.2.31';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.31';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.31';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.31';
-import {OllieInput} from './ollie-input.js?v=0.2.31';
-import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.31';
-import {TrickInput} from './trick-input.js?v=0.2.31';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.31';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.31';
-import {SkatingCameraRig,followAirTranslation} from './skating-camera.js?v=0.2.31';
-import {helicopterAscent} from './level-animation.js?v=0.2.31';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.32';
+import {OriginalAudio} from './audio.js?v=0.2.32';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.32';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.32';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.32';
+import {OllieInput} from './ollie-input.js?v=0.2.32';
+import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.32';
+import {TrickInput} from './trick-input.js?v=0.2.32';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.32';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.32';
+import {SkatingCameraRig,followAirTranslation} from './skating-camera.js?v=0.2.32';
+import {helicopterAscent} from './level-animation.js?v=0.2.32';
+import {skatingSoundAlias} from './skating-sounds.js?v=0.2.32';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -51,7 +52,7 @@ function initAudio(){
 }
 function sound(kind){
   if(!soundEnabled)return;
-  const alias={bank:'pickup',goal:'letter',grind:'grind-start',trick:'ollie'}[kind]||kind;
+  const alias=skatingSoundAlias(kind,((physics?.groundFace?.surface||0)>>9)&15);if(!alias)return;
   originalAudio?.play(alias,kind==='land'?.45:.6);
 }
 function meshFrom(data,parent,isSkater=false,selection={}){
@@ -294,7 +295,8 @@ function simulate(dt,input){
   const air=!physics.grounded&&!physics.grind;
   if((wasGround||wasGrind)&&air){airHeading=Math.hypot(physics.velocity.x,physics.velocity.z)>1?Math.atan2(physics.velocity.x,physics.velocity.z):physics.heading;airSpin=0;}
   if(air){airSpin+=(input.turn||0)*5.2*dt;}
-  for(const event of physics.events.splice(0)){
+  const physicsEvents=physics.events.splice(0);
+  for(const event of physicsEvents){
     if(event==='ollie'){firstOllie=true;ollieAnimation=.7;sound('ollie');}
     if(event==='land'||event==='sketchy'){
       if(flipTime>.22){bail('TRICK NOT LANDED');continue;}
@@ -305,10 +307,12 @@ function simulate(dt,input){
       if(flipTime>.22){bail('TRICK NOT LANDED');continue;}
       finishAirAnimation();
       grindName=input.push?'Nosegrind':input.brake?'5-0':input.turn<-.3?'Boardslide':input.turn>.3?'Tailslide':'50-50';addTrick(grindName,grindName==='Nosegrind'?700:500);grindTime=0;balance=0;
+      sound('grind');
     }
     if(event==='bail')bail('SIDEWAYS LANDING');
   }
   if(bailTimer>0)return;
+  if(wasGrind&&!physics.grind&&!physicsEvents.includes('ollie'))sound('grind-end');
   rules.step(dt,{from,to:physics.position.toArray(),speed:physics.speed,grounded:physics.grounded,grinding:!!physics.grind,grindName,input});processLevelEvents();animateLevel(dt);
   const trick=trickInput.update(input,dt,air,trickCooldown<=0);
   if(air){
@@ -328,7 +332,7 @@ function simulate(dt,input){
   for(const p of pickups){
     if(p.collected)continue;const center=physics.position.clone().add(new THREE.Vector3(0,1.4,0));
     if(center.distanceTo(p.base)<2.5){
-      p.collected=true;p.mesh.visible=p.halo.visible=false;sound('pickup');
+      p.collected=true;p.mesh.visible=p.halo.visible=false;sound(/^[SKATE]Pickup$/.test(p.type)?'letter':'pickup');
       if(p.type.endsWith('Pickup')&&p.type.length===7){const letters=pickups.filter(x=>/^[SKATE]Pickup$/.test(x.type));const collected=letters.filter(x=>x.collected).map(x=>x.type[0]);notify('S K A T E · '+collected.join(' '));if(collected.length===5)goal('skate');}
       else if(p.type==='LevelPickup'){const n=pickups.filter(x=>x.type==='LevelPickup'&&x.collected).length;notify(`PILOT WINGS · ${n}/5`);if(n===5)goal('wings');}
       else if(p.type.startsWith('Money')){cashCollected.add(p.id);const cash=pickups.filter(x=>x.type.startsWith('Money')&&cashCollected.has(x.id)).reduce((n,x)=>n+(x.type==='MoneyPickup100'?100:50),0);notify(`CASH · $${cash} / $500`);}

@@ -1,5 +1,10 @@
 ORIGINAL HANGAR AUDIO RECOVERY
 
+2026-12-02 correction: recovered PHYSICS.cpp HandleJump calls alias6,
+or alias199 for terrain12. Runtime ollie bindings now use these Hangar-bank
+records. Candidate23 remains decoded but is no longer used for ollies or
+generic trick scoring. This improves event evidence, not full retail mix parity.
+
 Decoded sources (all from the user's local disc image):
 - skate2.vab + hash 8cb4b956 = skate2.sfx
 - skate2g.vab + hash ece7e226 = skate2g.sfx
@@ -35,7 +40,7 @@ program/tone, alias, and mappingConfidence. Suggested:
   pickup        skate2g alias 0x12
   push          skate2g alias 0x22
   bail          skate2g alias 0x1C
-  ollie         skate2g alias 0x17 (CANDIDATE, not exact event verified)
+  ollie         hangar alias6; terrain12 uses hangar alias199
   helicopter-start/loop/end  hangar aliases 0x131 / 0x168 / 0x132
 
 Confidence: the physical alias->program/tone->sample lookup is recovered

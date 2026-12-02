@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.31
+## Current build — 0.2.32
+
+Ollies now use alias 6 (199 on terrain 12), corroborated by the recovered jump handler, instead of unverified candidate 23. Flip/grab scoring no longer plays an additional pop. Grind contacts/releases explicitly play their events, with jump-off avoiding a duplicate shared pop. S-K-A-T-E uses the original letter-pickup alias. Score banking and goal messages no longer borrow pickup samples. Full audible mix, retail timing and map/surface-specific SFX remain unverified.
 
 Air camera framing now follows the skater's body at a consistent downward pitch instead of anchoring camera height to the ramp floor. Airborne movement translates the camera immediately before offset smoothing, preventing vertical tracking lag from pitching the view upward into the sky. Air collision probes use the same body aim point. This supersedes the earlier ramp-height camera framing. Portrait projection checks cover rapid rise/descent with and without a vert guide; rendered user acceptance remains outstanding.
 
