@@ -1,13 +1,13 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.21';
-import {OriginalAudio} from './audio.js?v=0.2.21';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.21';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.21';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.21';
-import {OllieInput} from './ollie-input.js?v=0.2.21';
-import {selectSkaterAnimation} from './skater-animation.js?v=0.2.21';
-import {TrickInput} from './trick-input.js?v=0.2.21';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.21';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.22';
+import {OriginalAudio} from './audio.js?v=0.2.22';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.22';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.22';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.22';
+import {OllieInput} from './ollie-input.js?v=0.2.22';
+import {selectSkaterAnimation} from './skater-animation.js?v=0.2.22';
+import {TrickInput} from './trick-input.js?v=0.2.22';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.22';
 const trickInput=new TrickInput();
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
@@ -200,6 +200,7 @@ function addTrick(name,points){
   const repeat=trickNames.filter(n=>n===name).length;combo+=points/Math.pow(1.45,repeat);multiplier++;trickNames.push(name);bankTime=0;$('combo-bank').textContent='';updateCombo();sound('trick');
 }
 function playTrickAnimation(name){trickClip=animations.clips.find(c=>c.name===name);trickAnimationTime=0;}
+function finishAirAnimation(){trickClip=null;trickAnimationTime=0;flipTime=0;grabTime=0;ollieAnimation=0;trickCooldown=0;}
 function bank(){
   if(!combo)return;const amount=Math.round(combo*Math.max(1,multiplier));total+=amount;runBestCombo=Math.max(runBestCombo,amount);
   high=Math.max(high,total);save();$('combo-bank').textContent=`+ ${amount.toLocaleString()}  LANDED`;$('combo-bank').className='banked';bankTime=2.6;
@@ -267,15 +268,20 @@ function simulate(dt,input){
   const from=physics.position.toArray();
   physics.step(dt,input);
   const air=!physics.grounded&&!physics.grind;
-  if(wasGround&&air){airHeading=Math.hypot(physics.velocity.x,physics.velocity.z)>1?Math.atan2(physics.velocity.x,physics.velocity.z):physics.heading;airSpin=0;}
-  if(air){airSpin+=input.turn*5.2*dt;}
+  if((wasGround||wasGrind)&&air){airHeading=Math.hypot(physics.velocity.x,physics.velocity.z)>1?Math.atan2(physics.velocity.x,physics.velocity.z):physics.heading;airSpin=0;}
+  if(air){airSpin+=(input.turn||0)*5.2*dt;}
   for(const event of physics.events.splice(0)){
     if(event==='ollie'){firstOllie=true;ollieAnimation=.7;sound('ollie');}
     if(event==='land'||event==='sketchy'){
       if(flipTime>.22){bail('TRICK NOT LANDED');continue;}
+      finishAirAnimation();
       sound('land');landingAnimation=.35;const rotations=Math.floor((Math.abs(airSpin)+.18)/Math.PI);if(rotations>0&&combo){combo+=rotations*180;trickNames.push(`${rotations*180}°`);updateCombo();}landDelay=.22;
     }
-    if(event==='grind'){grindName=input.push?'Nosegrind':input.brake?'5-0':input.turn<-.3?'Boardslide':input.turn>.3?'Tailslide':'50-50';addTrick(grindName,grindName==='Nosegrind'?700:500);grindTime=0;balance=0;}
+    if(event==='grind'){
+      if(flipTime>.22){bail('TRICK NOT LANDED');continue;}
+      finishAirAnimation();
+      grindName=input.push?'Nosegrind':input.brake?'5-0':input.turn<-.3?'Boardslide':input.turn>.3?'Tailslide':'50-50';addTrick(grindName,grindName==='Nosegrind'?700:500);grindTime=0;balance=0;
+    }
     if(event==='bail')bail('SIDEWAYS LANDING');
   }
   if(bailTimer>0)return;

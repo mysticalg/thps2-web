@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.21
+## Current build — 0.2.22
+
+Accepted ground and rail contacts clear the prior air-trick clip and timers, preventing a short grind exit from resuming an interrupted flip. Rail catches use the same unfinished-flip rejection as ground landings. Rail takeoffs initialize camera travel heading and spin accumulation from the current motion. The automated suite passes; these runtime transitions still need browser playtesting.
 
 Hangar S-K-A-T-E, secret-tape and cash pickups now use the original shared item meshes and palette textures from `7da01b56.psx`, matched to the recovered power-up constructor's model checksums. Original editor offsets are removed before placement at the existing TRG positions. Pilot wings retain their original level prototype. `tools/export_pickup_models.py` reproduces the conversion and records the source SHA-256. Runtime visual verification remains outstanding.
 
