@@ -641,5 +641,404 @@ export const ADDITIONAL_HD_REGIONS={
   "rows": 4,
   "sourceAlpha": false,
   "atlasWidth": 1254
+ },
+ "assets/hangar-885d06d6.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-11a23c3e.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-33521d93.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-4c716d9e.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-object-75213fab.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/bullring-75213fab.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-3a830685.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-6f32cba5.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-cef2ae6d.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-7b7eb782.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-a2b79b45.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-ebdd4324.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-30568438.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-object-4fe6bb5f.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-1da1e3d5.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-79ad5710.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-a9f28603.png": {
+  "path": "assets/hd/hangar-hd-04.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-6261ec46.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-837c8269.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-134a6b3c.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-6d719564.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-a3be400f.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-8cbe31d2.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-object-28002800.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-28002800.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-object-feaeb97f.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/hangar-object-56901587.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-e80d5664.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-e80d5664.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/skatestreet-e80d5664.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/bullring-e80d5664.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/hangar-object-a43525d1.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/bullring-a43525d1.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-object-0dfe5477.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/bullring-0dfe5477.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-cf5b552a.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-f210cc10.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-f210cc10.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/skatestreet-f210cc10.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/bullring-f210cc10.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/hangar-object-e8f6e78c.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/bullring-e8f6e78c.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/hangar-object-82d99ca3.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/bullring-82d99ca3.png": {
+  "path": "assets/hd/hangar-hd-05.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
  }
 };

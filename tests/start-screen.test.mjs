@@ -231,3 +231,11 @@ test('a long actual trick chain displays and banks the retail half-step multipli
  for(let i=0;i<16;i++){app.game.step({direction:3,flip:true},1/120);app.game.step({},.7);}
  const before=app.game.state();assert.equal(before.multiplier,16);assert.match(app.elements.get('combo-score').textContent,/× 15$/);const expected=Math.trunc(before.combo*15);p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);assert.equal(app.game.state().total,expected);assert.equal(app.errors.length,0);
 });
+test('repeat counts persist after banking, roll back on bail, separate stance and reset on a new run',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();
+ const award=()=>{p.position.copy(spawn);p.position.y=1000;p.velocity.set(0,0,0);p.grounded=false;p.grind=null;p.vertGuide=null;p.jumpLock=0;app.game.step({direction:3,flip:true},1/120);app.game.step({},.7);return app.game.state().combo;};
+ const land=()=>{p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);};
+ const first=award();assert(first>0);land();assert.equal(app.game.state().total,first);const second=award();assert.equal(second,Math.trunc(first*.75));land();
+ assert.equal(award(),Math.trunc(first*.5));p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.heading=0;p.velocity.set(20,-2,0);app.game.step({},2);assert.equal(app.game.state().combo,0,'sideways landing bails');assert.equal(award(),Math.trunc(first*.5),'bailed attempt was rolled back');land();p.stanceMirrored=!p.stanceMirrored;assert.equal(award(),first,'other stance has a fresh count');land();
+ app.elements.get('restart-button').onclick();assert.equal(award(),first,'new run clears history');assert.equal(app.errors.length,0);
+});

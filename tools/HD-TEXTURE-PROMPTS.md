@@ -117,3 +117,27 @@ invent no copy where illegible. Flat orthographic albedo, no room, perspective,
 lighting, added shadows, captions, gutters or merged cells. Highest resolution,
 ideally4096-square requested; actual1254-square admitted. Registry now adds73
 paths including exact aliases;96 further planned sheets remain.
+
+Release0.2.63 adds unchanged built-in imagegen outputs `hangar-hd-04.png` and
+`hangar-hd-05.png`, both1254×1254. Each uses its inspected registered4×4 source
+sheet. Common brief: preserve sixteen equal cells, normalized positions,
+crops, orientations, framing, palette, lettering and empty areas; restore
+fine diffuse material detail; keep functional gradient/shadow patterns simple;
+no margins, gutters, merged cells, added borders, room, perspective, lighting,
+new shadows or invented readable text. Highest resolution, ideally4096-square,
+was requested; the manifest records the actual outputs.
+
+Sheet04: worn green industrial panels, aircraft UV islands, plywood, concrete,
+vents and old military posters. Preserve paint markings, faded red/teal tags,
+star emblems and Montana poster composition. Keep gray/black functional cells
+and aircraft UV islands flattened; no new scene or redesigned emblems.
+
+Sheet05: faded blue-gray panels, graffiti, vents, chain-link, door/vehicle UV
+pieces, wood and concrete. Preserve blank gray/gradient cells and the source
+placeholders LOGO 1 SIZE 2 and LOGO 3 SIZE 2 rather than inventing new brands.
+Retain source graffiti outlines, fence proportions and UV islands. Original
+alpha masks and functional blend colours remain separate at runtime.
+
+Five of99 planned sheets are admitted. Registered additional paths now total117
+including exact aliases;94 planned sheets remain. Hangar static draw groups
+are77 versus130 before batching; this is not a measured GPU FPS claim.

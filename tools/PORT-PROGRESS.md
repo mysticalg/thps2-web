@@ -14,8 +14,8 @@ individual evidence documents and tests; live acceptance is not inferred.
 HD: Marseille153 source slots and128 skater paths were registered previously.
 The additional-park audit covers1549 source paths. Nineteen exactly match an
 existing restored image. The persistent plan has99 registered4×4 sheets;
-three Hangar sheets are admitted, covering54 source paths including aliases.
-Total new registrations are73;1476 additional paths and96 planned sheets
+five Hangar sheets are admitted, covering98 source paths including aliases.
+Total new registrations are117;1432 additional paths and94 planned sheets
 remain. Final generated PNGs are copied unchanged. Functional blend colours
 and original transparency remain source data. See the generation briefs and
 `hd-additional-parks-layout.json`. Do not claim complete HD park coverage.
@@ -56,3 +56,8 @@ matches them, while native gameplay history and spin grouping remain open.
 
 Release0.2.62 also addresses surface-frame carving and interpolated ramp
 alignment while preserving raw collision and air thresholds. See BOWL-CARVING.md.
+
+Release0.2.63 integrates retail history counts, stance identities, landed
+retention, bail rollback and held-point depreciation.131 executed history
+requests and game-loop cases support these parts. Spin grouping, queue folding
+and complete campaign/bonus scoring remain open. See SCORING.md.

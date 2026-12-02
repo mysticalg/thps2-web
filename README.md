@@ -318,3 +318,8 @@ alignment across ramp triangles on ascent/descent. Sharp edges and native air
 thresholds remain separate. It also corrects long-chain score multipliers,
 verifies retail queue arithmetic against200 native executions, and admits the
 third Hangar HD sheet. See tools/BOWL-CARVING.md and tools/SCORING.md.
+
+Release0.2.63 replaces exponential repeat penalties with retail trick history,
+including stance separation, bail rollback and held-point depreciation. It adds
+two more registered Hangar HD sheets. Full scoring/port parity remains open;
+see tools/SCORING.md and tools/PORT-PROGRESS.md for evidence and remaining scope.
