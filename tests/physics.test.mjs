@@ -5,6 +5,17 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('hidden sloping air guides never become solid ground or bank a landing',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/hangar.json',import.meta.url))),original=new World(data.collision);
+ const guides=original.faces.filter(f=>(f.flags&128)&&(f.surface&64)&&Math.abs(f.normal.y)>=.13);assert.equal(guides.length,5);
+ for(const f of guides){
+  const source={a:f.a.toArray().map(v=>v/SCALE),b:f.b.toArray().map(v=>v/SCALE),c:f.c.toArray().map(v=>v/SCALE),flags:f.flags,surface:f.surface};
+  const w=new World([source]),center=f.a.clone().add(f.b).add(f.c).multiplyScalar(1/3);
+  assert.equal(w.ground(center.x,center.z,center.y+1,center.y-1),null);
+  const n=f.normal.clone();if(n.y<0)n.negate();
+  assert.equal(w.landing(center.clone().addScaledVector(n,.2),center.clone().addScaledVector(n,-.2)),null);
+ }
+});
 test('Marseille original air guides allow a ramp air and clean return while Up preserves transfers',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url)));
  for(const push of [false,true]){

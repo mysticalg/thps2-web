@@ -27,7 +27,7 @@ export class World {
   ground(x,z,cap=Infinity,bottom=-Infinity) {
     let best=null;
     for(const f of this.nearby(x,z,0)) {
-      if(!this.enabled(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || f.minY>cap || f.maxY<bottom)continue;
+      if(!this.enabled(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || (f.flags&128)&&(f.surface&64) || f.minY>cap || f.maxY<bottom)continue;
       const {a,b,c}=f,den=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
       if(Math.abs(den)<1e-9)continue;
       const u=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/den;
@@ -45,7 +45,7 @@ export class World {
     const ray=new Ray(origin,delta.clone().divideScalar(length));let best=null;
     const radius=Math.hypot(delta.x,delta.z)/2;
     for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,radius+.01)){
-      if(!this.enabled(f)||Math.abs(f.normal.y)<.13||(f.surface&256))continue;
+      if(!this.enabled(f)||Math.abs(f.normal.y)<.13||(f.surface&256)||(f.flags&128)&&(f.surface&64))continue;
       const normal=f.normal.clone();if(normal.y<0)normal.negate();
       if(delta.dot(normal)>=-1e-9)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());

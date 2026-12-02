@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.12
+## Current build — 0.2.13
+
+Hidden air guides are excluded from solid ground and landing queries, preventing sloped guide triangles from interrupting flight or registering false landings. Checks cover all five original Hangar guide triangles above the support-normal threshold, along with Marseille guided returns and Hangar gaps.
 
 The skater aligns to the invisible air-guide normal during guided vert airs, with spin rotation around that normal. This avoids an upright board during vertical travel and a degenerate orientation when heading points into a vertical face. Ground heading convention and finite full-spin orientations are covered; visual browser verification remains outstanding.
 
