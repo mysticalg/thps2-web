@@ -23,6 +23,7 @@ jobs:
           node-version: '22'
       - name: Check JavaScript syntax
         run: |
+          node tools/stamp-release.mjs
           node --check dist/game.js
           node --check dist/physics.js
           node --check dist/level-rules.js

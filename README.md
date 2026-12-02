@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.13
+## Current build — 0.2.14
+
+All browser-owned JavaScript imports now carry the release version, preventing GitHub Pages' ten-minute module caching from mixing old physics with a newer entry script. The start screen displays the build version. Run `node tools/stamp-release.mjs` after changing the package version; deployment also stamps the complete module graph. The user's reported inability to perform airs remains unresolved pending a current-build playtest.
 
 Hidden air guides are excluded from solid ground and landing queries, preventing sloped guide triangles from interrupting flight or registering false landings. Checks cover all five original Hangar guide triangles above the support-normal threshold, along with Marseille guided returns and Hangar gaps.
 
