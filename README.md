@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.19
+## Current build — 0.2.20
+
+Either controller shoulder button (L/R, LB/RB or L1/R1 on a standard mapping) toggles fakie once per press while preserving travel direction. Controller manuals move to holding R3; keyboard I is unchanged. Ground and airborne toggle regressions pass; physical controller verification remains outstanding.
 
 Fakie entries retain the opposite board-facing reference during vert airs. The visible vertical-ramp orientation fallback also distinguishes forward from backward approaches rather than choosing the same pose for both. Original Marseille guide-entry and vertical-basis regressions cover the distinction; visual playtesting is still outstanding.
 
@@ -70,7 +72,8 @@ Remaining verification includes a complete playthrough of all ten goals through 
 | Flip trick | J | X / left face button |
 | Grab | K | B / right face button |
 | Grind | Hold L near a rail | Hold Y / top face button |
-| Manual | Hold I | Hold LB |
+| Manual | Hold I | Hold R3 |
+| Toggle fakie | — | L/R shoulder (LB/RB or L1/R1) |
 | Reset skater | R | View / Back |
 | Pause | Escape or P | Start |
 | Camera view | V | Pause menu |

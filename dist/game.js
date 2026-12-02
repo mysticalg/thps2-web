@@ -1,13 +1,13 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.19';
-import {OriginalAudio} from './audio.js?v=0.2.19';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.19';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.19';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.19';
-import {OllieInput} from './ollie-input.js?v=0.2.19';
-import {selectSkaterAnimation} from './skater-animation.js?v=0.2.19';
-import {TrickInput} from './trick-input.js?v=0.2.19';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.19';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.20';
+import {OriginalAudio} from './audio.js?v=0.2.20';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.20';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.20';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.20';
+import {OllieInput} from './ollie-input.js?v=0.2.20';
+import {selectSkaterAnimation} from './skater-animation.js?v=0.2.20';
+import {TrickInput} from './trick-input.js?v=0.2.20';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.20';
 const trickInput=new TrickInput();
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
@@ -229,7 +229,7 @@ function readInput(){
   if(pad){
     const b=i=>!!pad.buttons[i]?.pressed;let ax=pad.axes[0]||0,ay=pad.axes[1]||0;
     if(Math.abs(ax)>.18)input.turn=ax;input.turn+=(b(15)?1:0)-(b(14)?1:0);input.turn=clamp(input.turn,-1,1);
-    input.push||=ay<-.25||b(12)||b(7);input.brake||=ay>.4||b(13)||b(6);input.crouch||=b(0);input.flip||=b(2);input.grab||=b(1);input.grind||=b(3);input.manual||=b(4);
+    input.push||=ay<-.25||b(12)||b(7);input.brake||=ay>.4||b(13)||b(6);input.crouch||=b(0);input.flip||=b(2);input.grab||=b(1);input.grind||=b(3);input.fakie=b(4)||b(5);input.manual||=b(11);
     if(b(9)&&!edges.padPause){if(!running)start();else if(remaining>0||mode==='free')showPause(!paused);}edges.padPause=b(9);
     if(b(8)&&!edges.padReset&&running)respawn();edges.padReset=b(8);
     $('pad-state').textContent='CONTROLLER';

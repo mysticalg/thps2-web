@@ -1,4 +1,4 @@
-import {SCALE} from './physics.js?v=0.2.19';
+import {SCALE} from './physics.js?v=0.2.20';
 import {Vector3,Triangle,Ray} from './vendor/three.module.js';
 
 // Swept board/body contact with the original script object's bounds. Inputs are world units.

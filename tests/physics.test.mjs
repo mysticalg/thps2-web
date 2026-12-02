@@ -5,6 +5,16 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('fakie toggle changes board facing once per press while preserving travel',()=>{
+ const p=new SkaterPhysics(new World(flat));p.respawn(new Vector3(0,.06,0),0);p.speed=10;
+ p.step(1/120,{fakie:true});assert(p.speed<0);assert(p.velocity.z>0);const heading=p.heading;
+ p.step(1/120,{fakie:true});assert.equal(p.heading,heading,'holding a shoulder must not toggle repeatedly');
+ p.step(1/120,{fakie:false});p.step(1/120,{fakie:true});assert(p.speed>0);assert(p.velocity.z>0);
+});
+test('airborne fakie toggle preserves incoming velocity and flips the board',()=>{
+ const p=new SkaterPhysics(new World([]));p.position.y=10;p.velocity.set(3,12,8);p.heading=0;
+ p.step(1/120,{fakie:true});assert.equal(p.heading,Math.PI);assert.equal(p.velocity.x,3);assert.equal(p.velocity.z,8);
+});
 test('forward input in an air does not kick against incoming fakie momentum',()=>{
  for(const speed of [-10,10]){
   const p=new SkaterPhysics(new World([]));p.position.set(0,10,0);p.heading=0;p.velocity.set(0,12,speed);

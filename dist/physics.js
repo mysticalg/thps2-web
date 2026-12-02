@@ -101,6 +101,7 @@ export class SkaterPhysics {
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
   respawn(position,heading=Math.PI) {
+    this.lastFakie=false;
     this.takeoffGrace=0;
     this.vertGuide=null;this.straightPushTime=0;
     this.events.length=0;this.groundFace=null;this.pendingJumpStrength=1;
@@ -114,7 +115,9 @@ export class SkaterPhysics {
       this.velocity.y=Math.max(this.velocity.y,0)+9+3.5*Math.max(0,Math.min(1,strength));this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
     }
   }
+  toggleFakie(){this.heading+=Math.PI;this.speed=-this.speed;}
   step(dt,input={}) {
+    if(input.fakie&&!this.lastFakie)this.toggleFakie();this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
     this.straightPushTime=input.push&&Math.abs(input.turn||0)<.1?(this.straightPushTime||0)+dt:0;
     const transfer=this.straightPushTime>=5/60;
