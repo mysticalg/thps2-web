@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.6
+## Current build — 0.2.7
+
+Respawning and bail recovery clear old trick timers, pose blending, input preparation and queued physics events. Automated reset regressions pass; the visual recovery transition still needs browser verification for this release.
 
 Manuals, nose manuals and 50-50 grinds now use their recovered entry animations before looping. Pausing freezes the current skater pose; early landings interrupt the ollie pose. Push and recovery timing follows the included clip lengths, including when riding fakie.
 

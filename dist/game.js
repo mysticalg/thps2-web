@@ -166,11 +166,19 @@ function createShadow(){
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(2.1,3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));mesh.rotation.x=-Math.PI/2;scene.add(mesh);return mesh;
 }
 const shadow=createShadow();
+function resetSkaterAnimation(){
+  ollieInput.reset();animClock=0;ollieAnimation=0;landingAnimation=0;
+  trickClip=null;trickAnimationTime=0;flipTime=0;grabTime=0;trickCooldown=0;
+  manualActive=false;manualTime=0;grindTime=0;airSpin=0;airHeading=physics.heading;
+  activeClip='';previousPose=null;displayPose=null;clipBlend=1;
+  networkPose={clip:'ride',phase:0,loop:true};
+  visualUp.copy(physics.grounded?physics.normal:worldUp);
+}
 function respawn(name='Start'){
   const start=triggers.restarts.find(r=>r.name===name)||triggers.restarts[0];physics.respawn(new THREE.Vector3(...start.position).multiplyScalar(SCALE),Math.PI-start.angles[1]*Math.PI/2048);
   // Spawn on the original roll-in, heading toward the park.
   if(name==='Start'&&!isMarseille)physics.heading=Math.PI;
-  ollieInput.reset();visualUp.copy(physics.grounded?physics.normal:worldUp);
+  resetSkaterAnimation();
   camera.position.copy(physics.position).add(new THREE.Vector3(0,4,9));camera.lookAt(physics.position.clone().add(new THREE.Vector3(0,1.6,0)));
   combo=0;multiplier=0;trickNames=[];landDelay=0;manualTime=0;grindTime=0;manualActive=false;balance=0;fallTime=0;airSpin=0;previousInput={};resetCount++;updateCombo();safePosition.copy(physics.position);safeHeading=physics.heading;bailTimer=0;trickClip=null;
 }
@@ -251,7 +259,7 @@ $('goals-button').onclick=()=>{$('goals').hidden=false;};$('close-goals').onclic
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.classList.toggle('selected',x===b);};
 function simulate(dt,input){
   elapsed+=dt;if(mode==='session')remaining=Math.max(0,remaining-dt);
-  if(bailTimer>0){bailTimer-=dt;if(bailTimer<=0){physics.respawn(safePosition,safeHeading);balance=0;previousInput={};}return;}
+  if(bailTimer>0){bailTimer-=dt;if(bailTimer<=0){physics.respawn(safePosition,safeHeading);resetSkaterAnimation();balance=0;previousInput={};}return;}
   input=ollieInput.update(input,dt,physics.grounded||!!physics.grind);
   const wasGround=physics.grounded,wasGrind=!!physics.grind;
   const from=physics.position.toArray();

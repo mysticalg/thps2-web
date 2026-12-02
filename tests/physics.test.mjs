@@ -5,6 +5,13 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('respawn discards queued crash and trick events and airborne contact state',()=>{
+ const s=new SkaterPhysics(new World(flat));s.events.push('bail','ollie','grind');s.pendingJumpStrength=.1;
+ s.respawn(new Vector3(0,10,0));
+ assert.deepEqual(s.events,[]);assert.equal(s.groundFace,null);assert.equal(s.pendingJumpStrength,1);
+ assert.equal(s.grounded,false);assert.equal(s.grind,null);assert.equal(s.jumpBuffer,0);
+ s.respawn(new Vector3(0,.1,0));assert(s.grounded);assert(s.groundFace);
+});
 test('rail seams preserve travel through multiple short segments in one step',()=>{
  const rails=Array.from({length:100},(_,i)=>({a:new Vector3(0,1,i*.11),b:new Vector3(0,1,(i+1)*.11)}));
  const s=new SkaterPhysics(new World(flat),rails);s.position.set(0,1.12,0);s.velocity.set(0,0,34);s.tryGrind();
