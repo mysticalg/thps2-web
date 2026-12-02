@@ -86,3 +86,12 @@ BS Boardslide starts at frame6, reaches26, then reverses26..19 at speed30/30.
 These speed ratios come from opcode0x1D and the frame ranges from0x09/0x18,
 corroborated by demo UpdateScript and CSuper::UpdateFrame. The browser retains
 nominal30 FPS and smooth interpolation; exact retail tick timing is unverified.
+
+Landing playback correction
+Slot25 is now exported as landing-crouched (20 frames), bringing the selected
+bank to34 records. Demo HandleJump selects it from frame3 when crouched on
+landing; normal landing uses slot5 from frame0. Debug_RunAnim1's second
+argument is the starting frame. Runtime retains the full remaining clip at
+nominal30 FPS instead of cutting every landing at0.35 seconds. Grounded push
+can interrupt ordinary landing when eligible; crouched landing completes before
+the crouch pose. Crouch preparation cannot select a grounded pose during an air.

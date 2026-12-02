@@ -77,3 +77,36 @@ https://gist.github.com/iamgreaser/ee48ac4adb0a18fc8928eb8494703730
 REPRODUCE
 python tools/decode_hangar_audio.py <extracted-assets-folder> dist/assets
 Requires Python 3 standard library only. No source disc is modified.
+
+2026-12-02 authored-volume and landing update
+
+Original skating sound conversion
+
+decode_hangar_audio.py reads the supplied VAB banks and compact alias tables.
+The compact first word stores loop flag, program, tone index and note in its
+four bytes. Demo SFX_ParseSFXFile repacks the tone index into a voice bit mask;
+the converter reads the original index directly. Each alias gets a PCM WAV
+at its recovered note/center/fine-tune rate. All195 aliases decode with zero
+invalid ADPCM predictors. This verifies conversion, not an audible comparison.
+
+Authored volume
+The compact second word stores volume modifier in the high16 bits and spatial
+falloff in the low16 bits. SFX_PlayX/PlayLR multiply caller volume by this
+modifier divided by4096; playSFX clamps the result to the SPU voice limit.
+The manifest now preserves volumeModifier and volumeScale, and WebAudio applies
+the scale once to one-shots and loop updates before the existing master gain.
+For example, default rolling uses0x333/4096, terrain2 rolling0x800/4096,
+terrain2 landing0x99a/4096, and ordinary landing0x1000/4096.
+The browser's speed envelopes, master gain, reverb and SPU ADSR are not verified
+original mix parity.
+
+Landing choices
+Demo HandleJump uses alias200 for terrain2,203 for terrain10/12, no sound for
+terrain6, and5 for ordinary/default surfaces. Those aliases exist in the
+supplied level bank. Terrain3/5 requests202, which is absent from the exported
+banks; these surfaces retain the explicit default5 fallback. This remaining
+bank-resolution gap must not be described as complete surface sound parity.
+
+Sources: supplied compact banks bb1c956d.bin, ece7e226.bin, 8cb4b956.bin,
+68be6e2e.bin and corresponding VAB files; recovered demo SFX.cpp
+SFX_ParseSFXFile/SFX_PlayX/playSFX and PHYSICS.cpp CBruce::HandleJump.

@@ -20,7 +20,7 @@ export class OriginalAudio {
   play(name,volume=.5){
     const binding=this.manifest.bindings[name],buffer=binding&&this.buffers.get(binding.path);
     if(!this.ready||!buffer||!this.enabled)return;
-    const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=buffer;gain.gain.value=volume;source.connect(gain).connect(this.master);source.start();
+    const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=buffer;gain.gain.value=Math.min(1,Math.max(0,volume*(binding.volumeScale??1)));source.connect(gain).connect(this.master);source.start();
     source.onended=()=>{source.disconnect();gain.disconnect();};
   }
   loop(name,volume,rate=1){
@@ -32,7 +32,7 @@ export class OriginalAudio {
       const source=this.context.createBufferSource(),gain=this.context.createGain();source.buffer=buffer;source.loop=true;source.loopStart=binding.loopStart||0;source.loopEnd=binding.loopEnd||buffer.duration;gain.gain.value=0;source.connect(gain).connect(this.master);source.start();
       loop={source,gain};this.loops.set(name,loop);
     }
-    if(loop){loop.gain.gain.setTargetAtTime(this.enabled?volume:0,this.context.currentTime,.08);loop.source.playbackRate.setTargetAtTime(rate,this.context.currentTime,.1);}
+    if(loop){loop.gain.gain.setTargetAtTime(this.enabled?Math.min(1,Math.max(0,volume*(binding.volumeScale??1))):0,this.context.currentTime,.08);loop.source.playbackRate.setTargetAtTime(rate,this.context.currentTime,.1);}
   }
   mute(value){this.enabled=!value;if(this.master)this.master.gain.setTargetAtTime(value?0:.45,this.context.currentTime,.05);}
   pause(){for(const {gain} of this.loops.values())gain.gain.setTargetAtTime(0,this.context.currentTime,.04);}

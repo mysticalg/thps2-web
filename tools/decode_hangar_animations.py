@@ -89,6 +89,7 @@ def export_rig():
 if __name__=='__main__':
  a=PSX(SRC/'sk2anim.psx');p,n=a.tags[0x52454948];parents=list(struct.unpack_from('<19H',a.d,p));clips=[];allclips=[];audit=[]
  names={0:'ride',1:'push',3:'push-recover',4:'ollie',5:'landing',8:'crouch',14:'air',26:'air-crouched',27:'air-upright',20:'kickflip',21:'heelflip',108:'shoveit',107:'frontside-shoveit',53:'360-shoveit',15:'indy',112:'melon',114:'mute',115:'nosegrab',118:'tailgrab',40:'manual',41:'nose-manual',42:'fifty-fifty',65:'manual-enter',66:'nose-manual-enter',68:'fifty-fifty-enter',54:'bail',46:'bail-side',56:'bail-forward',99:'backside-noseslide',128:'backside-boardslide'}
+ names[25]='landing-crouched'
  for i in range(a.u(a.tags[44][0])):
   ch,n,consumed=decode(i,a);audit.append(dict(index=i,frames=n,compressedBytes=consumed))
   clip=dict(index=i,name=names.get(i,f'clip-{i}'),frameCount=n,fps=30,frames=matrices(ch,n,parents));allclips.append(clip)
@@ -124,6 +125,8 @@ if __name__=='__main__':
  evidence_file=OUT/'animation-name-evidence.json'
  if evidence_file.exists():
   names_evidence=json.loads(evidence_file.read_text())
+  if not any(r['name']=='landing-crouched' for r in names_evidence):
+   names_evidence.append(dict(index=25,name='landing-crouched',originalScriptLabel=None,tricksByteOffset=None,evidence='demo HandleJump selects slot25 from frame3 when crouched on landing',isOriginalEnumName=False))
   for evidence in grind_evidence:
    record=next((r for r in names_evidence if r['name']==evidence['name']),None)
    if record is None:record={};names_evidence.append(record)

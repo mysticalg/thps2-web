@@ -12,6 +12,16 @@ test('ollie uses the recovered jump-handler aliases rather than the old candidat
  assert.equal(manifest.bindings[skatingSoundAlias('ollie',12)].alias,199);
  assert.equal(manifest.bindings.ollie.path,manifest.bindings['grind-end'].path,'normal jump and metal grind-off share the recovered pop alias');
 });
+test('landing selects recovered surface samples and preserves the original silent terrain',()=>{
+ for(const [terrain,alias] of [[0,5],[2,200],[10,203],[12,203],[13,5]]){
+  const binding=manifest.bindings[skatingSoundAlias('land',terrain)];assert.equal(binding.alias,alias);assert.equal(binding.bank,'hangar');
+ }
+ assert.equal(skatingSoundAlias('land',6),null,'the recovered jump handler explicitly skips landing sound on terrain6');
+ assert.equal(manifest.bindings.rolling.volumeModifier,0x333);
+ assert.equal(manifest.bindings.rolling.volumeScale,0x333/4096);
+ assert.equal(manifest.bindings['land-terrain2'].volumeModifier,0x99a);
+ assert.equal(manifest.bindings.land.volumeScale,1);
+});
 test('trick scoring cannot create a second pop and letter pickups use their original alias',()=>{
  for(const kind of ['trick','bank','goal'])assert.equal(skatingSoundAlias(kind),null);
  assert.equal(manifest.bindings[skatingSoundAlias('letter')].alias,0x14);assert.equal(skatingSoundAlias('grind'),'grind-start');

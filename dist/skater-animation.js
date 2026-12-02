@@ -11,6 +11,10 @@ export class PushAnimation {
  }
 }
 export function grabTrickName(input){return input.push?'Nosegrab':input.brake?'Tailgrab':input.turn<-.3?'Melon':input.turn>.3?'Nosegrab':'Indy';}
+export function landingPlayback(clips,crouching=false){
+ const name=crouching?'landing-crouched':'landing',clip=clips.find(c=>c.name===name),startFrame=crouching?3:0;
+ return {name,start:startFrame/clip.fps,duration:(clip.frameCount-startFrame)/clip.fps};
+}
 export function bailPlayback(clips,reason){
  const name=reason==='SIDEWAYS LANDING'?'bail-side':reason==='TRICK NOT LANDED'?'bail-forward':'bail';
  const clip=clips.find(c=>c.name===name)||clips.find(c=>c.name==='bail');
@@ -32,8 +36,8 @@ export function selectSkaterAnimation(s){
   else if(s.manual){
     const nose=s.manualClip==='nose-manual';entering(nose?'nose-manual-enter':'manual-enter',nose?'nose-manual':'manual',s.manualTime,(nose?11:9)/30);
   }
-  else if(s.crouching){name='crouch';time=Math.min(19/30,s.holdTime*19/9);loop=false;}
-  else if(s.grounded&&s.landing>0){name='landing';time=.35-s.landing;loop=false;}
+  else if(s.grounded&&s.landing>0&&(!(s.push&&Math.abs(s.speed)<22&&!s.crouching)||s.landingClip==='landing-crouched')){name=s.landingClip||'landing';time=(s.landingStart||0)+(s.landingDuration||.35)-s.landing;loop=false;}
+  else if(s.crouching&&s.grounded){name='crouch';time=Math.min(19/30,s.holdTime*19/9);loop=false;}
   else if(!s.grounded&&s.ollie>0){name='ollie';time=.7-s.ollie;loop=false;}
   else if(!s.grounded){name=s.grab>0||s.holdCrouch?'air-crouched':'air';}
   else if(s.push&&Math.abs(s.speed)<22){

@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {selectSkaterAnimation as select} from '../dist/skater-animation.js';
-import {bailPlayback} from '../dist/skater-animation.js';import fs from 'node:fs';
+import {bailPlayback,landingPlayback} from '../dist/skater-animation.js';import fs from 'node:fs';
 import {PushAnimation} from '../dist/skater-animation.js';
 test('push begins at frame zero and emits one foot contact per uninterrupted cycle',()=>{
  const push=new PushAnimation();assert(!push.update(true,1/120));
@@ -22,6 +22,24 @@ test('recovered side and forward bails use their complete non-looping clip durat
  }
 });
 const base={clock:10,bail:0,trick:null,trickTime:0,grounded:true,grind:false,grindName:'50-50',grindTime:0,manual:false,manualClip:'manual',manualTime:0,crouching:false,holdTime:0,landing:0,ollie:0,grab:0,holdCrouch:false,push:false,speed:10};
+test('normal and crouched landings reach their recovered final poses instead of being cut at 0.35 seconds',()=>{
+ const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
+ for(const crouching of [false,true]){
+  const p=landingPlayback(clips,crouching),clip=clips.find(c=>c.name===p.name);
+  assert.equal(clip.index,crouching?25:5);assert.equal(p.start,crouching?3/30:0);
+  const state={...base,crouching,landingClip:p.name,landingStart:p.start,landingDuration:p.duration};
+  const beginning=select({...state,landing:p.duration});assert.equal(beginning.name,p.name);assert(Math.abs(beginning.time-p.start)<1e-8);assert(!beginning.loop);
+  const end=select({...state,landing:1/120});assert.equal(end.name,p.name);assert(end.time*clip.fps>clip.frameCount-1);assert(!end.loop);
+  assert(p.duration>.5);
+  assert.equal(select({...state,landing:0}).name,crouching?'crouch':'ride');
+ }
+});
+test('pushing can interrupt a normal landing while crouched landing keeps its separate recovery',()=>{
+ assert.equal(select({...base,landing:1,landingDuration:1.2,push:true,pushTime:0}).name,'push');
+ assert.equal(select({...base,landing:1,landingDuration:1.2,push:true,speed:30}).name,'landing');
+ assert.equal(select({...base,landing:.4,landingClip:'landing-crouched',push:true,crouching:true}).name,'landing-crouched');
+ assert.equal(select({...base,grounded:false,crouching:true,holdCrouch:true}).name,'air-crouched','grounded crouch must not override an airborne pose');
+});
 test('manuals play their original entry clip before looping from frame zero',()=>{
  for(const [manualClip,duration] of [['manual',9/30],['nose-manual',11/30]]){
   assert.deepEqual(select({...base,manual:true,manualClip,manualTime:.1}),{name:manualClip+'-enter',time:.1,loop:false});

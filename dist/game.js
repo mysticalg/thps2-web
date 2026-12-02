@@ -1,19 +1,19 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.38';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.38';
-import {OriginalAudio} from './audio.js?v=0.2.38';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.38';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.38';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.38';
-import {OllieInput} from './ollie-input.js?v=0.2.38';
-import {selectSkaterAnimation,bailPlayback,grabTrickName,PushAnimation} from './skater-animation.js?v=0.2.38';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.39';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.39';
+import {OriginalAudio} from './audio.js?v=0.2.39';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.39';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.39';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.39';
+import {OllieInput} from './ollie-input.js?v=0.2.39';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation} from './skater-animation.js?v=0.2.39';
 const pushAnimation=new PushAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.38';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.38';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.38';
-import {SkatingCameraRig,followAirTranslation,constrainSkatingCamera} from './skating-camera.js?v=0.2.38';
-import {helicopterAscent} from './level-animation.js?v=0.2.38';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.38';
+import {TrickInput} from './trick-input.js?v=0.2.39';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.39';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.39';
+import {SkatingCameraRig,followAirTranslation,constrainSkatingCamera} from './skating-camera.js?v=0.2.39';
+import {helicopterAscent} from './level-animation.js?v=0.2.39';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.39';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -32,6 +32,7 @@ let physics,world,triggers,skaterData,worldData,objectsData,pickupModels,animati
 let interactions,rules;const staticObjects=new Map(),actors=new Map(),debris=[];
 let multiplayer,networkPose={clip:'ride',phase:0,loop:true};
 let animClock=0,ollieAnimation=0,landingAnimation=0,activeClip='',clipBlend=1,previousPose=null,displayPose=null,trickClip=null,trickAnimationTime=0;
+let landingClip='landing',landingDuration=.35,landingStart=0;
 let total=0,combo=0,multiplier=0,trickNames=[],landDelay=0,trickCooldown=0,flipTime=0,grabTime=0,manualTime=0,grindTime=0,balance=0,airSpin=0,airHeading=0,noticeTime=0,bankTime=0,fallTime=0,highCamera=false,soundEnabled=true;
 let previousInput={},manualActive=false,manualClip='manual',runBestCombo=0,firstOllie=false,resetCount=0,grindName='50-50',bailTimer=0,bailClip='bail',bailDuration=1;
 const safePosition=new THREE.Vector3(),previousCameraPosition=new THREE.Vector3();let safeHeading=Math.PI;
@@ -186,6 +187,7 @@ function resetSkaterAnimation(){
   cameraRig.reset();
   trickInput.reset();
   ollieInput.reset();animClock=0;ollieAnimation=0;landingAnimation=0;
+  landingClip='landing';landingDuration=.35;landingStart=0;
   trickClip=null;trickAnimationTime=0;flipTime=0;grabTime=0;trickCooldown=0;
   manualActive=false;manualTime=0;grindTime=0;airSpin=0;airHeading=physics.heading;
   activeClip='';previousPose=null;displayPose=null;clipBlend=1;
@@ -307,7 +309,8 @@ function simulate(dt,input){
     if(event==='land'||event==='sketchy'){
       if(flipTime>.22){bail('TRICK NOT LANDED');continue;}
       finishAirAnimation();
-      sound('land');landingAnimation=.35;const rotations=Math.floor((Math.abs(airSpin)+.18)/Math.PI);if(rotations>0&&combo){combo+=rotations*180;trickNames.push(`${rotations*180}°`);updateCombo();}landDelay=.22;
+      sound('land');const landing=landingPlayback(animations.clips,!!input.crouch);landingClip=landing.name;landingStart=landing.start;landingDuration=landing.duration;landingAnimation=landing.duration;
+      const rotations=Math.floor((Math.abs(airSpin)+.18)/Math.PI);if(rotations>0&&combo){combo+=rotations*180;trickNames.push(`${rotations*180}°`);updateCombo();}landDelay=.22;
     }
     if(event==='grind'){
       if(flipTime>.22){bail('TRICK NOT LANDED');continue;}
@@ -333,7 +336,7 @@ function simulate(dt,input){
   if(Math.abs(balance)>1)bail('LOST BALANCE');
   if(manual||physics.grind){$('balance').hidden=false;$('balance-marker').style.left=`${clamp(50+balance*40,5,95)}%`;}else{$('balance').hidden=true;balance=0;}
   manualActive=manual;
-  if(pushAnimation.update(input.push&&physics.grounded&&!manual&&!physics.grind&&!ollieInput.crouching&&landingAnimation<=0&&Math.abs(physics.speed)<22,dt))sound('push');
+  if(pushAnimation.update(input.push&&physics.grounded&&!manual&&!physics.grind&&!ollieInput.crouching&&(landingAnimation<=0||landingClip==='landing')&&Math.abs(physics.speed)<22,dt))sound('push');
   if(physics.grounded&&!manual&&Math.abs(physics.normal.y)>.9&&Math.abs(physics.speed)>2){safePosition.copy(physics.position);safeHeading=physics.heading;}
   if(physics.grounded&&!manual&&!physics.grind&&combo){landDelay-=dt;if(landDelay<=0)bank();}
   for(const p of pickups){
@@ -360,7 +363,7 @@ function animateSkater(dt){
   if(running&&!paused)animClock+=dt;
   const {name,time,loop}=selectSkaterAnimation({clock:animClock,pushTime:pushAnimation.time,bail:bailTimer,bailClip,bailDuration,trick:trickClip,trickTime:trickAnimationTime,
     grounded:physics.grounded,grind:!!physics.grind,grindName,grindTime,manual:manualActive,manualClip,manualTime,
-    crouching:ollieInput.crouching,holdTime:ollieInput.holdTime,landing:landingAnimation,ollie:ollieAnimation,
+    crouching:ollieInput.crouching,holdTime:ollieInput.holdTime,landing:landingAnimation,landingClip,landingStart,landingDuration,ollie:ollieAnimation,
     grab:grabTime,holdCrouch:previousInput.crouch,push:previousInput.push,speed:physics.speed});
   const clip=animations.clips.find(c=>c.name===name);
   let pose=samplePose(clip,time,loop);networkPose={clip:name,phase:time,loop};

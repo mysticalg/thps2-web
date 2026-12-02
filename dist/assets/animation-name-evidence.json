@@ -267,5 +267,13 @@
     "poseOpcodeOffset": 16922,
     "evidence": "retail tricks.bin original label and validated animation-set opcode",
     "isOriginalEnumName": false
+  },
+  {
+    "index": 25,
+    "name": "landing-crouched",
+    "originalScriptLabel": null,
+    "tricksByteOffset": null,
+    "evidence": "demo HandleJump selects slot25 from frame3 when crouched on landing",
+    "isOriginalEnumName": false
   }
 ]

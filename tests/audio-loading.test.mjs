@@ -17,3 +17,17 @@ test('concurrent starts share loading and deduplicate aliases referencing the sa
  const audio=new OriginalAudio(manifest),a=audio.start(),b=audio.start();await Promise.resolve();
  assert.equal(pending.length,2);for(const resolve of pending)resolve();await Promise.all([a,b]);assert(audio.ready);assert.deepEqual(calls,{'pop.wav':1,'rolling.wav':1});
 });
+test('one-shot and loop playback apply authored alias gain once and retain the SPU volume limit',()=>{
+ const gains=[];
+ const audio=new OriginalAudio({bindings:{land:{path:'land.wav',volumeScale:.6},roll:{path:'roll.wav',volumeScale:.2},loud:{path:'land.wav',volumeScale:4}}});
+ audio.ready=true;audio.master={};audio.context={currentTime:1,
+  createGain(){const n={gain:{value:0,setTargetAtTime(value){this.target=value;}},connect(){return this;},disconnect(){}};gains.push(n);return n;},
+  createBufferSource(){return {connect(node){return node;},start(){},disconnect(){},playbackRate:{setTargetAtTime(value){this.target=value;}}};}
+ };
+ for(const path of ['land.wav','roll.wav'])audio.buffers.set(path,{duration:1});
+ audio.play('land',.5);assert.equal(gains[0].gain.value,.3);
+ audio.loop('roll',.5,1.2);assert.equal(gains[1].gain.target,.1);assert.equal(audio.loops.get('roll').source.playbackRate.target,1.2);
+ audio.loop('roll',.25);assert.equal(gains[1].gain.target,.05,'updating a loop must not multiply its previous gain a second time');
+ audio.play('loud',.5);assert.equal(gains[2].gain.value,1);
+ audio.enabled=false;audio.loop('roll',.5);assert.equal(gains[1].gain.target,0);
+});
