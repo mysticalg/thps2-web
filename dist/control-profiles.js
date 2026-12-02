@@ -1,5 +1,5 @@
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export const controlMode=value=>value==='traditional'?'traditional':'720';
+export const controlMode=value=>value==='720'?'720':'traditional';
 export class PointSteering {
  reset(){this.angle=null;this.reference=null;this.target=null;}
  constructor(){this.reset();}
@@ -13,7 +13,7 @@ export class PointSteering {
  }
 }
 export class ControlProfile {
- constructor(mode='720'){this.point=new PointSteering();this.setMode(mode);}
+ constructor(mode='traditional'){this.point=new PointSteering();this.setMode(mode);}
  setMode(mode){this.mode=controlMode(mode);this.reset();}
  reset(){this.point.reset();}
  read({pressed=()=>false,pad=null,heading=0,reference=0,enabled=true,grounded=false}={}){

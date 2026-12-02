@@ -1,4 +1,4 @@
-import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.58';
+import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.59';
 export const HD_TEXTURES={
  'assets/marseille-df84dd24.png':'assets/hd/grass.png',
  'assets/marseille-517d83e8.png':'assets/hd/concrete.png',

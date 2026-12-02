@@ -69,8 +69,10 @@ test('Free Skate can equip another skater’s special, play its real script and 
  app.game.step({turn:-1,spinRate:0},1/120);app.game.step({spinRate:0},1/120);app.game.step({turn:1,spinRate:0,grab:true},1/120);app.game.step({spinRate:0,grab:true},.6);
  assert.match(app.elements.get('combo-name').textContent,/Christ Air/);assert(app.audio().calls.some(c=>c[0]==='trick-162'&&Math.abs(c[1]-8192/16383)<1e-9));assert.equal(app.errors.length,0);
 });
-test('startup offers both control profiles, updates their bindings and remembers Traditional on reload',async()=>{
- const app=await boot('hawk');assert.equal(app.elements.get('controls-select').value,'720');assert.match(app.elements.get('controls-copy').textContent,/X kicks/);assert.equal(app.elements.get('flip-key').textContent,'J / RT');
+test('startup defaults to Traditional, offers both profiles and remembers explicit choices',async()=>{
+ const app=await boot('hawk');assert.equal(app.elements.get('controls-select').value,'traditional');assert.match(app.elements.get('controls-copy').textContent,/Up pushes/);assert.equal(app.elements.get('flip-key').textContent,'J / X');
+ app.elements.get('controls-select').value='720';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'720');assert.equal(app.elements.get('flip-key').textContent,'J / RT');
+ const arcade=await boot('hawk','720');assert.equal(arcade.elements.get('controls-select').value,'720');assert.match(arcade.elements.get('controls-copy').textContent,/X kicks/);
  app.elements.get('controls-select').value='traditional';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'traditional');assert.equal(app.elements.get('flip-key').textContent,'J / X');assert(app.elements.get('touch-kick').hidden);
  const restored=await boot('hawk','traditional');assert.equal(restored.elements.get('controls-select').value,'traditional');assert.match(restored.elements.get('controls-copy').textContent,/Up pushes/);
 });

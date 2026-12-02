@@ -13,20 +13,20 @@ test('Traditional retains Up/RT kicking, X flips, Down braking and left/right ai
  p.axes=[0,1,0,0];input=c.read({pad:p});assert(input.brake&&!input.push);
 });
 test('720 points the body once, then a held direction stops turning on the ground or in the air',()=>{
- for(const air of [false,true]){const p=new SkaterPhysics(new World(air?[]:flat)),c=new ControlProfile(),controller=pad();p.respawn(new Vector3(0,air?100:0,0),0);p.grounded=!air;controller.axes[0]=1;
+ for(const air of [false,true]){const p=new SkaterPhysics(new World(air?[]:flat)),c=new ControlProfile('720'),controller=pad();p.respawn(new Vector3(0,air?100:0,0),0);p.grounded=!air;controller.axes[0]=1;
   for(let i=0;i<60;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(Math.abs(p.heading+Math.PI/2)<1e-9);
   const heading=p.heading;for(let i=0;i<60;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert.equal(p.heading,heading);
  }
 });
 test('one or two circular stick turns produce matching body turns at different frame rates without redirecting air velocity',()=>{
  for(const hz of [30,60,120])for(const turns of [1,2]){
-  const p=new SkaterPhysics(new World([])),c=new ControlProfile(),controller=pad();p.respawn(new Vector3(0,100,0),0);p.grounded=false;p.velocity.set(4,5,2);
+  const p=new SkaterPhysics(new World([])),c=new ControlProfile('720'),controller=pad();p.respawn(new Vector3(0,100,0),0);p.grounded=false;p.velocity.set(4,5,2);
   for(let i=0;i<=hz;i++){const a=-Math.PI/2+i/hz*2*Math.PI*turns;controller.axes=[Math.cos(a),Math.sin(a),0,0];p.step(1/hz,c.read({pad:controller,heading:p.heading}));}
   assert(Math.abs(p.heading+turns*2*Math.PI)<1e-8);assert.equal(p.velocity.x,4);assert.equal(p.velocity.z,2);
  }
 });
 test('720 steering changes the actual rolling direction while standing direction input alone stays still',()=>{
- const p=new SkaterPhysics(new World(flat)),c=new ControlProfile(),controller=pad();p.respawn(new Vector3(),0);controller.axes[0]=1;
+ const p=new SkaterPhysics(new World(flat)),c=new ControlProfile('720'),controller=pad();p.respawn(new Vector3(),0);controller.axes[0]=1;
  const standing=p.position.clone();for(let i=0;i<120;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(p.position.distanceTo(standing)<1e-8);assert.equal(p.kick.playback,null);
  controller.buttons[2].pressed=true;for(let i=0;i<120;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(p.position.x< -1);assert(Math.abs(p.position.z)<1e-8);
 });
@@ -37,7 +37,7 @@ test('720 resolves the native fakie frame and follows a new point direction inst
 });
 test('point steering resets at the centre and mode changes do not carry a queued spin',()=>{
  const s=new PointSteering();assert.equal(s.update(0,-1,0),0);s.update(1,0,0);assert.equal(s.update(0,0,0),undefined);assert.equal(s.update(0,-1,8*Math.PI),8*Math.PI);
- const c=new ControlProfile();c.read({pad:{axes:[1,0],buttons:[]}});c.setMode('traditional');assert.equal(c.point.target,null);
+ const c=new ControlProfile('720');c.read({pad:{axes:[1,0],buttons:[]}});c.setMode('traditional');assert.equal(c.point.target,null);
 });
 test('the 720 follow view keeps a stable compass through body movement and returns to the same position after a jump',()=>{
  const view=new ArcadeCamera();view.reset(Math.PI);const start=new Vector3(2,0,3),a=view.frame(start),b=view.frame(start.clone().add(new Vector3(20,50,10)));
@@ -60,7 +60,7 @@ test('both profiles steer the same world path after a backwards landing, and720 
 });
 test('720 can ollie on the same tick as native fakie resolution without an extra spin between input samples',()=>{
  for(const hz of [30,60,120]){
-  const p=new SkaterPhysics(new World(flat)),profile=new ControlProfile(),controller=pad();p.respawn(new Vector3(),Math.PI);p.speed=-10;p.velocity.set(0,0,10);p.jumpLock=0;controller.axes[1]=-1;
+  const p=new SkaterPhysics(new World(flat)),profile=new ControlProfile('720'),controller=pad();p.respawn(new Vector3(),Math.PI);p.speed=-10;p.velocity.set(0,0,10);p.jumpLock=0;controller.axes[1]=-1;
   const input=profile.read({pad:controller,heading:p.heading,reference:0,grounded:true});p.step(1/120,{...input,jump:true});assert(!p.grounded);assert(p.stanceMirrored);const heading=p.heading;
   for(let i=0;i<120/hz;i++)p.step(1/120,input);assert(Math.abs(p.heading-heading)<1e-9,'one input packet must not carry a hidden360 at '+hz+'Hz');
  }
