@@ -1,6 +1,18 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {selectSkaterAnimation as select} from '../dist/skater-animation.js';
 import {bailPlayback} from '../dist/skater-animation.js';import fs from 'node:fs';
+import {PushAnimation} from '../dist/skater-animation.js';
+test('push begins at frame zero and emits one foot contact per uninterrupted cycle',()=>{
+ const push=new PushAnimation();assert(!push.update(true,1/120));
+ assert.deepEqual(select({...base,clock:999,push:true,pushTime:push.time}),{name:'push',time:0,loop:false});
+ let contacts=0;for(let i=0;i<328;i++)if(push.update(true,1/120))contacts++;
+ assert.equal(contacts,2);push.update(false,1/120);assert.equal(push.time,0);assert(!push.update(true,1/120));
+ assert.equal(select({...base,push:true,pushTime:push.time}).name,'push');
+});
+test('interrupted pushing does not emit a stale foot sound on resuming',()=>{
+ const push=new PushAnimation();push.update(true,0);assert(!push.update(true,.6));push.update(false,.1);push.update(true,0);
+ assert(!push.update(true,.2));assert(push.update(true,.51));assert(!push.update(true,.01));
+});
 test('recovered side and forward bails use their complete non-looping clip duration',()=>{
  const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
  for(const [reason,name] of [['SIDEWAYS LANDING','bail-side'],['TRICK NOT LANDED','bail-forward'],['LOST BALANCE','bail']]){

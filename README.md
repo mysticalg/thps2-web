@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.34
+## Current build — 0.2.35
+
+Pushing has its own timeline, starting at frame zero instead of inheriting the global riding clock. The recovered foot sample (alias 0x22) plays once at recovery frame 11, following the demo HandleKick event call. Interruptions reset the cycle. Existing nominal 30 FPS clip playback is retained; retail speed scaling, acceleration impulses and audible synchronization remain unverified.
 
 Sound initialization can recover after failed WAV requests instead of remaining permanently unready with an existing audio context. Retries reuse successful decodes; concurrent starts share loading. The pause menu shows **Sound: retry** after a load failure. Automated request/decode recovery is covered; audible sample accuracy and mix remain unverified.
 

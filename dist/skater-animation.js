@@ -1,4 +1,15 @@
 // Playback selection shared by the renderer and deterministic transition checks.
+export class PushAnimation {
+ constructor(){this.reset();}
+ reset(){this.active=false;this.time=0;}
+ update(active,dt){
+  if(!active){this.reset();return false;}
+  if(!this.active){this.active=true;this.time=0;return false;}
+  const old=this.time;this.time+=Math.max(0,dt);
+  // Ten frames of push, then foot sound on recovery frame 11 (>10 in HandleKick).
+  return Math.floor((this.time-21/30)/(41/30))>Math.floor((old-21/30)/(41/30));
+ }
+}
 export function grabTrickName(input){return input.push?'Nosegrab':input.brake?'Tailgrab':input.turn<-.3?'Melon':input.turn>.3?'Nosegrab':'Indy';}
 export function bailPlayback(clips,reason){
  const name=reason==='SIDEWAYS LANDING'?'bail-side':reason==='TRICK NOT LANDED'?'bail-forward':'bail';
@@ -24,7 +35,7 @@ export function selectSkaterAnimation(s){
   else if(!s.grounded&&s.ollie>0){name='ollie';time=.7-s.ollie;loop=false;}
   else if(!s.grounded){name=s.grab>0||s.holdCrouch?'air-crouched':'air';}
   else if(s.push&&Math.abs(s.speed)<22){
-    const phase=s.clock%(41/30);name=phase<10/30?'push':'push-recover';time=phase<10/30?phase:phase-10/30;loop=false;
+    const phase=(s.pushTime??s.clock)%(41/30);name=phase<10/30?'push':'push-recover';time=phase<10/30?phase:phase-10/30;loop=false;
   }
   return {name,time,loop};
 }

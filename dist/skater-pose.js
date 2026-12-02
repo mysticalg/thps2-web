@@ -1,4 +1,4 @@
-import {SCALE} from './physics.js?v=0.2.34';
+import {SCALE} from './physics.js?v=0.2.35';
 import {Matrix4,Quaternion} from './vendor/three.module.js';
 const rotation=new Matrix4(),qa=new Quaternion(),qb=new Quaternion();
 function readRotation(a,q){

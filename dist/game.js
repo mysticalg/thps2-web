@@ -1,17 +1,18 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.34';
-import {OriginalAudio} from './audio.js?v=0.2.34';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.34';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.34';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.34';
-import {OllieInput} from './ollie-input.js?v=0.2.34';
-import {selectSkaterAnimation,bailPlayback,grabTrickName} from './skater-animation.js?v=0.2.34';
-import {TrickInput} from './trick-input.js?v=0.2.34';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.34';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.34';
-import {SkatingCameraRig,followAirTranslation} from './skating-camera.js?v=0.2.34';
-import {helicopterAscent} from './level-animation.js?v=0.2.34';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.34';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.35';
+import {OriginalAudio} from './audio.js?v=0.2.35';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.35';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.35';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.35';
+import {OllieInput} from './ollie-input.js?v=0.2.35';
+import {selectSkaterAnimation,bailPlayback,grabTrickName,PushAnimation} from './skater-animation.js?v=0.2.35';
+const pushAnimation=new PushAnimation();
+import {TrickInput} from './trick-input.js?v=0.2.35';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.35';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.35';
+import {SkatingCameraRig,followAirTranslation} from './skating-camera.js?v=0.2.35';
+import {helicopterAscent} from './level-animation.js?v=0.2.35';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.35';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -180,6 +181,7 @@ function createShadow(){
 }
 const shadow=createShadow();
 function resetSkaterAnimation(){
+  pushAnimation.reset();
   cameraRig.reset();
   trickInput.reset();
   ollieInput.reset();animClock=0;ollieAnimation=0;landingAnimation=0;
@@ -330,6 +332,7 @@ function simulate(dt,input){
   if(Math.abs(balance)>1)bail('LOST BALANCE');
   if(manual||physics.grind){$('balance').hidden=false;$('balance-marker').style.left=`${clamp(50+balance*40,5,95)}%`;}else{$('balance').hidden=true;balance=0;}
   manualActive=manual;
+  if(pushAnimation.update(input.push&&physics.grounded&&!manual&&!physics.grind&&!ollieInput.crouching&&landingAnimation<=0&&Math.abs(physics.speed)<22,dt))sound('push');
   if(physics.grounded&&!manual&&Math.abs(physics.normal.y)>.9&&Math.abs(physics.speed)>2){safePosition.copy(physics.position);safeHeading=physics.heading;}
   if(physics.grounded&&!manual&&!physics.grind&&combo){landDelay-=dt;if(landDelay<=0)bank();}
   for(const p of pickups){
@@ -354,7 +357,7 @@ const worldUp=new THREE.Vector3(0,1,0),visualUp=worldUp.clone();
 function animateSkater(dt){
   if(paused&&displayPose)return;
   if(running&&!paused)animClock+=dt;
-  const {name,time,loop}=selectSkaterAnimation({clock:animClock,bail:bailTimer,bailClip,bailDuration,trick:trickClip,trickTime:trickAnimationTime,
+  const {name,time,loop}=selectSkaterAnimation({clock:animClock,pushTime:pushAnimation.time,bail:bailTimer,bailClip,bailDuration,trick:trickClip,trickTime:trickAnimationTime,
     grounded:physics.grounded,grind:!!physics.grind,grindName,grindTime,manual:manualActive,manualClip,manualTime,
     crouching:ollieInput.crouching,holdTime:ollieInput.holdTime,landing:landingAnimation,ollie:ollieAnimation,
     grab:grabTime,holdCrouch:previousInput.crouch,push:previousInput.push,speed:physics.speed});
