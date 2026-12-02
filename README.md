@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.26
+## Current build — 0.2.27
+
+Sideways landings use the recovered side-bail clip, failed trick landings use the forward-bail clip, and other bails retain the generic clip. Recovery waits for the selected clip's frame-count duration rather than cutting every bail at 1.1 seconds. Clip choices are browser-game mappings, not verified original script parity; physical bail motion and visual recovery still need work.
 
 Camera position and look targets blend between ordinary chase and guided-air framing instead of switching at one frame. Guide framing fades out on landing and clears on respawn or bail recovery. The blend is time-based and covered at 30 and 120 FPS; visual acceptance remains outstanding.
 

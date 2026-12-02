@@ -1,15 +1,15 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.26';
-import {OriginalAudio} from './audio.js?v=0.2.26';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.26';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.26';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.26';
-import {OllieInput} from './ollie-input.js?v=0.2.26';
-import {selectSkaterAnimation} from './skater-animation.js?v=0.2.26';
-import {TrickInput} from './trick-input.js?v=0.2.26';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.26';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.26';
-import {SkatingCameraRig} from './skating-camera.js?v=0.2.26';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.27';
+import {OriginalAudio} from './audio.js?v=0.2.27';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.27';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.27';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.27';
+import {OllieInput} from './ollie-input.js?v=0.2.27';
+import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.27';
+import {TrickInput} from './trick-input.js?v=0.2.27';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.27';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.27';
+import {SkatingCameraRig} from './skating-camera.js?v=0.2.27';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -29,7 +29,7 @@ let interactions,rules;const staticObjects=new Map(),actors=new Map(),debris=[];
 let multiplayer,networkPose={clip:'ride',phase:0,loop:true};
 let animClock=0,ollieAnimation=0,landingAnimation=0,activeClip='',clipBlend=1,previousPose=null,displayPose=null,trickClip=null,trickAnimationTime=0;
 let total=0,combo=0,multiplier=0,trickNames=[],landDelay=0,trickCooldown=0,flipTime=0,grabTime=0,manualTime=0,grindTime=0,balance=0,airSpin=0,airHeading=0,noticeTime=0,bankTime=0,fallTime=0,highCamera=false,soundEnabled=true;
-let previousInput={},manualActive=false,manualClip='manual',runBestCombo=0,firstOllie=false,resetCount=0,grindName='50-50',bailTimer=0;
+let previousInput={},manualActive=false,manualClip='manual',runBestCombo=0,firstOllie=false,resetCount=0,grindName='50-50',bailTimer=0,bailClip='bail',bailDuration=1;
 const safePosition=new THREE.Vector3();let safeHeading=Math.PI;
 const storageKey=params.has('qa')?`thps2-${mapId}-qa`:isMarseille?'thps2-marseille-v1':'thps2-hangar-v1';
 const nameStorageKey=params.has('qa')?'thps2-skater-name-qa':'thps2-skater-name';
@@ -221,10 +221,11 @@ function checkGoals(){
 }
 function bail(message='BAIL'){
   if(bailTimer>0)return;
+  const playback=bailPlayback(animations.clips,message);bailClip=playback.name;bailDuration=playback.duration;
   trickInput.reset();
   ollieInput.reset();
   if(combo){$('combo-bank').textContent='COMBO LOST';$('combo-bank').className='';bankTime=2;}
-  combo=0;multiplier=0;trickNames=[];rules.clearAttempt();updateCombo();sound('bail');notify(message);bailTimer=1.1;physics.grind=null;physics.speed=0;manualActive=false;flipTime=0;grabTime=0;
+  combo=0;multiplier=0;trickNames=[];rules.clearAttempt();updateCombo();sound('bail');notify(message);bailTimer=bailDuration;physics.grind=null;physics.speed=0;manualActive=false;flipTime=0;grabTime=0;
 }
 function readInput(){
   const pressed=k=>!!(keys[k]||touch[k]);
@@ -336,7 +337,7 @@ const worldUp=new THREE.Vector3(0,1,0),visualUp=worldUp.clone();
 function animateSkater(dt){
   if(paused&&displayPose)return;
   if(running&&!paused)animClock+=dt;
-  const {name,time,loop}=selectSkaterAnimation({clock:animClock,bail:bailTimer,trick:trickClip,trickTime:trickAnimationTime,
+  const {name,time,loop}=selectSkaterAnimation({clock:animClock,bail:bailTimer,bailClip,bailDuration,trick:trickClip,trickTime:trickAnimationTime,
     grounded:physics.grounded,grind:!!physics.grind,grindName,grindTime,manual:manualActive,manualClip,manualTime,
     crouching:ollieInput.crouching,holdTime:ollieInput.holdTime,landing:landingAnimation,ollie:ollieAnimation,
     grab:grabTime,holdCrouch:previousInput.crouch,push:previousInput.push,speed:physics.speed});

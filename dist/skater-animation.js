@@ -1,10 +1,15 @@
 // Playback selection shared by the renderer and deterministic transition checks.
+export function bailPlayback(clips,reason){
+ const name=reason==='SIDEWAYS LANDING'?'bail-side':reason==='TRICK NOT LANDED'?'bail-forward':'bail';
+ const clip=clips.find(c=>c.name===name)||clips.find(c=>c.name==='bail');
+ return {name:clip.name,duration:clip.frameCount/clip.fps};
+}
 export function selectSkaterAnimation(s){
   let name='ride',time=s.clock,loop=true;
   const entering=(entry,ride,elapsed,duration)=>{
     name=elapsed<duration?entry:ride;time=elapsed<duration?elapsed:elapsed-duration;loop=elapsed>=duration;
   };
-  if(s.bail>0){name='bail';time=1.1-s.bail;loop=false;}
+  if(s.bail>0){name=s.bailClip||'bail';time=Math.max(0,(s.bailDuration||1.1)-s.bail);loop=false;}
   else if(s.trick&&!s.grounded&&!s.grind){name=s.trick.name;time=s.trickTime;loop=false;}
   else if(s.grind){
     if(s.grindName==='50-50')entering('fifty-fifty-enter','fifty-fifty',s.grindTime,6/30);

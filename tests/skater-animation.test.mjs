@@ -1,5 +1,14 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {selectSkaterAnimation as select} from '../dist/skater-animation.js';
+import {bailPlayback} from '../dist/skater-animation.js';import fs from 'node:fs';
+test('recovered side and forward bails use their complete non-looping clip duration',()=>{
+ const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
+ for(const [reason,name] of [['SIDEWAYS LANDING','bail-side'],['TRICK NOT LANDED','bail-forward'],['LOST BALANCE','bail']]){
+  const playback=bailPlayback(clips,reason),clip=clips.find(c=>c.name===name);assert.equal(playback.name,name);assert.equal(playback.duration,clip.frames.length/clip.fps);
+  const start=select({bail:playback.duration,bailClip:name,bailDuration:playback.duration});assert.deepEqual(start,{name,time:0,loop:false});
+  const nearEnd=select({bail:1/120,bailClip:name,bailDuration:playback.duration});assert(nearEnd.time>(clip.frames.length-2)/clip.fps);assert(!nearEnd.loop);
+ }
+});
 const base={clock:10,bail:0,trick:null,trickTime:0,grounded:true,grind:false,grindName:'50-50',grindTime:0,manual:false,manualClip:'manual',manualTime:0,crouching:false,holdTime:0,landing:0,ollie:0,grab:0,holdCrouch:false,push:false,speed:10};
 test('manuals play their original entry clip before looping from frame zero',()=>{
  for(const [manualClip,duration] of [['manual',9/30],['nose-manual',11/30]]){
