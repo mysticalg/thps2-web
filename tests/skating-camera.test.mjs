@@ -1,4 +1,14 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {Vector3} from '../dist/vendor/three.module.js';import {skatingCameraFrame} from '../dist/skating-camera.js';
+import {SkatingCameraRig} from '../dist/skating-camera.js';
+test('takeoff and return blend targets without snapping and behave consistently across frame rates',()=>{
+ const guide={normal:new Vector3(0,0,-1),face:{minY:5}},p=new Vector3(0,15,10),a=new SkatingCameraRig();
+ const ground=a.frame(p,0),first=a.frame(p,0,{guide,dt:1/60});assert(first.target.distanceTo(ground.target)<.6);
+ for(let i=0;i<60;i++)a.frame(p,0,{guide,dt:1/60});
+ const air=a.frame(p,0,{guide,dt:0}),returning=a.frame(p,0,{dt:1/60});assert(returning.target.distanceTo(air.target)<.6);
+ const sample=fps=>{const rig=new SkatingCameraRig();let result;for(let i=0;i<fps;i++)result=rig.frame(p,0,{guide,dt:1/fps});return result;};
+ assert(sample(30).camera.distanceTo(sample(120).camera)<1e-8);
+ a.reset();assert(a.frame(p,0).target.distanceTo(ground.target)<1e-8);
+});
 test('vert air camera stays in the bowl and targets the skater regardless of spin heading',()=>{
  const guide={normal:new Vector3(0,0,-1),face:{minY:5}};
  for(const y of [5,10,20])for(const heading of [0,Math.PI/2,Math.PI,Math.PI*2]){

@@ -1,4 +1,18 @@
 import {Vector3} from './vendor/three.module.js';
+export class SkatingCameraRig {
+ constructor(){this.reset();}
+ reset(){this.guide=null;this.weight=0;}
+ frame(position,heading,{guide=null,high=false,dt=1/60}={}){
+  if(guide)this.guide=guide;
+  this.weight+=(Number(!!guide)-this.weight)*(1-Math.exp(-10*Math.max(0,dt)));
+  const normal=skatingCameraFrame(position,heading,{high});
+  if(this.guide&&this.weight>1e-5){
+   const air=skatingCameraFrame(position,heading,{guide:this.guide,high});
+   normal.camera.lerp(air.camera,this.weight);normal.target.lerp(air.target,this.weight);
+  }else if(!guide)this.guide=null;
+  return normal;
+ }
+}
 export function skatingCameraFrame(position,heading,{guide=null,high=false}={}){
  const distance=high?14:9.5,target=position.clone(),camera=position.clone();
  if(guide){

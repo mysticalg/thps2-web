@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.25
+## Current build — 0.2.26
+
+Camera position and look targets blend between ordinary chase and guided-air framing instead of switching at one frame. Guide framing fades out on landing and clears on respawn or bail recovery. The blend is time-based and covered at 30 and 120 FPS; visual acceptance remains outstanding.
 
 Replay captures now include disabled collision objects. `node tools/verify_skating_replay.mjs path/to/replay.json` restores each recorded pre-step state and compares the current physics result, including guide/grind state and events, with its captured result. It reports mismatching frames and fields. This verifies individual physics steps, not animation rendering, camera acceptance or complete career progression. An original Marseille approach and guided-air capture reproduces all 500 tested steps.
 
