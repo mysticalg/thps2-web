@@ -10,6 +10,27 @@ test('forward and back directions survive the trick buffer and choose recovered 
   const buffered=t.update({},1/120,true);assert.equal(grabTrickName(buffered),name);
  }
 });
+test('forward grab from the first airborne frame preserves normal and fakie Marseille ollies and vert airs',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
+ for(const fakie of [false,true])for(const ollie of [false,true]){
+  const flights=[];
+  for(const useTrick of [false,true]){
+   const p=new SkaterPhysics(world),t=new TrickInput();p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),fakie?0:Math.PI);p.speed=fakie?-30:30;p.jumpLock=0;
+   const path=[];let launched=false,entered=false,grab=null,unguidedInput=false;
+   for(let i=0;i<600;i++){
+    const inAir=!p.grounded,input={jump:ollie&&i===0,push:useTrick&&inAir,grab:useTrick&&inAir&&!launched};
+    if(input.push&&!p.vertGuide)unguidedInput=true;
+    p.step(1/120,input);launched||=inAir;entered||=!!p.vertGuide;
+    const action=t.update(input,1/120,!p.grounded);if(action)grab=grabTrickName(action);
+    path.push(p.position.toArray());if(launched&&p.grounded)break;
+   }
+   if(!ollie)assert(entered);assert(p.grounded);assert(!p.events.includes('bail'));
+   if(useTrick){if(ollie)assert(unguidedInput);assert.equal(grab,'Nosegrab');}
+   flights.push(path);
+  }
+  assert.deepEqual(flights[0],flights[1],'forward trick input cannot change the flight or cancel its return');
+ }
+});
 test('standing start can build speed, release forward, kickflip above Marseille ramp and return',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),p=new SkaterPhysics(new World(data.collision)),t=new TrickInput();
  p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);assert.equal(p.speed,0);

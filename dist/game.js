@@ -1,18 +1,18 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.35';
-import {OriginalAudio} from './audio.js?v=0.2.35';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.35';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.35';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.35';
-import {OllieInput} from './ollie-input.js?v=0.2.35';
-import {selectSkaterAnimation,bailPlayback,grabTrickName,PushAnimation} from './skater-animation.js?v=0.2.35';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.36';
+import {OriginalAudio} from './audio.js?v=0.2.36';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.36';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.36';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.36';
+import {OllieInput} from './ollie-input.js?v=0.2.36';
+import {selectSkaterAnimation,bailPlayback,grabTrickName,PushAnimation} from './skater-animation.js?v=0.2.36';
 const pushAnimation=new PushAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.35';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.35';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.35';
-import {SkatingCameraRig,followAirTranslation} from './skating-camera.js?v=0.2.35';
-import {helicopterAscent} from './level-animation.js?v=0.2.35';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.35';
+import {TrickInput} from './trick-input.js?v=0.2.36';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.36';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.36';
+import {SkatingCameraRig,followAirTranslation,constrainSkatingCamera} from './skating-camera.js?v=0.2.36';
+import {helicopterAscent} from './level-animation.js?v=0.2.36';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.36';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -382,15 +382,16 @@ function render(dt){
   shadow.visible=!!floor;if(floor){shadow.position.set(p.x,floor.y+.035,p.z);shadow.material.opacity=clamp(1-(p.y-floor.y)/20,.1,.8);shadow.rotation.z=-physics.heading;}
   const cameraHeading=!physics.grounded&&!physics.grind?airHeading:physics.heading+(physics.grounded&&physics.speed< -1?Math.PI:0);
   const inAir=!physics.grounded&&!physics.grind,bodyTarget=p.clone().addScaledVector(visualUp,1.2);
-  const framing=cameraRig.frame(p,cameraHeading,{guide:physics.vertGuide,high:highCamera,dt,airborne:inAir,subject:bodyTarget});
+  const framing=cameraRig.frame(p,cameraHeading,{guide:physics.vertGuide,high:highCamera,dt,airborne:inAir,subject:bodyTarget,cameraPosition:camera.position});
   desiredCamera.copy(framing.camera);cameraTarget.copy(framing.target);
+  followAirTranslation(camera.position,previousCameraPosition,p,inAir);
+  camera.position.lerp(desiredCamera,1-Math.exp(-7*dt));
   // Pull the camera in when a wall or roof would hide the skater.
-  const rayOrigin=inAir?cameraTarget.clone():p.clone().add(new THREE.Vector3(0,2.2,0)),rayDirection=desiredCamera.clone().sub(rayOrigin),rayLength=rayDirection.length();
+  const rayOrigin=inAir?cameraTarget.clone():p.clone().add(new THREE.Vector3(0,2.2,0)),rayDirection=camera.position.clone().sub(rayOrigin),rayLength=rayDirection.length();
   cameraRay.set(rayOrigin,rayDirection.normalize());cameraRay.far=rayLength;
   const hits=cameraRay.intersectObjects(level.children,true).filter(hit=>{let o=hit.object;while(o&&o!==level){if(!o.visible)return false;o=o.parent;}return true;});
-  if(hits.length&&hits[0].distance<rayLength)desiredCamera.copy(rayOrigin).addScaledVector(rayDirection,Math.max(1,hits[0].distance-.55));
-  followAirTranslation(camera.position,previousCameraPosition,p,inAir);
-  camera.position.lerp(desiredCamera,1-Math.exp(-7*dt));camera.lookAt(cameraTarget);
+  if(hits.length)constrainSkatingCamera(camera.position,rayOrigin,hits[0].distance);
+  camera.lookAt(cameraTarget);
   for(const item of pickups)if(!item.collected){item.mesh.position.y=item.base.y+Math.sin(elapsed*2.2+item.base.x)*.2;item.mesh.rotation.y=elapsed*item.spinRate;item.halo.rotation.z=elapsed;}
   if(originalAudio){
     const active=running&&!paused&&bailTimer<=0,terrain=((physics.groundFace?.surface||0)>>9)&15,rolling=rollingSoundAlias(terrain);

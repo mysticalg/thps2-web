@@ -14,7 +14,11 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.35
+## Current build — 0.2.36
+
+Air camera placement now retains the actual approach viewpoint through the entire flight, including oblique entries, fakie, spins and later guide contact. It blends toward a 22-degree downward view (28 in high-camera mode) to keep more of the park in view. Wall correction now constrains the final smoothed camera position instead of allowing smoothing to carry it back through a wall. Close obstacles no longer force the camera past the obstruction through a one-unit minimum distance. Original Marseille trajectory/projection checks cover normal and fakie ascent/descent in portrait and landscape; rendered placement acceptance remains unverified because browser access is unavailable in the current chat.
+
+Forward plus grab selects Nosegrab from the first airborne frame. New original-map regressions verify that holding forward during normal/fakie ollies and vert airs leaves the complete trajectory and return identical to neutral input. This includes input before guide acquisition on ollies. Transfer selection remains a grounded decision; air directions remain available for tricks.
 
 Pushing has its own timeline, starting at frame zero instead of inheriting the global riding clock. The recovered foot sample (alias 0x22) plays once at recovery frame 11, following the demo HandleKick event call. Interruptions reset the cycle. Existing nominal 30 FPS clip playback is retained; retail speed scaling, acceleration impulses and audible synchronization remain unverified.
 
