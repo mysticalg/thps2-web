@@ -6,6 +6,8 @@ import {SharedFreeSkate} from './multiplayer.js';
 import {samplePose,skinSkater,blendPose} from './skater-pose.js';
 import {OllieInput} from './ollie-input.js';
 import {selectSkaterAnimation} from './skater-animation.js';
+import {TrickInput} from './trick-input.js';
+const trickInput=new TrickInput();
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
 const renderer=new THREE.WebGLRenderer({canvas:$('game'),antialias:true,powerPreference:'high-performance'});
@@ -167,6 +169,7 @@ function createShadow(){
 }
 const shadow=createShadow();
 function resetSkaterAnimation(){
+  trickInput.reset();
   ollieInput.reset();animClock=0;ollieAnimation=0;landingAnimation=0;
   trickClip=null;trickAnimationTime=0;flipTime=0;grabTime=0;trickCooldown=0;
   manualActive=false;manualTime=0;grindTime=0;airSpin=0;airHeading=physics.heading;
@@ -190,7 +193,7 @@ function restartRun(){
   respawn();running=true;paused=false;showPause(false);notify(mapName+' · '+(mode==='free'?'FREE SKATE':'2-MINUTE RUN'));
 }
 function start(){initAudio();$('start-screen').hidden=true;$('hud').hidden=$('footer').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches;restartRun();$('game').focus({preventScroll:true});if(isMarseille&&$('online-enabled').checked)multiplayer.connect($('skater-name').value);}
-function showPause(value){paused=value;$('pause-screen').hidden=!value;if(value){ollieInput.reset();originalAudio?.pause();}}
+function showPause(value){paused=value;$('pause-screen').hidden=!value;if(value){ollieInput.reset();trickInput.reset();originalAudio?.pause();}}
 function updateCombo(){
   $('combo-score').textContent=combo?`${Math.round(combo).toLocaleString()} × ${Math.max(1,multiplier)}`:'';
   $('combo-name').textContent=trickNames.slice(-5).join(' + ');
@@ -213,6 +216,7 @@ function checkGoals(){
 }
 function bail(message='BAIL'){
   if(bailTimer>0)return;
+  trickInput.reset();
   ollieInput.reset();
   if(combo){$('combo-bank').textContent='COMBO LOST';$('combo-bank').className='';bankTime=2;}
   combo=0;multiplier=0;trickNames=[];rules.clearAttempt();updateCombo();sound('bail');notify(message);bailTimer=1.1;physics.grind=null;physics.speed=0;manualActive=false;flipTime=0;grabTime=0;
@@ -278,9 +282,10 @@ function simulate(dt,input){
   }
   if(bailTimer>0)return;
   rules.step(dt,{from,to:physics.position.toArray(),speed:physics.speed,grounded:physics.grounded,grinding:!!physics.grind,grindName,input});processLevelEvents();animateLevel(dt);
+  const trick=trickInput.update(input,dt,air,trickCooldown<=0);
   if(air){
-    if(input.flip&&!previousInput.flip&&trickCooldown<=0){const name=input.turn<-.3?'Heelflip':input.turn>.3?'Pop Shove-it':'Kickflip';addTrick(name,300);playTrickAnimation(name==='Pop Shove-it'?'shoveit':name.toLowerCase());flipTime=trickClip.frameCount/trickClip.fps;trickCooldown=.25;}
-    if(input.grab&&!previousInput.grab&&trickCooldown<=0){const name=input.turn<-.3?'Melon':input.turn>.3?'Nosegrab':'Indy';addTrick(name,400);playTrickAnimation(name.toLowerCase());grabTime=trickClip.frameCount/trickClip.fps;trickCooldown=.25;}
+    if(trick?.action==='flip'){const name=trick.turn<-.3?'Heelflip':trick.turn>.3?'Pop Shove-it':'Kickflip';addTrick(name,300);playTrickAnimation(name==='Pop Shove-it'?'shoveit':name.toLowerCase());flipTime=trickClip.frameCount/trickClip.fps;trickCooldown=.25;}
+    if(trick?.action==='grab'){const name=trick.turn<-.3?'Melon':trick.turn>.3?'Nosegrab':'Indy';addTrick(name,400);playTrickAnimation(name.toLowerCase());grabTime=trickClip.frameCount/trickClip.fps;trickCooldown=.25;}
     if(input.grab&&combo)combo+=dt*100;
   }
   if(physics.grind){grindTime+=dt;combo+=dt*140;balance+=(Math.sin(elapsed*2.2)*.20+Math.sign(balance||1)*.065-input.turn*.8)*dt;}

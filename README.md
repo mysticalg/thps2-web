@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.8
+## Current build — 0.2.9
+
+Flip and grab taps have a 120 ms takeoff buffer. A tap just before leaving a ramp triggers once in the air with its original direction; older grounded taps expire. Pause, bail and respawn cancel pending tricks. A Marseille collision-route test covers a pre-lip flip tap through takeoff and landing.
 
 Ramp lips now release upward momentum when the support flattens, rather than snapping the skater onto the deck. Grounded skaters no longer collide with steep skateable transitions as body walls. A replay on original Marseille collision launches and lands an air long enough for the recovered kickflip clip. Browser control feel and full vert behavior still require playtesting.
 
