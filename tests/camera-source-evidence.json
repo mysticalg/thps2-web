@@ -113,7 +113,7 @@
     },
     {
       "name": "guided-trick",
-      "distance": 266.90625,
+      "distance": 297.66796875,
       "yOffset": -44.296875,
       "pitch": 574,
       "forward": [
@@ -123,10 +123,15 @@
       ],
       "offset": [
         0,
-        2.925092920321322,
-        -1.6975018608117118
+        3.2215822576534405,
+        -1.9423504768876758
       ]
     }
   ],
-  "notes": "Fixtures are independent analytic evaluation of the decompiled no-obstruction steady-state basis and offsets, not retail runtime captures. Speed-lag513 is the integer fixed point at32MPH; big-air MPH caps at30."
+  "retailPullInInstruction": {
+    "address": "0x80077670",
+    "word": "0x240372d8",
+    "perMph": 29400
+  },
+  "notes": "Fixtures are independent analytic evaluation of the decompiled no-obstruction basis with the retail saturated pull-in instruction, not full retail runtime captures. Speed-lag513 is the integer fixed point at32MPH; big-air MPH caps at30."
 }

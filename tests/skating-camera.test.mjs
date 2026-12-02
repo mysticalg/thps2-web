@@ -3,7 +3,7 @@ import {Vector3,PerspectiveCamera} from '../dist/vendor/three.module.js';
 import {SkatingCameraRig,CAMERA_PRESETS,decompiledCameraFov,constrainSkatingCamera} from '../dist/skating-camera.js';
 import {World,SkaterPhysics} from '../dist/physics.js';
 import {OllieInput} from '../dist/ollie-input.js';
-import {skaterOrientation} from '../dist/skater-orientation.js';
+import {skaterOrientation,skaterRootPosition} from '../dist/skater-orientation.js';
 import {samplePose} from '../dist/skater-pose.js';
 const evidence=JSON.parse(fs.readFileSync(new URL('./camera-source-evidence.json',import.meta.url)));
 const forward=q=>new Vector3(0,0,-1).applyQuaternion(q),close=(a,b,tolerance=1e-5)=>assert(a.distanceTo(new Vector3(...b))<tolerance,JSON.stringify({actual:a.toArray(),expected:b}));
@@ -62,7 +62,7 @@ test('original Marseille air and fakie return keep recovered camera state finite
   for(let i=0;i<720;i++){
    if(fakie&&p.position.z<=67.05&&p.speed>0){p.heading=0;p.speed=-p.speed;}
    p.step(1/120,{push:p.position.z>67.05});
-   const guide=p.vertGuide;r.step(p.position,Math.PI,{up:p.grounded?p.normal:guide?.normal||new Vector3(0,1,0),grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.3});
+   const guide=p.vertGuide,up=p.grounded?p.normal:guide?.normal||new Vector3(0,1,0);r.step(skaterRootPosition(p.position,up),Math.PI,{up,grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.3,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)});
    guided||=!!guide;if(!p.grounded){airFrames++;falling||=p.velocity.y<0;}
    const f=r.frame(true);assert(f.camera.toArray().every(Number.isFinite));assert(f.quaternion.toArray().every(Number.isFinite));assert(Math.abs(f.quaternion.length()-1)<1e-8);
    if(airFrames&&p.grounded)break;
@@ -78,11 +78,15 @@ test('the original skater mesh fits the recovered camera at a charged Marseille 
    if(fakie&&p.position.z<=67.05&&p.speed>0){p.heading=0;p.speed=-p.speed;}
    p.step(1/120,jump.update({push:p.position.z>67.05,crouch:p.position.z>63.05},1/120,p.grounded));const guide=p.vertGuide;
    up.lerp(p.grounded?p.normal:guide?.normal||new Vector3(0,1,0),1-Math.exp(-14/120)).normalize();
-   r.step(p.position,Math.PI,{up:p.grounded?p.normal:guide?.normal||new Vector3(0,1,0),grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.1&&p.airtime<.7});
-   if(!p.grounded&&(!apex||p.position.y>apex.p.y))apex={p:p.position.clone(),up:up.clone(),heading:p.heading,guideHeading:guide?.heading??null,view:r.frame(true)};
+   const cameraUp=p.grounded?p.normal:guide?.normal||new Vector3(0,1,0);
+   r.step(skaterRootPosition(p.position,cameraUp),Math.PI,{up:cameraUp,grounded:p.grounded,velocity:p.velocity,guide,doingTrick:!!guide&&p.airtime>.1&&p.airtime<.7,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)});
+   if(!p.grounded&&(!apex||p.position.y>apex.p.y)){
+    const view=r.frame(true),body=p.position.clone().addScaledVector(up,1.2);constrainSkatingCamera(view.camera,body,world.cameraHit(body,view.camera));
+    apex={p:p.position.clone(),up:up.clone(),heading:p.heading,guideHeading:guide?.heading??null,view};
+   }
    if(apex&&p.grounded)break;
   }
-  assert(apex&&apex.p.y>10);const orientation=skaterOrientation(apex.up,apex.heading,apex.guideHeading),origin=apex.p.clone().addScaledVector(apex.up,34.32/80),vertices=[];
+  assert(apex&&apex.p.y>10);const orientation=skaterOrientation(apex.up,apex.heading,apex.guideHeading),origin=skaterRootPosition(apex.p,apex.up),vertices=[];
   for(const mesh of rig.meshes)for(let i=0;i<mesh.joints.length;i++){
    const a=pose[mesh.joints[i]],v=mesh.localPositions.slice(i*3,i*3+3);
    vertices.push(new Vector3(a[0]*v[0]+a[1]*v[1]+a[2]*v[2]+a[9],a[3]*v[0]+a[4]*v[1]+a[5]*v[2]+a[10],a[6]*v[0]+a[7]*v[1]+a[8]*v[2]+a[11]).multiplyScalar(1/80).applyQuaternion(orientation).add(origin));

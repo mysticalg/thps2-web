@@ -1,4 +1,5 @@
 import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
+import {CameraCollision} from './camera-collision.js?v=0.2.41';
 // CAMERA.cpp Presets[2]/[1], corroborated in the supplied retail executable.
 export const CAMERA_PRESETS={normal:{yOffset:-140,pitch:118,distance:386},high:{yOffset:-268,pitch:0,distance:946}};
 const UNIT=1/80,ANGLE=2*Math.PI/4096,TICK=1/30,UP=new Vector3(0,1,0),DOWN=new Vector3(0,-1,0),X=new Vector3(1,0,0);
@@ -16,17 +17,17 @@ export function decompiledCameraFov(aspect){
 }
 export class SkatingCameraRig {
  constructor(){this.reset();}
- reset(){this.initialized=false;this.accumulator=0;this.timer=12;this.turnDelay=0;this.inPool=1000;this.bigAirTimer=0;this.bigAirEndTimer=0;this.bigAirMph=0;this.bigAir=false;this.speedBuffer=Array(6).fill(0);this.mph=0;}
- step(position,heading,{dt=1/120,up=UP,velocity=new Vector3(),grounded=true,grinding=false,guide=null,doingTrick=false,bailing=false,high=false,canTilt=()=>true}={}){
+ reset(){this.initialized=false;this.accumulator=0;this.timer=12;this.turnDelay=0;this.inPool=1000;this.bigAirTimer=0;this.bigAirEndTimer=0;this.bigAirMph=0;this.bigAir=false;this.speedBuffer=Array(6).fill(0);this.mph=0;this.collision=new CameraCollision();}
+ step(position,heading,{dt=1/120,up=UP,velocity=new Vector3(),grounded=true,grinding=false,guide=null,doingTrick=false,bailing=false,high=false,canTilt=()=>true,cast=null}={}){
   const preset=CAMERA_PRESETS[high?'high':'normal'];
   if(!this.initialized){
    this.tripod=position.clone();this.front=new Vector3(Math.sin(heading),0,Math.cos(heading));this.orientation=rotatePitch(basis(this.front,up),preset.pitch);this.speedLag=preset.distance;
-   this.current=output(this.tripod,this.orientation,this.speedLag,preset.yOffset);this.previous=this.current;this.initialized=true;
+   this.current=output(this.tripod,this.orientation,this.speedLag,preset.yOffset);this.boom=output(this.tripod,this.orientation,this.speedLag,0).camera;this.previous=this.current;this.initialized=true;
   }
   this.accumulator+=Math.max(0,dt);
-  while(this.accumulator+1e-10>=TICK){this.accumulator=Math.max(0,this.accumulator-TICK);this.tick(position,{up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt});}
+  while(this.accumulator+1e-10>=TICK){this.accumulator=Math.max(0,this.accumulator-TICK);this.tick(position,{up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt,cast});}
  }
- tick(position,{up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt}){
+ tick(position,{up,velocity,grounded,grinding,guide,doingTrick,bailing,preset,canTilt,cast}){
   this.previous=this.current;this.timer++;
   const old=this.tripod.clone();this.tripod.multiplyScalar(1/3).addScaledVector(position,2/3);
   const movement=this.tripod.clone().sub(old),moving=movement.lengthSq()>1e-12;
@@ -48,14 +49,16 @@ export class SkatingCameraRig {
    if(canTilt(this.tripod,end))desired=tilted;
   }
   let distance=this.speedLag,yOffset=preset.yOffset,blend;
+  const react=q=>cast?this.collision.react(q,{boom:this.boom,tripod:this.tripod,oldTripod:old,orientation:this.orientation,distance:preset.distance,mph:this.mph,airborne:!grounded&&!grinding,tagged:!!guide,grinding,bailing,bigAirTimer:this.bigAirTimer,cast}):q;
   if((this.bigAir&&doingTrick)||this.bigAirTimer>0){
+   desired=react(desired);
    if(this.bigAirTimer===0)this.bigAirMph=this.mph;
    this.bigAirMph=Math.min(this.bigAirMph,30);
    if(this.bigAir){
     this.bigAirEndTimer=0;const t=Math.min(this.bigAirTimer,7);
     yOffset+=t*t*this.bigAirMph*8000/30/4096;
-    // Source's saturated branch is 600*7, rather than quadratic 75*49.
-    distance-=this.bigAirMph*8*(this.bigAirTimer>=7?600*7:75*t*t)/4096;
+    // Retail0x80077670 uses29400/MPH; demo's branch uses33600.
+    distance-=this.bigAirMph*(this.bigAirTimer>=7?29400:8*75*t*t)/4096;
    }else{
     let t=this.bigAirTimer;
     if(t<=0)t=0;else if(this.bigAirEndTimer===0){t=Math.min(t,7);this.bigAirEndTimer=t+1;}else t=this.bigAirEndTimer-1;
@@ -65,10 +68,11 @@ export class SkatingCameraRig {
    blend=0xde/4096;this.bigAirTimer++;
   }else{
    rotatePitch(desired,preset.pitch);
+   desired=react(desired);
    if(!grounded&&!grinding&&!guide)rotatePitch(desired,200);
    blend=this.inPool>=2&&this.inPool<20||bailing?0x137/4096:!moving||this.mph<4||(!grounded&&!grinding&&!guide&&this.timer>=18)?0x97/4096:0x137/4096;
   }
-  this.orientation.slerp(desired,blend).normalize();this.current=output(this.tripod,this.orientation,distance,yOffset);
+  this.orientation.slerp(desired,blend).normalize();this.boom=output(this.tripod,this.orientation,distance,0).camera;this.current=output(this.tripod,this.orientation,distance,yOffset);
  }
  frame(interpolate=false){
   if(!this.initialized)return null;

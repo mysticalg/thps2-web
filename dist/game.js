@@ -1,19 +1,19 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.40';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.40';
-import {OriginalAudio} from './audio.js?v=0.2.40';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.40';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.40';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.40';
-import {OllieInput} from './ollie-input.js?v=0.2.40';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation} from './skater-animation.js?v=0.2.40';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.41';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.41';
+import {OriginalAudio} from './audio.js?v=0.2.41';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.41';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.41';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.41';
+import {OllieInput} from './ollie-input.js?v=0.2.41';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation} from './skater-animation.js?v=0.2.41';
 const pushAnimation=new PushAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.40';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.40';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.40';
-import {SkatingCameraRig,decompiledCameraFov,constrainSkatingCamera} from './skating-camera.js?v=0.2.40';
-import {helicopterAscent} from './level-animation.js?v=0.2.40';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.40';
+import {TrickInput} from './trick-input.js?v=0.2.41';
+import {skaterOrientation,skaterRootPosition} from './skater-orientation.js?v=0.2.41';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.41';
+import {SkatingCameraRig,decompiledCameraFov,constrainSkatingCamera} from './skating-camera.js?v=0.2.41';
+import {helicopterAscent} from './level-animation.js?v=0.2.41';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.41';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -355,17 +355,14 @@ function simulate(dt,input){
   if(remaining<=0&&mode==='session'){bank();showPause(true);$('pause-title').textContent='RUN COMPLETE';$('pause-copy').textContent=`${total.toLocaleString()} points · Best combo ${runBestCombo.toLocaleString()}`;$('resume-button').hidden=true;}
   previousInput={...input};
 }
-const cameraRay=new THREE.Raycaster();
 const worldUp=new THREE.Vector3(0,1,0),visualUp=worldUp.clone();
 function cameraObstruction(from,to){
-  const direction=to.clone().sub(from),length=direction.length();if(length<1e-8)return Infinity;
-  level.updateMatrixWorld(true);cameraRay.set(from,direction.divideScalar(length));cameraRay.far=length;
-  const hits=cameraRay.intersectObjects(level.children,true).filter(hit=>{let o=hit.object;while(o&&o!==level){if(!o.visible)return false;o=o.parent;}return true;});
-  return hits[0]?.distance??Infinity;
+  return world.cameraHit(from,to);
 }
 function updateCamera(dt){
   const inAir=!physics.grounded&&!physics.grind,heading=inAir?airHeading:physics.heading+(physics.grounded&&physics.speed< -1?Math.PI:0);
-  cameraRig.step(physics.position,heading,{dt,up:physics.grounded?physics.normal:physics.vertGuide?.normal||worldUp,velocity:physics.velocity,grounded:physics.grounded,grinding:!!physics.grind,guide:physics.vertGuide,doingTrick:!!trickClip,bailing:bailTimer>0,high:highCamera,canTilt:(a,b)=>cameraObstruction(a,b)>=a.distanceTo(b)});
+  const up=physics.grounded?physics.normal:physics.vertGuide?.normal||worldUp;
+  cameraRig.step(skaterRootPosition(physics.position,up),heading,{dt,up,velocity:physics.velocity,grounded:physics.grounded,grinding:!!physics.grind,guide:physics.vertGuide,doingTrick:!!trickClip,bailing:bailTimer>0,high:highCamera,cast:cameraObstruction,canTilt:(a,b)=>cameraObstruction(a,b)>=a.distanceTo(b)});
 }
 function animateSkater(dt){
   if(paused&&displayPose)return;
@@ -386,7 +383,7 @@ function render(dt){
   if(!ready)return;
   const p=physics.position;
   visualUp.lerp(physics.grounded?physics.normal:physics.vertGuide?.normal||worldUp,1-Math.exp(-14*dt)).normalize();
-  avatar.position.copy(p).addScaledVector(visualUp,34.32*SCALE);
+  avatar.position.copy(skaterRootPosition(p,visualUp));
   avatar.quaternion.copy(skaterOrientation(visualUp,physics.heading,physics.vertGuide?.heading??null));
   animateSkater(dt);
   avatar.scale.setScalar(1);

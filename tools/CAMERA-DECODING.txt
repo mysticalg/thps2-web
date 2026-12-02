@@ -2,7 +2,9 @@ Source-based skating camera restoration
 
 Owning source: competition-demo decompile CAMERA.cpp AI, CM_Normal,
 MoveToDesiredPos, LoadIntoMikeCamera, and QUAT.cpp QToM/operator*.
-The four camera core functions are100% matches in the local build report.
+The decompile's committed report labels the four core functions100% matches.
+Its excluded original target prevents independent reproduction of that report;
+the retail instruction captures below provide a separate verification source.
 Retail camera presets are independently corroborated in supplied SLUS_010.66:
 default table row at file0xB228C contains YOffset=-140, Pitch=118, Dist=386.
 Far preset is{-268,0,946}. Zoom is0xC0 at the original320x240 viewport.
@@ -35,11 +37,43 @@ fills between those outputs. The default startup initializes a settled preset
 rather than replaying competition-intro startup. Portrait projection preserves
 the recovered4:3 horizontal coverage. This is a browser adaptation because the
 original did not support arbitrary portrait windows.
+The camera follows the recovered model root, offset34.32/80 along skater up
+from the browser wheel-contact point, matching CAMERA's CBody::mPos input.
 The browser maps guided flight to original PHYSICS_ON_INVISIBLE. Its own physics
 does not expose the separate PHYSICS_IN_AIR_STICK_TO, handplant or wallride
-camera states. ReactToCollision's full multi-ray yaw/pitch/stopped-camera state
-is not ported; the450-unit tilt probe and a final visibility clamp use the
-rendered level geometry. Float quaternion math is not PS1 integer bit parity.
+camera states. Float quaternion math is not PS1 integer bit parity.
 Animated original-mesh projection is tested at a charged Marseille air apex in
 normal and fakie, in landscape and portrait. Full browser acceptance remains a
 separate check; finite values and analytic fixtures cannot prove visual parity.
+
+Retail collision and pull-in correction
+Retail ReactToCollision starts at0x800756EC and returns before0x80076C84.
+The port now retains the alternating side-probe cycle, previous/current angle
+buffers, floor-clearance pitch, tagged-ramp local-down probe, paired rear rays,
+rail/big-air rear suppression, and stopped-orientation cache. Probe geometry is
+converted explicitly between original Y-down units and browser Y-up units.
+World.cameraHit uses the collision spatial grid, ignores hidden guide faces and
+honors disabled objects. A final visibility clamp remains a browser fallback.
+Original per-object query masks and moving-platform collision transforms are
+not fully reproduced.
+
+tools/probe_retail_camera.py executes the retail MIPS routine and its original
+quaternion/integer-square-root routines in Unicorn, with a bounded instruction
+count and executable hash check. Controlled hooks supply scene intersections,
+line lengths, matrix/unit-vector operations and GTE leading-zero semantics.
+It records14 routine-contract cases, including repeated side-probe history,
+rear/rail/big-air behavior, tagged ramps and stopped floor recovery, in
+tests/retail-camera-collision-evidence.json. Browser tests compare ray endpoints,
+integer correction buffers, cache state and float orientation against these
+captures. They do not constitute whole-game or GPU-render verification.
+
+Retail instruction0x80077670 is addiu v1,zero,29400 (word0x240372D8).
+The saturated air pull-in is therefore29400*MPH/4096 level units, whereas the
+demo decompile's branch uses33600*MPH/4096. The retail coefficient is now used
+and checked during camera evidence export.
+
+Reproduce the offline instruction captures with the user's matching executable:
+  python -m pip install unicorn==2.1.4
+  python tools/probe_retail_camera.py --executable PATH/SLUS_010.66
+An optional --runtime directory can hold a private Unicorn installation.
+The browser game remains native JavaScript and does not load this emulator.

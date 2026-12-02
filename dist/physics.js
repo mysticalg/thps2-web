@@ -55,6 +55,16 @@ export class World {
     }
     return best;
   }
+  cameraHit(from,to){
+    const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return Infinity;
+    const ray=new Ray(from,delta.clone().divideScalar(length));let nearest=Infinity;
+    for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,Math.hypot(delta.x,delta.z)/2+.01)){
+      if(!this.enabled(f)||(f.flags&128))continue;
+      const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
+      const distance=point.distanceTo(from);if(distance<=length+1e-8&&distance<nearest)nearest=distance;
+    }
+    return nearest;
+  }
   airGuide(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return null;
     const ray=new Ray(from,delta.clone().divideScalar(length));let best=null;

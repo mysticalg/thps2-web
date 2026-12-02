@@ -1,0 +1,1458 @@
+{
+  "executableSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "functionAddress": "0x800756ec",
+  "functionSha256": "6db4d9c9d90a3579fd70156ab0fda9762b0cd8afa654f63947ad92e8f7d04eda",
+  "method": "Original retail MIPS routine, quaternion routines and integer square-root code executed by Unicorn. Hooks supply controlled scene intersections, line lengths, unit-vector/matrix operations, and GTE leading-zero semantics. These are routine-contract captures, not whole-game render captures.",
+  "cases": [
+    {
+      "name": "clear",
+      "scene": [],
+      "index": 2,
+      "outputs": [
+        {
+          "index": 0,
+          "angles": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            0,
+            0,
+            4096
+          ],
+          "down": 0,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -772.0,
+                -100.0,
+                -193.0
+              ],
+              "length": 802,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left",
+      "scene": [
+        [
+          0,
+          -150
+        ]
+      ],
+      "index": 2,
+      "outputs": [
+        {
+          "index": 0,
+          "angles": [
+            333,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            520,
+            0,
+            4063
+          ],
+          "down": 0,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -772.0,
+                -100.0,
+                -193.0
+              ],
+              "length": 802,
+              "hit": 0.19430051813471502,
+              "distance": 155
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right",
+      "scene": [
+        [
+          0,
+          150
+        ]
+      ],
+      "index": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "angles": [
+            0,
+            -332,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            -520,
+            0,
+            4063
+          ],
+          "down": 0,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                772.0,
+                -200.0,
+                -386.0
+              ],
+              "length": 772,
+              "hit": 0.19430051813471502,
+              "distance": 150
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right-endpoint",
+      "scene": [
+        [
+          0,
+          772
+        ]
+      ],
+      "index": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "angles": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            0,
+            0,
+            4096
+          ],
+          "down": 0,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                772.0,
+                -200.0,
+                -386.0
+              ],
+              "length": 772,
+              "hit": 1.0,
+              "distance": 772
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "floor",
+      "scene": [
+        [
+          1,
+          0
+        ]
+      ],
+      "index": 1,
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            0,
+            0,
+            4096
+          ],
+          "down": 200,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": 0.06666666666666667,
+              "distance": 200
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "near-floor",
+      "scene": [
+        [
+          1,
+          -120
+        ]
+      ],
+      "index": 1,
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            0,
+            0,
+            56,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            88,
+            0,
+            0,
+            4095
+          ],
+          "down": 80,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": 0.02666666666666667,
+              "distance": 80
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "no-floor-air",
+      "scene": [],
+      "index": 1,
+      "state": 1,
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            0,
+            0,
+            512,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            799,
+            0,
+            0,
+            4017
+          ],
+          "down": -1,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tagged-floor",
+      "scene": [
+        [
+          1,
+          0
+        ]
+      ],
+      "index": 1,
+      "tagged": true,
+      "state": 2,
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            0,
+            0,
+            165,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            257,
+            0,
+            0,
+            4088
+          ],
+          "down": 199,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": 0.06666666666666667,
+              "distance": 200
+            },
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                572.0,
+                -386.0
+              ],
+              "length": 772,
+              "hit": 0.25906735751295334,
+              "distance": 199
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tagged-no-floor",
+      "scene": [],
+      "index": 1,
+      "tagged": true,
+      "state": 2,
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            0,
+            0,
+            4096
+          ],
+          "down": 386,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                572.0,
+                -386.0
+              ],
+              "length": 772,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rear",
+      "scene": [
+        [
+          2,
+          -200
+        ]
+      ],
+      "index": 1,
+      "angles": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            256,
+            0,
+            0,
+            761
+          ],
+          "previous": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            1919,
+            0,
+            3617
+          ],
+          "down": -1,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": 0.25906735751295334,
+              "distance": 203
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": 0.25906735751295334,
+              "distance": 203
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rail-rear",
+      "scene": [
+        [
+          2,
+          -200
+        ]
+      ],
+      "index": 1,
+      "angles": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "state": 4,
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            799,
+            0,
+            4017
+          ],
+          "down": -1,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": 0.25906735751295334,
+              "distance": 203
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": 0.25906735751295334,
+              "distance": 203
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "big-air-rear",
+      "scene": [
+        [
+          2,
+          -200
+        ]
+      ],
+      "index": 1,
+      "angles": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "bigAirTimer": 1,
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            256,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            799,
+            0,
+            4017
+          ],
+          "down": -1,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stopped-near-floor",
+      "scene": [
+        [
+          1,
+          -120
+        ]
+      ],
+      "index": 1,
+      "speed": 0,
+      "outputs": [
+        {
+          "index": 2,
+          "angles": [
+            0,
+            0,
+            56,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            32,
+            0,
+            0,
+            4098
+          ],
+          "down": 80,
+          "stoppedValid": true,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": 0.02666666666666667,
+              "distance": 80
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left-history",
+      "scene": [
+        [
+          0,
+          -150
+        ]
+      ],
+      "index": 2,
+      "frames": 6,
+      "outputs": [
+        {
+          "index": 0,
+          "angles": [
+            333,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            520,
+            0,
+            4063
+          ],
+          "down": 0,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -772.0,
+                -100.0,
+                -193.0
+              ],
+              "length": 802,
+              "hit": 0.19430051813471502,
+              "distance": 155
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "angles": [
+            333,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            520,
+            0,
+            4063
+          ],
+          "down": 0,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                772.0,
+                -100.0,
+                -193.0
+              ],
+              "length": 802,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "angles": [
+            333,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            520,
+            0,
+            4063
+          ],
+          "down": -1,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "angles": [
+            332,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            333,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            1032,
+            0,
+            3964
+          ],
+          "down": -1,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                -772.0,
+                -200.0,
+                -386.0
+              ],
+              "length": 772,
+              "hit": 0.19430051813471502,
+              "distance": 150
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "angles": [
+            332,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            333,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            1032,
+            0,
+            3964
+          ],
+          "down": -1,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                772.0,
+                -200.0,
+                -386.0
+              ],
+              "length": 772,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "angles": [
+            332,
+            0,
+            0,
+            0
+          ],
+          "previous": [
+            333,
+            0,
+            0,
+            0
+          ],
+          "desired": [
+            0,
+            1032,
+            0,
+            3964
+          ],
+          "down": -1,
+          "stoppedValid": false,
+          "queries": [
+            {
+              "start": [
+                0.0,
+                -200.0,
+                -386.0
+              ],
+              "end": [
+                0.0,
+                2800.0,
+                -386.0
+              ],
+              "length": 3000,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                -100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            },
+            {
+              "start": [
+                -50.0,
+                0.0,
+                0.0
+              ],
+              "end": [
+                100.0,
+                0.0,
+                -772.0
+              ],
+              "length": 786,
+              "hit": null,
+              "distance": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

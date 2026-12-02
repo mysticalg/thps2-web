@@ -5,6 +5,13 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('camera segment probes use solid geometry, skip invisible air guides and honor disabled objects',()=>{
+ const wall={...face([0,-5,-5],[0,5,-5],[0,5,5]),object:1},guide={...face([-1,-5,-5],[-1,5,-5],[-1,5,5],64),flags:128,object:2};
+ const w=new World([wall,guide]),from=new Vector3(-2,0,0),to=new Vector3(2,0,0);
+ assert.equal(w.cameraHit(from,to),2,'the guide must not block the camera before the visible wall');
+ assert.equal(w.cameraHit(to,from),2,'camera collision tests both sides of a wall');assert.equal(w.cameraHit(from,new Vector3(-.5,0,0)),Infinity,'an intersection beyond the segment is irrelevant');
+ w.disable('hangar',1);assert.equal(w.cameraHit(from,to),Infinity);
+});
 test('pressing forward after Marseille vert takeoff cannot cancel the air or alter its return',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),paths=[];
  for(const forward of [false,true]){

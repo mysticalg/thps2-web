@@ -14,7 +14,11 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.40
+## Current build — 0.2.41
+
+Camera collision now uses the retail routine's alternating side probes, stored pitch/yaw corrections, floor and ramp probes, paired rear checks and stopped-camera recovery. Fourteen reference cases were captured by executing the retail MIPS routine in an offline test harness; the browser port matches their ray endpoints and correction buffers. The retail air pull-in coefficient also differs from the demo and is now used. Camera tracking starts at the original model root rather than the wheel-contact point. Marseille tests include actual collision probes, the final visibility clamp and complete original-skater mesh projection at normal/fakie air apexes. Full browser acceptance and complete original object-mask/platform collision parity remain unverified.
+
+## Earlier build notes
 
 The air camera now uses the decompiled CAMERA.cpp ramp-relative basis, local offset, clearance-tested450-unit tilt, six-sample speed distance, quaternion interpolation and seven-tick big-air transition. This replaces the fixed22-degree body-lookAt camera, which the user confirmed was still wrong. Default preset{-140,118,386} is corroborated directly in the retail executable. Camera filters run at30Hz on the physics clock with interpolation for rendering. Portrait projection preserves the original horizontal coverage. Independent analytic fixtures cover source transforms, and original-skater mesh projection checks cover a charged Marseille air apex in normal/fakie and portrait/landscape. A local asset raster was inspected; browser acceptance remains outstanding. Full original multi-ray collision and additional physics camera states remain unported; see tools/CAMERA-DECODING.txt for the evidence and limits.
 

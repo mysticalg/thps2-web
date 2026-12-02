@@ -19,10 +19,12 @@ assert len(matches)==4 and all(f['match']==100 for f in matches)
 def fixture(name,distance,y_offset,pitch):
  angle=pitch*math.tau/4096;s,c=math.sin(angle),math.cos(angle)
  return dict(name=name,distance=distance,yOffset=y_offset,pitch=pitch,forward=[0,-s,c],offset=[0,(-y_offset*c+distance*s)/80,(-y_offset*s-distance*c)/80])
+instruction=struct.unpack_from('<I',data,0x80077670-load+0x800)[0]
+assert instruction==0x240372d8 # addiu v1,zero,29400: retail saturated pull-in
 fixtures=[fixture('default-rest',386,-140,118),fixture('far-rest',946,-268,0),
  fixture('guided-no-trick',513,-140,1024-450+118),
- fixture('guided-trick',513-30*8*600*7/4096,-140+49*30*8000/30/4096,1024-450)]
+ fixture('guided-trick',513-30*29400/4096,-140+49*30*8000/30/4096,1024-450)]
 result=dict(retailExeSha256=hashlib.sha256(data).hexdigest(),decompileSha256=hashlib.sha256(source.read_bytes()).hexdigest(),decompileBuild='THPS2 competition demo',matchedFunctions=matches,presets=presets,fixtures=fixtures,
- notes='Fixtures are independent analytic evaluation of the decompiled no-obstruction steady-state basis and offsets, not retail runtime captures. Speed-lag513 is the integer fixed point at32MPH; big-air MPH caps at30.')
+ retailPullInInstruction=dict(address='0x80077670',word=hex(instruction),perMph=29400),notes='Fixtures are independent analytic evaluation of the decompiled no-obstruction basis with the retail saturated pull-in instruction, not full retail runtime captures. Speed-lag513 is the integer fixed point at32MPH; big-air MPH caps at30.')
 out=pathlib.Path(__file__).resolve().parents[1]/'tests/camera-source-evidence.json';out.write_text(json.dumps(result,indent=2)+'\n')
 print('Verified retail presets at',hex(default),'and wrote',out.name)

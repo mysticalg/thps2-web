@@ -1,4 +1,5 @@
 import {Vector3,Matrix4,Quaternion} from './vendor/three.module.js';
+export function skaterRootPosition(position,up){return position.clone().addScaledVector(up,34.32/80);}
 // Recovered skater meshes face opposite the gameplay heading.
 export function skaterOrientation(up,heading,guideHeading=null){
   const forward=new Vector3();
