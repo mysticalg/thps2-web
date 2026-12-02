@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.14
+## Current build — 0.2.15
+
+Steep-ramp support now probes along the previous contact normal, allowing a smooth transition into a visible vertical ramp section. Matching ramp faces are excluded from body-wall rejection during that contact; vertical travel uses the actual tangent. A regression covers climbing a ramp's visible vertical section and launching at its lip. This addresses a reproduced collision failure, but the user's reported air issue is not yet confirmed resolved in a browser.
 
 All browser-owned JavaScript imports now carry the release version, preventing GitHub Pages' ten-minute module caching from mixing old physics with a newer entry script. The start screen displays the build version. Run `node tools/stamp-release.mjs` after changing the package version; deployment also stamps the complete module graph. The user's reported inability to perform airs remains unresolved pending a current-build playtest.
 

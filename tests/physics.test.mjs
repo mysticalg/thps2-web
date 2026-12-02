@@ -5,6 +5,14 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('a curved transition continues up its visible vertical section before launching',()=>{
+ const faces=[face([-10,0,0],[10,0,0],[10,5,5]),face([-10,0,0],[10,5,5],[-10,5,5]),
+ face([-10,5,5],[10,5,5],[10,9,5]),face([-10,5,5],[10,9,5],[-10,9,5])];
+ const p=new SkaterPhysics(new World(faces));p.respawn(new Vector3(0,1.06,1),0);p.speed=30;
+ let vertical=false,launched=false;
+ for(let i=0;i<240;i++){p.step(1/120,{});if(p.grounded&&p.normal.y<.01&&p.position.y>6)vertical=true;if(vertical&&!p.grounded&&p.position.y>9){launched=true;break;}}
+ assert(vertical,'the wheel support probe must follow the vertical ramp face');assert(launched,'release from the visible lip with upward velocity');assert(p.velocity.y>5);
+});
 test('hidden sloping air guides never become solid ground or bank a landing',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/hangar.json',import.meta.url))),original=new World(data.collision);
  const guides=original.faces.filter(f=>(f.flags&128)&&(f.surface&64)&&Math.abs(f.normal.y)>=.13);assert.equal(guides.length,5);

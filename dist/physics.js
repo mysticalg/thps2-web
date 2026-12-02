@@ -66,12 +66,24 @@ export class World {
     }
     return best;
   }
-  walls(position,radius=.43,riding=false) {
+  transitionSupport(position,previousNormal){
+    const origin=position.clone().addScaledVector(previousNormal,.5),ray=new Ray(origin,previousNormal.clone().negate());let best=null;
+    for(const f of this.nearby(position.x,position.z,1.5)){
+      if(!this.enabled(f)||(f.flags&128)||(f.surface&256))continue;
+      const normal=f.normal.clone();if(normal.dot(previousNormal)<0)normal.negate();if(normal.dot(previousNormal)<.7)continue;
+      const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
+      const distance=point.distanceTo(origin);if(distance>1.3||best&&distance>=best.distance)continue;
+      best={point,normal,face:f,distance};
+    }
+    return best;
+  }
+  walls(position,radius=.43,riding=false,supportNormal=null) {
     let hit=false;
     for(const f of this.nearby(position.x,position.z,1.2)) {
       if(!this.enabled(f)||(f.flags&128)||Math.abs(f.normal.y)>.38||f.maxY<position.y+.3||f.minY>position.y+2.5)continue;
       // Steep but skateable transition triangles are support, not vertical barriers.
       if(riding&&Math.abs(f.normal.y)>=.13&&!(f.surface&256))continue;
+      if(riding&&supportNormal&&Math.abs(f.normal.dot(supportNormal))>.7&&!(f.surface&256))continue;
       for(const height of [.65,1.8]){
         const center=new Vector3(position.x,position.y+height,position.z);
         f.triangle.closestPointToPoint(center,closest);
@@ -117,13 +129,19 @@ export class SkaterPhysics {
       else if(input.push)this.speed+=15*dt*(this.speed<-.25?-1:1);
       this.speed*=Math.exp(-.10*dt);this.speed=Math.max(-34,Math.min(34,this.speed));
       const dir=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
-      dir.y=-(this.normal.x*dir.x+this.normal.z*dir.z)/Math.max(.13,this.normal.y);dir.normalize();
+      const uphill=-(this.normal.x*dir.x+this.normal.z*dir.z);
+      if(this.normal.y>.001)dir.y=uphill/this.normal.y;
+      else dir.set(0,Math.sign(uphill)||1,0);
+      dir.normalize();
       this.speed=Math.max(-34,Math.min(34,this.speed-26*dir.y*dt));
       this.velocity.copy(dir).multiplyScalar(this.speed);
       this.position.addScaledVector(this.velocity,dt);
       const allowance=Math.max(.9,Math.abs(this.velocity.y*dt)+.45);
+      const support=this.normal.y<.75?this.world.transitionSupport(this.position,this.normal):null;
       const floor=this.world.ground(this.position.x,this.position.z,old.y+allowance,old.y-allowance-1);
-      if(floor&&floor.y>this.position.y-1.35){
+      if(support&&support.normal.y<.5){
+        this.position.copy(support.point).addScaledVector(support.normal,.06);this.normal.copy(support.normal);this.groundFace=support.face;
+      }else if(floor&&floor.y>this.position.y-1.35){
         const dn=floor.normal;
         // Carry momentum off abrupt lips instead of gluing the board to a falling surface.
         const leavingLip=this.velocity.y>4&&this.velocity.dot(dn)>2&&dn.y>this.normal.y+.12;
@@ -165,7 +183,7 @@ export class SkaterPhysics {
         }else this.vertGuide=null;
       }
     }
-    if(this.world.walls(this.position,.43,this.grounded)){
+    if(this.world.walls(this.position,.43,this.grounded,this.normal.y<.75?this.normal:null)){
       // Prevent tunneling without making contact permanently stop steering.
       this.speed*=.99;
     }
