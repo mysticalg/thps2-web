@@ -177,7 +177,7 @@ function restartRun(){
   $('pause-title').textContent='PAUSED';$('pause-copy').textContent='Take a breather.';$('resume-button').hidden=false;
   respawn();running=true;paused=false;showPause(false);notify(mapName+' · '+(mode==='free'?'FREE SKATE':'2-MINUTE RUN'));
 }
-function start(){initAudio();$('start-screen').hidden=true;$('hud').hidden=$('footer').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches;restartRun();if(isMarseille&&$('online-enabled').checked)multiplayer.connect($('skater-name').value);}
+function start(){initAudio();$('start-screen').hidden=true;$('hud').hidden=$('footer').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches;restartRun();$('game').focus({preventScroll:true});if(isMarseille&&$('online-enabled').checked)multiplayer.connect($('skater-name').value);}
 function showPause(value){paused=value;$('pause-screen').hidden=!value;if(value)originalAudio?.pause();}
 function updateCombo(){
   $('combo-score').textContent=combo?`${Math.round(combo).toLocaleString()} × ${Math.max(1,multiplier)}`:'';
@@ -220,6 +220,7 @@ function readInput(){
 }
 const keymap={KeyW:'push',ArrowUp:'push',KeyS:'brake',ArrowDown:'brake',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'jump',KeyJ:'flip',KeyK:'grab',KeyL:'grind',KeyI:'manual'};
 addEventListener('keydown',e=>{
+  if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement){if(e.code==='Enter'&&!running&&ready)start();return;}
   if(keymap[e.code]){e.preventDefault();keys[keymap[e.code]]=true;}
   if(e.repeat)return;
   if(e.code==='Enter'){if(!running&&ready)start();else if(paused&&(remaining>0||mode==='free'))showPause(false);}

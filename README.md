@@ -14,7 +14,7 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.0
+## Current build — 0.2.1
 
 This is a playable work in progress. Marseille shared free skate is the current test focus. This release is not a claim of original-game parity or a fully verified first level.
 
