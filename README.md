@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.22
+## Current build — 0.2.23
+
+Pause → **Save skating replay** downloads the last 15 seconds of fixed-step controls and before/after skating state, including jump charge, velocity, normals, guide/grind contact and physics events. Captures stay in memory until explicitly downloaded and omit names, accounts and network peer data. Restarting the run clears the buffer. This is diagnostic evidence for unresolved real-control failures; it does not establish original-game parity.
 
 Accepted ground and rail contacts clear the prior air-trick clip and timers, preventing a short grind exit from resuming an interrupted flip. Rail catches use the same unfinished-flip rejection as ground landings. Rail takeoffs initialize camera travel heading and spin accumulation from the current motion. The automated suite passes; these runtime transitions still need browser playtesting.
 

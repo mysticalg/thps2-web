@@ -1,13 +1,15 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.22';
-import {OriginalAudio} from './audio.js?v=0.2.22';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.22';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.22';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.22';
-import {OllieInput} from './ollie-input.js?v=0.2.22';
-import {selectSkaterAnimation} from './skater-animation.js?v=0.2.22';
-import {TrickInput} from './trick-input.js?v=0.2.22';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.22';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.23';
+import {OriginalAudio} from './audio.js?v=0.2.23';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.23';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.23';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.23';
+import {OllieInput} from './ollie-input.js?v=0.2.23';
+import {selectSkaterAnimation} from './skater-animation.js?v=0.2.23';
+import {TrickInput} from './trick-input.js?v=0.2.23';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.23';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.23';
+const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
@@ -184,6 +186,7 @@ function respawn(name='Start'){
   combo=0;multiplier=0;trickNames=[];landDelay=0;manualTime=0;grindTime=0;manualActive=false;balance=0;fallTime=0;airSpin=0;previousInput={};resetCount++;updateCombo();safePosition.copy(physics.position);safeHeading=physics.heading;bailTimer=0;trickClip=null;
 }
 function restartRun(){
+  skatingReplay.clear();
   total=0;remaining=120;elapsed=0;runBestCombo=0;firstOllie=false;
   resetLevel();
   for(const p of pickups){p.collected=p.type.startsWith('Money')&&cashCollected.has(p.id);p.mesh.visible=p.halo.visible=!p.collected;}
@@ -252,6 +255,11 @@ for(const button of document.querySelectorAll('[data-key]')){
   button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);set(true);});button.addEventListener('pointerup',()=>set(false));button.addEventListener('pointercancel',()=>set(false));
 }
 $('start-button').onclick=start;$('pause-button').onclick=()=>showPause(true);$('resume-button').onclick=()=>showPause(false);$('restart-button').onclick=restartRun;$('reset-button').onclick=()=>{respawn();showPause(false);};
+$('save-replay').onclick=()=>{
+  const version=$('build-version').textContent.replace(/^v/,'');
+  const data=skatingReplay.export(mapId,version),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download=`thps2-${mapId}-${version}-replay.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
 $('camera-button').onclick=()=>{highCamera=!highCamera;$('camera-button').textContent='Camera: '+(highCamera?'high':'follow');};
 $('sound-button').onclick=()=>{soundEnabled=!soundEnabled;originalAudio?.mute(!soundEnabled);$('sound-button').textContent='Sound: '+(soundEnabled?'on':'off');};
 $('online-button').onclick=()=>{if(!isMarseille)return;if(multiplayer.room){multiplayer.leave();$('online-button').textContent='Join public free skate';}else{multiplayer.connect($('skater-name').value);$('online-button').textContent='Leave public free skate';}};
@@ -266,7 +274,9 @@ function simulate(dt,input){
   input=ollieInput.update(input,dt,physics.grounded||!!physics.grind);
   const wasGround=physics.grounded,wasGrind=!!physics.grind;
   const from=physics.position.toArray();
+  const replayBefore=skatingSnapshot(physics);
   physics.step(dt,input);
+  skatingReplay.record(input,replayBefore,physics,dt);
   const air=!physics.grounded&&!physics.grind;
   if((wasGround||wasGrind)&&air){airHeading=Math.hypot(physics.velocity.x,physics.velocity.z)>1?Math.atan2(physics.velocity.x,physics.velocity.z):physics.heading;airSpin=0;}
   if(air){airSpin+=(input.turn||0)*5.2*dt;}
