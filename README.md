@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.20
+## Current build — 0.2.21
+
+Hangar S-K-A-T-E, secret-tape and cash pickups now use the original shared item meshes and palette textures from `7da01b56.psx`, matched to the recovered power-up constructor's model checksums. Original editor offsets are removed before placement at the existing TRG positions. Pilot wings retain their original level prototype. `tools/export_pickup_models.py` reproduces the conversion and records the source SHA-256. Runtime visual verification remains outstanding.
 
 Either controller shoulder button (L/R, LB/RB or L1/R1 on a standard mapping) toggles fakie once per press while preserving travel direction. Controller manuals move to holding R3; keyboard I is unchanged. Ground and airborne toggle regressions pass; physical controller verification remains outstanding.
 

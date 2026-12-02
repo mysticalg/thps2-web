@@ -1,13 +1,13 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.20';
-import {OriginalAudio} from './audio.js?v=0.2.20';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.20';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.20';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.20';
-import {OllieInput} from './ollie-input.js?v=0.2.20';
-import {selectSkaterAnimation} from './skater-animation.js?v=0.2.20';
-import {TrickInput} from './trick-input.js?v=0.2.20';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.20';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.21';
+import {OriginalAudio} from './audio.js?v=0.2.21';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.21';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.21';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.21';
+import {OllieInput} from './ollie-input.js?v=0.2.21';
+import {selectSkaterAnimation} from './skater-animation.js?v=0.2.21';
+import {TrickInput} from './trick-input.js?v=0.2.21';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.21';
 const trickInput=new TrickInput();
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
@@ -20,7 +20,7 @@ const level=new THREE.Group(),avatar=new THREE.Group();scene.add(level,avatar);
 const textureLoader=new THREE.TextureLoader(),textures=new Map(),materials=new Map();
 const keys={},touch={},edges={};let running=false,paused=false,ready=false,mode='free',remaining=120,elapsed=0,last=0,accumulator=0;
 const ollieInput=new OllieInput();
-let physics,world,triggers,skaterData,worldData,objectsData,animations,animationRig,rails=[],pickups=[],parts=new Map(),skaterMeshes=[];
+let physics,world,triggers,skaterData,worldData,objectsData,pickupModels,animations,animationRig,rails=[],pickups=[],parts=new Map(),skaterMeshes=[];
 let interactions,rules;const staticObjects=new Map(),actors=new Map(),debris=[];
 let multiplayer,networkPose={clip:'ride',phase:0,loop:true};
 let animClock=0,ollieAnimation=0,landingAnimation=0,activeClip='',clipBlend=1,previousPose=null,displayPose=null,trickClip=null,trickAnimationTime=0;
@@ -133,27 +133,24 @@ function animateLevel(dt){
   if(wind!==undefined){const age=rules.time-wind;for(const id of interactions.mechanisms.windTunnel.doorActorNodes){const g=actors.get(id);if(g)g.rotation.x=g.userData.rotation.x+Math.min(age,96/30)*48*30*Math.PI/2048+Math.max(0,Math.min(age-96/30,62/30))*24*30*Math.PI/2048;}}
   for(const d of debris){d.age+=dt;if(d.age>4){d.group.visible=false;continue;}d.velocity.y-=18*dt;d.group.position.addScaledVector(d.velocity,dt);d.group.rotation.x+=dt*3;d.group.rotation.z+=dt*2;const floor=world.ground(d.group.position.x,d.group.position.z,d.group.position.y+1,-100);if(floor&&d.group.position.y<floor.y+.5){d.group.position.y=floor.y+.5;d.velocity.y=Math.abs(d.velocity.y)*.45;d.velocity.x*=.7;d.velocity.z*=.7;}}
 }
-function labelTexture(text,color='#ffda42'){
-  const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d');
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='italic 900 92px Arial';ctx.strokeStyle='#151f2a';ctx.lineWidth=13;ctx.strokeText(text,64,65);ctx.fillStyle=color;ctx.fillText(text,64,65);
-  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;return tex;
-}
 function makePickups(){
   if(isMarseille)return;
   const allowed=new Set(['SPickup','KPickup','APickup','TPickup','EPickup','LevelPickup','TapePickup','MoneyPickup50','MoneyPickup100']);
   for(const p of triggers.pickups){
     if(!allowed.has(p.type))continue;
     const isCash=p.type.startsWith('Money'),id=p.type+':'+p.position.join(',');
-    const letter=isCash?'$':p.type==='LevelPickup'?'✦':p.type==='TapePickup'?'▣':p.type[0];
-    const material=new THREE.SpriteMaterial({map:labelTexture(letter,isCash?'#83f1a4':p.type==='LevelPickup'?'#80d8ff':'#ffda42'),depthTest:true});
-    let mesh;
+    let mesh=new THREE.Group(),spinRate=1;
     if(p.type==='LevelPickup'){
       const prototype=interactions.mechanisms.pilotWings.prototype[0];mesh=new THREE.Group();meshFrom(objectsData,mesh,false,{only:prototype.object,offset:prototype.position});
-    }else{mesh=new THREE.Sprite(material);mesh.scale.setScalar(2.6);}
+    }else{
+      const prototype=pickupModels.pickupTypes[p.type];
+      meshFrom(pickupModels,mesh,false,{only:prototype.object,offset:prototype.offset});
+      spinRate=prototype.spinPerFrame*30*Math.PI/2048;
+    }
     mesh.position.fromArray(p.position).multiplyScalar(SCALE);scene.add(mesh);
     const halo=new THREE.Mesh(new THREE.TorusGeometry(.7,.045,6,24),new THREE.MeshBasicMaterial({color:p.type==='LevelPickup'?0x80d8ff:0xffdb45}));halo.rotation.x=Math.PI/2;halo.position.copy(mesh.position);scene.add(halo);
     const collected=isCash&&cashCollected.has(id);mesh.visible=halo.visible=!collected;
-    pickups.push({...p,id,mesh,halo,base:mesh.position.clone(),collected});
+    pickups.push({...p,id,mesh,halo,spinRate,base:mesh.position.clone(),collected});
   }
 }
 function makeRails(){
@@ -354,7 +351,7 @@ function render(dt){
   const hits=cameraRay.intersectObjects(level.children,true).filter(hit=>{let o=hit.object;while(o&&o!==level){if(!o.visible)return false;o=o.parent;}return true;});
   if(hits.length&&hits[0].distance<rayLength)desiredCamera.copy(rayOrigin).addScaledVector(rayDirection,Math.max(1,hits[0].distance-.55));
   camera.position.lerp(desiredCamera,1-Math.exp(-7*dt));camera.lookAt(cameraTarget);
-  for(const item of pickups)if(!item.collected){item.mesh.position.y=item.base.y+Math.sin(elapsed*2.2+item.base.x)*.2;if(item.type==='LevelPickup')item.mesh.rotation.y=elapsed;item.halo.rotation.z=elapsed;}
+  for(const item of pickups)if(!item.collected){item.mesh.position.y=item.base.y+Math.sin(elapsed*2.2+item.base.x)*.2;item.mesh.rotation.y=elapsed*item.spinRate;item.halo.rotation.z=elapsed;}
   if(originalAudio){const active=running&&!paused&&bailTimer<=0;originalAudio.loop('rolling',active&&physics.grounded?Math.min(.20,Math.abs(physics.speed)*.008):0,clamp(.65+Math.abs(physics.speed)*.025,.65,1.5));originalAudio.loop('grind',active&&physics.grind?.speed?Math.min(.3,physics.grind.speed*.015):0);}
   $('score').textContent=total.toLocaleString();$('best').textContent=`BEST ${high.toLocaleString()}`;$('mode-label').textContent=mode==='free'?'FREE SKATE':'SESSION';$('timer').textContent=mode==='free'?'∞':`${Math.floor(remaining/60)}:${Math.floor(remaining%60).toString().padStart(2,'0')}`;
   $('speed').textContent=`${Math.round((physics.grind?.speed||Math.hypot(physics.velocity.x,physics.velocity.z))*3.6)} km/h`;
@@ -379,7 +376,7 @@ async function init(){
     $('intro-copy').textContent=isMarseille?'The original Marseille park. Drop in with other skaters.':'Original PlayStation park. A new browser skating engine.';
     $('goals-button').hidden=isMarseille;$('players-button').hidden=!isMarseille;$('online-settings').hidden=!isMarseille;$('online-button').hidden=!isMarseille;$('online-button').textContent='Join public free skate';$('map-select-label').hidden=false;
     try{$('skater-name').value=localStorage.getItem(nameStorageKey)||'Skater-'+crypto.randomUUID().slice(0,4);}catch{$('skater-name').value='Skater';}
-    [worldData,objectsData,skaterData,triggers,animations,animationRig,audioManifest,interactions]=await Promise.all([mapId+'.json',mapId+'-objects.json','skater.json',isMarseille?'marseille-triggers.json':'triggers.json','animations.json','skater-animation-rig.json','audio.json','interactions.json'].map(async f=>{const r=await fetch('assets/'+f);if(!r.ok)throw Error(`${f}: ${r.status}`);return r.json()}));
+    [worldData,objectsData,skaterData,triggers,animations,animationRig,audioManifest,interactions,pickupModels]=await Promise.all([mapId+'.json',mapId+'-objects.json','skater.json',isMarseille?'marseille-triggers.json':'triggers.json','animations.json','skater-animation-rig.json','audio.json','interactions.json','pickup-models.json'].map(async f=>{const r=await fetch('assets/'+f);if(!r.ok)throw Error(`${f}: ${r.status}`);return r.json()}));
     originalAudio=new OriginalAudio(audioManifest);
     $('load-status').textContent='Building the park…';buildLevel();meshFrom(skaterData,avatar,true);
     rules=isMarseille?new FreeSkateRules():new HangarRules(interactions,worldData.collision);world=new World(worldData.collision.map(f=>({...f,source:mapId})));makeRails();physics=new SkaterPhysics(world,rails);makePickups();respawn();
