@@ -1,0 +1,8155 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "0x8001dc3c",
+  "method": "Execute retail HandleContinuousSounds with controlled speed/stat and SFX boundaries.",
+  "cases": [
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 1,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 73,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 3,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 33,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 4,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 169,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1050
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1050
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 2,
+          "right": 2
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1050
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 2,
+          "right": 2
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1050
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 719,
+          "right": 719
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1050
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 700,
+          "right": 700
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1050
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 2302,
+          "right": 2302
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1050
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 2242,
+          "right": 2242
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1050
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 4605,
+          "right": 4605
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1092
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 4485,
+          "right": 4485
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1063
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 9211,
+          "right": 9211
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1534
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 8971,
+          "right": 8971
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1534
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 13816,
+          "right": 13816
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1534
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 5,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 61,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 13456,
+          "right": 13456
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1534
+        }
+      ],
+      "groundPitch": 150,
+      "groundVolume": 40
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 6,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 72,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 7,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 8,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 57,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 9,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 10,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 11,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 55,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 13,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 56,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 14,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 105,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 0,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 64,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 64,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5,
+          "right": 5
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 20480,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1799,
+          "right": 1799
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 20480,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 1752,
+          "right": 1752
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 65536,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5757,
+          "right": 5757
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 65536,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 5607,
+          "right": 5607
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 131072,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11214,
+          "right": 11214
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 709
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 262144,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 23028,
+          "right": 23028
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 262144,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 22428,
+          "right": 22428
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 393216,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 34542,
+          "right": 34542
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 15,
+        "speed": 393216,
+        "stat": 75,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 119,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 33642,
+          "right": 33642
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 1,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 1,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 1,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 1,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 1,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 1,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 2,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 2,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 2,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 2,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 2,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 2,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 758,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 4,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 11,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 4,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 11,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 4,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 11,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 4,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 11,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 4,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 11,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 4,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "play",
+          "alias": 11,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 7,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 7,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 7,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 1,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 7,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 7,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 11514,
+          "right": 11514
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 728
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 7,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 8,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 1736,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 8,
+        "terrain": 0,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 1736,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 8,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 1736,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 8,
+        "terrain": 2,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 0
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 1736,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 8,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": false,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 1736,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 8,
+        "terrain": 12,
+        "speed": 131072,
+        "stat": 60,
+        "bailing": true,
+        "existing": 1,
+        "previous": 12
+      },
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 1
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 1736,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    }
+  ]
+}

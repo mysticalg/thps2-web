@@ -12,7 +12,23 @@ export function rollingSoundAlias(terrain){return ({2:'rolling-terrain2',12:'rol
 export function skatingSoundAlias(kind,terrain=0){
  if(['bank','goal','trick'].includes(kind))return null;
  if(kind==='ollie')return terrain===12?'ollie-terrain12':'ollie';
- if(kind==='land')return terrain===6?null:terrain===2?'land-terrain2':[10,12].includes(terrain)?'land-terrain10-12':'land';
+ if(kind==='land')return terrain===6?null:terrain===2?'land-terrain2':[3,5].includes(terrain)?'land-terrain3-5':[10,12].includes(terrain)?'land-terrain10-12':'land';
  if(kind==='grind')return 'grind-start';
  return kind;
+}
+
+// Retail HandleContinuousSounds8001dc3c. These are absolute SPU pitches,
+// independent of the alias's startup note. A sample at44100Hz uses pitch4096.
+const terrainAliases=[0,73,1,33,169,61,72,0,57,0,0,0,55,56,105,119];
+export const surfaceSoundNames=[...new Set(terrainAliases)].map(id=>'surface-'+id);
+export function surfaceRollingSound(terrain,speed,stat=60){
+ const type=terrain&15,volumeScale=type===5?40:100,pitchScale=type===5?150:100;
+ const nativeSpeed=Math.max(0,Math.trunc(speed/64)*64),base=(stat+500)*4096*45;
+ const pitch=Math.max(700,Math.min(1023,Math.trunc((nativeSpeed<<11)/Math.trunc(base/280))));
+ return {name:'surface-'+terrainAliases[type],pitch:Math.trunc(pitch*pitchScale/100),volume:Math.trunc(Math.trunc(nativeSpeed*2024/Math.trunc(base/4480))*volumeScale/100)};
+}
+export function comboSoundCues(score,{map='marseille',players=1}={}){
+ // Retail Crowd_Cheer80027530: Marseille crowd, Free Skate (GGame3).
+ if(map!=='marseille'||players>=2||score<=15000)return [];
+ const volume=Math.min(16384,Math.trunc((score<<11)/6250));return [{alias:222,volume,pitch:0}];
 }

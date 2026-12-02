@@ -1,0 +1,351 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "0x80027530",
+  "method": "Execute retail Crowd_Cheer for the shipped Marseille/Hangar Free Skate modes.",
+  "cases": [
+    {
+      "input": {
+        "score": 0,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 0,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 0,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 0,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 125,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 125,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 125,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 125,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 400,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 400,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 400,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 400,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 1000,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 1000,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 1000,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 1000,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 8000,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 8000,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 8000,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 8000,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 15000,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 15000,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 15000,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 15000,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 15001,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 15001,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 15001,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": [
+        {
+          "alias": 222,
+          "volume": 4915,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "score": 15001,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 20000,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 20000,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 20000,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": [
+        {
+          "alias": 222,
+          "volume": 6553,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "score": 20000,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 50000,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 50000,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 50000,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": [
+        {
+          "alias": 222,
+          "volume": 16384,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "score": 50000,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 100000,
+        "map": "hangar",
+        "players": 1
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 100000,
+        "map": "hangar",
+        "players": 2
+      },
+      "calls": []
+    },
+    {
+      "input": {
+        "score": 100000,
+        "map": "marseille",
+        "players": 1
+      },
+      "calls": [
+        {
+          "alias": 222,
+          "volume": 16384,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "score": 100000,
+        "map": "marseille",
+        "players": 2
+      },
+      "calls": []
+    }
+  ]
+}

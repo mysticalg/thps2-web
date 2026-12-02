@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.55
+## Current build — 0.2.56
+
+Marseille now loads its own recovered sound bank (`mar.vab`, stored under checksum c33ee58e) instead of Hangar's. Sound aliases resolve against the original English global bank first, then the selected level bank. This supplies Marseille's actual surface/landing/grind samples and its landed-combo crowd cue.
+
+Rolling now uses the retail surface selection, speed-dependent volume and absolute SPU pitch. The old default loop baked alias0's startup note into a111125Hz WAV and then applied an unrelated speed multiplier; the original overwrites that startup pitch with700..1023 SPU units. Samples are now exported as raw44100Hz PCM and played at the recovered pitch. Original SsPitchFromNote tables supply one-shot/trick notes and signed pitch offsets. New raw filenames and retained legacy bindings avoid invalidating older clients' audio assets.
+
+The original Free Skate Crowd_Cheer path now runs when a landed Marseille combo exceeds15000 points; it is not a generic sound added to every scored trick. The existing trick-script cues use the correct current bank and original pitch. Native captures cover260 continuous-sound cases (224 ground surface/speed/stat combinations),40 landed-combo cases, and1792 note/center pitch values. An integrated test rolls on Marseille surfaces, performs a900+Kickflip combo, lands and requests the recovered crowd sample.
+
+The full gameplay regression suite covers ordinary/outside ollies, guided airs and camera recovery, both control profiles/fakie, original air/manual/grind/lip scripts, Special gates, selected characters and peer state. These tests use real game/asset/physics code with DOM, WebGL and audio boundaries stubbed. Live audible mix, GPU behavior and physical controller feel remain unverified because local browser access is unavailable in this chat. Complete retail physics/scoring, SPU ADSR/reverb and the original soundtrack are still incomplete.
+
+### Earlier build notes (0.2.55)
 
 All12 recovered lip scripts now run on steep coping entries: Handplant, Eggplant, Mute Invert, BS Disaster, Nosestall, FS Nosepick, Rock n Roll, BS Axle Stall, Gymnast Plant,180 BS Rock n Roll, Ho Ho Handplant and One Foot Invert. Select one in the Trick list, use its direction sequence, then hold Grind / Y at the coping while riding up the transition. Release to return. Ho Ho still requires Special. One Foot Invert has no retail key-table assignment; equipping it assigns Grind / Y at eligible coping as an explicit browser addition.
 

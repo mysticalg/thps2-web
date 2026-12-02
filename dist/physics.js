@@ -1,9 +1,9 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.55';
-import {SpecialMeter} from './special-meter.js?v=0.2.55';
-import {KickController} from './retail-kick.js?v=0.2.55';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.55';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.55';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.56';
+import {SpecialMeter} from './special-meter.js?v=0.2.56';
+import {KickController} from './retail-kick.js?v=0.2.56';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.56';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.56';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {

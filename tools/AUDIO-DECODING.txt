@@ -1,116 +1,85 @@
-ORIGINAL HANGAR AUDIO RECOVERY
+MARSEILLE AUDIO RECOVERY — current0.2.56
 
-2026-12-02 correction: recovered PHYSICS.cpp HandleJump calls alias6,
-or alias199 for terrain12. Runtime ollie bindings now use these Hangar-bank
-records. Candidate23 remains decoded but is no longer used for ollies or
-generic trick scoring. This improves event evidence, not full retail mix parity.
+Confirmed faults in0.2.55
+------------------------
+Marseille was assigned Hangar's level SFX bank. mar.vab and mar.sfx exist in
+the supplied archive as unknown-checksum files c33ee58e.bin/6753d07d.bin.
+The original Neversoft filename CRC matches both names. The VAB header,
+compact alias references and full sample-table/body extents validate. Retail
+Levels[2] at800b872c names Marseille and uses the short level name mar.
 
-Decoded sources (all from the user's local disc image):
-- skate2.vab + hash 8cb4b956 = skate2.sfx
-- skate2g.vab + hash ece7e226 = skate2g.sfx
-- skate2p.vab + hash 68be6e2e = skate2p.sfx
-- hangar.vab + hash bb1c956d = hangar.sfx
+Rolling's alias0 has startup note100, while its tone center is84. The old
+export baked that starting pitch into a111125Hz WAV; the browser then used
+an arbitrary speed multiplier. Retail HandleContinuousSounds8001dc3c instead
+calls SFX_SetVoicePitch with an ABSOLUTE pitch, normally700..1023 (4096=raw
+44100Hz). Keeping the baked starting pitch made the default surface loop
+far too fast/high and destroyed frequency information during browser resample.
 
-The decoder validates the VAB header size, program/tone table dimensions,
-all sample-size-table extents, and the final body boundary. All four banks
-pass with zero invalid ADPCM predictors. 195 sound aliases are exported
-as PCM16 mono WAV files, around 3.3 MB combined. Silent placeholder samples
-are retained when their original alias references them.
+Current conversion/runtime
+--------------------------
+The converter exports raw44100Hz PCM16 mono WAVs with -raw filenames and
+unscaled sample/loop boundaries. The current map bindings choose English
+skate2.vab globals before Hangar/Marseille level entries, matching SFX_PlayX
+alias priority. The legacy baked WAVs and top-level bindings remain for old
+clients; new playback selects maps[map].bindings. All251 exported aliases
+across5 banks validate with zero invalid ADPCM predictors. Only43 unique WAV
+paths are loaded for current Marseille gameplay.
 
-Each WAV is written at the nominal SPU playback rate from its original
-SFX note and VAB tone center/fine-shift. Most samples therefore play at
-11.025 kHz rather than an assumed 22.05 kHz. The rolling-default alias has
-a deliberately much higher original pitch. Browser decodeAudioData will
-resample to the audio device rate. LoopStart and LoopEnd are in SECONDS
-and are derived from original SPU loop flags. Loop flags do not implement
-ADSR envelopes; the runtime should ramp gain to avoid clicks at stops.
+PlaySFX800534f4 calls retail SsPitchFromNote800a50b4. Offline execution captures
+all256 notes for the7 referenced tone centers (1792 values). Those tables
+are shipped in audio.json. The runtime applies the original wrapped byte note
+plus signed script pitch offset, with the SPU0x3fff pitch limit. Rolling
+passes its native absolute pitch directly and sets it before starting the
+voice, avoiding an initial burst at the wrong speed. Loop gain/pitch ramps
+remain browser adaptations; full SPU ADSR/reverb fidelity is not established.
 
-RUNTIME CONTRACT
-assets/audio.json.bindings maps semantic event names to entries with
-path, loop, loopStart, loopEnd, rate, duration, original sample number,
-program/tone, alias, and mappingConfidence. Suggested:
-  rolling       hangar alias 0
-  rolling-metal hangar alias 1
-  land          hangar alias 5
-  grind         hangar alias 0x0B
-  grind-start   hangar alias 5
-  grind-end     hangar alias 6
-  wallride      skate2g alias 0x0F
-  letter        skate2g alias 0x14
-  pickup        skate2g alias 0x12
-  push          skate2g alias 0x22
-  bail          skate2g alias 0x1C
-  ollie         hangar alias6; terrain12 uses hangar alias199
-  helicopter-start/loop/end  hangar aliases 0x131 / 0x168 / 0x132
+Continuous rolling
+------------------
+The original3D fixed-point speed is quantized through the same retail square
+root as skating physics. With source stat3 S (baseline60, Special75):
+ B=(S+500)*4096*45
+ pitch=clamp(trunc((speed<<11)/trunc(B/280)),700,1023)
+ volume=trunc(speed*2024/trunc(B/4480))
+Terrain5 applies40% volume and150% pitch. Retail terrain aliases are:
+ 0:0,1:73,2:1,3:33,4:169,5:61,6:72,7:0,8:57,9:0,
+ 10:0,11:0,12:55,13:56,14:105,15:119.
+Unavailable aliases remain unavailable; no unrelated sample substitutes for
+an absent original. Air/grind/lip states stop rolling. The script's own
+contact/hold/exit cues remain independent. Terrain3/5 landing alias202 now
+resolves in Marseille rather than falling back to a Hangar sample.
 
-Confidence: the physical alias->program/tone->sample lookup is recovered
-directly from retail binary tables. Semantic mapping is cross-correlated
-with the THPS2 competition-demo decompilation's PHYSICS.cpp,
-POWERUP.cpp and MECH.cpp; this does not establish retail event timing or
-mix parity. The board-pop candidate is not proven to be retail ollie's
-exact alias. Source waveforms have not been audibly reviewed here.
+Landed combos and tricks
+------------------------
+Retail Crowd_Cheer80027530 reads the actual level flags, score and native
+local-player count. In Marseille Free Skate (GGame3), score>15000 requests
+alias222 at min(16384,trunc((score<<11)/6250)), pitch0. This crowd sample is
+present in mar.vab and absent from Hangar's bank. The game now dispatches it
+from landed combo banking. Ordinary scoring does not invent another board pop.
+Existing native air/manual/grind/lip bytecodes still emit their own cues;
+map-specific lookup and exact note pitch now apply to those requests as well.
 
-VALIDATION
-50+50+52+46 ADPCM sample streams validated. 195 SFX aliases exported.
-A representative grind sample independently decoded with ffmpeg has
-exactly matching sample count, max 35 PCM16 steps difference and mean
-2.66 steps, arising from predictor rounding conventions. No corrupt
-predictor or out-of-bounds sample blocks were encountered.
+Evidence and limits
+-------------------
+probe_retail_surface_audio.py executes260 cases of8001dc3c against controlled
+speed/stat and SFX boundaries.224 ground cases establish every terrain at7
+speeds and2 stat values.36 more cases record transitions, existing voices
+and bail gates. JS ground alias/pitch/gain matches the224 ground cases.
+probe_retail_combo_audio.py executes40 actual Marseille/Hangar, player-count
+and score combinations in Free Skate. The JS cue selector matches them all.
+probe_retail_audio_pitch.py executes the1792 native pitch-table values.
+All evidence includes the supplied retail executable SHA256.
 
-MUSIC
-COMPILED.XA was inspected, but no soundtrack is delivered. The image's
-XA sector subheaders are zeroed (including channel/coding fields), so
-safe channel/music reconstruction needs executable XA track tables and
-additional validation. Guessing channel interleaving could splice
-unrelated tracks. Existing VAB effects are ready independently.
+The actual game-loop test runs surface rolling, a900+Kickflip combo and its
+landing/crowd cue using real Marseille assets and physics. DOM, WebGL and
+WebAudio are stub boundaries; source requests and playback parameters are
+verified, not an audible or GPU comparison. Live browser access is unavailable
+for this chat. The full original soundtrack, spatial mixer and SPU ADSR/reverb
+are not claimed. Previously decoded note-baked audio/mapping assumptions have
+been superseded by the map/absolute-pitch corrections above.
 
-REFERENCES
-https://github.com/emoluvjd2/thps2-demo-decomp
-  src/SFX.cpp SFX_ParseSFXFile and playSFX: alias/voice mapping.
-  src/PHYSICS.cpp HandleContinuousSounds, StartGrind,
-  HandleGrindOffSound and landing: physical sound IDs.
-  src/POWERUP.cpp PowerUpLetterSound=0x14, PowerUpBonusSound=0x12.
-  src/MECH.cpp SFX_Grunt: bail grunt IDs 0x1c..0x1e.
-https://gist.github.com/iamgreaser/ee48ac4adb0a18fc8928eb8494703730
-  Original THPS2 PS1 filename/checksum list confirms SFX filenames.
-
-REPRODUCE
-python tools/decode_hangar_audio.py <extracted-assets-folder> dist/assets
-Requires Python 3 standard library only. No source disc is modified.
-
-2026-12-02 authored-volume and landing update
-
-Original skating sound conversion
-
-decode_hangar_audio.py reads the supplied VAB banks and compact alias tables.
-The compact first word stores loop flag, program, tone index and note in its
-four bytes. Demo SFX_ParseSFXFile repacks the tone index into a voice bit mask;
-the converter reads the original index directly. Each alias gets a PCM WAV
-at its recovered note/center/fine-tune rate. All195 aliases decode with zero
-invalid ADPCM predictors. This verifies conversion, not an audible comparison.
-
-Authored volume
-The compact second word stores volume modifier in the high16 bits and spatial
-falloff in the low16 bits. SFX_PlayX/PlayLR multiply caller volume by this
-modifier divided by4096; playSFX clamps the result to the SPU voice limit.
-The manifest now preserves volumeModifier and volumeScale, and WebAudio applies
-the scale once to one-shots and loop updates before the existing master gain.
-For example, default rolling uses0x333/4096, terrain2 rolling0x800/4096,
-terrain2 landing0x99a/4096, and ordinary landing0x1000/4096.
-The browser's speed envelopes, master gain, reverb and SPU ADSR are not verified
-original mix parity.
-
-Landing choices
-Demo HandleJump uses alias200 for terrain2,203 for terrain10/12, no sound for
-terrain6, and5 for ordinary/default surfaces. Those aliases exist in the
-supplied level bank. Terrain3/5 requests202, which is absent from the exported
-banks; these surfaces retain the explicit default5 fallback. This remaining
-bank-resolution gap must not be described as complete surface sound parity.
-
-Sources: supplied compact banks bb1c956d.bin, ece7e226.bin, 8cb4b956.bin,
-68be6e2e.bin and corresponding VAB files; recovered demo SFX.cpp
-SFX_ParseSFXFile/SFX_PlayX/playSFX and PHYSICS.cpp CBruce::HandleJump.
-
-0.2.43: Rail-material contact/loop/exit bindings are now corroborated by24
-executed-retail branch cases; see RAIL-DECODING.txt for original addresses,
-script spark prefixes, missing type3 aliases, playback behavior and limits.
+Reproduce from the supplied extracted archive:
+ python tools/probe_retail_audio_pitch.py
+ python tools/probe_retail_surface_audio.py
+ python tools/probe_retail_combo_audio.py
+ python tools/decode_hangar_audio.py ../thps2-research/extracted/assets dist/assets
+ npm test
