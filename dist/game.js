@@ -1,20 +1,22 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.42';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.42';
-import {OriginalAudio} from './audio.js?v=0.2.42';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.42';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.42';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.42';
-import {OllieInput} from './ollie-input.js?v=0.2.42';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.42';
+import {buildRailSegments} from './rails.js?v=0.2.43';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.43';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.43';
+import {OriginalAudio} from './audio.js?v=0.2.43';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.43';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.43';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.43';
+import {OllieInput} from './ollie-input.js?v=0.2.43';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,PushAnimation,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.43';
 const pushAnimation=new PushAnimation();
 const grabAnimation=new GrabAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.42';
-import {skaterOrientation,skaterRootPosition} from './skater-orientation.js?v=0.2.42';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.42';
-import {SkatingCameraRig,decompiledCameraFov,constrainSkatingCamera} from './skating-camera.js?v=0.2.42';
-import {helicopterAscent} from './level-animation.js?v=0.2.42';
-import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames} from './skating-sounds.js?v=0.2.42';
+import {TrickInput} from './trick-input.js?v=0.2.43';
+import {skaterOrientation,skaterRootPosition} from './skater-orientation.js?v=0.2.43';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.43';
+import {SkatingCameraRig,decompiledCameraFov,constrainSkatingCamera} from './skating-camera.js?v=0.2.43';
+import {helicopterAscent} from './level-animation.js?v=0.2.43';
+import {skatingSoundAlias,rollingSoundAlias,rollingSoundNames,grindSoundAlias,grindLoopNames,grindHasSparks} from './skating-sounds.js?v=0.2.43';
+let grindMaterial=0,grindSparks=false;
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -59,8 +61,9 @@ function initAudio(){
 }
 function sound(kind){
   if(!soundEnabled)return;
-  const alias=skatingSoundAlias(kind,((physics?.groundFace?.surface||0)>>9)&15);if(!alias)return;
-  originalAudio?.play(alias,kind==='land'?.45:.6);
+  const railEvent=kind==='grind'||kind==='grind-end';
+  const alias=railEvent?grindSoundAlias(kind==='grind'?'contact':'exit',grindMaterial,grindSparks):skatingSoundAlias(kind,((physics?.groundFace?.surface||0)>>9)&15);if(!alias)return;
+  originalAudio?.play(alias,railEvent?.5:kind==='land'?.45:.6);
 }
 function meshFrom(data,parent,isSkater=false,selection={}){
   for(const original of data.meshes){
@@ -170,12 +173,7 @@ function makePickups(){
   }
 }
 function makeRails(){
-  const nodes=new Map(triggers.rails.map(n=>[n.id,n]));const seen=new Set();
-  for(const n of nodes.values())for(const link of n.links){
-    if(!nodes.has(link))continue;const key=[n.id,link].sort((a,b)=>a-b).join(':');if(seen.has(key))continue;seen.add(key);
-    const a=new THREE.Vector3(...n.position).multiplyScalar(SCALE),b=new THREE.Vector3(...nodes.get(link).position).multiplyScalar(SCALE);
-    if(a.distanceTo(b)<.2)continue;rails.push({a,b,id:key});
-  }
+  rails=buildRailSegments(triggers.rails);
   railLibrary=rails.slice();
 }
 function createShadow(){
@@ -186,6 +184,7 @@ const shadow=createShadow();
 function resetSkaterAnimation(){
   pushAnimation.reset();
   grabAnimation.reset();
+  grindMaterial=0;grindSparks=false;
   cameraRig.reset();
   trickInput.reset();
   ollieInput.reset();animClock=0;ollieAnimation=0;landingAnimation=0;
@@ -307,7 +306,7 @@ function simulate(dt,input){
   if(air){airSpin+=(input.turn||0)*5.2*dt;}
   const physicsEvents=physics.events.splice(0);
   for(const event of physicsEvents){
-    if(event==='ollie'){firstOllie=true;ollieAnimation=.7;sound('ollie');}
+    if(event==='ollie'){firstOllie=true;ollieAnimation=.7;sound(wasGrind?'grind-end':'ollie');}
     if(event==='land'||event==='sketchy'){
       if(flipTime>.22||!grabAnimation.canLand){bail('TRICK NOT LANDED');continue;}
       finishAirAnimation();
@@ -318,7 +317,7 @@ function simulate(dt,input){
       if(flipTime>.22||!grabAnimation.canLand){bail('TRICK NOT LANDED');continue;}
       finishAirAnimation();
       grindName=input.push?'Nosegrind':input.brake?'5-0':input.turn<-.3?'Boardslide':input.turn>.3?'Tailslide':'50-50';addTrick(grindName,grindName==='Nosegrind'?700:500);grindTime=0;balance=0;
-      sound('grind');
+      grindMaterial=physics.grind.rail.type??0;sound('grind');grindSparks=grindHasSparks(grindName);
     }
     if(event==='bail')bail('SIDEWAYS LANDING');
   }
@@ -407,7 +406,8 @@ function render(dt){
   if(originalAudio){
     const active=running&&!paused&&bailTimer<=0,terrain=((physics.groundFace?.surface||0)>>9)&15,rolling=rollingSoundAlias(terrain);
     for(const name of rollingSoundNames)originalAudio.loop(name,active&&physics.grounded&&name===rolling?Math.min(.20,Math.abs(physics.speed)*.008):0,clamp(.65+Math.abs(physics.speed)*.025,.65,1.5));
-    originalAudio.loop('grind',active&&physics.grind?.speed?Math.min(.3,physics.grind.speed*.015):0);
+    const grindLoop=active&&physics.grind?grindSoundAlias('loop',grindMaterial,grindSparks):null;
+    for(const name of grindLoopNames){if(name===grindLoop)originalAudio.loop(name,.5);else originalAudio.stop(name);}
   }
   $('score').textContent=total.toLocaleString();$('best').textContent=`BEST ${high.toLocaleString()}`;$('mode-label').textContent=mode==='free'?'FREE SKATE':'SESSION';$('timer').textContent=mode==='free'?'∞':`${Math.floor(remaining/60)}:${Math.floor(remaining%60).toString().padStart(2,'0')}`;
   $('speed').textContent=`${Math.round((physics.grind?.speed||Math.hypot(physics.velocity.x,physics.velocity.z))*3.6)} km/h`;

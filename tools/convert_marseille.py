@@ -14,6 +14,6 @@ for i,off in enumerate(offsets):
  links=list(struct.unpack_from('<'+'H'*n,d,off+4));x,y,z=struct.unpack_from('<iii',d,p)
  if t==8:
   angles=list(struct.unpack_from('<3H',d,p+12));name=d[p+18:].split(b'\0')[0].decode('ascii');restarts.append(dict(id=i,name=name,position=[x,-y,z],angles=angles))
- else:rails.append(dict(id=i,links=links,position=[x,-y,z]))
+ else:rails.append(dict(id=i,links=links,position=[x,-y,z],flags=struct.unpack_from('<H',d,p+12)[0]))
 (m.OUT/'marseille-triggers.json').write_text(json.dumps(dict(restarts=restarts,rails=rails,pickups=[]),separators=(',',':')),encoding='utf-8')
 print('Marseille restarts',restarts[:6],'rails',len(rails))

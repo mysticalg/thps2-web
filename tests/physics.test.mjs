@@ -1,3 +1,4 @@
+import {buildRailSegments} from '../dist/rails.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -155,8 +156,7 @@ test('a rail junction chooses the forward continuation regardless of file order'
  s.step(1/120,{grind:true});assert.equal(s.grind.rail,straight);assert(s.position.z>1);assert.equal(s.position.x,0);
 });
 test('original Marseille connected rail seams keep moving without a frozen transition frame',()=>{
- const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille-triggers.json',import.meta.url))),nodes=new Map(data.rails.map(n=>[n.id,n])),rails=[];
- for(const n of nodes.values())for(const id of n.links)if(nodes.has(id))rails.push({a:new Vector3(...n.position).multiplyScalar(SCALE),b:new Vector3(...nodes.get(id).position).multiplyScalar(SCALE)});
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille-triggers.json',import.meta.url))),rails=buildRailSegments(data.rails);
  let checked=0;
  for(const rail of rails){
   const length=rail.a.distanceTo(rail.b);if(length<.3)continue;
@@ -167,6 +167,11 @@ test('original Marseille connected rail seams keep moving without a frozen trans
   const before=s.position.clone();s.step(1/120,{grind:true});assert(s.grind);assert(s.position.distanceTo(before)>.05);assert(s.grind.t>0);checked++;
  }
  assert(checked>10,'check connected seams from the actual Marseille rail graph');
+});
+test('grinding follows its authored chain instead of snapping onto an unrelated touching rail',()=>{
+ const start={a:new Vector3(0,1,0),b:new Vector3(0,1,1),chain:1},unrelated={a:start.b.clone(),b:new Vector3(0,1,3),chain:2},authored={a:start.b.clone(),b:new Vector3(1,1,2),chain:1};
+ const p=new SkaterPhysics(new World([]),[start,unrelated,authored]);p.grind={rail:start,t:.95,sign:1,speed:20,length:1};p.position.set(0,1.12,.95);
+ p.step(1/120,{grind:true});assert.equal(p.grind.rail,authored);assert(p.position.x>0);
 });
 test('an airborne skater lands against a rising bowl even while moving upward',()=>{
  const ramp=[face([-10,0,0],[10,0,0],[10,10,10]),face([-10,0,0],[10,10,10],[-10,10,10])];

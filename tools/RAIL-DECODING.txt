@@ -1,0 +1,70 @@
+Retail rail graph and grind audio, 0.2.43
+
+The supplied retail executable differs from the competition-demo decompile:
+Rail_Flags at80056ff4 reads the first halfword returned by Trig_GetPosition
+(8004e1a0), without the demo's extra three-halfword skip. For a rail node the
+position starts at align4(nodeOffset+4+2*linkCount); the flags follow its three
+32-bit position values. FFFF is the absent-definition sentinel and returns0.
+Rail type is flags&15. Player selection is (flags>>4)&3; zero enables all.
+The8000 bit disables a destination for Rail_NextNode.
+
+probe_retail_rails.py executes both original retail accessors for every rail
+node in skhan_t.trg and skmar_t.trg. Original code traverses real trigger bytes
+through its real pointer table. All181 Hangar and288 Marseille flag/next-link
+pairs are recorded in tests/retail-rail-evidence.json with executable and trigger
+SHA256 hashes. Only after validation are flags added to browser trigger JSON.
+
+Retail Rail_NextNode at80057168 returns the last enabled rail link. Non-rail
+trigger links are ignored. The browser previously emitted every rail link and
+could select a touching unrelated rail by geometric alignment. rails.js follows
+the recovered next-node and predecessor lookup; chains retain their start-node
+material, as in CRail::CRail. Traversing a grind stays on its own chain. Node IDs
+remain in each segment's stable ID so the Hangar's scripted removals still work.
+Single-skater physics uses player mask1 even when networking with remote peers.
+Remote peers are separate local simulations, not the original split-screen mode.
+
+Grind sound branches
+The retail executable agrees with the demo's material/spark branch tables.
+The offline harness executes contact branch80012918, loop branch8001dcd0 and
+the full exit function800157b0 for all four types and both spark states. Only
+SFX_PlayX at800526b4 is intercepted, to record alias, volume and pitch arguments.
+All24 cases use volume2000 and pitch0. Negative alias-1 means silence.
+
+             contact       loop          exit
+type0        5 /5          B /CE         6 /6
+type1        D6/D5         D1/C          -1/10
+type2        C8/C8         D3/CF         C6/C6
+type3        D6/D7         D4/D0         10/10
+Each pair is sparks0/sparks1; aliases are hexadecimal.
+
+StartGrind's contact branch runs before resetting mRailSparks and starting the
+new grind script. Contact therefore uses the previous spark state; the new
+script controls the loop and later exit. The supported FS5-0, FSNoseGrind and
+FS50-50 retail scripts have opcode29/value1 immediately before their labels.
+The current BS slide paths retain StartGrind's zero default. Prefixes and label
+offsets are validated against tricks.bin and recorded with its SHA256.
+
+Available aliases now have explicit audio bindings. Loops retain nominal sample
+pitch and caller volume2000 rather than the old arbitrary speed envelope. The
+authored per-alias gain remains applied by audio.js. Loop voices stop on exit,
+pause, bail or replacement and a later contact creates a fresh source. Rail
+jump-offs choose the material exit once instead of playing a generic ollie pop.
+The original type1/non-sparking exit is silent. D0/D4/D7 do not exist in the
+current banks and have an explicit unavailable result; neither map currently
+uses type3 chains. No substitute waveform is claimed as that missing sound.
+
+Validation and limits
+Node-query fixtures are executed-retail results; chain construction follows the
+recovered RAIL.cpp algorithm and is checked with synthetic merges/cycles and
+original-map route tests. The offline harness is not a whole-game recording.
+Per-segment collision admission, the complete original rail-trick classifier,
+rendered spark particles, and exact original integer movement remain unfinished.
+The browser still uses its reconstructed skating physics and 120Hz integrator.
+Audible mix, SPU ADSR/reverb and physical-controller behavior are unverified.
+
+Reproduce (source files remain outside the repository):
+ python tools/probe_retail_rails.py --executable PATH/SLUS_010.66 --source PATH/assets --runtime PATH/private-python-packages
+ python tools/decode_hangar_audio.py PATH/assets dist/assets
+ npm test
+The private Python runtime needs Unicorn2.1.4. It is only an offline research
+dependency; no emulator or source executable is delivered to the browser.

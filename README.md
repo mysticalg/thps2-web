@@ -14,7 +14,11 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.42
+## Current build — 0.2.43
+
+Rails now carry the retail trigger flags and follow the last enabled authored link, with a constant material type per recovered chain. Grinding stays on that chain at touching seams. Contact, looping and exit sounds follow the original rail type and the truck-grind/slide script state; jump-offs use the rail exit sound once. Old grind voices stop and restart on a new contact. Offline execution of the retail routines supplies all 469 map flag/link results and 24 sound-branch cases, checked against the JavaScript port. Original Hangar gap/Nosegrind routes and Marseille seam checks pass. Full rail collision-admission rules, exact SPU mix and rendered playtesting remain unverified. See tools/RAIL-DECODING.txt.
+
+### Earlier build notes (0.2.42)
 
 Indy, Melon, Nosegrab and Tailgrab now use their recovered entry gates, held ranges and reversed release instead of playing once and dropping back to an air pose while the button remains held. Release a grab before landing or catching a rail; entry/hold is unsafe at contact, while the return phase can land. Release events stay latched across entry and buffering; a queued next trick may interrupt the return once the original doing-trick flag clears. Hold scoring follows actual held-pose time. Optional peer playback fields carry reverse direction and held time, so updated peers can show the same animation phases while older states remain accepted. Automated checks cover 30/60/120Hz playback, normal/fakie Marseille landings, buffers, reset and peer sampling. Physical controls and the rendered two-browser experience remain unverified.
 

@@ -31,3 +31,11 @@ test('one-shot and loop playback apply authored alias gain once and retain the S
  audio.play('loud',.5);assert.equal(gains[2].gain.value,1);
  audio.enabled=false;audio.loop('roll',.5);assert.equal(gains[1].gain.target,0);
 });
+test('stopping a grind loop releases its source and a later contact starts a fresh voice',()=>{
+ let created=0,stopped=0,disconnected=0;
+ const audio=new OriginalAudio({bindings:{rail:{path:'rail.wav',loopStart:.1,loopEnd:.8}}});audio.ready=true;audio.master={};audio.buffers.set('rail.wav',{duration:1});
+ audio.context={currentTime:0,createGain:()=>({gain:{setTargetAtTime(){}},connect(){return this;},disconnect(){disconnected++;}}),createBufferSource:()=>{created++;return {playbackRate:{setTargetAtTime(){}},connect(n){return n;},start(){},stop(){stopped++;},disconnect(){disconnected++;}};}};
+ audio.loop('rail',.5);assert.equal(created,1);audio.loop('rail',.5);assert.equal(created,1);
+ audio.stop('rail');assert.equal(stopped,1);assert.equal(disconnected,2);assert(!audio.loops.has('rail'));
+ audio.stop('rail');assert.equal(stopped,1);audio.loop('rail',.5);assert.equal(created,2);
+});

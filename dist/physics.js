@@ -269,6 +269,7 @@ export class SkaterPhysics {
       const end=g.sign>0?g.rail.b:g.rail.a,forward=direction();let next=null;
       for(const rail of this.rails){
         if(rail===g.rail)continue;
+        if(g.rail.chain!==undefined&&rail.chain!==g.rail.chain)continue;
         const sign=rail.a.distanceTo(end)<.08?1:rail.b.distanceTo(end)<.08?-1:0;
         if(!sign)continue;
         const length=rail.a.distanceTo(rail.b);if(length<.001)continue;

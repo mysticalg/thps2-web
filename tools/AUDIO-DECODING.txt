@@ -110,3 +110,7 @@ bank-resolution gap must not be described as complete surface sound parity.
 Sources: supplied compact banks bb1c956d.bin, ece7e226.bin, 8cb4b956.bin,
 68be6e2e.bin and corresponding VAB files; recovered demo SFX.cpp
 SFX_ParseSFXFile/SFX_PlayX/playSFX and PHYSICS.cpp CBruce::HandleJump.
+
+0.2.43: Rail-material contact/loop/exit bindings are now corroborated by24
+executed-retail branch cases; see RAIL-DECODING.txt for original addresses,
+script spark prefixes, missing type3 aliases, playback behavior and limits.

@@ -35,5 +35,6 @@ export class OriginalAudio {
     if(loop){loop.gain.gain.setTargetAtTime(this.enabled?Math.min(1,Math.max(0,volume*(binding.volumeScale??1))):0,this.context.currentTime,.08);loop.source.playbackRate.setTargetAtTime(rate,this.context.currentTime,.1);}
   }
   mute(value){this.enabled=!value;if(this.master)this.master.gain.setTargetAtTime(value?0:.45,this.context.currentTime,.05);}
+  stop(name){const loop=this.loops.get(name);if(!loop)return;loop.source.stop();loop.source.disconnect();loop.gain.disconnect();this.loops.delete(name);}
   pause(){for(const {gain} of this.loops.values())gain.gain.setTargetAtTime(0,this.context.currentTime,.04);}
 }
