@@ -5,6 +5,30 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('Marseille original air guides allow a ramp air and clean return while Up preserves transfers',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url)));
+ for(const push of [false,true]){
+  const p=new SkaterPhysics(new World(data.collision));p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),Math.PI);p.speed=30;
+  let guided=false,air=0,returned=false;
+  for(let i=0;i<600;i++){
+   p.step(1/120,{push});guided||=!!p.vertGuide;
+   if(!p.grounded)air+=1/120;else if(guided&&air>.6){returned=true;break;}else air=0;
+  }
+  if(push)assert(!guided,'holding Up selects transfer instead of sticking to invisible guide');
+  else{assert(guided);assert(returned);assert(!p.events.includes('bail'));}
+ }
+});
+test('original-style invisible air guide sends a vert air up and back into the ramp',()=>{
+ const ramp=[face([-10,0,0],[10,0,0],[10,5,5]),face([-10,0,0],[10,5,5],[-10,5,5])];
+ const guides=[face([-10,5,5],[10,5,5],[10,40,5],64),face([-10,5,5],[10,40,5],[-10,40,5],64)].map(f=>({...f,flags:128}));
+ const p=new SkaterPhysics(new World([...ramp,...guides]));p.respawn(new Vector3(0,1.06,1),0);p.speed=30;
+ let guided=false,apex=0,landed=false;
+ for(let i=0;i<600;i++){
+  p.step(1/120,{});guided||=!!p.vertGuide;apex=Math.max(apex,p.position.y);
+  if(guided&&p.grounded){landed=true;break;}
+ }
+ assert(guided);assert(apex>8);assert(landed,'vert air must return to the original transition');assert(p.position.z<5.1,'air must not carry out across the deck');
+});
 test('dropping back onto a transition judges alignment along the ramp rather than the vertical fall',()=>{
  const ramp=[face([-20,-20,-20],[20,20,-20],[20,20,20]),face([-20,-20,-20],[20,20,20],[-20,-20,20])];
  const p=new SkaterPhysics(new World(ramp));p.position.set(0,.3,0);p.heading=-Math.PI/2;p.velocity.set(0,-25,0);
