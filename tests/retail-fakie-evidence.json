@@ -213,5 +213,56 @@
       "manual": 0,
       "resetValue": 42
     }
+  ],
+  "transitionRoutine": "0x80011750",
+  "transitions": [
+    {
+      "frame": 0,
+      "before": 1,
+      "after": 1,
+      "cess": 1
+    },
+    {
+      "frame": 0,
+      "before": 3,
+      "after": 3,
+      "cess": 1
+    },
+    {
+      "frame": 15,
+      "before": 1,
+      "after": 1,
+      "cess": 1
+    },
+    {
+      "frame": 15,
+      "before": 3,
+      "after": 3,
+      "cess": 1
+    },
+    {
+      "frame": 16,
+      "before": 1,
+      "after": 3,
+      "cess": 0
+    },
+    {
+      "frame": 16,
+      "before": 3,
+      "after": 1,
+      "cess": 0
+    },
+    {
+      "frame": 30,
+      "before": 1,
+      "after": 3,
+      "cess": 0
+    },
+    {
+      "frame": 30,
+      "before": 3,
+      "after": 1,
+      "cess": 0
+    }
   ]
 }

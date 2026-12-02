@@ -81,7 +81,7 @@ class PSX:
 
 def convert(psx,textures,name,parts=False):
  models=psx.models();groups={};collision=[];skaterVerts=None;skaterPivots=None
- if name=='skater':
+ if name=='skater' or name.startswith('skater-'):
   tagp,tagn=psx.tags[0x2a];framep=tagp+psx.u(tagp+4)
   poses=[struct.unpack_from('<12h',psx.d,framep+24*i) for i in range(psx.nm)]
   skaterPivots=[[v[9]/16,-v[10]/16,v[11]/16] for v in poses]
@@ -119,7 +119,9 @@ def convert(psx,textures,name,parts=False):
    for tri in triangles:
     a,b,c=[verts[ids[k]] for k in tri]
     if name in ('hangar','marseille'):collision.append(dict(a=a,b=b,c=c,flags=f,surface=face['surface'],object=oi))
-    if f&0x80:continue
+    # Opaque disc faces toggle draw-enable on load; semi-transparent faces
+    # keep bit7 as part of their ABR blend rate (M3dInit_ParsePSX).
+    if f&0x80 and not f&0x40:continue
     key=(oi if parts else -1,texture)
     if key not in groups:groups[key]=dict(name=f'{name}_part_{oi}' if parts else name,object=oi if parts else None,model=mi if parts else None,texture=texture,positions=[],uvs=[],colors=[],objectIds=[],faceFlags=[],surfaceFlags=[])
     g=groups[key];g['objectIds'].append(oi);g['faceFlags'].append(f);g['surfaceFlags'].append(face['surface'])

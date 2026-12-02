@@ -1,0 +1,30 @@
+Rendering changes in0.2.50
+
+The original PS1 renderer resolves coplanar decal/shadow faces by drawing order,
+without a WebGL-style depth buffer. See the recovered M3dInit_ParsePSX loader
+and M3dAsm_ProcessPolys routines, also documented by the local MIT-licensed
+NeversoftMultitool PsxFaceFlags/PsxFace/PsxGeometryWriter references.
+
+Disc flags:0x40 semi-transparent;0x180 ABR blend-rate mask;0x200 double-sided.
+Opaque disc bit0x80 is toggled by the loader; a semi-transparent face keeps it
+as part of ABR. Filtering all bit0x80 faces therefore incorrectly loses some
+visible blend modes. ABR0 is average,1 additive,2 subtractive,3 quarter-additive.
+
+render-surfaces.js independently groups source triangles by plane, detects
+positive-area overlap with a separating-axis test, assigns stable layers in
+opaque/semi/object order, and retains flags while selecting dynamic objects.
+Polygon depth bias separates layers. Semi-transparent draws do not write
+depth. Source meshes/collision remain unlifted. This is a browser rendering
+adaptation; exact original ordering-table buckets, per-texel STP processing,
+PS1 gamma/dithering and environment maps are not reproduced.
+
+Linear mip interpolation plus anisotropy removes discrete nearest-mip changes.
+Nearest magnification is retained. A6x8 projected shadow footprint samples the
+original solid ground and offsets along the receiver normal, clipping missing
+or distant receivers rather than drawing through the bowl. Depth bias provides
+additional clearance. This is the port's procedural shadow, not original
+shadow-volume or SPU/GPU code.
+
+CPU tests cover all visible nondegenerate park triangles, blend flags including
+bit0x80, coplanar layer separation, object filtering and sloped shadow clearance.
+They do not establish live GPU behavior or user acceptance of flicker.

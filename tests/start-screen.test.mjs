@@ -1,0 +1,64 @@
+// Exercise actual game.js initialization and event handlers with real assets,
+// physics and skinning. DOM, WebGL and audio boundaries are stubs; this is not
+// a browser screenshot or a physical gamepad/rendering test.
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {setImmediate} from 'node:timers/promises';
+import * as THREE from '../dist/vendor/three.module.js';
+const dist=new URL('../dist/',import.meta.url),source=fs.readFileSync(new URL('game.js',dist),'utf8'),html=fs.readFileSync(new URL('index.html',dist),'utf8');
+class Element {
+ constructor(){this.hidden=false;this.value='';this.textContent='';this.disabled=false;this.checked=false;this.style={};this.dataset={};this.children=[];this.classList={add(){},remove(){},toggle(){}};}
+ replaceChildren(...children){this.children=children;}get options(){return this.children;}setAttribute(){}addEventListener(){}focus(){}
+ getContext(){return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){},fillText(){}};}
+}
+async function boot(saved='mullen'){
+ const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved]]),errors=[];
+ const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:()=>[],addEventListener(){}};
+ let frame,pad,blocked,release,failTexture;
+ class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError();return;}texture.image={complete:true};onLoad(texture);});return texture;}}
+ class Renderer {constructor(){this.capabilities={getMaxAnisotropy:()=>8};}setPixelRatio(){}setSize(){}render(){}}
+ class Audio {constructor(){this.ready=true;}start(){return Promise.resolve();}play(){}loop(){}stop(){}pause(){}mute(){}}
+ const context={document,window:{},location:{search:'?qa',href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
+ context.fetch=async path=>{const url=new URL(path);if(blocked&&url.pathname.endsWith(blocked))await new Promise(resolve=>{release=resolve;});return {ok:true,json:()=>JSON.parse(fs.readFileSync(url,'utf8'))};};
+ const imports=[...source.matchAll(/^import (.+?) from '(.+?)';$/gm)];
+ await Promise.all(imports.map(async m=>{const spec=m[1],module=await import(new URL(m[2],dist));if(spec==='* as THREE'){context.THREE={...THREE,WebGLRenderer:Renderer,TextureLoader};return;}for(const name of spec.slice(1,-1).split(',').map(n=>n.trim()))context[name]=name==='OriginalAudio'?Audio:module[name];}));
+ vm.runInNewContext(source.replace(/^import .+? from '.+?';\r?\n/gm,''),context,{filename:'game.js'});
+ const flush=async predicate=>{for(let i=0;i<200&&!predicate();i++)await setImmediate();assert(predicate(),'initialization or character change should settle');};
+ await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,JSON.stringify(errors));
+ return {elements,storage,errors,game:context.window.game,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
+}
+test('start screen remembers a skater, waits for a changed model and starts with the matching rig and network identity',async()=>{
+ const app=await boot(),select=app.elements.get('character-select'),start=app.elements.get('start-button');
+ assert.equal(select.options.length,12);assert.equal(select.value,'mullen');assert.equal(app.game.state().character,'mullen');assert.equal(app.elements.get('start-screen').hidden,false);
+ app.block('skater-steamer.json');select.value='steamer';const pending=select.onchange();await setImmediate();assert(start.disabled);start.onclick();assert.equal(app.game.state().running,false);
+ app.unblock();await pending;assert(!start.disabled);assert.equal(app.game.state().character,'steamer');assert.equal(app.storage.get('thps2-character-qa'),'steamer');
+ start.onclick();assert(app.game.state().running);assert(app.elements.get('start-screen').hidden);app.game.step({push:true},.5);assert.equal(app.game.multiplayer.latest.character,'steamer');
+ const avatar=app.game.scene.children[1];assert.equal(avatar.children.length,19);const positions=[];avatar.traverse(o=>{if(o.isMesh)positions.push(...o.geometry.attributes.position.array);});assert(positions.every(Number.isFinite));
+ app.game.step({fakie:true},1.2);assert.equal(avatar.scale.x,-1);assert.equal(app.game.multiplayer.latest.mirrored,true);assert.equal(app.errors.length,0);
+});
+test('controller shoulders cycle characters once per press before Start',async()=>{
+ const app=await boot('hawk'),buttons=Array.from({length:16},()=>({pressed:false})),pad={connected:true,axes:[0,0,0,0],buttons};app.pad(pad);
+ buttons[5].pressed=true;app.frame(1);await app.flush(()=>!app.elements.get('start-button').disabled);assert.equal(app.game.state().character,'burnquist');
+ app.frame(20);assert.equal(app.game.state().character,'burnquist');buttons[5].pressed=false;app.frame(40);buttons[5].pressed=true;app.frame(60);await app.flush(()=>!app.elements.get('start-button').disabled);assert.equal(app.game.state().character,'campbell');
+ buttons[5].pressed=false;buttons[9].pressed=true;app.frame(80);assert(app.game.state().running);assert.equal(app.game.state().character,'campbell');assert.equal(app.errors.length,0);
+});
+test('a failed character texture keeps the previous skater usable and can be retried',async()=>{
+ const app=await boot('hawk'),select=app.elements.get('character-select');app.failTexture('skater-muska-');select.value='muska';await select.onchange();
+ assert.equal(app.game.state().character,'hawk');assert.equal(select.value,'hawk');assert(!app.elements.get('start-button').disabled);assert.match(app.elements.get('character-status').textContent,/Could not load/);
+ app.failTexture(null);select.value='muska';await select.onchange();assert.equal(app.game.state().character,'muska');assert(!app.elements.get('start-button').disabled);
+});
+test('remote skaters load their selected rig, mirror the body without the nameplate, and dispose replaced meshes',async()=>{
+ const app=await boot('hawk'),previousDocument=globalThis.document;globalThis.document={createElement:()=>new Element()};
+ try{
+  const shared=app.game.multiplayer,packet={v:1,seq:1,p:[1,2,3],r:[0,0,0],clip:'push',phase:.2,loop:true,character:'mullen',mirrored:true};
+  shared.receive('remote-test',packet);await app.flush(()=>shared.peers.get('remote-test')?.body);const peer=shared.peers.get('remote-test');
+  shared.render();assert.equal(peer.rig.source,'mullen2b.psx');assert.equal(peer.body.scale.x,-1);assert.equal(peer.group.scale.x,1);assert.equal(peer.label.parent,peer.group);
+  let disposed=0;const oldCount=peer.meshes.length;for(const m of peer.meshes)m.geometry.addEventListener('dispose',()=>disposed++);
+  shared.receive('remote-test',{...packet,seq:2,character:'steamer',mirrored:false});await app.flush(()=>peer.rig.source==='steam2b.psx');shared.render();
+  assert.equal(disposed,oldCount);assert.equal(peer.body.scale.x,1);assert.equal(peer.meshes.length,28);for(const m of peer.meshes)assert([...m.geometry.attributes.position.array].every(Number.isFinite));
+  shared.remove('remote-test');assert.equal(shared.peers.size,0);
+ }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
+});
+test('a slower previous selection cannot overwrite the final character choice',async()=>{
+ const app=await boot('hawk'),select=app.elements.get('character-select');app.block('skater-muska.json');select.value='muska';const first=select.onchange();await setImmediate();
+ select.value='mullen';await select.onchange();assert.equal(app.game.state().character,'mullen');app.unblock();await first;
+ assert.equal(app.game.state().character,'mullen');assert.equal(select.value,'mullen');assert(!app.elements.get('start-button').disabled);assert.equal(app.storage.get('thps2-character-qa'),'mullen');assert.equal(app.errors.length,0);
+});

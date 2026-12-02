@@ -1,8 +1,8 @@
 import {Vector3, Triangle, Ray} from './vendor/three.module.js';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.49';
-import {SpecialMeter} from './special-meter.js?v=0.2.49';
-import {KickController} from './retail-kick.js?v=0.2.49';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch} from './stance-switch.js?v=0.2.49';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.50';
+import {SpecialMeter} from './special-meter.js?v=0.2.50';
+import {KickController} from './retail-kick.js?v=0.2.50';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.50';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 export class World {
@@ -158,7 +158,7 @@ export class SkaterPhysics {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
     this.kick=new KickController();
-    this.fakieCooldown=0;
+    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
   }
   respawn(position,heading=Math.PI) {
@@ -171,10 +171,11 @@ export class SkaterPhysics {
     if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
     this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;
     this.kick.reset();
-    this.fakieCooldown=0;
+    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;
   }
   get jumpChargeSeconds(){return jumpChargeFrames(this.special.active)/30;}
   updateJumpHeightReferences(){
+    if(this.stancePending&&(!this.grounded||this.grind))this.finishStanceSwitch();
     // Retail800207a8..207ec. Up is Y-down there, so its <-3800 test flips.
     if((this.vertGuide?.normal.y??this.normal.y)>3800/4096)this.jumpUprightY=this.position.y;
     if(this.grounded)this.jumpGroundY=this.position.y;
@@ -182,15 +183,19 @@ export class SkaterPhysics {
   jump(strength=1){
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       this.takeoffGrace=0;
-      this.fakieCooldown=0;
+      this.finishStanceSwitch();
       this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
     }
   }
   toggleFakie({manual=false}={}){
     if(this.grounded&&!retailStanceSwitch({manual,clip:this.fakieCooldown>0?130:0}))return;
-    this.heading+=Math.PI;this.speed=-this.speed;if(this.grind)this.grind.facing=-(this.grind.facing??1);
-    if(this.grounded){this.fakieCooldown=STANCE_SWITCH_SECONDS;this.kick.interrupt();}
+    if(this.grounded){this.fakieCooldown=STANCE_SWITCH_SECONDS;this.stancePending=true;this.kick.interrupt();}
+    else{this.heading+=Math.PI;this.speed=-this.speed;if(this.grind)this.grind.facing=-(this.grind.facing??1);}
     this.events.push('fakie');
+  }
+  finishStanceSwitch(){
+    if(this.stancePending&&stanceTransitionCommits(STANCE_SWITCH_SECONDS-this.fakieCooldown))this.stanceMirrored=!this.stanceMirrored;
+    this.stancePending=false;this.fakieCooldown=0;
   }
   removeRailNodes(nodeIds){
     const removed=new Set(nodeIds);this.rails=this.rails.filter(r=>!r.id?.split(':').some(id=>removed.has(Number(id))));
@@ -201,7 +206,7 @@ export class SkaterPhysics {
   beginBail(){
     this.special.reset();
     this.kick.reset();
-    this.fakieCooldown=0;
+    this.finishStanceSwitch();
     this.grind=null;this.vertGuide=null;this.speed=0;this.jumpBuffer=0;this.takeoffGrace=0;
     if(this.grounded)this.velocity.projectOnPlane(this.normal);
   }
@@ -223,6 +228,7 @@ export class SkaterPhysics {
   step(dt,input={}) {
     this.special.step(dt);
     this.fakieCooldown=Math.max(0,this.fakieCooldown-dt);
+    if(this.stancePending&&!this.fakieCooldown)this.finishStanceSwitch();
     if(input.fakie&&!this.lastFakie)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2});this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
     if(this.grounded||this.grind){

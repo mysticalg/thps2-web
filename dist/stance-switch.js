@@ -10,6 +10,7 @@ export class StanceSwitchAnimation {
  start(){this.active=true;this.time=0;}
  update(dt){if(this.active){this.time+=Math.max(0,dt);if(this.time+1e-9>=STANCE_SWITCH_SECONDS)this.reset();}}
 }
-// The original clip includes its180-degree body/board turn. Physics commits
-// stance immediately; rebase local poses so its initial frame stays continuous.
-export function halfTurnPose(pose){return pose?pose.map(a=>a.map((v,i)=>i<3||(i>=6&&i<=9)||i===11?-v:v)):pose;}
+// MaybeFlipAnimationTransition80011750 commits the local-X reflection once
+// slot130 has reached frame16. M3d_RenderSuper mirrors its first matrix column;
+// it does not rotate the actor's heading or reverse its ground velocity.
+export function stanceTransitionCommits(elapsed){return elapsed+1e-9>=16/30;}

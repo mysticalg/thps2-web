@@ -43,6 +43,9 @@ jobs:
           node --check dist/retail-kick.js
           node --check dist/camera-orbit.js
           node --check dist/stance-switch.js
+          node --check dist/characters.js
+          node --check dist/render-surfaces.js
+          node --check dist/skater-shadow.js
           node --check dist/ollie-input.js
           node --check dist/trick-input.js
       - name: Test physics, assets and original level routes

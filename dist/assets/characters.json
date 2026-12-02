@@ -1,0 +1,86 @@
+[
+  {
+    "id": "hawk",
+    "name": "Tony Hawk",
+    "model": "assets/skater.json",
+    "rig": "assets/skater-animation-rig.json",
+    "source": "hawk2b.psx"
+  },
+  {
+    "id": "burnquist",
+    "name": "Bob Burnquist",
+    "model": "assets/skater-burnquist.json",
+    "rig": "assets/skater-burnquist-rig.json",
+    "source": "burnq2b.psx"
+  },
+  {
+    "id": "campbell",
+    "name": "Kareem Campbell",
+    "model": "assets/skater-campbell.json",
+    "rig": "assets/skater-campbell-rig.json",
+    "source": "campb2b.psx"
+  },
+  {
+    "id": "glifberg",
+    "name": "Rune Glifberg",
+    "model": "assets/skater-glifberg.json",
+    "rig": "assets/skater-glifberg-rig.json",
+    "source": "glif2b.psx"
+  },
+  {
+    "id": "koston",
+    "name": "Eric Koston",
+    "model": "assets/skater-koston.json",
+    "rig": "assets/skater-koston-rig.json",
+    "source": "koston2b.psx"
+  },
+  {
+    "id": "lasek",
+    "name": "Bucky Lasek",
+    "model": "assets/skater-lasek.json",
+    "rig": "assets/skater-lasek-rig.json",
+    "source": "lasek2b.psx"
+  },
+  {
+    "id": "mullen",
+    "name": "Rodney Mullen",
+    "model": "assets/skater-mullen.json",
+    "rig": "assets/skater-mullen-rig.json",
+    "source": "mullen2b.psx"
+  },
+  {
+    "id": "muska",
+    "name": "Chad Muska",
+    "model": "assets/skater-muska.json",
+    "rig": "assets/skater-muska-rig.json",
+    "source": "muska2b.psx"
+  },
+  {
+    "id": "reynolds",
+    "name": "Andrew Reynolds",
+    "model": "assets/skater-reynolds.json",
+    "rig": "assets/skater-reynolds-rig.json",
+    "source": "rynld2b.psx"
+  },
+  {
+    "id": "rowley",
+    "name": "Geoff Rowley",
+    "model": "assets/skater-rowley.json",
+    "rig": "assets/skater-rowley-rig.json",
+    "source": "rowley2b.psx"
+  },
+  {
+    "id": "steamer",
+    "name": "Elissa Steamer",
+    "model": "assets/skater-steamer.json",
+    "rig": "assets/skater-steamer-rig.json",
+    "source": "steam2b.psx"
+  },
+  {
+    "id": "thomas",
+    "name": "Jamie Thomas",
+    "model": "assets/skater-thomas.json",
+    "rig": "assets/skater-thomas-rig.json",
+    "source": "thomas2b.psx"
+  }
+]

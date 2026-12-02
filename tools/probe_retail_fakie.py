@@ -28,6 +28,15 @@ def capture(**params):
  return dict(input=cfg,calls=calls,sounds=sounds,triggered=u.mem_read((PAD+0x71)&0x1fffffff,1)[0],cess=r(ACTOR+0x1674),manual=r(ACTOR+0x1678),resetValue=r(ACTOR+0x1a94))
 cases=[capture(random=n) for n in [0,63,64,127]]
 cases += [capture(**x) for x in [dict(brakeMode=1),dict(brakeMode=4),dict(manual=True),dict(bailing=True),dict(clip=130),dict(triggered=False)]]
-out=dict(retailExeSha256=digest,routine='0x8001ee0c',method='Original stance-trigger MIPS executes. Hooks supply bounded random values, record SFX requests, and supply the documented animation-start boundary; scene physics and pose rendering are outside the capture.',cases=cases)
+def transition(frame,flags):
+ u=Uc(UC_ARCH_MIPS,UC_MODE_MIPS32|UC_MODE_LITTLE_ENDIAN);u.mem_map(0,0x200000);u.mem_write(LOAD&0x1fffffff,D[0x800:])
+ u.mem_write((ACTOR+0xf4)&0x1fffffff,struct.pack('<HH',frame,130))
+ for offset,value in [(0xd8,flags),(0x1674,1)]:u.mem_write((ACTOR+offset)&0x1fffffff,struct.pack('<I',value))
+ u.hook_add(UC_HOOK_CODE,lambda u,a,s,d:u.emu_stop() if a==STOP else None)
+ for name,value in dict(A0=ACTOR,SP=0x801f0000,RA=STOP).items():u.reg_write(globals()['UC_MIPS_REG_'+name],value)
+ u.emu_start(0x80011750,0,count=10000);assert u.reg_read(UC_MIPS_REG_PC)==STOP
+ r=lambda o:struct.unpack('<I',u.mem_read((ACTOR+o)&0x1fffffff,4))[0]
+ return dict(frame=frame,before=flags,after=r(0xd8),cess=r(0x1674))
+out=dict(retailExeSha256=digest,routine='0x8001ee0c',method='Original stance-trigger MIPS executes. Hooks supply bounded random values, record SFX requests, and supply the documented animation-start boundary; scene physics and pose rendering are outside the capture.',cases=cases,transitionRoutine='0x80011750',transitions=[transition(frame,flags) for frame in [0,15,16,30] for flags in [1,3]])
 (REPO/'tests/retail-fakie-evidence.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps(out))

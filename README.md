@@ -6,7 +6,7 @@ A native JavaScript/WebGL reconstruction of Tony Hawk's Pro Skater 2, using asse
 
 ## Marseille shared free skate
 
-Marseille is the default test map. Leave **Join Marseille public free skate** checked, enter a skater name and select **SKATE**. Players on the same public session see one another's original animated skater models, names, movement and tricks. There is no timer in Free skate. Select **Skaters** for the roster; join or leave from the pause menu.
+Marseille is the default test map. Pick a character from **Choose your skater**, leave **Join Marseille public free skate** checked, enter a skater name and select **SKATE**. Players on the same public session see one another's selected original animated character, name, movement and tricks. There is no timer in Free skate. Select **Skaters** for the roster; join or leave from the pause menu.
 
 The session uses Trystero 0.27 with public Nostr signaling and WebRTC data channels. Position and animation state travel between browsers. Peers do not collide with one another. No account, microphone or camera is needed. Public relays and direct WebRTC connections depend on network conditions; restrictive NAT/firewall configurations may need TURN infrastructure that this first build does not provide. The UI reports connection failures and local skating remains available.
 
@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.49
+## Current build — 0.2.50
+
+The start screen offers twelve original skaters: Tony Hawk, Bob Burnquist, Kareem Campbell, Rune Glifberg, Eric Koston, Bucky Lasek, Rodney Mullen, Chad Muska, Andrew Reynolds, Geoff Rowley, Elissa Steamer and Jamie Thomas. Each uses its own extracted mesh, textures and matching skinning rig. The choice saves locally, works on both maps, and travels in optional validated multiplayer state. D-pad left/right, left-stick horizontal input or shoulder buttons cycle characters before Start. All characters currently share the port's existing movement stats and trick selection. Steve Caballero is not included because a matching playable assembly has not been identified in the extracted assets.
+
+Grounded stance switches now retain heading and travel velocity, play the raw slot130 animation and then mirror the character's local X axis. This replaces the previous half-turn pose rebasing that made the push look backwards. Eight additional executed retail MaybeFlipAnimationTransition cases establish the frame16 commit gate, including interrupted clips. Source sound0xAE/0xAF and the existing left/right steering fix remain. Actual backwards travel after an airborne180 still uses the port's prior signed movement adapter.
+
+Map rendering now retains original semi-transparent blend modes and sidedness, with stable depth bias for overlapping coplanar decals and baked shadows. Semi-transparent faces no longer write depth, and bit7 of their blend mode no longer incorrectly hides them. Smooth mip-level transitions and anisotropic filtering reduce texture shimmer while nearest magnification preserves close-up texels. The procedural skater shadow follows a tessellated surface footprint instead of intersecting slopes as a horizontal plane. These are WebGL adaptations, not exact PS1 rasterization or texture/STP parity.
+
+Automated checks cover every character's skinning, actual start-screen event handlers with renderer/audio stubs, stored selection, loading/failure/retry, controller selection, peer state, source stance commits, original park surface separation and projected shadow clearance. Live browser, physical controller, audible mix and GPU flicker acceptance remain unverified: local browser access is unavailable for this chat.
+
+### Earlier build notes (0.2.49)
 
 Camera landing recovery now covers ordinary jumps as well as guided ramp airs. Short flights are latched on the 120Hz physics clock. Landing clears airborne collision pitch/cache, and a slow or stopped landing keeps the previous travel-side chase direction instead of following a180-degree board-facing change. Repeated ordinary jumps previously retained an almost45-degree air correction indefinitely; regression tests reproduce that mask-miss case and verify full recovery, including real Marseille ollies.
 

@@ -1,10 +1,11 @@
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.49';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.49';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.50';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.50';
+import {characterId} from './characters.js?v=0.2.50';
 
 export class SharedFreeSkate {
-  constructor({scene,avatar,rig,animations,onStatus,onRoster}){
-    Object.assign(this,{scene,avatar,rig,animations,onStatus,onRoster});this.peers=new Map();this.profiles=new Map();this.clipNames=new Set(animations.clips.map(c=>c.name));this.seq=0;this.lastSent=0;this.status='Offline';this.received=0;this.sent=0;
+  constructor({scene,avatar,rig,animations,buildCharacter,onStatus,onRoster}){
+    Object.assign(this,{scene,avatar,rig,animations,buildCharacter,onStatus,onRoster});this.peers=new Map();this.profiles=new Map();this.clipNames=new Set(animations.clips.map(c=>c.name));this.seq=0;this.lastSent=0;this.status='Offline';this.received=0;this.sent=0;
   }
   async connect(name){
     if(this.room)return;
@@ -39,17 +40,26 @@ export class SharedFreeSkate {
     if(id===this.selfId)return;const state=validateSkateState(value,this.clipNames);if(!state)return;
     let peer=this.peers.get(id);
     if(!peer){
-      const group=this.avatar.clone(true),meshes=[];
-      group.traverse(o=>{if(o.isMesh){o.geometry=o.geometry.clone();o.frustumCulled=false;meshes.push(o);}});
+      const group=new THREE.Group(),meshes=[];
       let hash=0;for(const ch of id)hash=(hash*31+ch.charCodeAt(0))|0;
       peer={group,meshes,color:new THREE.Color().setHSL(Math.abs(hash%360)/360,.8,.65).getStyle(),samples:[],seq:-1,lastSeen:performance.now()};
       this.scene.add(group);this.peers.set(id,peer);this.updateLabel(peer,this.profiles.get(id)||'Skater');this.roster();
     }
     if(state.seq<=peer.seq)return;peer.seq=state.seq;peer.lastSeen=performance.now();peer.samples.push({...state,at:peer.lastSeen});if(peer.samples.length>8)peer.samples.shift();this.received++;
+    const character=characterId(state.character);if(peer.requestedCharacter!==character)this.loadCharacter(id,peer,character);
     this.connectionStatus();
   }
+  async loadCharacter(id,peer,character){
+    peer.requestedCharacter=character;
+    try{
+      const data=await this.buildCharacter(character);
+      if(this.peers.get(id)!==peer||peer.requestedCharacter!==character){for(const m of data.meshes)m.geometry.dispose();return;}
+      for(const mesh of peer.meshes)mesh.geometry.dispose();if(peer.body)peer.group.remove(peer.body);
+      peer.body=data.group;peer.rig=data.rig;peer.meshes=data.meshes;peer.group.add(data.group);
+    }catch(error){console.error('Could not load remote skater:',error);if(peer.requestedCharacter===character)peer.requestedCharacter=null;}
+  }
   update(state){
-    this.latest={v:NETWORK_PROTOCOL,seq:this.seq,p:state.p,r:state.r,clip:state.clip,phase:state.phase,loop:state.loop,paused:state.paused,rate:state.rate??1,...(state.holdTime===undefined?{}:{holdTime:state.holdTime})};
+    this.latest={v:NETWORK_PROTOCOL,seq:this.seq,p:state.p,r:state.r,clip:state.clip,phase:state.phase,loop:state.loop,paused:state.paused,rate:state.rate??1,character:characterId(state.character),mirrored:!!state.mirrored,...(state.holdTime===undefined?{}:{holdTime:state.holdTime})};
     if(this.room&&performance.now()-this.lastSent>66)this.send();
   }
   send(target){
@@ -67,7 +77,7 @@ export class SharedFreeSkate {
       peer.group.position.set(...a.p.map((v,i)=>v+(b.p[i]-v)*t));
       peer.group.rotation.set(...a.r.map((v,i)=>interpolateAngle(v,b.r[i],t)));
       const clip=this.animations.clips.find(c=>c.name===b.clip);
-      skinSkater(peer.meshes,this.rig,samplePose(clip,remoteAnimationTime(b,clip,(at-b.at)/1000),b.loop));
+      if(peer.body){peer.body.scale.x=b.mirrored?-1:1;skinSkater(peer.meshes,peer.rig,samplePose(clip,remoteAnimationTime(b,clip,(at-b.at)/1000),b.loop));}
     }
   }
   remove(id){const peer=this.peers.get(id);if(!peer)return;this.scene.remove(peer.group);for(const m of peer.meshes)m.geometry.dispose();if(peer.label){peer.label.material.map.dispose();peer.label.material.dispose();}this.peers.delete(id);this.profiles.delete(id);this.roster();this.connectionStatus();}

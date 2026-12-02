@@ -63,8 +63,8 @@ def matrices(channels,n,parents):
   frames.append(pose)
  return frames
 
-def export_rig():
- s=PSX(SRC/'hawk2b.psx');models=s.models();anchors=[]
+def export_rig(source='hawk2b.psx',prefix='hawk',filename='skater-animation-rig.json'):
+ s=PSX(SRC/source);models=s.models();anchors=[]
  for mi,m in enumerate(models):
   for vi,v in enumerate(m['vertices']):
    if v[3]==1:anchors.append((mi,v))
@@ -72,9 +72,9 @@ def export_rig():
  for oi,o in enumerate(s.objects):
   mi=o[6];m=models[mi]
   for face in m['faces']:
-   if face['flags']&0x80:continue
+   if face['flags']&0x80 and not face['flags']&0x40:continue
    key=s.texture_names[face['texture']] if face['texture'] is not None else None
-   texture=f'assets/hawk-{key:08x}.png' if key is not None else None
+   texture=f'assets/{prefix}-{key:08x}.png' if key is not None else None
    groupkey=(oi,texture)
    if groupkey not in groups:groups[groupkey]=dict(object=oi,model=mi,texture=texture,localPositions=[],joints=[])
    group=groups[groupkey]
@@ -83,8 +83,8 @@ def export_rig():
      v=m['vertices'][face['indices'][k]];joint=mi
      if v[3]==2:joint,v=anchors[v[1]]
      group['localPositions'].extend([v[0]/16,-v[1]/16,v[2]/16]);group['joints'].append(joint)
- rig=dict(source='hawk2b.psx',units='level integer mesh units; Y up',meshes=list(groups.values()))
- (OUT/'skater-animation-rig.json').write_text(json.dumps(rig,separators=(',',':')))
+ rig=dict(source=source,units='level integer mesh units; Y up',meshes=list(groups.values()))
+ (OUT/filename).write_text(json.dumps(rig,separators=(',',':')))
 
 if __name__=='__main__':
  a=PSX(SRC/'sk2anim.psx');p,n=a.tags[0x52454948];parents=list(struct.unpack_from('<19H',a.d,p));clips=[];allclips=[];audit=[]
@@ -118,7 +118,6 @@ if __name__=='__main__':
   'backside-boardslide':dict(start=6,entryEnd=26,holdFrom=26,holdTo=19,holdRate=1),
   'fifty-fifty':dict(start=0,entryEnd=0,holdFrom=0,holdTo=13,holdRate=.5)}
  for clip in clips:
-  if clip['index']==130:clip['stanceTurn']=True
   if clip['name'] in profiles:
    clip['playback']=profiles[clip['name']]
    # Full-bank frame counts are authoritative for the held range.
