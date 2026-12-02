@@ -1,16 +1,16 @@
 import * as THREE from './vendor/three.module.js';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.30';
-import {OriginalAudio} from './audio.js?v=0.2.30';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.30';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.30';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.30';
-import {OllieInput} from './ollie-input.js?v=0.2.30';
-import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.30';
-import {TrickInput} from './trick-input.js?v=0.2.30';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.30';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.30';
-import {SkatingCameraRig} from './skating-camera.js?v=0.2.30';
-import {helicopterAscent} from './level-animation.js?v=0.2.30';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.31';
+import {OriginalAudio} from './audio.js?v=0.2.31';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.31';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.31';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.31';
+import {OllieInput} from './ollie-input.js?v=0.2.31';
+import {selectSkaterAnimation,bailPlayback} from './skater-animation.js?v=0.2.31';
+import {TrickInput} from './trick-input.js?v=0.2.31';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.31';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.31';
+import {SkatingCameraRig,followAirTranslation} from './skating-camera.js?v=0.2.31';
+import {helicopterAscent} from './level-animation.js?v=0.2.31';
 const cameraRig=new SkatingCameraRig();
 const skatingReplay=new SkatingReplay();
 const trickInput=new TrickInput();
@@ -31,7 +31,7 @@ let multiplayer,networkPose={clip:'ride',phase:0,loop:true};
 let animClock=0,ollieAnimation=0,landingAnimation=0,activeClip='',clipBlend=1,previousPose=null,displayPose=null,trickClip=null,trickAnimationTime=0;
 let total=0,combo=0,multiplier=0,trickNames=[],landDelay=0,trickCooldown=0,flipTime=0,grabTime=0,manualTime=0,grindTime=0,balance=0,airSpin=0,airHeading=0,noticeTime=0,bankTime=0,fallTime=0,highCamera=false,soundEnabled=true;
 let previousInput={},manualActive=false,manualClip='manual',runBestCombo=0,firstOllie=false,resetCount=0,grindName='50-50',bailTimer=0,bailClip='bail',bailDuration=1;
-const safePosition=new THREE.Vector3();let safeHeading=Math.PI;
+const safePosition=new THREE.Vector3(),previousCameraPosition=new THREE.Vector3();let safeHeading=Math.PI;
 const storageKey=params.has('qa')?`thps2-${mapId}-qa`:isMarseille?'thps2-marseille-v1':'thps2-hangar-v1';
 const nameStorageKey=params.has('qa')?'thps2-skater-name-qa':'thps2-skater-name';
 const progress=readSave();let high=progress.high||0;
@@ -191,6 +191,7 @@ function respawn(name='Start'){
   if(name==='Start'&&!isMarseille)physics.heading=Math.PI;
   resetSkaterAnimation();
   camera.position.copy(physics.position).add(new THREE.Vector3(0,4,9));camera.lookAt(physics.position.clone().add(new THREE.Vector3(0,1.6,0)));
+  previousCameraPosition.copy(physics.position);
   combo=0;multiplier=0;trickNames=[];landDelay=0;manualTime=0;grindTime=0;manualActive=false;balance=0;fallTime=0;airSpin=0;previousInput={};resetCount++;updateCombo();safePosition.copy(physics.position);safeHeading=physics.heading;bailTimer=0;trickClip=null;
 }
 function restartRun(){
@@ -370,13 +371,15 @@ function render(dt){
   const floor=world.ground(p.x,p.z,p.y+.2,-100);
   shadow.visible=!!floor;if(floor){shadow.position.set(p.x,floor.y+.035,p.z);shadow.material.opacity=clamp(1-(p.y-floor.y)/20,.1,.8);shadow.rotation.z=-physics.heading;}
   const cameraHeading=!physics.grounded&&!physics.grind?airHeading:physics.heading+(physics.grounded&&physics.speed< -1?Math.PI:0);
-  const framing=cameraRig.frame(p,cameraHeading,{guide:physics.vertGuide,high:highCamera,dt});
+  const inAir=!physics.grounded&&!physics.grind,bodyTarget=p.clone().addScaledVector(visualUp,1.2);
+  const framing=cameraRig.frame(p,cameraHeading,{guide:physics.vertGuide,high:highCamera,dt,airborne:inAir,subject:bodyTarget});
   desiredCamera.copy(framing.camera);cameraTarget.copy(framing.target);
   // Pull the camera in when a wall or roof would hide the skater.
-  const rayOrigin=p.clone().add(new THREE.Vector3(0,2.2,0)),rayDirection=desiredCamera.clone().sub(rayOrigin),rayLength=rayDirection.length();
+  const rayOrigin=inAir?cameraTarget.clone():p.clone().add(new THREE.Vector3(0,2.2,0)),rayDirection=desiredCamera.clone().sub(rayOrigin),rayLength=rayDirection.length();
   cameraRay.set(rayOrigin,rayDirection.normalize());cameraRay.far=rayLength;
   const hits=cameraRay.intersectObjects(level.children,true).filter(hit=>{let o=hit.object;while(o&&o!==level){if(!o.visible)return false;o=o.parent;}return true;});
   if(hits.length&&hits[0].distance<rayLength)desiredCamera.copy(rayOrigin).addScaledVector(rayDirection,Math.max(1,hits[0].distance-.55));
+  followAirTranslation(camera.position,previousCameraPosition,p,inAir);
   camera.position.lerp(desiredCamera,1-Math.exp(-7*dt));camera.lookAt(cameraTarget);
   for(const item of pickups)if(!item.collected){item.mesh.position.y=item.base.y+Math.sin(elapsed*2.2+item.base.x)*.2;item.mesh.rotation.y=elapsed*item.spinRate;item.halo.rotation.z=elapsed;}
   if(originalAudio){const active=running&&!paused&&bailTimer<=0;originalAudio.loop('rolling',active&&physics.grounded?Math.min(.20,Math.abs(physics.speed)*.008):0,clamp(.65+Math.abs(physics.speed)*.025,.65,1.5));originalAudio.loop('grind',active&&physics.grind?.speed?Math.min(.3,physics.grind.speed*.015):0);}

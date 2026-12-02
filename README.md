@@ -14,7 +14,9 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.30
+## Current build — 0.2.31
+
+Air camera framing now follows the skater's body at a consistent downward pitch instead of anchoring camera height to the ramp floor. Airborne movement translates the camera immediately before offset smoothing, preventing vertical tracking lag from pitching the view upward into the sky. Air collision probes use the same body aim point. This supersedes the earlier ramp-height camera framing. Portrait projection checks cover rapid rise/descent with and without a vert guide; rendered user acceptance remains outstanding.
 
 The Hangar helicopter body follows the recovered 95-frame startup delay and ascent durations: speed 4 for 25 frames, then 8/12/16/24/32/48 for 30 frames each. Visibility and loop-audio cutoff use the same stage endpoint. The existing 30 FPS script-time conversion is retained; full rendered mechanism parity remains unverified.
 
