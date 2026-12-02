@@ -3,8 +3,15 @@
 const signed=n=>(n<<16)>>16,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export class AirTrickScript {
  constructor(bank,clips,{random=Math.random}={}){this.bank=bank;this.clips=new Map(clips.map(c=>[c.index,c]));this.random=random;this.reset();}
- reset(){this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
- start(request,context={}){this.reset();this.active=this.doingTrick=true;this.cursor=request.script;this.action=request.action;this.released=!!request.released;this.context={state:2,mirrored:false,naturalMirrored:false,backwards:false,nollie:false,...context};this.animation=context.initialClip??14;this.beginClip();this.frame=clamp(context.initialFrame??0,0,this.target);this.run();}
+ reset(){this.manual=0;this.kind='air';this.offCursor=this.jumpCursor=null;this.holdRate=1;this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
+ start(request,context={}){this.reset();this.kind=request.kind??'air';this.manual=0;this.offCursor=this.jumpCursor=null;this.holdRate=1;this.active=this.doingTrick=true;this.cursor=request.script;this.action=request.action;this.released=!!request.released;this.context={state:2,mirrored:false,naturalMirrored:false,backwards:false,nollie:false,...context};this.animation=context.initialClip??14;this.beginClip();this.frame=clamp(context.initialFrame??0,0,this.target);this.run();}
+ get playing(){return this.active||!!this.manual;}
+ exitManual(jump=false){
+  if(!this.manual)return;const cursor=jump?this.jumpCursor:this.offCursor;this.manual=0;this.events.push({type:'manual',mode:0});
+  this.offCursor=this.jumpCursor=null;
+  if(cursor===null){this.active=this.doingTrick=false;this.clip=null;return;}
+  this.cursor=cursor;this.active=this.doingTrick=true;this.rate=1;this.returnCursor=null;this.points=123;this.name='Trick';this.context.state=jump?1:0;this.released=true;this.run();
+ }
  get canLand(){return !this.doingTrick&&!this.rotations.some(r=>r.remaining);}
  get playback(){if(!this.clip)return null;const ping=this.mode===3||this.mode===4;let frame=this.frame+this.accumulator*30*this.rate*this.dir;if(ping)frame=this.frame;return {name:this.clip.name,time:clamp(frame,Math.min(this.startFrame,this.target),Math.max(this.startFrame,this.target))/this.clip.fps,loop:this.mode===2,rate:this.rate*(ping?this.pingDirection:this.dir),...(ping?{range:[Math.min(this.pingStart,this.pingEnd)/this.clip.fps,Math.max(this.pingStart,this.pingEnd)/this.clip.fps]}:{})};}
  scriptFrame(n){n=signed(n);if(n===10001)return this.target;if(n>=0)return Math.min(n,this.clip.frameCount-1);return clamp(this.target+(this.dir>0?n:-n),0,this.clip.frameCount-1);}
@@ -36,14 +43,18 @@ export class AirTrickScript {
     case 22:return;
     case 23:this.events.push({type:'hold',points:signed(a[0])});break;
     case 24:this.pingStart=this.frame;this.pingEnd=this.scriptFrame(a[0]);this.pingDirection=Math.sign(this.pingEnd-this.pingStart)||1;this.mode=3;break;
+    case 25:this.offCursor=a[0];break;
     case 28:this.mode=4;this.pingStart=this.startFrame;this.pingEnd=this.target;this.pingDirection=this.dir;break;
     case 29:this.rate=signed(a[0])/30;break;
     case 32:this.doingTrick=false;break;
     case 33:this.events.push({type:'heading',angle:signed(a[0])*Math.PI/2048});break;
     case 34:this.context.mirrored=!this.context.mirrored;this.events.push({type:'mirror'});break;
+    case 35:this.holdRate=signed(a[0]);break;
+    case 42:this.jumpCursor=a[0];break;
     case 43:{const axis=a[0];if(axis>2)throw Error('Invalid rotation axis');this.rotations[axis]={remaining:a[1],speed:signed(a[2])};this.rotation[axis]=0;break;}
     case 44:if(this.rotations.some(r=>r.remaining)){this.cursor=r.at;return;}break;
     case 45:case 64:case 81:case 88:break; // slack, bail selection and unused retail point fields
+    case 47:branch(this.context.state===1||this.context.state===2);break;
     case 53:this.flipAfter=true;break;
     case 54:this.sound(a[0]);break;
     case 55:this.sound(a[0],a[1]);break;
@@ -56,12 +67,17 @@ export class AirTrickScript {
     case 62:if(this.returnCursor===null)throw Error('Trick return without call');this.cursor=this.returnCursor;this.returnCursor=null;break;
     case 67:branch(this.context.mirrored);break;
     case 68:this.bailLimit=signed(a[0]);break;
+    case 71:if((this.context.speedUnits??0)>signed(a[0]))this.cursor=a[1];break;
     case 75:branch(this.context.backwards);break;
     case 76:if(this.context.state===a[0])this.cursor=a[1];break;
     case 77:this.rotateAfter=true;break;
     case 78:if(this.context.nollie)this.usedNollie=true;branch(this.context.nollie);this.context.nollie=false;break;
     case 80:break; // embedded display hint, not an award
+    case 82:this.manual=a[0];this.events.push({type:'manual',mode:this.manual});break;
+    case 83:branch(!!this.context.fromGround);break;
+    case 84:this.manualLimit=signed(a[0]);break;
     case 85:this.context.nollie=!!a[0];break;
+    case 86:this.animation=this.context.crouched?8:0;this.beginClip();if(this.context.crouched){this.startFrame=this.frame=19;this.target=26;this.mode=2;}break;
     case 87:break; // native landing-adjust flag; does not end the trick
     case 89:this.tweak=!!a[0];break;
     default:throw Error('Unported air-trick opcode '+op+' at '+r.at);
@@ -70,10 +86,10 @@ export class AirTrickScript {
   if(this.active)throw Error('Original trick script failed to yield');
  }
  advance(dt,held=true){
-  if(!this.active)return;
+  if(!this.playing)return;
   if(!held)this.released=true;
   this.accumulator+=Math.max(0,dt);
-  while(this.active&&this.accumulator+1e-9>=1/30){
+  while(this.playing&&this.accumulator+1e-9>=1/30){
    this.accumulator=Math.max(0,this.accumulator-1/30);
    for(let axis=0;axis<3;axis++){
     const r=this.rotations[axis];if(!r.remaining)continue;const delta=Math.min(r.remaining,Math.abs(r.speed))*Math.sign(r.speed);r.remaining-=Math.abs(delta);
@@ -88,7 +104,8 @@ export class AirTrickScript {
     else next=clamp(next,Math.min(this.startFrame,this.target),Math.max(this.startFrame,this.target));
     this.frame=next;
    }
-   this.run();
+   if(this.manual)this.events.push({type:'hold',points:this.holdRate});
+   if(this.active)this.run();
   }
  }
  drain(){return this.events.splice(0);}

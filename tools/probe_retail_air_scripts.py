@@ -38,5 +38,6 @@ def capture(root):
   rows.append(dict(frame=frame,held=held,cursor=r(ACTOR+0x1270)-BASE,clip=struct.unpack('<H',u.mem_read((ACTOR+0xf6)&0x1fffffff,2))[0],doing=bool(r(ACTOR+0x150c)),active=bool(r(ACTOR+0x126c)),calls=calls.copy()))
   if not r(ACTOR+0x126c):break
  return dict(root=root,steps=rows)
-out=dict(retailExeSha256=hashlib.sha256(d).hexdigest(),tricksSha256=hashlib.sha256(script).hexdigest(),routine='0x800211ec',method=__doc__,cases=[capture(i) for i in [21548,21604,21718,22047,24172,24791,27144]])
-(REPO/'tests/retail-air-script-evidence.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out))
+if __name__=='__main__':
+ out=dict(retailExeSha256=hashlib.sha256(d).hexdigest(),tricksSha256=hashlib.sha256(script).hexdigest(),routine='0x800211ec',method=__doc__,cases=[capture(i) for i in [21548,21604,21718,22047,24172,24791,27144]])
+ (REPO/'tests/retail-air-script-evidence.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out))

@@ -7,9 +7,12 @@ WIDTHS={row['opcode']:row['advance'] for row in json.loads((REPO/'tests/retail-t
 def word(p):return struct.unpack_from('<H',D,p)[0]
 def record(p):
  op=D[p];size=WIDTHS.get(op,1);r=dict(at=p,op=op,args=[])
- if op in [11,80,79]:
-  start=p+(9 if op==79 else 1);end=D.index(0,start);r['text']=D[start:end].decode('ascii');size=end+1-p
-  if op==79:r['args']=list(struct.unpack_from('<4H',D,p+1))
+ if op in [11,80]:
+  start=p+1;end=D.index(0,start);r['text']=D[start:end].decode('ascii');size=end+1-p
+ elif op==79:
+  # Retail UpdateScript reads four terrain sound aliases and no string.
+  # Trick_Skip has a different/debug-string layout for this opcode.
+  size=9;r['args']=list(struct.unpack_from('<4H',D,p+1))
  elif op==57:
   count=word(p+1);size=3+2*count;r['args']=list(struct.unpack_from('<'+'H'*(count+1),D,p+1))
  else:
@@ -31,6 +34,10 @@ def keys(index):
 
 if __name__=='__main__':
  tables=[keys(i) for i in range(20)];roots={k['script'] for table in tables for k in table}
+ # Complete authored manual script immediately following One Foot Nose Manual.
+ # It has no assignment in the retail key tables; expose it as an equipped
+ # manual-button slot without inventing a source direction combination.
+ extra_manual=30426;assert D[extra_manual-1]==7 and D[extra_manual:extra_manual+5]==bytes([54,162,0,82,1]);roots.add(extra_manual)
  roots.update(m.start() for m in re.finditer(rb'\x0b[ -~]{2,40}\x00',D))
  records={};todo=list(roots)
  branches={0x12,0x15,0x19,0x24,0x25,0x26,0x27,0x28,0x2a,0x2f,0x34,0x3a,0x3d,0x41,0x43,0x4b,0x4e,0x53}
@@ -54,6 +61,17 @@ if __name__=='__main__':
   if r['op']==0x39:todo.extend(r['args'][1:])
   if r['op'] not in [7,0x3e]:todo.append(r['next'])
  air_indices=sorted({records[p]['args'][0] for p in seen if records[p]['op']==1})
+ manual_roots=sorted({k['script'] for table in tables for k in table if k['flags']&0x2000}|{extra_manual})
+ manual_seen=set();todo=list(manual_roots)
+ while todo:
+  p=todo.pop()
+  if p in manual_seen:continue
+  manual_seen.add(p);r=records[p]
+  if r['op'] in branches:todo.append(r['args'][0])
+  if r['op'] in [0x47,0x48,0x4c]:todo.append(r['args'][1])
+  if r['op']==0x39:todo.extend(r['args'][1:])
+  if r['op'] not in [7,0x3e]:todo.append(r['next'])
+ manual_indices=sorted({records[p]['args'][0] for p in manual_seen if records[p]['op']==1})
  # Retail Stats records are340 bytes apart, with the name pointer at+0x54
  # and Ability[11] at+0x167. Verify the row assignment against the executable.
  root=next(p for p in SRC.parents if (p/'work/SLUS_010.66').exists());exe=(root/'work/SLUS_010.66').read_bytes();load=struct.unpack_from('<I',exe,24)[0]
@@ -74,7 +92,8 @@ if __name__=='__main__':
    row=next(k for table in tables for k in table if k['script']==offset)
    kind='manual' if row['flags']&0x2000 else 'lip' if row['flags']&0x4000 else 'grind' if row['buttons'][-1]==12 else 'air'
    catalog.append(dict(name=label,kind=kind,**row))
- out=dict(source='tricks.bin',sha256=hashlib.sha256(D).hexdigest(),size=len(D),skaters=skaters,keyTables=tables,catalog=catalog,airScripts=air_roots,airAnimationIndices=air_indices,defaults=dict(flip=21548,grab=24172),records={str(p):r for p,r in sorted(records.items())})
+ catalog.append(dict(name='One Foot 5-0 Manual',kind='manual',at=extra_manual,script=extra_manual,buttons=[],flags=0x2000,window=0,special=True,binding='manual-button',nativeInput=None))
+ out=dict(source='tricks.bin',sha256=hashlib.sha256(D).hexdigest(),size=len(D),skaters=skaters,keyTables=tables,catalog=catalog,airScripts=air_roots,airAnimationIndices=air_indices,manualScripts=manual_roots,manualAnimationIndices=manual_indices,defaults=dict(flip=21548,grab=24172,manual=30021,noseManual=29917),records={str(p):r for p,r in sorted(records.items())})
  (OUT/'trick-table.json').write_text(json.dumps(out,separators=(',',':')))
  for index,table in enumerate(tables):
   print('SKATER',index,'keys',len(table))

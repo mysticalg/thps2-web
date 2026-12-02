@@ -14,7 +14,15 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.51
+## Current build — 0.2.52
+
+The original manual scripts now run for Manual, Nose Manual, Muska Nose Manual, One Foot Nose Manual, One Foot 5-0 Manual, Casper and Casper to 360 Flip. Up → Down starts a manual; Down → Up starts a nose manual. I / R3 remains a hold-to-manual shortcut. Use the startup/pause **Trick list** to equip a manual special across characters in Free Skate; specials still require the Special meter. Brake with Shift / LT or release an ollie to exit. In Traditional controls, the direction stick remains available for balance without immediately braking out of the manual.
+
+Each move uses its original entry, held pose, points, sound requests and available jump/off callbacks. One Foot 5-0 Manual is a complete authored script without a retail key-table assignment; equip it to use I / R3, with Special required. That button assignment is a browser addition. Ground starts and landing starts take their distinct source branches. The interpreter continues held animation after a script finishes, and optional peer state includes its held range. Native DoManualPhysics uses the script's held-score rate; pushing is suppressed throughout a manual.
+
+Sixty-four executed retail cases check all seven entries, off/jump callbacks, ground/landing flags, crouched exits and the Casper-to-360-Flip speed branch. Integrated game checks exercise manual inputs, original poses and cues, Special gating, backwards-travel kick suppression in both stances, and ollie exits on Marseille. These use real assets/physics with DOM, renderer and audio boundaries stubbed. Live GPU appearance, audible mix and physical controller feel remain unverified because local browser access is unavailable for this chat. Manual balance remains the browser adaptation; grind and lip variants are still unfinished.
+
+### Earlier build notes (0.2.51)
 
 Choose **720 style** or **Traditional** in the startup Controls selector. The choice saves locally. 720 is the default: the left stick / WASD points the skater on the ground and in the air, and circular stick movement produces spins at the input's rate, capped at 24 radians/second. Holding a fixed direction stops turning once the skater faces it. Xbox X / keyboard X kicks; RT / J flips; LT / Shift brakes; both triggers / T select a transfer before takeoff. A / Space still charges and releases an ollie, B / K grabs, Y / L grinds, R3 / I manuals, L3 / N modifies nollies, and LB/RB switches stance. A fixed-facing follow view keeps point steering consistent, with right-stick orbit available. Traditional retains forward-to-push, left/right steering and continuous air spins, and Xbox X flips. Changing a direction in the air leaves the flight velocity intact.
 

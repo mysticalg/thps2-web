@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.51';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.51';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.52';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.52';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader()}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';

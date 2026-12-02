@@ -23,3 +23,18 @@ test('nollie variants use their own original clip and cannot leak their prefix i
  const vm=new AirTrickScript(bank,clips,{random:()=>0});vm.start({script:21548,action:'flip'},{nollie:true});assert.notEqual(vm.clip.index,20);vm.frame=10;vm.run();assert(vm.drain().some(e=>e.type==='award'&&e.name.startsWith('Nollie ')));
  vm.start({script:21548,action:'flip'});vm.frame=5;vm.run();assert(vm.drain().some(e=>e.type==='award'&&e.name==='Kickflip'));
 });
+test('grounded manual sequences select every unlocked variant and retain the Special requirement',()=>{
+ for(const row of bank.catalog.filter(r=>r.kind==='manual')){
+  const sequence=new TrickSequences(bank);sequence.unlocked=true;sequence.manualOverride=row;const context={grounded:true,allowManual:true};let selected;
+  if(row.binding==='manual-button'){
+   assert.equal(sequence.update({manual:true},1/120,false,true,false,context),null);sequence.reset();selected=sequence.update({manual:true},1/120,false,true,true,context);assert.equal(selected.script,row.script);continue;
+  }
+  for(const button of row.buttons){
+   if(button<=8)sequence.update({},1/120,false,true,true,context);
+   selected=sequence.update(button<=8?{direction:button}:{direction:row.buttons.at(-2),grab:button===9},1/120,false,true,true,context);
+  }
+  assert.equal(selected?.script,row.script,row.name);assert.equal(selected.kind,'manual');
+  if(row.special){sequence.reset();let blocked;for(const button of row.buttons){if(button<=8)sequence.update({},1/120,false,true,false,context);blocked=sequence.update(button<=8?{direction:button}:{direction:row.buttons.at(-2),grab:button===9},1/120,false,true,false,context);}assert.notEqual(blocked?.script,row.script);}
+ }
+ const sequence=new TrickSequences(bank);const c={grounded:true,allowManual:true};const held=sequence.update({manual:true,direction:1},1/120,false,true,false,c);assert(held.holdButton);assert.equal(held.script,bank.defaults.noseManual);
+});

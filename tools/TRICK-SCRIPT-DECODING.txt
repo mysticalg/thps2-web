@@ -29,8 +29,8 @@ priority where inputs overlap. Special flags still require the Special meter.
 The browser consumes action history per press and buffers takeoff by 120ms;
 these are adapters, not established full native matcher parity.
 
-Manual, grind and lip variants are catalogued but are not integrated into this
-air runtime. Full scoring, character stats, exact SPU mixing/quantisation and
+Manual scripts are integrated as of0.2.52. Grind and lip variants remain
+catalogued but are not integrated into this runtime. Full scoring, character stats, exact SPU mixing/quantisation and
 rendered/controller acceptance remain incomplete. Original manual and rail
 implementations remain in use. Do not call this complete trick-system parity.
 
@@ -62,3 +62,37 @@ images are blended by time and cloud cover. No new shadow map is introduced.
 Sources:
 https://open-meteo.com/en/docs
 https://gml.noaa.gov/grad/solcalc/solareqns.PDF
+
+Manual scripts — 0.2.52
+======================
+Seven manual roots and their animation dependencies are exported from the same
+source table:29917,30021,30138,30276,30426,30550,30695. The browser executes stored
+jump/off callbacks rather than substituting an air pose. Owner manual state
+outlives opcode7, so held ping-pong playback and script-selected hold scoring
+continue until the manual ends. Opcode0x52 sets owner+0x1678;0x53 branches on
+owner+0x128c, written from MaybeManual's FromGround argument at0x800193e8.
+Opcode0x23 writes the held-score rate at+0x17a4; retail DoManualPhysics reads it
+for Trick_HoldTrick at0x80017058. Opcode0x54 writes the manual limit at+0x16a0.
+Opcode0x56 chooses standing or crouched exit animation. Balance/integration
+remain browser adaptations rather than a full port of native manual physics.
+
+probe_retail_manual_scripts.py captures64 combinations of all seven roots,
+FromGround true/false, stored off/jump exits, crouched/standing exits and the
+Casper-to-360-Flip speed branch. Compare tests/retail-manual-script-evidence.json
+with the JS runtime's cursor, clip, active/doing/manual state, callbacks, score
+rate, limit, named awards and sound outputs. Frame advancement and speed
+magnitude are controlled harness inputs, not a full retail playthrough.
+
+Decoder correction: opcode0x4f is four terrain-dependent sound halfwords in
+UpdateScript at0x80021c8c. The separate Trick_Skip handler assumes a trailing
+string; that skip size cannot decode live lip bytecode. Export now uses the
+interpreter's9-byte layout. Lip execution is still pending integration.
+
+Additional reproduction:
+  python tools/probe_retail_manual_scripts.py
+
+One Foot5-0 Manual starts at30426, directly after the preceding script END.
+Its opening bytes are36 a2 00 52 01: source sound162, then manual mode1.
+It has no retail key-table assignment. Catalog binding=manual-button and
+nativeInput=null explicitly identify the added equipped I/R3 binding. It uses
+its original clips89/90,500 points and hold rate5, with Special still required.

@@ -74,3 +74,30 @@ test('startup offers both control profiles, updates their bindings and remembers
  app.elements.get('controls-select').value='traditional';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'traditional');assert.equal(app.elements.get('flip-key').textContent,'J / X');assert(app.elements.get('touch-kick').hidden);
  const restored=await boot('hawk','traditional');assert.equal(restored.elements.get('controls-select').value,'traditional');assert.match(restored.elements.get('controls-copy').textContent,/Up pushes/);
 });
+
+test('original manual inputs animate and score on the real park, suppress kicks and exit into an ollie',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics;p.speed=9;
+ app.game.step({direction:1},1/120);app.game.step({direction:2},1/120);assert.equal(app.game.state().manual,1);
+ app.game.step({direction:2,brake:true,manualExit:false,push:true},.8);assert.equal(app.game.state().manual,1);assert.equal(p.kick.playback,null);assert.match(app.elements.get('combo-name').textContent,/MANUAL/);assert(app.game.state().combo>=100);
+ const clips=JSON.parse(fs.readFileSync(new URL('assets/animations.json',dist))).clips;assert.equal(clips.find(c=>c.name===app.game.multiplayer.latest.clip).index,40);assert(app.game.multiplayer.latest.range);
+ app.game.step({crouch:true},.12);app.game.step({crouch:false},1/120);assert.equal(app.game.state().manual,0);assert(!p.grounded);assert.equal(app.errors.length,0);
+});
+
+test('Free Skate manual specials equip across characters, require Special and play original cues',async()=>{
+ const app=await boot('hawk');app.elements.get('tricks-button').onclick();const casper=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL · Casper ·'));assert(casper);casper.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.speed=9;
+ const input=()=>{app.game.step({direction:3},1/120);app.game.step({direction:0},1/120);app.game.step({direction:2,grab:true},1/120);app.game.step({},1/120);};
+ input();assert.equal(app.game.state().manual,0);p.special.land(3000);input();assert.equal(app.game.state().manual,1);
+ app.game.step({},1);assert.match(app.elements.get('combo-name').textContent,/Casper/);assert(app.audio().calls.some(c=>c[0]==='trick-162'));assert(app.audio().calls.some(c=>c[0]==='trick-178'));assert.equal(p.kick.playback,null);
+ app.game.step({brake:true},.6);assert.equal(app.game.state().manual,0);assert.equal(app.errors.length,0);
+ app.elements.get('pause-tricks').onclick();const extra=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL · One Foot 5-0 Manual'));assert(extra);assert.match(extra.children[1].textContent,/I \/ R3/);extra.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('resume-button').onclick();p.speed=9;p.special.land(3000);
+ app.game.step({manual:true},.8);assert.equal(app.game.state().manual,1);assert.match(app.elements.get('combo-name').textContent,/One Foot 5-0 Manual/);app.game.step({},1/120);assert.equal(app.game.state().manual,0);assert.equal(app.errors.length,0);
+});
+
+test('actual backwards travel cannot request a push pose or sound in either stance',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics;
+ for(const mirrored of [false,true]){
+  app.game.respawn();p.stanceMirrored=mirrored;p.speed=-9;p.velocity.set(Math.sin(p.heading)*-9,0,Math.cos(p.heading)*-9);app.audio().calls.length=0;
+  app.game.step({push:true},.2);assert(p.speed<0);assert.equal(p.kick.playback,null);assert(!app.audio().calls.some(c=>c[0]==='push'));
+ }
+ app.game.respawn();p.speed=9;app.game.step({push:true},.2);assert(p.kick.playback,'forward rolling still permits the original kick');assert.equal(app.errors.length,0);
+});
