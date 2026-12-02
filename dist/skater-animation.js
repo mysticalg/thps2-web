@@ -1,4 +1,5 @@
 // Playback selection shared by the renderer and deterministic transition checks.
+export function grabTrickName(input){return input.push?'Nosegrab':input.brake?'Tailgrab':input.turn<-.3?'Melon':input.turn>.3?'Nosegrab':'Indy';}
 export function bailPlayback(clips,reason){
  const name=reason==='SIDEWAYS LANDING'?'bail-side':reason==='TRICK NOT LANDED'?'bail-forward':'bail';
  const clip=clips.find(c=>c.name===name)||clips.find(c=>c.name==='bail');

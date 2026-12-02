@@ -3,6 +3,13 @@ import {TrickInput} from '../dist/trick-input.js';
 import {SkaterPhysics,World} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';
 import {samplePose} from '../dist/skater-pose.js';
 import {selectSkaterAnimation} from '../dist/skater-animation.js';
+import {grabTrickName} from '../dist/skater-animation.js';
+test('forward and back directions survive the trick buffer and choose recovered grab clips',()=>{
+ for(const [direction,name] of [['push','Nosegrab'],['brake','Tailgrab']]){
+  const t=new TrickInput();t.update({grab:true,[direction]:true},1/120,false);
+  const buffered=t.update({},1/120,true);assert.equal(grabTrickName(buffered),name);
+ }
+});
 test('standing start can build speed, release forward, kickflip above Marseille ramp and return',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),p=new SkaterPhysics(new World(data.collision)),t=new TrickInput();
  p.respawn(new Vector3(-49.12083333333334,3.3975,77.05),Math.PI);assert.equal(p.speed,0);

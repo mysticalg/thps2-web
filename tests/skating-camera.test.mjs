@@ -1,6 +1,13 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {Vector3} from '../dist/vendor/three.module.js';import {skatingCameraFrame} from '../dist/skating-camera.js';
 import {SkatingCameraRig,followAirTranslation} from '../dist/skating-camera.js';
 import {PerspectiveCamera} from '../dist/vendor/three.module.js';
+test('vert camera side remains latched through guide loss and changing normals until landing',()=>{
+ const rig=new SkatingCameraRig(),p=new Vector3(0,15,0),guide={normal:new Vector3(0,0,-1),face:{minY:0}};
+ for(let i=0;i<60;i++)rig.frame(p,0,{guide,airborne:true});const weight=rig.weight;
+ for(let i=0;i<30;i++)rig.frame(p,Math.PI,{airborne:true});assert(rig.weight>=weight);assert.equal(rig.guide,guide);
+ const changed={normal:new Vector3(0,0,1),face:{minY:0}},frame=rig.frame(p,Math.PI,{guide:changed,airborne:true});assert(frame.camera.z<0,'camera cannot flip across the skater in the same air');
+ rig.frame(p,0,{airborne:false});rig.frame(p,0,{guide:changed,airborne:true});assert.equal(rig.guide,changed,'a later air can choose its own ramp side');
+});
 test('takeoff and return blend targets without snapping and behave consistently across frame rates',()=>{
  const guide={normal:new Vector3(0,0,-1),face:{minY:5}},p=new Vector3(0,15,10),a=new SkatingCameraRig();
  const ground=a.frame(p,0),first=a.frame(p,0,{guide,dt:1/60});assert(first.target.distanceTo(ground.target)<.6);

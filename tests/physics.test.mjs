@@ -5,6 +5,19 @@ import {World,SkaterPhysics,SCALE} from '../dist/physics.js';
 import {Vector3} from '../dist/vendor/three.module.js';
 const face=(a,b,c,surface=0)=>({a:a.map(v=>v/SCALE),b:b.map(v=>v/SCALE),c:c.map(v=>v/SCALE),flags:0,surface});
 const flat=[face([-50,0,-50],[50,0,-50],[50,0,50]),face([-50,0,-50],[50,0,50],[-50,0,50])];
+test('pressing forward after Marseille vert takeoff cannot cancel the air or alter its return',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),paths=[];
+ for(const forward of [false,true]){
+  const p=new SkaterPhysics(new World(data.collision));p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),Math.PI);p.speed=30;
+  let entered=false,heldFrames=0;const path=[];
+  for(let i=0;i<600;i++){
+   p.step(1/120,{push:entered&&forward});entered||=!!p.vertGuide;if(entered&&forward&&!p.grounded)heldFrames++;
+   path.push(p.position.toArray());if(entered&&p.grounded)break;
+  }
+  assert(entered);assert(p.grounded);if(forward)assert(heldFrames>30);paths.push(path);
+ }
+ assert.deepEqual(paths[0],paths[1],'a forward trick direction must not change the airborne trajectory');
+});
 test('airborne bails fall onto solid ground and slide to rest without trick events',()=>{
  const p=new SkaterPhysics(new World(flat));p.position.set(0,6,0);p.velocity.set(10,-2,0);p.jumpBuffer=.18;p.takeoffGrace=.12;p.beginBail();
  assert.equal(p.jumpBuffer,0);assert.equal(p.takeoffGrace,0);const initialY=p.position.y;

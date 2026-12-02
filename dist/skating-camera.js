@@ -1,10 +1,13 @@
 import {Vector3} from './vendor/three.module.js';
 export class SkatingCameraRig {
  constructor(){this.reset();}
- reset(){this.guide=null;this.weight=0;}
+ reset(){this.guide=null;this.weight=0;this.wasAirborne=false;}
  frame(position,heading,{guide=null,high=false,dt=1/60,airborne=false,subject=null}={}){
-  if(guide)this.guide=guide;
-  this.weight+=(Number(!!guide)-this.weight)*(1-Math.exp(-7*Math.max(0,dt)));
+  if(airborne&&!this.wasAirborne)this.guide=guide;
+  if(guide&&!this.guide)this.guide=guide;
+  this.wasAirborne=airborne;
+  const guided=!!guide||(airborne&&!!this.guide);
+  this.weight+=(Number(guided)-this.weight)*(1-Math.exp(-7*Math.max(0,dt)));
   const normal=skatingCameraFrame(position,heading,{high,airborne,subject});
   if(this.guide&&this.weight>1e-5){
    const air=skatingCameraFrame(position,heading,{guide:this.guide,high,airborne,subject});

@@ -5,7 +5,7 @@ export class TrickInput {
   update(input,dt,air,ready=true){
     this.pending=this.pending.filter(p=>(p.remaining-=dt)>0);
     for(const action of ['flip','grab'])if(input[action]&&!this.previous[action]){
-      this.pending.push({action,turn:input.turn||0,remaining:.12});
+      this.pending.push({action,turn:input.turn||0,push:!!input.push,brake:!!input.brake,remaining:.12});
     }
     this.previous={flip:!!input.flip,grab:!!input.grab};
     if(!air||!ready)return null;

@@ -55,6 +55,7 @@ def convert(src,dest):
  bindings={'rolling':('hangar',0),'rolling-metal':('hangar',1),'land':('hangar',5),'grind':('hangar',0xb),'grind-start':('hangar',5),'grind-end':('hangar',6),'wallride':('skate2g',0xf),'letter':('skate2g',0x14),'pickup':('skate2g',0x12),'push':('skate2g',0x22),'bail':('skate2g',0x1c),'ollie':('skate2g',0x17),'helicopter-start':('hangar',0x131),'helicopter-loop':('hangar',0x168),'helicopter-end':('hangar',0x132)}
  bindings['ollie']=('hangar',6)
  bindings['ollie-terrain12']=('hangar',199)
+ bindings.update({'rolling-terrain2':('hangar',1),'rolling-terrain12':('hangar',0x37),'rolling-terrain13':('hangar',0x38)})
  for name,(bank,alias) in bindings.items():manifest['bindings'][name]=manifest['effects'][f'{bank}:{alias}']
  (dest/'audio.json').write_text(json.dumps(manifest,separators=(',',':')))
  print(json.dumps({'banks':len(manifest['banks']),'aliases':sum(b['aliasCount'] for b in manifest['banks']),'bytes':sum(p.stat().st_size for p in audio.glob('*.wav')),'invalidPredictors':sum(e['invalidPredictors'] for b in manifest['banks'] for e in b['entries'])}))

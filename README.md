@@ -14,7 +14,11 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.32
+## Current build — 0.2.33
+
+Transfer intent is chosen before takeoff. Forward input after takeoff cannot detach the vert guide or change the air's trajectory; forward/back plus grab selects the recovered Nosegrab/Tailgrab clips. The air camera retains its chosen guide side for the flight, including brief loss of guide contact, instead of changing placement mid-air. Tests cover identical forward-held/neutral airborne trajectories and camera-side retention; rendered placement acceptance remains outstanding.
+
+Rolling sounds now distinguish recovered terrain types 2, 12 and 13 using aliases 1, 0x37 and 0x38. Other unmapped terrain types explicitly retain the default sample. Surface-bank completeness and audible mix remain unfinished.
 
 Ollies now use alias 6 (199 on terrain 12), corroborated by the recovered jump handler, instead of unverified candidate 23. Flip/grab scoring no longer plays an additional pop. Grind contacts/releases explicitly play their events, with jump-off avoiding a duplicate shared pop. S-K-A-T-E uses the original letter-pickup alias. Score banking and goal messages no longer borrow pickup samples. Full audible mix, retail timing and map/surface-specific SFX remain unverified.
 

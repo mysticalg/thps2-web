@@ -103,7 +103,7 @@ export class SkaterPhysics {
   respawn(position,heading=Math.PI) {
     this.lastFakie=false;
     this.takeoffGrace=0;
-    this.vertGuide=null;this.straightPushTime=0;
+    this.vertGuide=null;this.straightPushTime=0;this.airTransfer=false;
     this.events.length=0;this.groundFace=null;this.pendingJumpStrength=1;
     this.position.copy(position);this.heading=heading;this.velocity.set(0,0,0);this.speed=0;this.grounded=false;this.grind=null;this.normal.copy(UP);this.airtime=0;this.jumpLock=.15;this.jumpBuffer=0;this.lastJump=false;
     const floor=this.world.ground(position.x,position.z,position.y+.8,position.y-5);
@@ -144,9 +144,11 @@ export class SkaterPhysics {
   step(dt,input={}) {
     if(input.fakie&&!this.lastFakie)this.toggleFakie();this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
-    this.straightPushTime=input.push&&Math.abs(input.turn||0)<.1?(this.straightPushTime||0)+dt:0;
-    const transfer=this.straightPushTime>=5/60;
-    if(transfer)this.vertGuide=null;
+    if(this.grounded||this.grind){
+      this.straightPushTime=input.push&&Math.abs(input.turn||0)<.1?(this.straightPushTime||0)+dt:0;
+      this.airTransfer=this.straightPushTime>=5/60;
+    }
+    const transfer=!!this.airTransfer;
     this.jumpLock=Math.max(0,this.jumpLock-dt);
     if(input.jump&&!this.lastJump){this.jumpBuffer=.18;this.pendingJumpStrength=Number.isFinite(input.jumpStrength)?input.jumpStrength:1;}this.lastJump=!!input.jump;
     if(this.jumpBuffer>0){if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){this.jump(this.pendingJumpStrength);this.jumpBuffer=0;}else this.jumpBuffer-=dt;}
@@ -205,7 +207,7 @@ export class SkaterPhysics {
     }
     if(!this.grounded){
       const guide=this.world.airGuide(old,this.position);
-      if(guide&&this.velocity.y>0&&!transfer){
+      if(guide&&this.velocity.y>0&&!transfer&&!this.vertGuide){
         const backwards=this.velocity.x*Math.sin(this.heading)+this.velocity.z*Math.cos(this.heading)<0;
         guide.heading=this.vertGuide?.heading??(this.heading+(backwards?Math.PI:0));
         const entrySpeed=this.velocity.length(),entering=!this.vertGuide;

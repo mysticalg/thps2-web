@@ -1,5 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {skatingSoundAlias} from '../dist/skating-sounds.js';
+import {rollingSoundAlias,rollingSoundNames} from '../dist/skating-sounds.js';
 const manifest=JSON.parse(fs.readFileSync(new URL('../dist/assets/audio.json',import.meta.url)));
+test('recovered terrain rolling choices select distinct original aliases present on Marseille surfaces',()=>{
+ for(const [terrain,alias] of [[0,0],[2,1],[12,0x37],[13,0x38]])assert.equal(manifest.bindings[rollingSoundAlias(terrain)].alias,alias);
+ assert.equal(rollingSoundAlias(8),'rolling','unrecovered terrain types use an explicit fallback');assert.equal(new Set(rollingSoundNames).size,4);
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),types=new Set(data.collision.map(f=>(f.surface>>9)&15));
+ for(const terrain of [2,12,13])assert(types.has(terrain));
+});
 test('ollie uses the recovered jump-handler aliases rather than the old candidate sample',()=>{
  assert.equal(manifest.bindings[skatingSoundAlias('ollie',0)].alias,6);
  assert.equal(manifest.bindings[skatingSoundAlias('ollie',12)].alias,199);
