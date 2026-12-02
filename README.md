@@ -14,7 +14,11 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.65
+## Current build — 0.2.66
+
+Goofy skaters now start in their natural stance. The recovered switch scoring
+latch supplies the20% initial-trick bonus; nollie/fakie labels follow its source
+branches. Four School II HD sheets cover64 further texture paths.
 
 Steep bowl carving now uses the surface frame, and visible ramp alignment
 interpolates through ascent and descent. Retail trick history supplies repeat

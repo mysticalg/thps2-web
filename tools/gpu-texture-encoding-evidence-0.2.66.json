@@ -1,0 +1,90 @@
+{
+  "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+  "encoder": "Binomial Basis Universal v2_50 WASM",
+  "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+  "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+  "pngjsVersion": "7.0.0",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "sourceSha256": "8ce2cc284733c1420c43221a8beb8b2f9a661e2db6af9e972935f0af72146bba",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourcePngBytes": 3990842,
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "ktx2Bytes": 2029739,
+  "ktx2Sha256": "1a36bf37cf0c67f5acd20ab27c32270534dfe002bf009ddf99df39874915141e",
+  "rgba8MipBytes": 8412932,
+  "bc7MipBytes": 2105968,
+  "psnrRgbAgainstAlignedSource": 44.409218410658305,
+  "encodeMs": 26830.1801,
+  "rows": [
+    {
+      "level": 0,
+      "width": 1256,
+      "height": 1256,
+      "bc7Bytes": 1577536
+    },
+    {
+      "level": 1,
+      "width": 628,
+      "height": 628,
+      "bc7Bytes": 394384
+    },
+    {
+      "level": 2,
+      "width": 314,
+      "height": 314,
+      "bc7Bytes": 99856
+    },
+    {
+      "level": 3,
+      "width": 157,
+      "height": 157,
+      "bc7Bytes": 25600
+    },
+    {
+      "level": 4,
+      "width": 78,
+      "height": 78,
+      "bc7Bytes": 6400
+    },
+    {
+      "level": 5,
+      "width": 39,
+      "height": 39,
+      "bc7Bytes": 1600
+    },
+    {
+      "level": 6,
+      "width": 19,
+      "height": 19,
+      "bc7Bytes": 400
+    },
+    {
+      "level": 7,
+      "width": 9,
+      "height": 9,
+      "bc7Bytes": 144
+    },
+    {
+      "level": 8,
+      "width": 4,
+      "height": 4,
+      "bc7Bytes": 16
+    },
+    {
+      "level": 9,
+      "width": 2,
+      "height": 2,
+      "bc7Bytes": 16
+    },
+    {
+      "level": 10,
+      "width": 1,
+      "height": 1,
+      "bc7Bytes": 16
+    }
+  ]
+}

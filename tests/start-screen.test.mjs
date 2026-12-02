@@ -33,7 +33,7 @@ test('start screen remembers a skater, waits for a changed model and starts with
  app.unblock();await pending;assert(!start.disabled);assert.equal(app.game.state().character,'steamer');assert.equal(app.storage.get('thps2-character-qa'),'steamer');
  start.onclick();assert(app.game.state().running);assert(app.elements.get('start-screen').hidden);app.game.step({push:true},.5);assert.equal(app.game.multiplayer.latest.character,'steamer');
  const avatar=app.game.scene.children[1];assert.equal(avatar.children.length,19);const positions=[];avatar.traverse(o=>{if(o.isMesh)positions.push(...o.geometry.attributes.position.array);});assert(positions.every(Number.isFinite));
- app.game.step({fakie:true},1.2);assert.equal(avatar.scale.x,-1);assert.equal(app.game.multiplayer.latest.mirrored,true);assert.equal(app.errors.length,0);
+ assert.equal(app.game.physics.stanceMirrored,true,'Steamer starts in her natural goofy stance');app.game.step({fakie:true},1.2);assert.equal(avatar.scale.x,1);assert.equal(app.game.multiplayer.latest.mirrored,false);assert.equal(app.errors.length,0);
 });
 test('controller shoulders cycle characters once per press before Start',async()=>{
  const app=await boot('hawk'),buttons=Array.from({length:16},()=>({pressed:false})),pad={connected:true,axes:[0,0,0,0],buttons};app.pad(pad);
@@ -270,4 +270,22 @@ test('actual air inputs multiply every trick in a spin run and a plain spinning 
  app.game.step({spinRate:Math.PI*2},.5);assert.equal(app.game.state().combo,400);assert.equal(app.game.state().multiplier,2);assert.match(app.elements.get('combo-name').textContent,/360° Kickflip/);
  land();assert.equal(app.game.state().total,800,'spin scales both moves, then the chain multiplier applies');
  air();app.game.step({spinRate:Math.PI*2},1);assert.equal(app.game.state().combo,0);land();assert.equal(app.game.state().total,1000,'a360 ollie awards100 raw points with a2x spin factor');assert.equal(app.errors.length,0);
+});
+
+
+test('natural goofy stance starts regular; switch bonus latches through air and clears16 ticks after landing',async()=>{
+ const goofy=await boot('mullen');goofy.elements.get('start-button').onclick();goofy.game.step({},.6);assert(goofy.game.physics.stanceMirrored);assert.equal(goofy.game.state().stanceBonus,0);assert.equal(goofy.elements.get('stance-label').hidden,true);assert.equal(goofy.elements.get('state-label').textContent,'SKATING');
+ const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();app.game.step({fakie:true},1.2);assert(p.stanceMirrored);assert.equal(app.game.state().stanceBonus,1);assert.equal(app.elements.get('stance-label').textContent,'SWITCH');
+ p.position.y=1000;p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;app.game.step({direction:3,flip:true,spinRate:0},1/120);app.game.step({spinRate:0},.7);assert.equal(app.game.state().combo,120,'switch scales the native100 point award');
+ p.stanceMirrored=false;app.game.step({spinRate:0},.1);assert.equal(app.game.state().stanceBonus,1,'an in-air stance change cannot reclassify the takeoff bonus');
+ p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);for(let i=0;i<30&&!p.grounded;i++)app.game.step({spinRate:0},1/120);assert(p.grounded);assert.equal(app.game.state().stanceBonus,1);app.game.step({},15/60);assert.equal(app.game.state().stanceBonus,1,'15/60 seconds does not clear the landing latch');app.game.step({},1/60);assert.equal(app.game.state().stanceBonus,0,'16/60 source ticks clear the latch');assert.equal(app.game.state().total,120);assert.equal(app.errors.length,0);
+});
+
+test('nollie display alone does not enable the switch bonus, and Special is independent',async()=>{
+ const values=[];for(const switched of [false,true]){
+  const app=await boot('hawk');app.elements.get('start-button').onclick();if(switched)app.game.step({fakie:true},1.2);else app.game.step({},.6);const p=app.game.physics;
+  p.position.y=1000;p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;app.game.step({direction:3,flip:true,nollie:true,spinRate:0},1/120);app.game.step({nollie:true,spinRate:0},.7);
+  assert.equal(app.game.state().stanceBonus,switched?2:0);assert.equal(app.elements.get('stance-label').textContent,switched?'FAKIE':'NOLLIE');assert.match(app.elements.get('combo-name').textContent,/Nollie/);values.push(app.game.state().combo);assert.equal(app.errors.length,0);
+ }assert(values[0]>0);assert.equal(values[1],Math.trunc(values[0]*1.2));
+ const app=await boot('hawk');app.elements.get('start-button').onclick();app.game.step({},.6);const p=app.game.physics;p.special.land(3000);p.position.y=1000;p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;app.game.step({direction:3,flip:true,spinRate:0},1/120);app.game.step({spinRate:0},.7);assert(p.special.active);assert.equal(app.game.state().stanceBonus,0);assert.equal(app.game.state().combo,100);
 });

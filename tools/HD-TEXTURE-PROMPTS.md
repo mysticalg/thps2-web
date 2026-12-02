@@ -172,3 +172,33 @@ unused lower cells flat gray, with no extra artwork. Final exec-298ced14-1414-
 cropped or edited after generation. Original masks and blend colours remain
 separate. All128 tracked Hangar level/object texture paths now resolve to the
 eight HD sheets; other parks still have substantial missing HD coverage.
+
+
+Release0.2.66 adds unchanged built-in imagegen outputs school-ii-hd-01.png through
+school-ii-hd-04.png,1254-square registered4x4 sheets. Each inspected original
+sheet was the edit target and exact UV-layout reference. Common brief: preserve
+sixteen equal cells with no gutters/borders/margins, low-frequency colours,
+crops, trim, windows, silhouettes and functional gradients; restore detailed
+orthographic diffuse material artwork without scenes, perspective, new lighting,
+shadows, text, extra architecture or hardware on plain/functional cells.
+
+01: restore pale blue-gray plaster/concrete, grass, warm concrete/asphalt,
+blue-trim white panel, tan brick and its narrow window. Keep gray soft shadow
+cells simple grayscale functional patterns. Final exec-cff9ee08-43b1-4d0b-ab16-
+0f9936936c1e.png copied to dist/assets/hd/school-ii-hd-01.png.
+02: restore pale/blue-gray concrete, plaster, brickwork, school window strips,
+grass edge and warm red-brown floor. Keep the gray top-left shadow cell simple.
+Final exec-2686ec7f-02d2-4954-8f00-403f9e07fb6e.png copied to school-ii-hd-02.png.
+03: restore gray concrete, tan/red brick, rectangular windows, white horizontal
+panel bands, blue painted pavement and diagonal yellow edge. Preserve every
+seam, trim height, colour block and window. Final exec-0967efc8-7d3b-47f2-98a7-
+2cb42ac6c039.png copied to school-ii-hd-03.png.
+04: restore warm plaster/concrete, ochre/blue painted materials, blue/gray brick,
+school walls/windows, brown grass-like ground and red brick, keeping horizontal
+trim and narrow-window boundaries. Final exec-28e3f4fa-f449-4b31-86cf-e4309307ef5e.png
+copied to school-ii-hd-04.png. Original masks/blend colours remain source data.
+
+Twelve of99 planned sheets are admitted. Additional paths registered now total
+242 including19 exact prior-image matches;1307 additional paths and87 planned
+sheets remain. School II main park coverage is72 paths; its remaining artwork,
+object textures and full campaign scripts are unfinished.

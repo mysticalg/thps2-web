@@ -106,3 +106,17 @@ AMD FX-8320 CPU in Node. It groups runs in linear time and caps the queue at50.
 The report records Node/CPU and all twelve maps. These are CPU/asset estimates;
 actual browser FPS, stutters, visual appearance and controller feel remain
 unverified with local browser access unavailable.
+
+
+## School II and compression experiment (0.2.66)
+
+The new audit accepts explicit newly admitted sheet filenames as argument3:
+node tools/audit_park_render_assets.mjs tools/render-asset-budget-0.2.66.json school-ii-hd-01.png,school-ii-hd-02.png,school-ii-hd-03.png,school-ii-hd-04.png
+
+For static visible School II geometry, source groups247; previous batching246;
+new batching192. PNG transfer estimate22.94→34.60MiB; estimated RGBA8 GPU mips
+58.71→89.84MiB. Skaters, dynamic prototypes, skies, shadows, framebuffers and
+driver allocations remain excluded. These estimates do not prove GPU FPS.
+The independent compressed-format experiment and its4x memory opportunity,
+dimension alignment, decoder parity and remaining renderer work are recorded
+in GPU-TEXTURE-COMPRESSION.md, not enabled as runtime graphics in this release.

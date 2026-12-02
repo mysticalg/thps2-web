@@ -53,6 +53,7 @@ jobs:
           node --check dist/retail-kick.js
           node --check dist/camera-orbit.js
           node --check dist/stance-switch.js
+          node --check dist/stance-score.js
           node --check dist/character-resources.js
           node --check dist/characters.js
           node --check dist/render-surfaces.js

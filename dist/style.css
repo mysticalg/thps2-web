@@ -15,3 +15,5 @@
 #controls-copy{font-size:12px;line-height:1.5;color:#c7dce6;max-width:500px;margin:-5px 0 14px}#touch[data-controls="720"] .touch-tricks{grid-template-columns:repeat(3,56px);grid-auto-rows:48px;grid-template-rows:48px 48px}#touch[data-controls="720"] button{min-height:45px}@media(max-width:500px){#touch[data-controls="720"] .touch-tricks,#touch[data-controls="720"] .touch-steer{grid-template-columns:repeat(3,44px);gap:5px}}
 
 #performance-hud{font:11px monospace;letter-spacing:0;margin-top:4px;color:#d6f5ca;text-shadow:1px 1px 3px #000}
+
+#stance-label{color:#f5d54b;font-size:.8em;letter-spacing:.08em;margin-left:.5em}

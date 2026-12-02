@@ -1,0 +1,7162 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "0x80063c04",
+  "method": "Execute retail DisplaySwitchness, including its scoring latch.\n\nThe panel-visibility query is controlled. Sprite Draw virtual calls are output\nboundaries recording their selected sprite. All bonus/stance decisions execute.\n",
+  "cases": [
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 1,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 2,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 4,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 5,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 0,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 1,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Switch"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 0,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 0
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 15
+      },
+      "value": 2,
+      "label": "Fakie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 16
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 8,
+        "mirrored": 1,
+        "naturalMirrored": 1,
+        "nollie": 1,
+        "framesSinceLanding": 17
+      },
+      "value": 0,
+      "label": "Nollie"
+    },
+    {
+      "input": {
+        "initial": 0,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17,
+        "hidden": 1
+      },
+      "value": 0,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 1,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17,
+        "hidden": 1
+      },
+      "value": 1,
+      "label": null
+    },
+    {
+      "input": {
+        "initial": 2,
+        "state": 0,
+        "mirrored": 1,
+        "naturalMirrored": 0,
+        "nollie": 1,
+        "framesSinceLanding": 17,
+        "hidden": 1
+      },
+      "value": 2,
+      "label": null
+    }
+  ],
+  "initialization": [
+    {
+      "naturalMirrored": 0,
+      "flags": 0,
+      "resultFlags": 0
+    },
+    {
+      "naturalMirrored": 0,
+      "flags": 4,
+      "resultFlags": 4
+    },
+    {
+      "naturalMirrored": 1,
+      "flags": 0,
+      "resultFlags": 2
+    },
+    {
+      "naturalMirrored": 1,
+      "flags": 4,
+      "resultFlags": 6
+    }
+  ],
+  "clock": [
+    {
+      "scale": 64,
+      "steps": 1,
+      "frames": 0,
+      "shifted": 128
+    },
+    {
+      "scale": 64,
+      "steps": 2,
+      "frames": 1,
+      "shifted": 256
+    },
+    {
+      "scale": 64,
+      "steps": 15,
+      "frames": 7,
+      "shifted": 1920
+    },
+    {
+      "scale": 64,
+      "steps": 16,
+      "frames": 8,
+      "shifted": 2048
+    },
+    {
+      "scale": 64,
+      "steps": 30,
+      "frames": 15,
+      "shifted": 3840
+    },
+    {
+      "scale": 64,
+      "steps": 60,
+      "frames": 30,
+      "shifted": 7680
+    },
+    {
+      "scale": 128,
+      "steps": 1,
+      "frames": 1,
+      "shifted": 256
+    },
+    {
+      "scale": 128,
+      "steps": 2,
+      "frames": 2,
+      "shifted": 512
+    },
+    {
+      "scale": 128,
+      "steps": 15,
+      "frames": 15,
+      "shifted": 3840
+    },
+    {
+      "scale": 128,
+      "steps": 16,
+      "frames": 16,
+      "shifted": 4096
+    },
+    {
+      "scale": 128,
+      "steps": 30,
+      "frames": 30,
+      "shifted": 7680
+    },
+    {
+      "scale": 128,
+      "steps": 60,
+      "frames": 60,
+      "shifted": 15360
+    },
+    {
+      "scale": 256,
+      "steps": 1,
+      "frames": 2,
+      "shifted": 512
+    },
+    {
+      "scale": 256,
+      "steps": 2,
+      "frames": 4,
+      "shifted": 1024
+    },
+    {
+      "scale": 256,
+      "steps": 15,
+      "frames": 30,
+      "shifted": 7680
+    },
+    {
+      "scale": 256,
+      "steps": 16,
+      "frames": 32,
+      "shifted": 8192
+    },
+    {
+      "scale": 256,
+      "steps": 30,
+      "frames": 60,
+      "shifted": 15360
+    },
+    {
+      "scale": 256,
+      "steps": 60,
+      "frames": 120,
+      "shifted": 30720
+    },
+    {
+      "scale": 384,
+      "steps": 1,
+      "frames": 3,
+      "shifted": 768
+    },
+    {
+      "scale": 384,
+      "steps": 2,
+      "frames": 6,
+      "shifted": 1536
+    },
+    {
+      "scale": 384,
+      "steps": 15,
+      "frames": 45,
+      "shifted": 11520
+    },
+    {
+      "scale": 384,
+      "steps": 16,
+      "frames": 48,
+      "shifted": 12288
+    },
+    {
+      "scale": 384,
+      "steps": 30,
+      "frames": 90,
+      "shifted": 23040
+    },
+    {
+      "scale": 384,
+      "steps": 60,
+      "frames": 180,
+      "shifted": 46080
+    },
+    {
+      "scale": 512,
+      "steps": 1,
+      "frames": 4,
+      "shifted": 1024
+    },
+    {
+      "scale": 512,
+      "steps": 2,
+      "frames": 8,
+      "shifted": 2048
+    },
+    {
+      "scale": 512,
+      "steps": 15,
+      "frames": 60,
+      "shifted": 15360
+    },
+    {
+      "scale": 512,
+      "steps": 16,
+      "frames": 64,
+      "shifted": 16384
+    },
+    {
+      "scale": 512,
+      "steps": 30,
+      "frames": 120,
+      "shifted": 30720
+    },
+    {
+      "scale": 512,
+      "steps": 60,
+      "frames": 240,
+      "shifted": 61440
+    }
+  ]
+}

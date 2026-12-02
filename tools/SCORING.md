@@ -106,3 +106,44 @@ flags do not establish classification parity.
 
 Reproduce: python tools/probe_retail_queue.py
 Then: node --test tests/trick-queue.test.mjs tests/start-screen.test.mjs
+
+
+## Switch/nollie latch and initial stance,0.2.66
+
+The retail DisplaySwitchness routine80063c04 owns the20% scoring latch at actor
+19f0. probe_retail_stance_bonus.py executes579 cases covering physics states,
+initial latch values, natural/render stance combinations, nollie state,15/16
+frame boundaries and hidden panels. Runtime age subtracts global clock stamps
+so a landing halfway through a60Hz tick keeps the original counter phase. Only the panel visibility query and sprite
+Draw outputs are controlled. All branch decisions execute. JavaScript matches
+both the retained value and selected Switch/Nollie/Fakie label.
+
+MAIN updates XFramesShifted by TimeScale*2, so its XFrames counter is60Hz
+while scripts advance at30Hz. Thirty executed retail MAIN clock-kernel cases
+(8003af18..af84) verify the accumulator at multiple time scales. On supported states (anything except ordinary/
+guided air1/2), at least16 source60Hz ticks since landing permit a stance comparison. A render mirror different
+from the skater's natural mirror sets value1; matching stance clears it. In
+air, the prior value is retained. Nollie alone displays Nollie with no scoring
+bonus; combined switch+nollie displays Fakie and retains nonzero value2. Both
+nonzero values cause the same120% initial point calculation already captured
+in the retail queue evidence. Held ticks add unscaled raw points afterward.
+This is independent of the Special meter. The latch belongs to the skater,
+not the combo, and survives banking.
+
+Retail creation kernel8003b518..530 also stores the natural mirror and sets
+render mirror bit1 for goofy skaters. Four executed kernel cases preserve other
+flag bits. The demo MAIN creation source corroborates the meaning. The browser
+previously initialized all characters to false, putting goofy skaters in an
+unintended switch stance. Spawn/reset and startup selection now initialize the
+selected natural mirror; the animation and peer state receive that mirror.
+
+Actual game-loop checks verify natural goofy starts, source100→120 switch
+awards, unchanged bonus across an in-air stance change, retention immediately
+after landing, clearance after16 ticks, nollie/fakie labels and Special
+independence. The browser's existing hold-N/L3 nollie input remains an explicit
+control adaptation; this does not establish native nollie-toggle scheduling.
+Perfect/sloppy classification, campaign/gap/bonus details and complete original
+scheduler/32-bit overflow parity still remain open.
+
+Reproduce: python tools/probe_retail_stance_bonus.py
+Then: node --test tests/stance-score.test.mjs tests/start-screen.test.mjs

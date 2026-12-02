@@ -14,9 +14,9 @@ individual evidence documents and tests; live acceptance is not inferred.
 HD: Marseille153 source slots and128 skater paths were registered previously.
 The additional-park audit covers1549 source paths. Nineteen exactly match an
 existing restored image. The persistent plan has99 registered4×4 sheets;
-eight Hangar sheets are admitted, covering159 source paths including aliases.
-Total new registrations are178;1371 additional paths and91 planned sheets
-remain. All128 tracked Hangar level/object paths now resolve to HD artwork. Final generated PNGs are copied unchanged. Functional blend colours
+eight Hangar and four School II sheets are admitted, covering223 source paths
+including aliases. Total new registrations are242;1307 additional paths and87
+planned sheets remain. All128 tracked Hangar level/object paths now resolve to HD artwork. Final generated PNGs are copied unchanged. Functional blend colours
 and original transparency remain source data. See the generation briefs and
 `hd-additional-parks-layout.json`. Do not claim complete HD park coverage.
 
@@ -25,8 +25,9 @@ source-geometry parity fixtures, opaque atlas batching and independent
 render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
 controller acceptance remain unverified. Unused character GPU resources now release after the last local/remote body
 leaves; lifecycle regressions cover roster cycling and shared resources.
-Compressed GPU textures and live memory measurements still need work before
-admitting every planned sheet. See `PERFORMANCE.md`.
+A block-aligned GPU compression prototype passes CPU transcoding through the
+Three r170 decoder. It is not connected to the game loader; renderer upload,
+image quality and live memory/FPS still need verification before general use. See `PERFORMANCE.md`.
 
 Gameplay/items: Hangar has pickups, ten goal conditions, barrel clusters,
 Hangtime and pipe routes and reconstructed secret switches. An ordinary
@@ -69,3 +70,11 @@ Switch/nollie bonus latch, landing classification, exact linking scheduler and
 campaign/bonus scoring remain open. Eight Hangar HD sheets cover all128 tracked
 park/object paths. Static Hangar groups77→71; estimated level RGBA8 texture
 mips41→65MiB. These are asset/CPU audits, not GPU FPS measurements.
+
+Release0.2.66 integrates the retail switch/nollie scoring latch, supported by579
+executed DisplaySwitchness cases,30 retail clock-kernel cases and actual game-loop checks. Goofy characters
+now initialize in their natural render stance. School II has64 further HD
+paths (72 main-park paths registered including prior exact reuse). Static level
+groups246→192, estimated level RGBA8 mips58.7→89.8MiB. Compression tool/probe
+results are recorded separately in GPU-TEXTURE-COMPRESSION.md; no compressed
+runtime or actual GPU FPS acceptance is claimed.
