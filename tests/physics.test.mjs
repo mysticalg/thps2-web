@@ -38,3 +38,32 @@ test('all converted texture references exist and animation matrices are finite',
  const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
  for(const c of clips)for(const f of c.frames){assert.equal(f.length,19);for(const m of f){assert.equal(m.length,12);assert(m.every(Number.isFinite));}}
 });
+
+test('landing a 180 preserves backward travel instead of reversing momentum',()=>{
+ const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,.5,0),0);s.position.y=.5;s.grounded=false;s.velocity.set(0,-3,-10);s.jumpLock=0;
+ for(let i=0;i<120&&!s.grounded;i++)s.step(1/120,{});
+ assert(s.grounded);assert(s.speed<0,'a fakie landing must retain signed speed');const z=s.position.z;
+ s.step(1/120,{});assert(s.position.z<z,'the board must continue along its incoming travel direction');assert(!s.events.includes('bail'));
+});
+
+test('pushing and braking work progressively while rolling fakie',()=>{
+ const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,0,0),0);s.speed=-10;s.step(1/120,{push:true});assert(s.speed<-10);
+ s.speed=-10;s.step(1/120,{brake:true});assert(s.speed>-10&&s.speed<-9,'braking must decelerate without stopping instantly');
+ for(let i=0;i<120;i++)s.step(1/120,{brake:true});assert(Math.abs(s.speed)<.01);
+});
+
+test('body collision does not push away from a triangle lying below the capsule',()=>{
+ const w=new World([face([0,0,0],[10,0,0],[10,1,0])]),p=new Vector3(.1,0,.1),before=p.clone();
+ assert.equal(w.walls(p),false);assert(p.distanceTo(before)<1e-10);
+});
+
+test('a flat-topped curb blocks riding but remains reachable with an ollie',()=>{
+ const top=[face([-50,.6,-4],[50,.6,-4],[50,.6,-50]),face([-50,.6,-4],[50,.6,-50],[-50,.6,-50])];
+ const wall=[face([-50,0,-4],[50,0,-4],[50,.6,-4]),face([-50,0,-4],[50,.6,-4],[-50,.6,-4])];
+ for(const jump of [false,true]){
+  const s=new SkaterPhysics(new World([...flat,...top,...wall]));s.respawn(new Vector3(0,0,0));s.speed=8;
+  for(let i=0;i<240;i++)s.step(1/120,{push:true,jump:jump&&i>=20&&i<28});
+  if(jump){assert(s.grounded);assert(s.position.z<-4);assert(Math.abs(s.position.y-.66)<.01);}
+  else{assert(s.position.z>-4);assert(s.position.y<.2,'riding must not snap upward onto a curb');}
+ }
+});

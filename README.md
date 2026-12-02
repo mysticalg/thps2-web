@@ -14,7 +14,7 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.1
+## Current build — 0.2.2
 
 This is a playable work in progress. Marseille shared free skate is the current test focus. This release is not a claim of original-game parity or a fully verified first level.
 
@@ -32,7 +32,7 @@ Remaining verification includes a complete playthrough of all ten goals through 
 | Action | Keyboard | Standard gamepad |
 | --- | --- | --- |
 | Push / brake / steer | WASD or arrow keys | Left stick / D-pad |
-| Ollie | Space | A / bottom face button |
+| Crouch / ollie | Hold Space; release to jump | Hold A / bottom face button; release to jump |
 | Flip trick | J | X / left face button |
 | Grab | K | B / right face button |
 | Grind | Hold L near a rail | Hold Y / top face button |
@@ -41,7 +41,9 @@ Remaining verification includes a complete playthrough of all ten goals through 
 | Pause | Escape or P | Start |
 | Camera view | V | Pause menu |
 
-Use steering directions with flip/grab inputs for variations. Hold push while catching a grind to choose Nosegrind. Touch controls appear on coarse-pointer devices. Physical controller compatibility still needs broader user testing.
+Hold the ollie button to prepare the original crouch pose, then release to jump. A brief hold produces a lower hop; a longer hold gives a stronger ollie.
+
+Use steering directions with flip/grab inputs for variations. Hold push while catching a grind to choose Nosegrind. Hold push when entering a manual to choose the original nose-manual pose. Backward landings preserve momentum and allow fakie pushing, braking and manuals. Touch controls appear on coarse-pointer devices. Physical controller compatibility still needs broader user testing.
 
 ## Run locally
 
@@ -59,7 +61,7 @@ Open http://127.0.0.1:8765/ . Do not launch `index.html` as a `file://` URL: the
 npm test
 ```
 
-Tests exercise ground/jump collision, walls, rail release, original geometry and animation data, barrel counting, secret-area conditions, and physics-driven Hangtime/Nosegrind routes. These checks do not replace a complete manual playthrough.
+Tests exercise charge-and-release input, backward landings and braking, low-edge body contact, ground/jump collision, walls, rail release, original geometry and animation data, barrel counting, secret-area conditions, and physics-driven Hangtime/Nosegrind routes. These checks do not replace a complete manual playthrough.
 
 Pushes to `main` run the tests and deploy `dist/` to GitHub Pages through `.github/workflows/pages.yml`. All runtime URLs are relative, so the game works beneath the repository's Pages path.
 

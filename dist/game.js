@@ -4,6 +4,7 @@ import {OriginalAudio} from './audio.js';
 import {HangarRules,FreeSkateRules} from './level-rules.js';
 import {SharedFreeSkate} from './multiplayer.js';
 import {samplePose,skinSkater} from './skater-pose.js';
+import {OllieInput} from './ollie-input.js';
 const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const params=new URLSearchParams(location.search),mapId=params.get('map')==='hangar'?'hangar':'marseille',isMarseille=mapId==='marseille',mapName=isMarseille?'MARSEILLE':'THE HANGAR';
 const renderer=new THREE.WebGLRenderer({canvas:$('game'),antialias:true,powerPreference:'high-performance'});
@@ -14,12 +15,13 @@ const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.12,600);
 const level=new THREE.Group(),avatar=new THREE.Group();scene.add(level,avatar);
 const textureLoader=new THREE.TextureLoader(),textures=new Map(),materials=new Map();
 const keys={},touch={},edges={};let running=false,paused=false,ready=false,mode='free',remaining=120,elapsed=0,last=0,accumulator=0;
+const ollieInput=new OllieInput();
 let physics,world,triggers,skaterData,worldData,objectsData,animations,animationRig,rails=[],pickups=[],parts=new Map(),skaterMeshes=[];
 let interactions,rules;const staticObjects=new Map(),actors=new Map(),debris=[];
 let multiplayer,networkPose={clip:'ride',phase:0,loop:true};
 let animClock=0,ollieAnimation=0,landingAnimation=0,activeClip='',clipBlend=1,previousPose=null,displayPose=null,trickClip=null,trickAnimationTime=0;
 let total=0,combo=0,multiplier=0,trickNames=[],landDelay=0,trickCooldown=0,flipTime=0,grabTime=0,manualTime=0,grindTime=0,balance=0,airSpin=0,airHeading=0,noticeTime=0,bankTime=0,fallTime=0,highCamera=false,soundEnabled=true;
-let previousInput={},manualActive=false,runBestCombo=0,firstOllie=false,resetCount=0,grindName='50-50',bailTimer=0;
+let previousInput={},manualActive=false,manualClip='manual',runBestCombo=0,firstOllie=false,resetCount=0,grindName='50-50',bailTimer=0;
 const safePosition=new THREE.Vector3();let safeHeading=Math.PI;
 const storageKey=params.has('qa')?`thps2-${mapId}-qa`:isMarseille?'thps2-marseille-v1':'thps2-hangar-v1';
 const nameStorageKey=params.has('qa')?'thps2-skater-name-qa':'thps2-skater-name';
@@ -167,6 +169,7 @@ function respawn(name='Start'){
   const start=triggers.restarts.find(r=>r.name===name)||triggers.restarts[0];physics.respawn(new THREE.Vector3(...start.position).multiplyScalar(SCALE),Math.PI-start.angles[1]*Math.PI/2048);
   // Spawn on the original roll-in, heading toward the park.
   if(name==='Start'&&!isMarseille)physics.heading=Math.PI;
+  ollieInput.reset();visualUp.copy(physics.grounded?physics.normal:worldUp);
   camera.position.copy(physics.position).add(new THREE.Vector3(0,4,9));camera.lookAt(physics.position.clone().add(new THREE.Vector3(0,1.6,0)));
   combo=0;multiplier=0;trickNames=[];landDelay=0;manualTime=0;grindTime=0;manualActive=false;balance=0;fallTime=0;airSpin=0;previousInput={};resetCount++;updateCombo();safePosition.copy(physics.position);safeHeading=physics.heading;bailTimer=0;trickClip=null;
 }
@@ -178,7 +181,7 @@ function restartRun(){
   respawn();running=true;paused=false;showPause(false);notify(mapName+' · '+(mode==='free'?'FREE SKATE':'2-MINUTE RUN'));
 }
 function start(){initAudio();$('start-screen').hidden=true;$('hud').hidden=$('footer').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches;restartRun();$('game').focus({preventScroll:true});if(isMarseille&&$('online-enabled').checked)multiplayer.connect($('skater-name').value);}
-function showPause(value){paused=value;$('pause-screen').hidden=!value;if(value)originalAudio?.pause();}
+function showPause(value){paused=value;$('pause-screen').hidden=!value;if(value){ollieInput.reset();originalAudio?.pause();}}
 function updateCombo(){
   $('combo-score').textContent=combo?`${Math.round(combo).toLocaleString()} × ${Math.max(1,multiplier)}`:'';
   $('combo-name').textContent=trickNames.slice(-5).join(' + ');
@@ -201,17 +204,18 @@ function checkGoals(){
 }
 function bail(message='BAIL'){
   if(bailTimer>0)return;
+  ollieInput.reset();
   if(combo){$('combo-bank').textContent='COMBO LOST';$('combo-bank').className='';bankTime=2;}
   combo=0;multiplier=0;trickNames=[];rules.clearAttempt();updateCombo();sound('bail');notify(message);bailTimer=1.1;physics.grind=null;physics.speed=0;manualActive=false;flipTime=0;grabTime=0;
 }
 function readInput(){
   const pressed=k=>!!(keys[k]||touch[k]);
-  const input={turn:(pressed('right')?1:0)-(pressed('left')?1:0),push:pressed('push'),brake:pressed('brake'),jump:pressed('jump'),flip:pressed('flip'),grab:pressed('grab'),grind:pressed('grind'),manual:pressed('manual')};
+  const input={turn:(pressed('right')?1:0)-(pressed('left')?1:0),push:pressed('push'),brake:pressed('brake'),crouch:pressed('jump'),flip:pressed('flip'),grab:pressed('grab'),grind:pressed('grind'),manual:pressed('manual')};
   const pads=navigator.getGamepads?.()||[];let pad=null;for(const p of pads)if(p?.connected){pad=p;break;}
   if(pad){
     const b=i=>!!pad.buttons[i]?.pressed;let ax=pad.axes[0]||0,ay=pad.axes[1]||0;
     if(Math.abs(ax)>.18)input.turn=ax;input.turn+=(b(15)?1:0)-(b(14)?1:0);input.turn=clamp(input.turn,-1,1);
-    input.push||=ay<-.25||b(12)||b(7);input.brake||=ay>.4||b(13)||b(6);input.jump||=b(0);input.flip||=b(2);input.grab||=b(1);input.grind||=b(3);input.manual||=b(4);
+    input.push||=ay<-.25||b(12)||b(7);input.brake||=ay>.4||b(13)||b(6);input.crouch||=b(0);input.flip||=b(2);input.grab||=b(1);input.grind||=b(3);input.manual||=b(4);
     if(b(9)&&!edges.padPause){if(!running)start();else if(remaining>0||mode==='free')showPause(!paused);}edges.padPause=b(9);
     if(b(8)&&!edges.padReset&&running)respawn();edges.padReset=b(8);
     $('pad-state').textContent='CONTROLLER';
@@ -247,11 +251,12 @@ for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.da
 function simulate(dt,input){
   elapsed+=dt;if(mode==='session')remaining=Math.max(0,remaining-dt);
   if(bailTimer>0){bailTimer-=dt;if(bailTimer<=0){physics.respawn(safePosition,safeHeading);balance=0;previousInput={};}return;}
+  input=ollieInput.update(input,dt,physics.grounded||!!physics.grind);
   const wasGround=physics.grounded,wasGrind=!!physics.grind;
   const from=physics.position.toArray();
   physics.step(dt,input);
   const air=!physics.grounded&&!physics.grind;
-  if(wasGround&&air){airHeading=physics.heading;airSpin=0;}
+  if(wasGround&&air){airHeading=Math.hypot(physics.velocity.x,physics.velocity.z)>1?Math.atan2(physics.velocity.x,physics.velocity.z):physics.heading;airSpin=0;}
   if(air){airSpin+=input.turn*5.2*dt;}
   for(const event of physics.events.splice(0)){
     if(event==='ollie'){firstOllie=true;ollieAnimation=.7;sound('ollie');}
@@ -270,13 +275,13 @@ function simulate(dt,input){
     if(input.grab&&combo)combo+=dt*100;
   }
   if(physics.grind){grindTime+=dt;combo+=dt*140;balance+=(Math.sin(elapsed*2.2)*.20+Math.sign(balance||1)*.065-input.turn*.8)*dt;}
-  const manual=input.manual&&physics.grounded&&physics.speed>2;
-  if(manual&&!manualActive){addTrick('Manual',150);manualTime=0;balance=0;}
+  const manual=input.manual&&physics.grounded&&Math.abs(physics.speed)>2;
+  if(manual&&!manualActive){manualClip=input.push?'nose-manual':'manual';addTrick((physics.speed<0?'Fakie ':'')+(manualClip==='nose-manual'?'Nose Manual':'Manual'),150);manualTime=0;balance=0;}
   if(manual){manualTime+=dt;combo+=dt*100;landDelay=.2;balance+=(Math.sin(elapsed*1.7)*.17+Math.sign(balance||1)*.07+(input.push?.55:0)-(input.brake?.55:0))*dt;}
   if(Math.abs(balance)>1)bail('LOST BALANCE');
   if(manual||physics.grind){$('balance').hidden=false;$('balance-marker').style.left=`${clamp(50+balance*40,5,95)}%`;}else{$('balance').hidden=true;balance=0;}
   manualActive=manual;
-  if(physics.grounded&&!manual&&Math.abs(physics.normal.y)>.9&&physics.speed>2){safePosition.copy(physics.position);safeHeading=physics.heading;}
+  if(physics.grounded&&!manual&&Math.abs(physics.normal.y)>.9&&Math.abs(physics.speed)>2){safePosition.copy(physics.position);safeHeading=physics.heading;}
   if(physics.grounded&&!manual&&!physics.grind&&combo){landDelay-=dt;if(landDelay<=0)bank();}
   for(const p of pickups){
     if(p.collected)continue;const center=physics.position.clone().add(new THREE.Vector3(0,1.4,0));
@@ -296,18 +301,20 @@ function simulate(dt,input){
   previousInput={...input};
 }
 const desiredCamera=new THREE.Vector3(),cameraTarget=new THREE.Vector3(),cameraRay=new THREE.Raycaster();
+const worldUp=new THREE.Vector3(0,1,0),visualUp=worldUp.clone(),boardForward=new THREE.Vector3(),boardRight=new THREE.Vector3(),boardBasis=new THREE.Matrix4();
 function animateSkater(dt){
   if(running&&!paused)animClock+=dt;
   let name='ride',time=animClock;
   if(bailTimer>0){name='bail';time=1.1-bailTimer;}
   else if(trickClip&&!physics.grounded&&!physics.grind){name=trickClip.name;time=trickAnimationTime;}
   else if(physics.grind){name=grindName==='Nosegrind'?'nosegrind':grindName==='Boardslide'?'backside-boardslide':'fifty-fifty';}
-  else if(manualActive){name='manual';}
+  else if(manualActive){name=manualClip;}
+  else if(ollieInput.crouching){name='crouch';time=Math.min(19/30,ollieInput.holdTime*19/9);}
   else if(ollieAnimation>0){name='ollie';time=.7-ollieAnimation;}
-  else if(!physics.grounded){name=grabTime>0?'air-crouched':'air';}
+  else if(!physics.grounded){name=grabTime>0||previousInput.crouch?'air-crouched':'air';}
   else if(landingAnimation>0){name='landing';time=.35-landingAnimation;}
   else if(previousInput.push&&physics.speed<22){const phase=animClock%1.6;name=phase<.333?'push':'push-recover';time=phase<.333?phase:phase-.333;}
-  const clip=animations.clips.find(c=>c.name===name),loop=['ride','push','push-recover','air','air-crouched','air-upright','manual','nosegrind','fifty-fifty','backside-boardslide'].includes(name);
+  const clip=animations.clips.find(c=>c.name===name),loop=['ride','push','push-recover','air','air-crouched','air-upright','manual','nose-manual','nosegrind','fifty-fifty','backside-boardslide'].includes(name);
   const pose=samplePose(clip,time,loop);networkPose={clip:name,phase:time,loop};
   if(name!==activeClip){previousPose=displayPose;clipBlend=0;activeClip=name;}
   clipBlend=Math.min(1,clipBlend+dt*9);
@@ -318,17 +325,17 @@ function animateSkater(dt){
 function render(dt){
   if(!ready)return;
   const p=physics.position;
-  avatar.position.copy(p);avatar.position.y+=34.32*SCALE;
-  avatar.rotation.set(0,physics.heading+Math.PI,0);
+  visualUp.lerp(physics.grounded?physics.normal:worldUp,1-Math.exp(-14*dt)).normalize();
+  avatar.position.copy(p).addScaledVector(visualUp,34.32*SCALE);
+  boardForward.set(Math.sin(physics.heading+Math.PI),0,Math.cos(physics.heading+Math.PI)).projectOnPlane(visualUp).normalize();
+  boardRight.crossVectors(visualUp,boardForward).normalize();boardForward.crossVectors(boardRight,visualUp).normalize();
+  boardBasis.makeBasis(boardRight,visualUp,boardForward);avatar.quaternion.setFromRotationMatrix(boardBasis);
   animateSkater(dt);
   avatar.scale.setScalar(1);
-  if(physics.grounded){const direction=new THREE.Vector3(Math.sin(physics.heading),0,Math.cos(physics.heading)),right=new THREE.Vector3(Math.cos(physics.heading),0,-Math.sin(physics.heading));
-    avatar.rotation.x=clamp(-physics.normal.dot(direction)*.55,-.55,.55);avatar.rotation.z=clamp(physics.normal.dot(right)*.45,-.4,.4);
-  }
-  if(multiplayer){if(running)multiplayer.update({...networkPose,p:avatar.position.toArray(),r:[avatar.rotation.x,avatar.rotation.y,avatar.rotation.z],paused});multiplayer.render();}
+  if(multiplayer){if(running)multiplayer.update({...networkPose,p:avatar.position.toArray(),r:[avatar.rotation.x,avatar.rotation.y,avatar.rotation.z],paused:paused||(networkPose.clip==='crouch'&&ollieInput.holdTime>=.3)});multiplayer.render();}
   const floor=world.ground(p.x,p.z,p.y+.2,-100);
   shadow.visible=!!floor;if(floor){shadow.position.set(p.x,floor.y+.035,p.z);shadow.material.opacity=clamp(1-(p.y-floor.y)/20,.1,.8);shadow.rotation.z=-physics.heading;}
-  const cameraHeading=!physics.grounded&&!physics.grind?airHeading:physics.heading;
+  const cameraHeading=!physics.grounded&&!physics.grind?airHeading:physics.heading+(physics.grounded&&physics.speed< -1?Math.PI:0);
   const forward=new THREE.Vector3(Math.sin(cameraHeading),0,Math.cos(cameraHeading));
   const distance=highCamera?14:9.5;
   desiredCamera.copy(p).addScaledVector(forward,-distance);desiredCamera.y+=highCamera?8:5.1;
@@ -343,7 +350,7 @@ function render(dt){
   if(originalAudio){const active=running&&!paused&&bailTimer<=0;originalAudio.loop('rolling',active&&physics.grounded?Math.min(.20,Math.abs(physics.speed)*.008):0,clamp(.65+Math.abs(physics.speed)*.025,.65,1.5));originalAudio.loop('grind',active&&physics.grind?.speed?Math.min(.3,physics.grind.speed*.015):0);}
   $('score').textContent=total.toLocaleString();$('best').textContent=`BEST ${high.toLocaleString()}`;$('mode-label').textContent=mode==='free'?'FREE SKATE':'SESSION';$('timer').textContent=mode==='free'?'∞':`${Math.floor(remaining/60)}:${Math.floor(remaining%60).toString().padStart(2,'0')}`;
   $('speed').textContent=`${Math.round((physics.grind?.speed||Math.hypot(physics.velocity.x,physics.velocity.z))*3.6)} km/h`;
-  $('state-label').textContent=physics.grind?'GRINDING':manualActive?'MANUAL':physics.grounded?'SKATING':'AIR';
+  $('state-label').textContent=physics.grind?'GRINDING':manualActive?(manualClip==='nose-manual'?'NOSE MANUAL':'MANUAL'):ollieInput.crouching?'CROUCHING':physics.grounded?(physics.speed< -1?'FAKIE':'SKATING'):'AIR';
   if(combo)updateCombo();
 }
 function frame(ms){

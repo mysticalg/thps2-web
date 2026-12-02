@@ -30,6 +30,7 @@ jobs:
           node --check dist/multiplayer.js
           node --check dist/network-state.js
           node --check dist/skater-pose.js
+          node --check dist/ollie-input.js
       - name: Test physics, assets and original level routes
         run: npm test
       - uses: actions/configure-pages@v5
