@@ -1,0 +1,24 @@
+{
+  "tool": "built-in imagegen",
+  "originalsCopiedUnchanged": true,
+  "notes": "Dedicated full-frame restorations of Philadelphia sources whose shared planner cells belong to unadmitted Skatestreet sheets. Original foliage source mask controls runtime colour/shadow cutouts; generated alpha is preserved in the PNG but is not the runtime mask.",
+  "assets": [
+    {
+      "output": "dist/assets/hd/philadelphia-concrete.png",
+      "source": "exec-31c49863-7406-441b-920f-328a968bd048.png",
+      "prompt": "Restore the supplied small gray/taupe concrete game texture into a full-frame high-resolution seamless concrete albedo. Preserve its neutral warm gray palette, subtle tiny speckles and understated mottling. This is smooth skateable poured concrete, fine aggregate and small pores at a consistent scale. Uniform flat orthographic surface, neutral even diffuse lighting. No large cracks, no blocks, no stones, no dramatic relief, no shadows, stains forming objects, seams, grid, text or borders. Fine crisp believable grain replacing original low-resolution noise, seamless matching edges. One continuous square material, not a scene or an atlas.",
+      "reference": "dist/assets/philadelphia-68a0e8bc.png",
+      "sha256": "0b8f166dfab22bbc87e621260b8936104acf2136d2112413d4db239a178c2f65",
+      "referenceSha256": "a3bdcd488f2d8c298dbbc3c8d30093b4d7cca7e219b5befb6ac7f987ccebdfe8"
+    },
+    {
+      "output": "dist/assets/hd/philadelphia-foliage.png",
+      "source": "exec-2c21b381-41ef-44ee-90f9-7c7d2de8a2ee.png",
+      "prompt": "Restore the supplied small game foliage sprite as crisp high-definition diffuse foliage artwork. Keep the EXACT source layout and silhouette: dense irregular lobed cluster of small olive/yellow-green leaves and pale twigs centered in the square, reaching the same edges, with the same sparse individual leaf/twig positions around the lower sides. Preserve original subdued olive palette, bright muted yellow-green leaves and darker gray-green inner clusters. Many distinct fine natural leaves and slender branching twigs, flat front-facing orthographic game billboard texture, neutral even diffuse illumination. Do not turn this into a new full tree with trunk, a forest scene, a round bush ball or a landscape. Do not move foliage into originally empty peripheral spaces. Outside the original leaf-and-twig silhouette must be truly transparent, no checkerboard, olive rectangular panels, backdrop, cast shadow, text, frame or border. Keep the original exact graphic proportions while replacing coarse pixel clusters with fine botanical leaf detail. Runtime will additionally retain the original silhouette mask.",
+      "reference": "dist/assets/philadelphia-69bb60d3.png",
+      "transparentBackground": true,
+      "sha256": "64c665fbe5564e0c83364b5271973fedbe895e004811d011de137c0253f609f0",
+      "referenceSha256": "8f88b0e9b5508b426f92fb95ac16f2589f075874cfc38ba7ea68fac4fe809001"
+    }
+  ]
+}

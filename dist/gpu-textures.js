@@ -315,6 +315,24 @@ export const GPU_TEXTURES={
   "bytes": 1465555,
   "bc7MipBytes": 2105968
  },
+ "assets/hd/philadelphia-concrete.png": {
+  "path": "assets/gpu/philadelphia-concrete.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "9b5b90710c5a0d87f1c2e545af5b0fe83dd4877efec14acf9368255abe013dd9",
+  "bytes": 1707855,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-foliage.png": {
+  "path": "assets/gpu/philadelphia-foliage.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "2fb078aaaeb951af39d713e3e957c61f4e7e1b7e66c44bd6ef7f35207760288a",
+  "bytes": 1468787,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/philadelphia-hd-01.png": {
   "path": "assets/gpu/philadelphia-hd-01.ktx2",
   "width": 1256,
@@ -349,6 +367,78 @@ export const GPU_TEXTURES={
   "levels": 11,
   "sha256": "1f7863b0758519169aa0411084520f44309eb84857506f1e6adebf8983adfae8",
   "bytes": 2074060,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-05.png": {
+  "path": "assets/gpu/philadelphia-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "99b66862c1d9ea0111dc0da5d75775493cee565ada1c5b963e5438518fbcca79",
+  "bytes": 2036453,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-06.png": {
+  "path": "assets/gpu/philadelphia-hd-06.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "15d1e29665ff43b3a34235a8d24d4d872e562bde178ebfccfb6fd774cc2b0cdb",
+  "bytes": 2079585,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-07.png": {
+  "path": "assets/gpu/philadelphia-hd-07.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "956bcb918dfe4ebe5fe1607babf5aa7b51423ace1824a233a4f1f6a1f6bdf362",
+  "bytes": 2091879,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-08.png": {
+  "path": "assets/gpu/philadelphia-hd-08.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "f1c9d142905a441c6cabe111294da00ab6d1d08fd60621cda495f6d85a70217e",
+  "bytes": 2100089,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-09.png": {
+  "path": "assets/gpu/philadelphia-hd-09.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "ccd96adf467ed8d574e962c1893846491ba738050658187e192d57a5cef92caf",
+  "bytes": 2099930,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-10.png": {
+  "path": "assets/gpu/philadelphia-hd-10.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "e53f289829b6d7ba135cbc3f4d8892b97bc1aa75a4b936da11d1faa72ad05e1c",
+  "bytes": 2102391,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-11.png": {
+  "path": "assets/gpu/philadelphia-hd-11.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "cbc0e93fadda31b2c5695bbdb41e50fefde3063793e6cfef997f9c87223911bb",
+  "bytes": 1940438,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-12.png": {
+  "path": "assets/gpu/philadelphia-hd-12.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "609d6363b11fbe576aa195a1302e5a456f07c5bf1ef1e10bd69014fdcf89c08e",
+  "bytes": 1803776,
   "bc7MipBytes": 2105968
  },
  "assets/hd/plywood.png": {

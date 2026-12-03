@@ -6,9 +6,12 @@ const paths=[...new Set([...Object.values(HD_TEXTURES),...Object.values(HD_ATLAS
 const cache=path.resolve('../../work/gpu-texture-cache');fs.mkdirSync(cache,{recursive:true});const prior=fs.existsSync('tools/gpu-texture-pack-evidence.json')?JSON.parse(fs.readFileSync('tools/gpu-texture-pack-evidence.json')).assets:[],priorBySource=new Map(prior.map(r=>[r.source,r]));
 const pending=[...paths],failures=[];
 async function worker(){while(pending.length){const source=pending.shift(),output='dist/assets/gpu/'+path.basename(source,'.png')+'.ktx2',reportPath=path.join(cache,path.basename(output)+'.json'),sourceSha=sha(fs.readFileSync('dist/'+source));
+ // This region uses an original source mask; its generated alpha is unused by the shader.
+ const opaqueAlbedo=source==='assets/hd/philadelphia-foliage.png',packFlags=opaqueAlbedo?2:null;
+ if(opaqueAlbedo&&Object.values(HD_TEXTURES).includes(source))throw Error('Cannot discard alpha from a direct texture');
  const previous=fs.existsSync(reportPath)?JSON.parse(fs.readFileSync(reportPath)):priorBySource.get(source);if(previous&&!fs.existsSync(reportPath))fs.writeFileSync(reportPath,JSON.stringify(previous,null,2)+'\n');
- if(previous?.sourceSha256===sourceSha&&fs.existsSync(output)&&previous.ktx2Sha256===sha(fs.readFileSync(output))){console.log('Cached '+source);continue;}
- const log=fs.openSync(path.join(cache,path.basename(output)+'.log'),'w');const status=await new Promise(resolve=>{const child=spawn(process.execPath,['tools/probe_gpu_texture.cjs',encoder,pngjs,'dist/'+source,output],{cwd:root,stdio:['ignore',log,log],windowsHide:true});child.on('error',error=>{console.error(error);resolve(-1);});child.on('exit',resolve);});fs.closeSync(log);
+ if((previous?.opaqueAlbedo??false)===opaqueAlbedo&&(previous?.packFlags??null)===packFlags&&previous?.sourceSha256===sourceSha&&fs.existsSync(output)&&previous.ktx2Sha256===sha(fs.readFileSync(output))){console.log('Cached '+source);continue;}
+ const log=fs.openSync(path.join(cache,path.basename(output)+'.log'),'w');const status=await new Promise(resolve=>{const child=spawn(process.execPath,['tools/probe_gpu_texture.cjs',encoder,pngjs,'dist/'+source,output,...(packFlags===null?[]:[String(packFlags)]),...(opaqueAlbedo?['opaque-albedo']:[])],{cwd:root,stdio:['ignore',log,log],windowsHide:true});child.on('error',error=>{console.error(error);resolve(-1);});child.on('exit',resolve);});fs.closeSync(log);
  if(status!==0){failures.push(source);console.error('Failed '+source);}else {fs.renameSync(output+'.json',reportPath);console.log('Encoded '+source);}
  }}
 await Promise.all([worker(),worker()]);if(failures.length)throw Error('Encoding failures: '+failures.join(', '));

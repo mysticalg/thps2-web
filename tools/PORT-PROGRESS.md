@@ -565,3 +565,32 @@ The added compressed concrete mip chain is2,105,968 bytes and the unchanged
 PNG is3,376,445 bytes. Per-frame silhouette projection intentionally spends
 more CPU than the former20/10Hz schedule; these timings are not a GPU FPS
 guarantee. Physical-controller and actual browser visual acceptance remain open.
+
+## 0.2.101 Philadelphia HD coverage and shadow projection CPU
+
+The remaining125 Philadelphia atlas mappings plus two full-frame shared-source
+restores bring all196 current world/object texture paths onto admitted HD
+artwork. Original cutout masks and functional source colours remain. Eight
+new atlas PNGs, concrete and foliage PNGs are unchanged Imagegen outputs with
+separate GPU mip derivatives. PHILADELPHIA-HD.md records provenance, the
+disclosed missing exact sheet05 prompt, quality gates and bounded budgets.
+Static world batches169→96; BC7-or-PNG mips13.93→32.72MiB versus128.51MiB
+for uncompressed HD. Distribution-wide79 images are not concurrent residency.
+
+Posed shadows prepare each receiver's edge/normal arithmetic once per update
+instead of per ray. Every-frame cadence remains. Pinned Three intersection
+comparisons include source receiver edges, reversed/parallel/zero-distance
+rays, and moving receiver preparation. Full position/UV buffers match the
+previous projector through grounded/high-air poses, point lights, changing
+directions and disabled receivers. Final paired60Hz high-air medians are
+1.5858→1.3026ms/frame; p95 2.2427→1.8762ms. Grounded improvement is small.
+CPU timings and1e-6 buffer comparisons are in render-cpu-0.2.101.json; no
+browser/GPU FPS or physical-controller acceptance is claimed.
+
+The first full local508-test run passed507; only foliage's original RGBA
+compression quality failed. The unchanged40dB gate passes after omitting
+shader-unused generated alpha (source mask and PNG preserved). The20-test
+asset/shadow rerun and actual14-image Philadelphia initialization pass after
+that fix. Full CI is the release gate. Broader native physics, SFX, actors,
+gameplay/career, remaining maps/assets and real browser performance remain
+unfinished; this milestone does not complete the goal.

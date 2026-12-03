@@ -3229,6 +3229,192 @@
       "pngjsVersion": "7.0.0",
       "node": "v24.20.0",
       "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "0b8f166dfab22bbc87e621260b8936104acf2136d2112413d4db239a178c2f65",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 2763599,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 1707855,
+      "ktx2Sha256": "9b5b90710c5a0d87f1c2e545af5b0fe83dd4877efec14acf9368255abe013dd9",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 51.28779544148056,
+      "encodeMs": 27937.458599999998,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-concrete.png",
+      "path": "assets/gpu/philadelphia-concrete.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": 2,
+      "opaqueAlbedo": true,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "64c665fbe5564e0c83364b5271973fedbe895e004811d011de137c0253f609f0",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 2771911,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 1468787,
+      "ktx2Sha256": "2fb078aaaeb951af39d713e3e957c61f4e7e1b7e66c44bd6ef7f35207760288a",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 41.12419735129311,
+      "encodeMs": 22393.4814,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-foliage.png",
+      "path": "assets/gpu/philadelphia-foliage.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
       "sourceSha256": "d610e9f967e54a5cf7700cae18156276bfcef008856f9fc5f9b3c65264309462",
       "sourceWidth": 1254,
       "sourceHeight": 1254,
@@ -3588,6 +3774,742 @@
       ],
       "source": "assets/hd/philadelphia-hd-04.png",
       "path": "assets/gpu/philadelphia-hd-04.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "3f595220ec51ccabe610a07332f1dc32a7d0dcc5dd3aa7c1a068ccfa4aca8f52",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3498707,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2036453,
+      "ktx2Sha256": "99b66862c1d9ea0111dc0da5d75775493cee565ada1c5b963e5438518fbcca79",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 44.09371310065853,
+      "encodeMs": 33951.9981,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-hd-05.png",
+      "path": "assets/gpu/philadelphia-hd-05.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "3e39720f2faa6816c03d528f2142f3ba1f72a38ebd422685b781a6a9b5775143",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3670270,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2079585,
+      "ktx2Sha256": "15d1e29665ff43b3a34235a8d24d4d872e562bde178ebfccfb6fd774cc2b0cdb",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 42.03880694112424,
+      "encodeMs": 35097.441100000004,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-hd-06.png",
+      "path": "assets/gpu/philadelphia-hd-06.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "a8693bc3b668898c8ae407ff9b7269cadc1f0463116a2cafe9a3d47bfcc32889",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 4032495,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2091879,
+      "ktx2Sha256": "956bcb918dfe4ebe5fe1607babf5aa7b51423ace1824a233a4f1f6a1f6bdf362",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 41.1741444465573,
+      "encodeMs": 37591.0409,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-hd-07.png",
+      "path": "assets/gpu/philadelphia-hd-07.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "3191d373b7c0529d289c18a7c197c24a7fd5cb5954dcba23da2f15a9a8472138",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 4072792,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2100089,
+      "ktx2Sha256": "f1c9d142905a441c6cabe111294da00ab6d1d08fd60621cda495f6d85a70217e",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 41.15175288963882,
+      "encodeMs": 36059.4904,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-hd-08.png",
+      "path": "assets/gpu/philadelphia-hd-08.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "cb329f3df00e6fbe0536794ac5245fc2d2727e3b31d9611b1935009d2fd256a4",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3977209,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2099930,
+      "ktx2Sha256": "ccd96adf467ed8d574e962c1893846491ba738050658187e192d57a5cef92caf",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 40.726746767641124,
+      "encodeMs": 33624.2544,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-hd-09.png",
+      "path": "assets/gpu/philadelphia-hd-09.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "0b1513f8d5d50e3a6e25511d6c4aec92888cb7d7622199cdbbb5b0d9a0fd57dc",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3959658,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2102391,
+      "ktx2Sha256": "e53f289829b6d7ba135cbc3f4d8892b97bc1aa75a4b936da11d1faa72ad05e1c",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 41.566095048471105,
+      "encodeMs": 32758.5864,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-hd-10.png",
+      "path": "assets/gpu/philadelphia-hd-10.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "08e819c1e6993f88d9d3c47a5c4e901ea81e04a706f38006afca4d4393f353f4",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 2872409,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 1940438,
+      "ktx2Sha256": "cbc0e93fadda31b2c5695bbdb41e50fefde3063793e6cfef997f9c87223911bb",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 43.5934018811963,
+      "encodeMs": 32169.9522,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-hd-11.png",
+      "path": "assets/gpu/philadelphia-hd-11.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "f2947ce2ef775f15161770fc82097756c3d1569fa149f9fd655a11c5192f2980",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 2612116,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 1803776,
+      "ktx2Sha256": "609d6363b11fbe576aa195a1302e5a456f07c5bf1ef1e10bd69014fdcf89c08e",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 47.3203548897125,
+      "encodeMs": 31228.049499999997,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/philadelphia-hd-12.png",
+      "path": "assets/gpu/philadelphia-hd-12.ktx2"
     },
     {
       "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",

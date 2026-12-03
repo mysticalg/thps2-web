@@ -477,6 +477,76 @@
       "height": 1254,
       "bytes": 3540112,
       "sha256": "991414cdbb6dc978ae2be8b1041ff6db77f173240f543b1f9d0fd5b4def2d1f1"
+    },
+    {
+      "path": "philadelphia-hd-05.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3498707,
+      "sha256": "3f595220ec51ccabe610a07332f1dc32a7d0dcc5dd3aa7c1a068ccfa4aca8f52"
+    },
+    {
+      "path": "philadelphia-hd-06.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3670270,
+      "sha256": "3e39720f2faa6816c03d528f2142f3ba1f72a38ebd422685b781a6a9b5775143"
+    },
+    {
+      "path": "philadelphia-hd-07.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 4032495,
+      "sha256": "a8693bc3b668898c8ae407ff9b7269cadc1f0463116a2cafe9a3d47bfcc32889"
+    },
+    {
+      "path": "philadelphia-hd-08.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 4072792,
+      "sha256": "3191d373b7c0529d289c18a7c197c24a7fd5cb5954dcba23da2f15a9a8472138"
+    },
+    {
+      "path": "philadelphia-hd-09.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3977209,
+      "sha256": "cb329f3df00e6fbe0536794ac5245fc2d2727e3b31d9611b1935009d2fd256a4"
+    },
+    {
+      "path": "philadelphia-hd-10.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3959658,
+      "sha256": "0b1513f8d5d50e3a6e25511d6c4aec92888cb7d7622199cdbbb5b0d9a0fd57dc"
+    },
+    {
+      "path": "philadelphia-hd-11.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2872409,
+      "sha256": "08e819c1e6993f88d9d3c47a5c4e901ea81e04a706f38006afca4d4393f353f4"
+    },
+    {
+      "path": "philadelphia-hd-12.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2612116,
+      "sha256": "f2947ce2ef775f15161770fc82097756c3d1569fa149f9fd655a11c5192f2980"
+    },
+    {
+      "path": "philadelphia-concrete.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2763599,
+      "sha256": "0b8f166dfab22bbc87e621260b8936104acf2136d2112413d4db239a178c2f65"
+    },
+    {
+      "path": "philadelphia-foliage.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2771911,
+      "sha256": "64c665fbe5564e0c83364b5271973fedbe895e004811d011de137c0253f609f0"
     }
   ]
 }

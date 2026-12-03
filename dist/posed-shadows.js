@@ -1,5 +1,6 @@
+import {prepareShadowReceiver,shadowReceiverHit} from './shadow-receivers.js?v=0.2.101';
 import * as THREE from './vendor/three.module.js';
-const DOWN=new THREE.Vector3(.45,-1,.3).normalize(),ray=new THREE.Ray(),point=new THREE.Vector3(),ZERO_UV=new THREE.Vector2();
+const DOWN=new THREE.Vector3(.45,-1,.3).normalize(),point=new THREE.Vector3(),ZERO_UV=new THREE.Vector2();
 // Project the actual CPU-skinned triangles onto park receivers. A stencil
 // union gives one consistent opacity where the body/board triangles overlap.
 // No oval or radial texture is used. Native filtered light shadows remain in
@@ -31,12 +32,13 @@ export class PosedSkaterShadow extends THREE.Mesh {
    const a=coordinate(f.a),b=coordinate(f.b),c=coordinate(f.c);if(!a||!b||!c)return true;
    return Math.min(a[0],b[0],c[0])<=beam[2]+1e-5&&Math.max(a[0],b[0],c[0])>=beam[0]-1e-5&&Math.min(a[1],b[1],c[1])<=beam[3]+1e-5&&Math.max(a[1],b[1],c[1])>=beam[1]-1e-5;
   });
+  const receivers=faces.map(prepareShadowReceiver);
   const cache=new Map(),positions=[],uvs=[],materials=[];this.geometry.clearGroups();
   const project=v=>{
    const x=Math.round(v.x*10000),y=Math.round(v.y*10000),z=Math.round(v.z*10000),key=Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z,83492791),previous=cache.get(key);for(let entry=previous;entry;entry=entry.next)if(entry.x===x&&entry.y===y&&entry.z===z)return entry.point;
    const dir=light?.position?v.clone().sub(light.position).normalize():direction;let best=null,nearest=distance;
    if(dir.y<-.08){
-    ray.set(v,dir);for(const f of faces){const hit=ray.intersectTriangle(f.a,f.b,f.c,false,point);if(!hit)continue;const d=hit.distanceTo(v);if(d>nearest)continue;nearest=d;const normal=f.normal.y<0?f.normal.clone().negate():f.normal;best=hit.clone().addScaledVector(normal,.028);}
+    for(const receiver of receivers){const f=receiver.face,hit=shadowReceiverHit(v,dir,receiver,point);if(!hit)continue;const d=hit.distanceTo(v);if(d>nearest)continue;nearest=d;const normal=f.normal.y<0?f.normal.clone().negate():f.normal;best=hit.clone().addScaledVector(normal,.028);}
    }
    cache.set(key,{x,y,z,point:best,next:previous});return best;
   };

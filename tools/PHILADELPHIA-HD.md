@@ -52,3 +52,41 @@ disposal and fallback remain. More detail still adds memory/transfer cost.
 Browser access is unavailable in this chat; real GPU FPS, uploads/filtering,
 night/wide-camera appearance and physical controller feel remain unverified.
 Native physics, SFX, actors, gameplay/career and remaining HD work continue.
+
+## 0.2.101 Remaining Philadelphia world/object artwork
+
+Twelve planned Philadelphia sheets are now admitted, including sheets05-12.
+Two additional full-frame restores cover the concrete and foliage paths owned
+by unadmitted Skatestreet sheets in the stable shared plan. All196 current
+Philadelphia level/object source paths resolve to admitted artwork; functional
+source colours and source colour/shadow masks remain original. This describes
+texture coverage, not completed native gameplay or rendered visual acceptance.
+
+Original generated PNGs are copied unchanged; the eight new4x4 atlases and two
+full-frame sources are in dist/assets/hd. Prompts and SHA256s are recorded in
+hd-philadelphia-301-prompts.json, hd-philadelphia-301-final-prompts.json and
+hd-philadelphia-301-shared-prompts.json. The exact earlier sheet05 prompt was
+not saved; that gap is disclosed rather than reconstructed as an original.
+Its reference, source output filename, selected unchanged PNG and hash remain.
+
+No planner reinitialization or original geometry edits. Generated foliage
+alpha remains in its PNG; the runtime region uses the original source mask.
+The original opaque-source pixels overlapping generated transparent pixels
+have dark olive RGB, not black/transparent background colour.
+
+The static audit estimates169 to96 world batches,13.93 to32.72MiB of BC7-or-
+source-PNG mips, and11.63 to29.94MiB transferred; uncompressed HD would be
+128.51MiB of RGBA8 mips. These exclude characters, dynamic prototypes, separate
+skies, shadows, framebuffers, and driver overhead. They are not GPU FPS or
+concurrent distribution-wide memory measurements.
+
+Compression quality: the foliage RGBA derivative scored39.18dB RGB at default
+effort and39.43dB at maximum effort, below the unchanged40dB gate. Because
+its region shader uses the original source mask, the chosen derivative omits
+only generated albedo alpha. It scores41.12dB; the transparent PNG is untouched.
+foliage-gpu-quality-0.2.101.json and build_gpu_textures.mjs record the policy,
+quality, hashes and reproducible scoped encoder arguments. Direct textures
+cannot use this omission. The fixed79-file registry and actual Philadelphia
+14-image initialization pass targeted worker/asset tests with no PNG fallback.
+Every new mip is also compared with the pinned decoder in
+philadelphia-hd-gpu-decoder-301.json. These are CPU/stub-boundary checks.

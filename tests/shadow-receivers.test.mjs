@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {Ray,Vector3} from '../dist/vendor/three.module.js';import {World} from '../dist/physics.js';import {prepareShadowReceiver,shadowReceiverHit} from '../dist/shadow-receivers.js';
+const world=new World(JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))).collision);
+test('prepared shadow intersection matches pinned Three for original receiver faces and edge, parallel, reversed and zero-distance rays',()=>{
+ const ray=new Ray(),actual=new Vector3(),expected=new Vector3();let hits=0,misses=0;
+ for(const face of world.queryFaces.filter((f,i)=>i%11===0)){const r=prepareShadowReceiver(face),center=face.a.clone().add(face.b).add(face.c).multiplyScalar(1/3);for(const target of [center,face.a,face.b,face.c,center.clone().add(new Vector3(100,0,100))])for(const dir of [new Vector3(.45,-1,.3).normalize(),new Vector3(-.2,-1,-.1).normalize(),new Vector3(1,0,0),new Vector3(0,1,0)])for(const distance of [0,3,-2]){const origin=target.clone().addScaledVector(dir,-distance),a=ray.set(origin,dir).intersectTriangle(face.a,face.b,face.c,false,expected),b=shadowReceiverHit(origin,dir,r,actual);assert.equal(!!b,!!a);if(a){assert.deepEqual(b.toArray(),a.toArray());hits++;}else misses++;}}assert(hits>1000&&misses>1000);
+});
+test('moving receivers are prepared from their current vertices instead of retaining stale geometry',()=>{
+ const face={a:new Vector3(-10,0,-10),b:new Vector3(10,0,-10),c:new Vector3(0,0,10)},o=new Vector3(0,10,0),d=new Vector3(0,-1,0),out=new Vector3();assert.equal(shadowReceiverHit(o,d,prepareShadowReceiver(face),out).y,0);for(const v of [face.a,face.b,face.c])v.y+=3;assert.equal(shadowReceiverHit(o,d,prepareShadowReceiver(face),out).y,3);
+});

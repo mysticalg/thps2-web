@@ -1,0 +1,18 @@
+{
+  "reason": "The atlas shader uses the original source mask, not generated albedo alpha. PNG unchanged; RGB quality gate40dB retained. Maximum RGBA effort still missed the gate. Chosen opaque-albedo derivative preserves RGB and omits only shader-unused alpha.",
+  "rejected": {
+    "packFlags": 4,
+    "psnrRgbAgainstAlignedSource": 39.42575194866878,
+    "encodeMs": 289836.67,
+    "ktx2Bytes": 1413655
+  },
+  "chosen": {
+    "packFlags": 2,
+    "opaqueAlbedo": true,
+    "psnrRgbAgainstAlignedSource": 41.12419735129311,
+    "encodeMs": 22393.4814,
+    "ktx2Bytes": 1468787,
+    "sourceSha256": "64c665fbe5564e0c83364b5271973fedbe895e004811d011de137c0253f609f0",
+    "ktx2Sha256": "2fb078aaaeb951af39d713e3e957c61f4e7e1b7e66c44bd6ef7f35207760288a"
+  }
+}
