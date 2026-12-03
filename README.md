@@ -559,3 +559,5 @@ Release0.2.63 replaces exponential repeat penalties with retail trick history,
 including stance separation, bail rollback and held-point depreciation. It adds
 two more registered Hangar HD sheets. Full scoring/port parity remains open;
 see tools/SCORING.md and tools/PORT-PROGRESS.md for evidence and remaining scope.
+
+[Buy me a coffee](https://buymeacoffee.com/dhooksterm)
