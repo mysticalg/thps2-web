@@ -49,3 +49,25 @@ test('grounded720 pointing can select a Marseille ride-out without kicking; airb
   else assert(guided,'input first applied airborne must keep the guide in '+absolute);
  }
 });
+
+
+test('held input follows a joined steep Marseille roll-in while released input and explicit ollies remain airborne',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url)));
+ for(const absolute of [false,true])for(const hz of [30,60,120])for(const action of ['held','released','ollie']){
+  const w=new World(data.collision),p=new SkaterPhysics(w),deck=w.faces[394],ramp=w.faces[3847];assert(w.connectedSupport(deck,ramp));
+  p.respawn(new Vector3(13.7625,3.3975,79.225),Math.PI);p.groundFace=deck;p.speed=10;p.velocity.set(0,0,-10);let airborne=false,steep=false;
+  for(let tick=0;tick<hz*.45;tick++){
+   const held=action!=='released';p.step(1/hz,{absolute,aimHeading:absolute&&held?Math.PI:undefined,roll:held,push:!absolute&&held,jump:action==='ollie'&&tick===0});
+   airborne||=!p.grounded;steep||=p.grounded&&p.normal.y<.5;
+  }
+  if(action==='held'){assert(!airborne,'held roll-in stays supported at '+hz+'Hz mode'+absolute);assert(steep);assert(p.position.y<3,'must descend into bowl');}
+  else assert(airborne,action+' remains free flight');
+ }
+});
+
+test('held input does not attach across a disconnected drop even when a steep ramp lies underneath',()=>{
+ const deck=[face([-10,5,-10],[10,5,-10],[10,5,0]),face([-10,5,-10],[10,5,0],[-10,5,0])];
+ const ramp=[face([-10,4,.1],[10,4,.1],[10,0,1.5]),face([-10,4,.1],[10,0,1.5],[-10,0,1.5])],w=new World([...deck,...ramp]);
+ assert(!w.connectedSupport(w.faces[0],w.faces[2]));
+ const p=new SkaterPhysics(w);p.respawn(new Vector3(0,5.06,-.04),0);p.speed=10;p.step(1/120,{push:true,roll:true});assert(!p.grounded);
+});

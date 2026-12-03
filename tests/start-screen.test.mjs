@@ -162,7 +162,7 @@ test('a slower previous selection cannot overwrite the final character choice',a
  select.value='mullen';await select.onchange();assert.equal(app.game.state().character,'mullen');app.unblock();await first;
  assert.equal(app.game.state().character,'mullen');assert.equal(select.value,'mullen');assert(!app.elements.get('start-button').disabled);assert.equal(app.storage.get('thps2-character-qa'),'mullen');assert.equal(app.errors.length,0);
 });
-test('Free Skate can equip another skaterâ€™s special, play its real script and request its original sound',async()=>{
+test('Free Skate can equip another skater’s special, play its real script and request its original sound',async()=>{
  const app=await boot('hawk');app.elements.get('tricks-button').onclick();const list=app.elements.get('trick-list');assert(list.children.length>=60);
  const christ=list.children.find(li=>li.children[0].textContent.startsWith('Christ Air'));assert(christ);christ.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
  const p=app.game.physics;p.position.set(-49,100,64);p.grounded=false;p.vertGuide=null;p.velocity.set(0,0,0);p.special.land(3000);assert(p.special.active);
@@ -210,12 +210,12 @@ test('actual rail overbalance loses the combo and restart clears native balance 
  app.elements.get('restart-button').onclick();assert.equal(b.mode,null);assert.equal(b.manual.lean,0);assert.equal(b.rail.lean,0);assert.equal(b.lastRail,null);assert.equal(app.errors.length,0);
 });
 test('Free Skate manual specials equip across characters, require Special and play original cues',async()=>{
- const app=await boot('hawk');app.elements.get('tricks-button').onclick();const casper=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL Â· Casper Â·'));assert(casper);casper.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.speed=9;
+ const app=await boot('hawk');app.elements.get('tricks-button').onclick();const casper=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL · Casper ·'));assert(casper);casper.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.speed=9;
  const input=()=>{app.game.step({direction:3},1/120);app.game.step({direction:0},1/120);app.game.step({direction:2,grab:true},1/120);app.game.step({},1/120);};
  input();assert.equal(app.game.state().manual,0);p.special.land(3000);input();assert.equal(app.game.state().manual,1);
  app.game.step({},1);assert.match(app.elements.get('combo-name').textContent,/Casper/);assert(app.audio().calls.some(c=>c[0]==='trick-162'));assert(app.audio().calls.some(c=>c[0]==='trick-178'));assert.equal(p.kick.playback,null);
  app.game.step({brake:true},.6);assert.equal(app.game.state().manual,0);assert.equal(app.errors.length,0);
- app.elements.get('pause-tricks').onclick();const extra=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL Â· One Foot 5-0 Manual'));assert(extra);assert.match(extra.children[1].textContent,/I \/ R3/);extra.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('resume-button').onclick();p.speed=9;p.special.land(3000);
+ app.elements.get('pause-tricks').onclick();const extra=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL · One Foot 5-0 Manual'));assert(extra);assert.match(extra.children[1].textContent,/I \/ R3/);extra.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('resume-button').onclick();p.speed=9;p.special.land(3000);
  app.game.step({manual:true},.8);assert.equal(app.game.state().manual,1);assert.match(app.elements.get('combo-name').textContent,/One Foot 5-0 Manual/);app.game.step({},1/120);assert.equal(app.game.state().manual,0);assert.equal(app.errors.length,0);
 });
 
@@ -256,7 +256,7 @@ test('real Marseille rails select native approach variants, source poses and cal
 test('all20 key-bound grinds equip in Free Skate and enter their recovered scripts on a real rail',async()=>{
  const app=await boot('hawk'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist))),clips=JSON.parse(fs.readFileSync(new URL('assets/animations.json',dist))).clips,{AirTrickScript}=await import('../dist/trick-script.js'),{railGrindContext}=await import('../dist/grind-tricks.js');
  for(const row of bank.catalog.filter(r=>r.kind==='grind')){
-  app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='GRIND Â· '+row.name+(row.special?' Â· SPECIAL':''));assert(item,row.name);item.children[2].onclick();app.elements.get('close-tricks').onclick();
+  app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='GRIND · '+row.name+(row.special?' · SPECIAL':''));assert(item,row.name);item.children[2].onclick();app.elements.get('close-tricks').onclick();
   app.game.respawn();app.elements.get('start-button').onclick();const p=app.game.physics;
   for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}
   approachRail(app);p.special.land(3000);app.game.step({direction:row.buttons.at(-2),grind:true},1/120);assert(p.grind,row.name);const expected=new AirTrickScript(bank,clips,{random:()=>0});expected.start({...row,kind:'grind',action:'grind'},{...railGrindContext(p,app.game.world),mirrored:false,naturalMirrored:bank.skaters.hawk.naturalMirrored});for(let i=0;i<21;i++)expected.advance(1/30);const award=expected.drain().find(e=>e.type==='award');app.game.step({grind:true},.7);assert.equal(app.game.state().grindName,award.name,row.name);assert(app.game.state().combo>0,row.name);assert.equal(app.errors.length,0,row.name);
@@ -270,7 +270,7 @@ function approachCoping(app){
 for(const character of ['hawk','rowley'])for(const mode of ['traditional','720'])test('all12 lip moves hold above Marseille coping and return onto support: '+character+' '+mode,async()=>{
  const app=await boot(character,mode),advance=app.game.step;app.game.step=(input,seconds)=>advance({absolute:mode==='720',...input},seconds);const bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist)));
  for(const row of bank.catalog.filter(r=>r.kind==='lip')){
-  app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP Â· '+row.name+(row.special?' Â· SPECIAL':''));assert(item,row.name);item.children[2].onclick();app.elements.get('close-tricks').onclick();app.game.respawn();app.elements.get('start-button').onclick();
+  app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · '+row.name+(row.special?' · SPECIAL':''));assert(item,row.name);item.children[2].onclick();app.elements.get('close-tricks').onclick();app.game.respawn();app.elements.get('start-button').onclick();
   for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}
   approachCoping(app);const p=app.game.physics;p.special.land(3000);app.game.step({direction:row.buttons.at(-2)??0,grind:true},1/120);assert(app.game.state().lip,row.name);assert(!p.grind,row.name);assert.equal(app.game.state().trick,row.name);const held=p.position.clone();
   for(let i=0;app.game.state().lipTicks<3&&i<100;i++)app.game.step({grind:true},1/30);
@@ -285,7 +285,7 @@ for(const character of ['hawk','rowley'])for(const mode of ['traditional','720']
 test('real lip hold durations use selected character, Special and switch stats at the native bail boundary',async()=>{
  const evidence=JSON.parse(fs.readFileSync(new URL('retail-hangtime-lip-evidence.json',import.meta.url)));
  for(const character of ['mullen','rowley']){
-  const app=await boot(character),item=(()=>{app.elements.get('tricks-button').onclick();return app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP Â· Gymnast Plant');})();item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
+  const app=await boot(character),item=(()=>{app.elements.get('tricks-button').onclick();return app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Gymnast Plant');})();item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
   for(const special of [false,true])for(const switched of [false,true]){
    app.game.respawn();const p=app.game.physics;p.stanceMirrored=p.characterStats.profile.naturalMirrored!==switched;if(special)p.special.land(3000);
    app.game.step({direction:1},1/120);approachCoping(app);app.game.step({direction:1,grind:true},1/120);assert(app.game.state().lip);
@@ -303,20 +303,20 @@ test('real lip hold durations use selected character, Special and switch stats a
  }
 });
 test('lip specials require Special, flat/outside approaches keep rolling, and holding too long bails',async()=>{
- const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP Â· Ho Ho Handplant Â· SPECIAL');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
+ const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Ho Ho Handplant · SPECIAL');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
  const input=()=>{app.game.step({direction:3},1/120);app.game.step({direction:0},1/120);app.game.step({direction:4},1/120);};input();approachCoping(app);app.game.step({direction:4,grind:true},1/120);assert.notEqual(app.game.state().trick,'Ho Ho Handplant');
  app.game.respawn();input();approachRail(app);app.game.physics.special.land(3000);app.game.step({direction:4,grind:true},1/120);assert(!app.game.state().lip);assert(app.game.physics.grind,'a flat approach remains a grind');
  app.game.respawn();input();approachCoping(app);app.game.physics.special.land(3000);app.game.step({direction:4,grind:true},1/120);assert(app.game.state().lip);app.game.step({grind:true},3);assert(!app.game.state().lip);assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LIP HOLD TOO LONG/);assert.equal(app.errors.length,0);
 });
 
 test('a standing ride up the north bowl can enter a lip from the actual air guide',async()=>{
- const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP Â· Gymnast Plant');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.respawn(new THREE.Vector3(-49.1208333333,1,50),0);let holding=false;
+ const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Gymnast Plant');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.respawn(new THREE.Vector3(-49.1208333333,1,50),0);let holding=false;
  for(let i=0;i<900&&!app.game.state().lip;i++){holding||=!!p.vertGuide;app.game.step({push:p.position.z<58,crouch:false,grind:holding,direction:holding?1:0},1/120);}
  assert(app.game.state().lip,'standing ramp approach must reach the lip state');assert.equal(app.game.state().trick,'Gymnast Plant');assert(p.lip.entry.guideHeading!==undefined);const avatar=app.game.scene.children[1],{skaterOrientation}=await import('../dist/skater-orientation.js');assert(avatar.position.distanceTo(p.position)<1e-7,'lip body root must not receive the wheel offset');assert(avatar.quaternion.angleTo(skaterOrientation(p.normal,p.heading,p.lip.entry.guideHeading))<1e-7,'retain the captured guide-facing frame');assert.equal(app.errors.length,0);
 });
 
 test('Marseille renders native rolling pitches on its own bank and plays recovered landed combo feedback',async()=>{
- const app=await boot('hawk');app.elements.get('tricks-button').onclick();const move=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='The 900 Â· SPECIAL');assert(move);move.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();
+ const app=await boot('hawk');app.elements.get('tricks-button').onclick();const move=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='The 900 · SPECIAL');assert(move);move.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();
  app.game.step({push:true},.4);const roll=app.audio().loopCalls.find(c=>c[0].startsWith('surface-')&&c[1]>0);assert(roll);assert(roll[3].spuPitch>=700&&roll[3].spuPitch<=1534);assert.equal(app.audio().manifest.bindings[roll[0]].bank,'mar');
  p.position.copy(spawn);p.position.y=300;p.grounded=false;p.grind=null;p.vertGuide=null;p.velocity.set(0,0,0);p.airtime=.2;p.jumpLock=0;p.special.land(3000);
  const bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist))),row=bank.catalog.find(r=>r.name==='The 900');for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}app.game.step({direction:row.buttons.at(-2),[row.buttons.at(-1)===9?'grab':'flip']:true},1/120);app.game.step({},3);assert.match(app.elements.get('combo-name').textContent,/900/);
@@ -356,7 +356,7 @@ test('all twelve map selections build the real park and share presence in free a
 
 test('Marseille wallride enters native pose and audio, scores on exit and releases a charged wallie',async()=>{
  const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics;
- // Original wall object119, not the bowlâ€™s hidden air curtain.
+ // Original wall object119, not the bowl’s hidden air curtain.
  p.position.set(3.5625,12.4041666667-34.32/80,-17.3875-.8);p.velocity.set(-10,4,4);p.heading=Math.atan2(-10,4);p.grounded=false;p.airtime=.3;p.jumpLock=0;
  app.game.step({grind:true},.3);assert(p.wallride);assert.match(app.game.multiplayer.latest.clip,/wallride-/);assert.equal(app.elements.get('state-label').textContent,'WALLRIDE');assert(app.audio().calls.some(c=>c[0]==='wallride-start'));assert(app.audio().loopCalls.some(c=>c[0]==='wallride'));
  const avatar=app.game.scene.children[1];assert(avatar.position.distanceTo(p.position)<1e-7,'native wallride root receives no extra wheel offset');
@@ -373,7 +373,7 @@ test('rendering and shadow controls apply independently, preserve lamp lighting 
 test('a long actual trick chain caps at50 entries and banks the retail half-step multiplier',async()=>{
  const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();p.position.y=100000;p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;
  for(let i=0;i<55;i++){app.game.step({direction:3,flip:true},1/120);app.game.step({},.7);}
- const before=app.game.state();assert.equal(before.multiplier,50);assert.match(app.elements.get('combo-score').textContent,/Ã— 32$/);const expected=Math.trunc(before.combo*32);p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);assert.equal(app.game.state().total,expected);assert.equal(app.errors.length,0);
+ const before=app.game.state();assert.equal(before.multiplier,50);assert.match(app.elements.get('combo-score').textContent,/× 32$/);const expected=Math.trunc(before.combo*32);p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);assert.equal(app.game.state().total,expected);assert.equal(app.errors.length,0);
 });
 test('repeat counts persist after banking, roll back on bail, separate stance and reset on a new run',async()=>{
  const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();
@@ -411,7 +411,7 @@ test('actual air inputs multiply every trick in a spin run and a plain spinning 
  air();app.game.step({direction:3,flip:true,spinRate:0},1/120);app.game.step({spinRate:0},.7);const first=app.game.state().combo;assert.equal(first,100);
  app.game.step({spinRate:Math.PI*2},.5);assert.equal(app.game.state().combo,150);
  app.game.step({direction:4,flip:true,spinRate:0},1/120);app.game.step({spinRate:0},.7);assert.equal(app.game.state().combo,300);
- app.game.step({spinRate:Math.PI*2},.5);assert.equal(app.game.state().combo,400);assert.equal(app.game.state().multiplier,2);assert.match(app.elements.get('combo-name').textContent,/360Â° Kickflip/);
+ app.game.step({spinRate:Math.PI*2},.5);assert.equal(app.game.state().combo,400);assert.equal(app.game.state().multiplier,2);assert.match(app.elements.get('combo-name').textContent,/360° Kickflip/);
  land();assert.equal(app.game.state().total,800,'spin scales both moves, then the chain multiplier applies');
  air();app.game.step({spinRate:Math.PI*2},1);assert.equal(app.game.state().combo,0);land();assert.equal(app.game.state().total,1000,'a360 ollie awards100 raw points with a2x spin factor');assert.equal(app.errors.length,0);
 });
@@ -424,7 +424,7 @@ test('Marseille spin landings apply perfect/sloppy score labels and recovered so
   const floor=app.game.world.ground(spawn.x,spawn.z,spawn.y+1,spawn.y-2),front=new THREE.Vector3(0,0,1).projectOnPlane(floor.normal).normalize(),side=new THREE.Vector3().crossVectors(front,floor.normal).normalize();
   p.heading=0;p.position.copy(spawn);p.position.y=floor.y+.08;p.velocity.copy(front).multiplyScalar(alignment*14).addScaledVector(side,Math.sqrt(1-alignment*alignment)*14).addScaledVector(floor.normal,-5);
   for(let i=0;i<10&&!p.grounded;i++)app.game.step({spinRate:0},1/120);
-  assert(p.grounded);assert(p.lastLandingQuality[word.toLowerCase()]);assert.equal(app.game.state().combo,amount);assert.match(app.elements.get('combo-name').textContent,new RegExp('^'+word+' 360Â° Kickflip'));
+  assert(p.grounded);assert(p.lastLandingQuality[word.toLowerCase()]);assert.equal(app.game.state().combo,amount);assert.match(app.elements.get('combo-name').textContent,new RegExp('^'+word+' 360° Kickflip'));
   const cue=app.audio().calls.find(call=>call[0]==='trick-'+alias);assert(cue);assert.equal(cue[1],8192/16383);assert.equal(cue[2],0);
   assert(Math.abs(p.speed)>13,'sloppy quality does not apply the former artificial35% speed reduction');app.game.step({},.3);assert.equal(app.game.state().total,amount);assert.equal(app.errors.length,0);
  }
@@ -520,7 +520,7 @@ test('Warehouse original bonus pickups enter the trick queue with the recovered 
 test('an actual School II wallride crosses original bell triggers, scores the gap and hides/rings the original actor once',async()=>{
  const app=await boot('hawk',undefined,'hd',{map:'school-ii'});app.elements.get('start-button').onclick();const p=app.game.physics,bell=app.game.scene.getObjectByName('actor-592');assert(bell?.visible);assert.equal(app.game.scene.getObjectByName('actor-594').children.length,1);
  p.position.set(47.2,3.57,99.5);p.velocity.set(3,0,12);p.heading=Math.atan2(3,12);p.grounded=false;p.vertGuide=null;p.jumpLock=0;p.airtime=.3;
- app.game.step({grind:true},.25);assert(app.game.rules.bells.has(592));assert(!bell.visible);assert(app.audio().calls.some(c=>c[0]==='trick-267'));assert(app.audio().calls.some(c=>c[0]==='trick-161'));assert.match(app.elements.get('combo-name').textContent,/ROCK THE BELLS!/);assert(app.game.state().combo>=500);assert.equal(app.game.rules.counter,1);app.game.rules.queue.command({gap:3450,target:123});assert(app.game.rules.queue.slots.some(s=>s.target));app.game.respawn();assert(app.game.rules.queue.slots.every(s=>!s.target),'reset discards pending gap attempts');assert(!bell.visible,'resetting position keeps this runâ€™s completed bell');app.elements.get('restart-button').onclick();assert(bell.visible);assert.equal(app.game.rules.counter,0);assert.equal(app.errors.length,0);
+ app.game.step({grind:true},.25);assert(app.game.rules.bells.has(592));assert(!bell.visible);assert(app.audio().calls.some(c=>c[0]==='trick-267'));assert(app.audio().calls.some(c=>c[0]==='trick-161'));assert.match(app.elements.get('combo-name').textContent,/ROCK THE BELLS!/);assert(app.game.state().combo>=500);assert.equal(app.game.rules.counter,1);app.game.rules.queue.command({gap:3450,target:123});assert(app.game.rules.queue.slots.some(s=>s.target));app.game.respawn();assert(app.game.rules.queue.slots.every(s=>!s.target),'reset discards pending gap attempts');assert(!bell.visible,'resetting position keeps this run’s completed bell');app.elements.get('restart-button').onclick();assert(bell.visible);assert.equal(app.game.rules.counter,0);assert.equal(app.errors.length,0);
 });
 
 test('School II source gap contacts complete native career goals through banking and preserve discovery across reloads',async()=>{
@@ -600,7 +600,7 @@ test('NY hydrants respond to charged sidewalk ollies, reveal source water, count
 
 
 test('lip entry discards an unfinished airborne fakie visual turn instead of rotating the held skater underneath coping',async()=>{
- const app=await boot('rowley'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist))),row=bank.catalog.find(r=>r.kind==='lip'&&r.name==='Ho Ho Handplant');app.elements.get('tricks-button').onclick();app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP Â· '+row.name+' Â· SPECIAL').children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}approachCoping(app);const p=app.game.physics;p.special.land(3000);
+ const app=await boot('rowley'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist))),row=bank.catalog.find(r=>r.kind==='lip'&&r.name==='Ho Ho Handplant');app.elements.get('tricks-button').onclick();app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · '+row.name+' · SPECIAL').children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}approachCoping(app);const p=app.game.physics;p.special.land(3000);
  // Both airborne switches are valid physical inputs and return the travel
  // frame to its original facing, while their visual turn is still unfinished.
  app.game.step({fakie:true},1/120);app.game.step({fakie:false},1/120);app.game.step({fakie:true},1/120);app.game.step({fakie:false},1/120);app.game.step({direction:row.buttons.at(-2),grind:true},1/120);assert(p.lip);

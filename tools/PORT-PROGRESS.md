@@ -641,3 +641,15 @@ Added the supplied fIREHOSE recording to the shuffled streaming playlist.
 All nine MP3s decode fully and playlist control tests pass.0.2.104 deployed
 with519 passing CI tests and35 hosted changed files matching committed hashes.
 Animal Chin soundtrack source research is separate from this local import.
+
+## Release0.2.106: connected bowl roll-ins
+
+Held input can follow a connected steep transition when entering the bowl;
+released input and explicit jumps retain their flight, and disconnected
+drops do not gain adhesion. Original Marseille simulations pass in both
+profiles at30/60/120Hz. This also corrects a UTF-8 test-file rewrite error
+introduced in0.2.105; targeted manual/grind/lip menu regressions pass again.
+0.2.105 was withheld by CI, so Brave Captain ships with this release.
+Animal Chin Topic download probes return Video unavailable; a working source
+link/local copy has been requested. No soundtrack files were imported.
+The broader implementation and native orientation research remain active.

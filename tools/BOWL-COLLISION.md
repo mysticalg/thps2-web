@@ -224,3 +224,22 @@ inputs, including720 pointing without kick. Airborne-only input retains the
 guide. Earlier diagonal low-wide-air and native snap regression cases pass.
 This is CPU simulation evidence; physical controller feel and browser rendering
 remain unverified. The separate native body-frame/pitch research is unchanged.
+
+
+## Release0.2.106: connected steep roll-ins
+
+Held roll input can now follow a descending joined solid face down to the
+existing skateable-normal limit0.13, rather than releasing at normal.Y0.5.
+Support adjacency is prepared when loading geometry. A directly shared edge
+or a coplanar quad diagonal followed by that edge establishes continuity;
+a disconnected platform below cannot acquire this adhesion. Ordinary floor
+reach limits still apply. Explicit ollies run through free flight unchanged.
+This is a targeted contact-policy correction; it does not claim exact native
+probe-distance or full body-frame parity. The native held-Up probe extension
+in DoOnGroundPhysics was reviewed as supporting context.
+
+Original Marseille deck394/ramp3847 roll-in cases pass in both profiles at
+30/60/120Hz, including released-input and explicit-ollie contrasts. A separate
+disconnected-drop case remains airborne. Prior ride-out, wide-air and guide
+cases also pass. Physical controller feel and live browser rendering remain
+unverified.
