@@ -1,12 +1,13 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.78';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.78';
-import {SpecialMeter} from './special-meter.js?v=0.2.78';
-import {KickController} from './retail-kick.js?v=0.2.78';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.78';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.78';
-import {landingQuality} from './landing-quality.js?v=0.2.78';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.78';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.79';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.79';
+import {advanceFreeAir} from './free-air.js?v=0.2.79';
+import {SpecialMeter} from './special-meter.js?v=0.2.79';
+import {KickController} from './retail-kick.js?v=0.2.79';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.79';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.79';
+import {landingQuality} from './landing-quality.js?v=0.2.79';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.79';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -350,7 +351,7 @@ export class SkaterPhysics {
       this.airtime+=dt;
       if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else this.heading-=spinRate*dt;
       this.inputSpinDelta=this.heading-headingBefore;
-      this.velocity.y-=AIR_GRAVITY*dt;this.position.addScaledVector(this.velocity,dt);
+      if(this.vertGuide){this.velocity.y-=AIR_GRAVITY*dt;this.position.addScaledVector(this.velocity,dt);}else advanceFreeAir(this.position,this.velocity,dt,AIR_GRAVITY);
       if(this.velocity.y>0){
         const ceiling=this.world.ground(this.position.x,this.position.z,this.position.y+2.5,old.y+2.5);
         if(ceiling){this.position.y=ceiling.y-2.5;this.velocity.y=0;}

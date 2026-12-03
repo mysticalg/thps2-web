@@ -43,18 +43,18 @@ before GTE/stereo;8004ebc4 distance. Original visibility selection uses the
 previously executed item-origin kernel8004f358; all exported cohort memberships
 are checked against original object positions and inclusive box bounds.
 
-Game-loop evidence: seed a short approach on the authored sidewalk near each
-hydrant, charge and release an actual Special ollie, cross its polygon and
+Game-loop evidence (updated0.2.79): seed a short approach on the authored sidewalk
+near each hydrant, charge and release an ordinary baseline Tony ollie, cross its polygon and
 check the counter, original source water cohorts, burst and three loops. A
 ground roll does not count. Moving back to the distant source spawn mutes all
 water voices. Restart restores closed hydrants and stops loops; reload keeps
 the completed goal and resets per-run water. DOM, WebGL and audio output are
 stubs; this is not a rendered browser/physical controller/full continuous route.
-The Special meter is filled at its controlled score boundary in this test.
-Normal baseline Tony jumps fell short in tested approaches, including a
-lower street approach. This release changes no jump impulse or trigger size.
-Full per-skater/career stats, upgrades and vertical/frame integration need
-further recovery and play testing; ordinary jump fidelity is still open.
+The test explicitly asserts Special is inactive. The original0.2.78 check used
+Special because ordinary jumps fell short;0.2.79 recovers the ordinary native
+movement order and backward trigger probe (FREE-AIR.md) without changing the
+jump impulse or trigger size. Full per-skater/career stats, upgrades and complete
+vertical/frame/collision integration still need recovery and play testing.
 
 Budgets:6226-byte map-only JSON,18 additional trigger triangles (390→408),
 and two newly bound existing WAVs totalling47296 transfer bytes /94416 decoded

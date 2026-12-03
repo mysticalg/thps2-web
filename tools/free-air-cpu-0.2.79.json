@@ -1,0 +1,14 @@
+{
+  "method": "CPU-only original Marseille World/SkaterPhysics and native gap rules.24 repetitions of480 fixed120Hz steps (4seconds),4 warm repetitions omitted from timing. Each starts at the first authored Start restarter, holds push and sends full semantic ollies at1 and3seconds. No graphics, camera, skinning, sounds, score UI, network, replay encoding, driver/GPU or native scene scheduler. Batch-average timings are not peak frame latency or FPS.",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "node": "v24.20.0",
+  "steps": 11520,
+  "airborneSteps": 3840,
+  "guidedSteps": 0,
+  "minY": 1.285,
+  "maxY": 5.4277734375000115,
+  "medianMs": 0.03263999999999996,
+  "p95BatchAverageMs": 0.051399166666666454,
+  "sourceCollisionTriangles": 7233,
+  "storedGapTriangles": 492
+}

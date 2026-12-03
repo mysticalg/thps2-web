@@ -279,3 +279,17 @@ animation, actual audio graph/rendering, native scene scheduling, driver/GPU,
 FPS and peak frame latency. Three spatial radial envelopes update at source
 interval20 on the30Hz clock, and their voices stop on reset. Native stereo,
 SPU envelopes and real GPU FPS/controller acceptance remain open.
+
+## Ordinary free flight and trigger lookback (0.2.79)
+
+No new texture, geometry, light, render target or shadow pass. The trigger
+segment is computed once per rule step; native zero movement skips its queries.
+The free-flight interpolation uses scalar arithmetic without a new query store.
+Original Marseille CPU replay:24 runs of480 fixed120Hz physics/rule steps,
+4 warm runs omitted, two full semantic ollies per run,11520 total steps of
+which3840 airborne. Median0.03264ms per step, worst batch average0.05140ms.
+See benchmark_free_air.mjs /free-air-cpu-0.2.79.json. Uses the original7233
+collision faces and492 gap polygons. No guided steps occur in this replay.
+Excludes camera, skinning, actual audio, scores/UI, network, replay encoding,
+native scene scheduling, rendering, driver/GPU, peak frame latency and actual
+FPS. Existing bowl/guide regression checks do not establish live GPU performance.

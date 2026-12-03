@@ -30,10 +30,11 @@ test('a longer prepare gives a stronger launch while neither hold jumps before r
   assert.equal(s.events.filter(e=>e==='ollie').length,1);assert(s.grounded);apex.push(max);
  }
  assert(apex[1]>apex[0]+.8);
- // Independent executed-retail launch values for1 and11 charge ticks.
- for(const [i,raw] of [89562,125028].entries()){
-  const v=raw/4096*30/80,g=13000/4096*900/80,expected=.06+v*v/(2*g);
-  assert(Math.abs(apex[i]-expected)<.06,'flat ollie height must follow the captured retail impulse and gravity');
+ // Executed position/velocity sequences include native movement ordering.
+ const captured=JSON.parse(fs.readFileSync(new URL('./retail-free-air-evidence.json',import.meta.url)));
+ for(const [i,kind] of ['short-charge','baseline'].entries()){
+  const c=captured.cases.find(c=>c.kind===kind),expected=.06+Math.max(...c.frames.map(r=>(c.initial[1]-r.position[1])/(4096*80)));
+  assert(Math.abs(apex[i]-expected)<.01,'flat ollie height follows the captured native frame maximum');
  }
 });
 test('late airborne releases expire and menu cancellation clears the latch',()=>{

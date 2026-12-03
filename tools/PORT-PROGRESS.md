@@ -185,3 +185,13 @@ or trigger enlargement masks that unresolved stat/frame fidelity.18 additional
 trigger triangles and visibility cohorts keep work bounded; normal per-skater
 stats/upgrades, native scene scheduling, other actors/HD and live GPU/controller
 acceptance remain open. See NY-HYDRANTS.md.
+
+Release0.2.79 recovers ordinary free-flight movement ordering and the original
+backward trigger probe.225 retail arithmetic frames match the smooth runtime
+at30/60/120Hz;64 native trigger executions match integer start/end rounding.
+Ordinary Tony sidewalk ollies now complete all three tested NY hydrants without
+Special, larger triggers or stronger impulses. Actual School II bell/goal and
+Marseille bowl/guide regressions pass. No new GPU assets/passes; a bounded CPU
+Marseille physics/rule replay measures0.03264ms median per120Hz step. Complete
+guided-air, per-skater/career, geometry/GTE/frame fidelity, other HD/scripts and
+actual browser GPU/controller acceptance remain open. See FREE-AIR.md.

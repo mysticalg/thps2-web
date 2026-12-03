@@ -214,8 +214,8 @@ test('swept landing intersects original Marseille bowl triangles',()=>{
 test('ollie rises and lands on original floor without sinking',()=>{
  const s=new SkaterPhysics(new World(flat));s.respawn(new Vector3(0,.1,0));let apex=0;
  for(let i=0;i<240;i++){s.step(1/120,{jump:i<40});apex=Math.max(apex,s.position.y);}
- const launch=125028/4096*30/80,gravity=13000/4096*900/80;
- assert(Math.abs(apex-(.06+launch*launch/(2*gravity)))<.06);assert(s.grounded);assert(Math.abs(s.position.y-.06)<.001);
+ const retail=JSON.parse(fs.readFileSync(new URL('./retail-free-air-evidence.json',import.meta.url))).cases.find(c=>c.kind==='baseline'),nativeApex=.06+Math.max(...retail.frames.map(r=>(retail.initial[1]-r.position[1])/(4096*80)));
+ assert(Math.abs(apex-nativeApex)<.01,'smooth apex remains within1cm of the captured retail frame maximum');assert(s.grounded);assert(Math.abs(s.position.y-.06)<.001);
  assert.equal(s.events.filter(e=>e==='ollie').length,1);assert.equal(s.events.filter(e=>e==='land').length,1);
 });
 test('fast movement cannot pass through a vertical wall',()=>{

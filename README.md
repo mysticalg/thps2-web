@@ -14,14 +14,25 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.78
+## Current build — 0.2.79
+
+Ordinary jump height now follows recovered retail movement ordering, with a
+smooth120Hz path through the original30Hz free-flight frames. The source
+backward trigger probe and integer rounding are also restored for School II
+and the eight additional gap-enabled parks. Normal baseline Tony ollies now
+complete all three tested NY hydrant routes without Special or larger triggers.
+All388 automated tests pass. Per-skater/career stats, full collision/guided-air
+and native scheduling fidelity, remaining HD/actors and real GPU/controller
+acceptance remain open. See [free-flight evidence and limits](tools/FREE-AIR.md).
+
+Previous build (0.2.78):
 
 New York's three hydrants now run their source one-shot contacts and counter,
 show the original water after its authored delay, and play the original burst
 and separate water loops with recovered radial falloff. Water resets each run;
 the completed goal saves. Short charged Special ollies from the sidewalk pass
 in the actual game loop. Normal stat/jump-height fidelity remains unfinished.
-All384 automated tests pass. Broader HD, physics, campaign, actor and actual
+Broader HD, physics, campaign, actor and actual
 browser GPU/controller acceptance remain open.
 See [hydrant evidence and limits](tools/NY-HYDRANTS.md).
 

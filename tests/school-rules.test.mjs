@@ -3,7 +3,8 @@ import {SchoolRules} from '../dist/school-rules.js';import {Vector3} from '../di
 import {World,SkaterPhysics} from '../dist/physics.js';
 const read=path=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+path,import.meta.url))),data=read('school-ii-interactions.json'),world=read('school-ii.json'),audio=read('audio.json');
 function point(gap){const f=world.collision.find(f=>gap.objects.some(o=>o.object===f.object));assert(f);return ['a','b','c'].reduce((p,k)=>p.add(new Vector3(...f[k]).multiplyScalar(1/240)),new Vector3()).toArray();}
-function hit(r,gap,state=5){const at=point(gap);r.step(1/120,{from:at,to:at,state});r.step(1/120,{from:[10000,10000,10000],to:[10000,10000,10000],state});}
+function sweep(gap){const f=world.collision.find(f=>gap.objects.some(o=>o.object===f.object)),v=['a','b','c'].map(k=>new Vector3(...f[k]).multiplyScalar(1/80)),at=new Vector3(...point(gap)),n=v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])).normalize();return {from:at.clone().addScaledVector(n,.3).toArray(),to:at.clone().addScaledVector(n,-.3).toArray()};}
+function hit(r,gap,state=5){r.step(1/120,{...sweep(gap),state});r.step(1/120,{from:[10000,10000,10000],to:[10000,10000,10000],state});}
 function pairs(){return data.gaps.filter(g=>g.gap===3450&&data.points.find(p=>p.node===g.node).links.length).map(end=>({end,start:data.gaps.find(g=>g.gap===3450&&g.target===end.checksum)}));}
 test('School II preserves43 native gap definitions and all five original one-shot bell graphs',()=>{
  assert.equal(data.gaps.length,121);assert.equal(data.definitions.length,43);assert.equal(pairs().length,10,'each bell has two physical approach pairs');const actors=data.actors.filter(a=>a.prototype);assert.equal(actors.length,5);for(const a of actors)assert.equal(a.prototype.object,5);assert.equal(data.definitions.find(d=>d.id===3450).flags,0x33);
@@ -16,7 +17,7 @@ test('original bell polygons only complete during wallrides, signal original act
  hit(r,pair.start);hit(r,pair.end);assert.equal(r.counter,5);r.bank();assert(r.landedGaps.has(3450));r.reset();assert.equal(r.bells.size,0);assert.equal(r.fired.size,0);
 });
 test('a failed wallride clears pending gap attempts and held trigger contact cannot flood the queue',()=>{
- const r=new SchoolRules(data,world.collision),{start,end}=pairs()[0],at=point(start);for(let i=0;i<40;i++)r.step(1/120,{from:at,to:at,state:5});assert.equal(r.queue.slots.filter(s=>s.target).length,1);r.clearAttempt();hit(r,end);assert.equal(r.bells.size,0);
+ const r=new SchoolRules(data,world.collision),{start,end}=pairs()[0],at=point(start);r.step(1/120,{...sweep(start),state:5});for(let i=0;i<40;i++)r.step(1/120,{from:at,to:at,state:5});assert.equal(r.queue.slots.filter(s=>s.target).length,1);r.clearAttempt();hit(r,end);assert.equal(r.bells.size,0);
 });
 test('short physical wallride approaches can cross the original trigger pairs at all five bells',()=>{
  const collision=new World(world.collision),rules=new SchoolRules(data,world.collision),points=new Map(data.points.map(p=>[p.node,p]));
