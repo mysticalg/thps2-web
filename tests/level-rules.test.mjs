@@ -32,13 +32,13 @@ test('the three actual Hangtime polygon pairs require air and a clean bank',()=>
  assert(!r.events.some(e=>e.type==='goal'&&e.id==='hangtime'));r.bank();assert(r.events.some(e=>e.type==='goal'&&e.id==='hangtime'));
 });
 test('bailing invalidates pending gap credit',()=>{
- const r=new HangarRules(data,faces),g=data.gaps.find(g=>g.gapId===2701);contact(r,g.sourceObjects[0]);contact(r,g.targetObjects[0]);assert(r.pendingGaps.has(2701));r.clearAttempt();r.bank();assert(!r.landedGaps.has(2701));
+ const r=new HangarRules(data,faces),g=data.gaps.find(g=>g.gapId===2701);contact(r,g.sourceObjects[0]);contact(r,g.targetObjects[0]);assert(r.pendingGaps.has(2701));r.clearAttempt();r.bank();assert(r.landedGaps.has(2701),'discovery survives a failed attempt');assert.equal(r.career.groupMask,0,'unbanked objective candidate is discarded');
 });
-test('Nosegrind over pipe requires the actual grind pair and Nosegrind at both ends',()=>{
- for(const name of ['50-50','Nosegrind']){
+test('Nosegrind over pipe requires the actual grind pair and a matching banked queue entry',()=>{
+ for(const name of ['50-50','Nosegrind','FS Fakie Nosegrind']){
   const r=new HangarRules(data,faces),g=data.gaps.find(g=>g.gapId===2702);
-  contact(r,g.sourceObjects[0],{grinding:true,grindName:name});contact(r,g.targetObjects[0],{grinding:true,grindName:name});r.bank();
-  assert.equal(r.events.some(e=>e.type==='goal'&&e.id==='nosegrind'),name==='Nosegrind');
+  contact(r,g.sourceObjects[0],{grinding:true,grindName:'50-50'});contact(r,g.targetObjects[0],{grinding:true,grindName:'50-50'});r.bank([name]);
+  assert.equal(r.events.some(e=>e.type==='goal'&&e.id==='nosegrind'),name.includes('Nosegrind'));
  }
 });
 test('swept trigger catches fast crossings and rejects a miss',()=>{

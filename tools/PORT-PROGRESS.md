@@ -115,3 +115,11 @@ Coverage wording correction: School II's221 paths are the level/object union,
 not main geometry alone. Current restoration is130/207 main paths and7/17
 object-library paths, with one shared path:136/221 unique combined paths.
 No coverage is added by the bell/gap implementation itself.
+
+Release0.2.72 connects retail grouped/trick-over-gap career bookkeeping in
+School II and Hangar.285 executed operations cover native bitsets, replacement
+commits, banking name searches and clear states. School II Roll Call/TC Roof and
+Hangar Hangtime/Nosegrind use the shared evaluator. Discovered-gap lists persist
+separately from per-run candidate bits; native per-skater campaign/rewards and
+full mode/frame scheduling remain open. See CAREER-GAPS.md. Other maps' gap
+mechanisms and remaining School II secret/dynamic scripts are still unfinished.

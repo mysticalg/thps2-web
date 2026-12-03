@@ -1,5 +1,6 @@
-import {SCALE} from './physics.js?v=0.2.71';
+import {SCALE} from './physics.js?v=0.2.72';
 import {Vector3,Triangle,Ray} from './vendor/three.module.js';
+import {CareerGapProgress} from './career-gaps.js?v=0.2.72';
 
 // Swept board/body contact with the original script object's bounds. Inputs are world units.
 export function crossesBox(from,to,bounds,radius=.35,height=1.5){
@@ -14,10 +15,11 @@ export function crossesBox(from,to,bounds,radius=.35,height=1.5){
 }
 
 export class HangarRules {
-  constructor(data,faces){
+  constructor(data,faces,options={}){
     this.data=data;this.polygons=new Map();
     for(const face of faces){if(!this.polygons.has(face.object))this.polygons.set(face.object,[]);this.polygons.get(face.object).push(new Triangle(...['a','b','c'].map(k=>new Vector3(...face[k]).multiplyScalar(SCALE))));}
     this.reset();
+    if(data.gapDefinitions){this.career=new CareerGapProgress(data.gapDefinitions.map(d=>({...d,flags:d.metadata})),{requiredTrick:data.mechanisms.goalConditions.nosegrindTrickName,...options});this.landedGaps=new Set(this.career.generic);}
   }
   gapContact(objects,from,to){
     if(!objects.some(object=>crossesBox(from,to,object.bounds,.2,.2)))return false;
@@ -33,13 +35,10 @@ export class HangarRules {
     }
     return false;
   }
-  reset(){this.time=0;this.barrels=new Set();this.mechanisms=new Map();this.activeGaps=new Map();this.pendingGaps=new Set();this.landedGaps=new Set();this.cooldowns=new Map();this.events=[];}
-  clearAttempt(){this.activeGaps.clear();this.pendingGaps.clear();}
-  bank(){
-    for(const id of this.pendingGaps)this.landedGaps.add(id);this.pendingGaps.clear();
-    if(this.data.mechanisms.goalConditions.hangtimeGapIds.every(id=>this.landedGaps.has(id)))this.events.push({type:'goal',id:'hangtime'});
-    if(this.landedGaps.has('nosegrind'))this.events.push({type:'goal',id:'nosegrind'});
-  }
+  reset(){this.time=0;this.barrels=new Set();this.mechanisms=new Map();this.activeGaps=new Map();this.pendingGaps=new Set();this.landedGaps=new Set();this.cooldowns=new Map();this.events=[];if(this.career){this.career.resetRun();this.landedGaps=new Set(this.career.generic);}}
+  clearAttempt(){this.activeGaps.clear();this.pendingGaps.clear();this.career?.abandon();}
+  careerEvents(){for(const kind of this.career.events.splice(0))this.events.push({type:'goal',id:kind===2?'hangtime':'nosegrind'});}
+  bank(names=[]){this.pendingGaps.clear();this.career.bank(names);this.careerEvents();}
   step(dt,state){
     this.time+=dt;const {from,to,speed,grounded,grinding,grindName,input}=state;
     for(const cluster of this.data.barrelClusters){
@@ -65,7 +64,7 @@ export class HangarRules {
       if(active&&active.sourceHash===gap.targetHash){
         this.activeGaps.delete(gap.gapId);this.cooldowns.set(gap.gapId,this.time+1);
         this.pendingGaps.add(gap.gapId);
-        if(isGrind&&/^(?:(?:BS|FS) )?(?:Fakie )?Nosegrind$/i.test(grindName)&&/^(?:(?:BS|FS) )?(?:Fakie )?Nosegrind$/i.test(active.grindName))this.pendingGaps.add('nosegrind');
+        const before=this.career.generic.size;this.career.record(gap.gapId);this.landedGaps=new Set(this.career.generic);this.careerEvents();if(this.career.generic.size!==before)this.events.push({type:'career-progress'});
         this.events.push({type:'gap',gap,lock:isGrind?2:0},{type:'sound',alias:161,volume:8192,pitch:0});
       }else if(!active||active.sourceHash!==gap.sourceHash){
         this.activeGaps.set(gap.gapId,{sourceHash:gap.sourceHash,time:this.time,grindName});

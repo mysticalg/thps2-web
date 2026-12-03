@@ -54,8 +54,10 @@ once and restores it on restart. Resetting position discards pending gap attempt
 while retaining bells already completed in the current run. These deterministic approaches start near each
 bell; they do not establish a full ordinary controller playthrough.
 
-Still missing: School II Roll Call and TC Roof career bookkeeping, programmatic
-gap endpoints, other actor scripts, timed gym/secret access, dynamic vehicles,
+Roll Call and TC Roof career bookkeeping is connected in0.2.72; see
+CAREER-GAPS.md for285 executed operations and remaining native lifecycle limits.
+Still missing: programmatic gap endpoints, other actor scripts, timed gym/secret
+access, dynamic vehicles,
 full trigger pulse/condition/visibility support and exact native collision/GTE
 parity. Unsupported linked commands are retained and counted by the adapter;
 showing a native goal label does not implement those goals. Other maps' gap and

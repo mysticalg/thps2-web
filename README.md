@@ -14,7 +14,16 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.71
+## Current build — 0.2.72
+
+School II's Roll Call rails and TC Roof gap now use recovered career completion
+rules. Hangar's Hangtime and Nosegrind goals use the same native bookkeeping.
+Discovered gaps save per map; objective candidates and banked trick names are
+handled separately. The evaluator matches285 executed retail operations.
+Linked secrets, other career mechanisms and full campaign progression remain
+unfinished. See [career gap evidence](tools/CAREER-GAPS.md).
+
+Previous build (0.2.71):
 
 School II now places the five original bells and handles their wallride
 trigger sequences, original gap scoring, sounds and one-shot goal counter.

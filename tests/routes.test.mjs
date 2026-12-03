@@ -24,6 +24,6 @@ test('Nosegrind follows linked original pipe rails and lands without tunneling',
  const rails=buildRailSegments(triggers.rails);
  const w=new World(d.collision),rules=new HangarRules(data,d.collision),p=new SkaterPhysics(w,rails);
  p.position.set(-1501/80,441/80+.3,-4174/80-.2);p.velocity.set(0,0,18);p.heading=0;p.speed=18;p.grounded=false;p.airtime=.3;
- let landed=false;for(let i=0;i<360;i++){const from=p.position.toArray();p.step(1/120,{grind:i<180,push:true});rules.step(1/120,{from,to:p.position.toArray(),speed:p.speed,grounded:p.grounded,grinding:!!p.grind,grindName:'Nosegrind',input:{grind:true}});if(p.grounded&&rules.pendingGaps.has('nosegrind')){rules.bank();landed=true;break;}}
+ let landed=false;for(let i=0;i<360;i++){const from=p.position.toArray();p.step(1/120,{grind:i<180,push:true});rules.step(1/120,{from,to:p.position.toArray(),speed:p.speed,grounded:p.grounded,grinding:!!p.grind,grindName:'Nosegrind',input:{grind:true}});if(p.grounded&&rules.pendingGaps.has(2702)){rules.bank(['Nosegrind']);landed=true;break;}}
  assert(landed);assert(rules.events.some(e=>e.type==='goal'&&e.id==='nosegrind'));assert(p.position.y>0);
 });

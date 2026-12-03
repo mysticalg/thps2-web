@@ -189,3 +189,13 @@ quantization, exact landing-link scheduling, campaign/bonus identities and
 
 Reproduce: python tools/probe_retail_landing.py
 Then: node --test tests/landing-quality.test.mjs tests/air-guide-seams.test.mjs tests/start-screen.test.mjs
+
+## Career gap completion (0.2.72)
+
+The retail grouped/trick-gap bookkeeping and PANEL raw-name banking loop now
+run in School II/Hangar adapters.285 executed operations validate bitsets,
+pending replacement, case-insensitive substring matching and clearing. See
+CAREER-GAPS.md for native entry points and boundary details. Generic gap
+checklist persistence is separate from current objective attempt bits. This
+does not establish complete campaign rewards, per-skater progression, native
+lifecycle/mode gates, other maps' scripts or full contact/GTE parity.

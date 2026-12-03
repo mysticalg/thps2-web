@@ -29,3 +29,9 @@ test('short physical wallride approaches can cross the original trigger pairs at
  }
  assert.equal(rules.counter,5);assert(rules.events.some(e=>e.type==='goal'&&e.id==='objects'));
 });
+function complete(r,id){const start=data.gaps.find(g=>g.gap===id&&data.gaps.some(end=>end.checksum===g.target)),end=data.gaps.find(g=>g.checksum===start.target);hit(r,start,id>=3400?4:1);hit(r,end,id>=3400?4:1);}
+test('Roll Call and TC Roof objectives use native pending bookkeeping, banking and source trick matching',()=>{
+ const r=new SchoolRules(data,world.collision);assert.equal(data.requiredTrick,'Kickflip');complete(r,3400);assert.equal(r.career.pendingGroup,3400);assert.equal(r.career.groupMask,0);r.clearAttempt();assert.equal(r.career.pendingGroup,null);assert(r.career.generic.has(3400));
+ for(const id of [3400,3400,3409]){complete(r,id);r.bank();}assert.equal(r.career.count(r.career.groupMask),2);assert(!r.events.some(e=>e.type==='goal'&&e.id==='gaps'));complete(r,3412);r.bank();assert(r.events.some(e=>e.type==='goal'&&e.id==='gaps'));
+ complete(r,3304);r.bank(['Heelflip']);assert(!r.career.goals.has(5));assert(r.career.generic.has(3304));complete(r,3304);r.bank(['Varial KICKFLIP']);assert(r.events.some(e=>e.type==='goal'&&e.id==='trick'));r.reset();assert.equal(r.career.groupMask,0);assert.equal(r.career.trickMask,0);assert(r.career.generic.has(3304));assert(r.career.goals.has(2)&&r.career.goals.has(5));
+});
