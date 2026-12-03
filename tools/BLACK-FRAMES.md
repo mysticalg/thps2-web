@@ -33,6 +33,13 @@ Original graphics. After the correction the same 400-frame run has zero,
 and the HD 400-frame run also has zero. These are render-order checks, not
 actual GPU captures or device FPS measurements.
 
+The player subsequently confirmed both control modes and every map can be
+affected, consistent with the shared render path. An additional 720-mode
+regression runs 130 moving frames on each of the twelve original parks,
+including a real automatic resolution change. All keep finite camera
+positions/normalized orientations and redraw before callback return. This
+also uses the renderer boundary, not GPU capture.
+
 A second actual-game test checks quality changes, shadows/FPS UI, repeated
 viewport events, coalescing, unchanged-size reuse, minimization and restoration.
 Night-light tests traverse all twelve lamp areas and a distant position,
@@ -44,7 +51,7 @@ prove that shadow/GPU/driver problems never occur.
 Reproduce:
 
 ```
-node --test --test-name-pattern="adaptive resolution never clears|graphics controls and repeated viewport|rendering and shadow controls" tests/start-screen.test.mjs
+node --test --test-name-pattern="adaptive resolution never clears|graphics controls and repeated viewport|rendering and shadow controls|720 mode across all twelve parks keeps" tests/start-screen.test.mjs
 node --test tests/render-quality.test.mjs tests/park-lamps.test.mjs tests/park-shadows.test.mjs tests/marseille-weather.test.mjs
 ```
 

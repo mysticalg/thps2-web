@@ -667,3 +667,14 @@ test('graphics controls and repeated viewport events preserve the drawn frame an
  app.frame(48);assert(!r.surfaceBlank);assert.equal(r.bufferChanges.length,initial+1);assert.deepEqual(r.bufferChanges.at(-1),{kind:'buffer',width:1500,height:800,ratio:1});assert.equal(app.game.camera.aspect,1500/800);
  app.viewport(0,0);assert(Number.isFinite(app.game.camera.aspect));app.frame(64);assert(!r.surfaceBlank);assert.deepEqual(r.bufferChanges.at(-1),{kind:'buffer',width:1,height:1,ratio:1});app.viewport(1280,720);app.frame(80);assert(!r.surfaceBlank);assert.equal(app.errors.length,0);
 });
+
+test('720 mode across all twelve parks keeps finite camera output and presents adaptive-resolution frames',async()=>{
+ const {PARKS}=await import('../dist/parks.js');
+ for(const park of PARKS){
+  const app=await boot('hawk','720','hd',{map:park.id}),g=app.game,r=g.renderer;assert.equal(g.state().controls,'720');app.elements.get('start-button').onclick();g.physics.speed=12;g.physics.velocity.set(Math.sin(g.physics.heading)*12,0,Math.cos(g.physics.heading)*12);app.frame(0);const before=r.bufferChanges.length;
+  for(let tick=1;tick<=130;tick++){
+   app.frame(tick*32);assert(!r.surfaceBlank,'720 '+park.id+' must draw after sizing');assert(g.camera.position.toArray().every(Number.isFinite),park.id+' finite camera position');assert(g.camera.quaternion.toArray().every(Number.isFinite),park.id+' finite camera orientation');assert(Math.abs(g.camera.quaternion.length()-1)<1e-6,park.id+' normalized view');
+  }
+  assert(g.performance().pixelRatio<1,'exercise automatic quality under load on '+park.id);assert(r.bufferChanges.length>before,'commit the new ratio on '+park.id);assert.equal(app.errors.length,0,park.id);
+ }
+});
