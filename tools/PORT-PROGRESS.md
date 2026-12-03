@@ -442,3 +442,26 @@ costs, not GPU FPS. See WALLRIDES.md for probe scope and remaining native
 fall-line/collision/exit/priority work.897 additional-park HD paths /61 sheets,
 other gameplay/SFX/environment/career and real browser/controller/GPU
 acceptance remain open. This release does not complete the broad goal.
+
+
+##0.2.95 Retail wallride surface queries and velocity transport
+
+467 regression tests pass.
+
+144 actual retail vector transports match original projection, SDK-root
+magnitude quantization, rescaling and the zero guard.36 captured support/front
+query endpoints and46 controlled surface/support decisions match original
+instructions. Wallrides now use dedicated BVH queries and preserve velocity
+magnitude across seams; skateable contacts can ground an upward wallride.
+Twenty retail face-policy captures exclude non-colliding decoration and
+trigger-only polygons from wallride entry/front/support while retaining their
+command-point geometry. All five physical School II bell approaches pass.
+Regressions cover a60-degree seam, support reach/seating, missing/disallowed
+support, ramp exit and underside safety. Existing Marseille wallie/score/audio
+and School II bell routes pass. Eight paired actual Marseille CPU routes
+retain all unrelated trajectories and record similar wallride route-average
+costs to.94, not GPU FPS. No new render pass or texture. Native fall-line and
+quarter-normal orientation, whole collision/state scheduling and wallie/bail
+parity remain open; probe/runtime limits are in WALLRIDES.md.897 remaining
+additional-park HD paths /61 sheets and the broader SFX/gameplay/environment/
+career/live GPU/controller work remain in the unfinished goal.

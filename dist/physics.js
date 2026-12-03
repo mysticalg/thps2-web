@@ -1,22 +1,24 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.94';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.94';
-import {retailBailVelocity} from './bail-script.js?v=0.2.94';
-import {advanceWallride} from './wallride-motion.js?v=0.2.94';
-import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.94';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.94';
-import {AirSteering} from './air-steering.js?v=0.2.94';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.94';
-import {advanceFreeAir} from './free-air.js?v=0.2.94';
-import {CharacterStats} from './character-stats.js?v=0.2.94';
-import {SpecialMeter} from './special-meter.js?v=0.2.94';
-import {KickController} from './retail-kick.js?v=0.2.94';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.94';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.94';
-import {landingQuality} from './landing-quality.js?v=0.2.94';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.94';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.95';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.95';
+import {retailBailVelocity} from './bail-script.js?v=0.2.95';
+import {advanceWallride} from './wallride-motion.js?v=0.2.95';
+import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.95';
+import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.95';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.95';
+import {AirSteering} from './air-steering.js?v=0.2.95';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.95';
+import {advanceFreeAir} from './free-air.js?v=0.2.95';
+import {CharacterStats} from './character-stats.js?v=0.2.95';
+import {SpecialMeter} from './special-meter.js?v=0.2.95';
+import {KickController} from './retail-kick.js?v=0.2.95';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.95';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.95';
+import {landingQuality} from './landing-quality.js?v=0.2.95';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.95';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
+const wallrideCollisionFace=face=>wallrideSolidFace(face.surface);
 function groundForward(normal,heading,velocity,speed){
   if(normal.y<.95&&Math.abs(speed)>1e-6&&velocity.lengthSq()>.001){const forward=velocity.clone().multiplyScalar(Math.sign(speed)).projectOnPlane(normal);if(forward.lengthSq()>1e-8)return forward.normalize();}
   const forward=new Vector3(Math.sin(heading),0,Math.cos(heading));if(normal.y>.001)forward.y=-(normal.x*forward.x+normal.z*forward.z)/normal.y;else forward.projectOnPlane(normal);return forward.normalize();
@@ -65,10 +67,10 @@ export class World {
     if(this.dynamicWorlds.size)for(const child of this.dynamicWorlds.values()){const b=child.dynamicBounds;if(b&&(x+r<b[0]||z+r<b[1]||x-r>b[2]||z-r>b[3]))continue;for(const face of child.nearby(x,z,r))set.add(face);}
     return set;
   }
-  ground(x,z,cap=Infinity,bottom=-Infinity) {
+  ground(x,z,cap=Infinity,bottom=-Infinity,faceFilter=null) {
     let best=null;
     for(const f of this.nearby(x,z,0)) {
-      if(!this.enabled(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || (f.flags&128) || f.minY>cap || f.maxY<bottom)continue;
+      if(!this.enabled(f)||faceFilter&&!faceFilter(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || (f.flags&128) || f.minY>cap || f.maxY<bottom)continue;
       const {a,b,c}=f,den=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
       if(Math.abs(den)<1e-9)continue;
       const u=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/den;
@@ -80,13 +82,13 @@ export class World {
     }
     return best;
   }
-  landing(from,to) {
+  landing(from,to,faceFilter=null) {
     const origin=from.clone().addScaledVector(UP,-.06),delta=to.clone().sub(from),length=delta.length();
     if(length<1e-9)return null;
     const ray=new Ray(origin,delta.clone().divideScalar(length));let best=null;
     const radius=Math.hypot(delta.x,delta.z)/2;
     for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,radius+.01)){
-      if(!this.enabled(f)||Math.abs(f.normal.y)<.13||(f.surface&256)||(f.flags&128))continue;
+      if(!this.enabled(f)||faceFilter&&!faceFilter(f)||Math.abs(f.normal.y)<.13||(f.surface&256)||(f.flags&128))continue;
       const normal=f.normal.clone();if(normal.y<0)normal.negate();
       if(delta.dot(normal)>=-1e-9)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());
@@ -98,7 +100,7 @@ export class World {
     // while the previous centre was still above it. Recover only a shallow,
     // descending penetration; never pull through a platform's underside.
     if(!best&&delta.y<=0){
-      const floor=this.ground(to.x,to.z,from.y+.06,to.y-.06);
+      const floor=this.ground(to.x,to.z,from.y+.06,to.y-.06,faceFilter);
       if(floor&&to.y<=floor.y+.06&&floor.y-to.y<=.3)best={point:new Vector3(to.x,floor.y,to.z),normal:floor.normal,face:floor.face,distance:length};
     }
     return best;
@@ -161,10 +163,23 @@ export class World {
     }
     return best;
   }
+  wallrideRay(probe){
+    if(!probe)return null;
+    const origin=new Vector3(...probe.start),delta=new Vector3(...probe.end).sub(origin),length=delta.length();if(length<1e-9)return null;delta.divideScalar(length);
+    const hit=this.castRay(origin,delta,length+1e-8,f=>{
+      if(!this.enabled(f)||(f.flags&128)||!wallrideSolidFace(f.surface))return false;
+      // Never turn an upward underside hit into a grounded skateable surface.
+      if(!(f.surface&256)){const up=f.normal.y<0?f.normal.clone().negate():f.normal;return delta.dot(up)<-1e-9;}
+      return true;
+    });
+    if(!hit)return null;const normal=hit.face.normal.clone();if(normal.dot(delta)>0)normal.negate();return {...hit,normal};
+  }
+  wallrideFrontContact(from,to){return this.wallrideRay(wallrideFrontProbe(from.toArray(),to.toArray()));}
+  wallrideSupport(position,up){return this.wallrideRay(wallrideSupportProbe(position.toArray(),up.toArray()));}
   wallRideContact(from,to,velocity,entry={}){
     const horizontal=velocity.clone().setY(0);if(horizontal.length()<1)return null;let nearest=null;
     for(const f of this.nearby(to.x,to.z,.9)){
-      if(!this.enabled(f)||(f.flags&128)||(f.surface&128)||!(f.surface&256)||Math.abs(f.normal.y)>=.8)continue;
+      if(!this.enabled(f)||(f.flags&128)||(f.surface&128)||!wallrideSolidFace(f.surface)||!(f.surface&256)||Math.abs(f.normal.y)>=.8)continue;
       const normal=f.normal.clone();if(from.clone().sub(f.a).dot(normal)<0)normal.negate();
       if(velocity.dot(normal)>=-.01)continue;
       const before=from.clone().sub(f.a).dot(normal),after=to.clone().sub(f.a).dot(normal);if(after>.55||after>before+.001)continue;
@@ -446,11 +461,25 @@ export class SkaterPhysics {
   }
   stepWallRide(dt){
     const ride=this.wallride,old=this.position.clone();ride.time+=dt;this.airtime+=dt;advanceWallride(this.position,this.velocity,this.normal,dt);
-    const floor=this.world.landing(old.clone().addScaledVector(UP,-34.32/80),this.position.clone().addScaledVector(UP,-34.32/80));
-    if(floor&&this.velocity.y<=0){this.endWallRide();this.lastLandingQuality=landingQuality(this.velocity,new Vector3(Math.sin(this.heading),0,Math.cos(this.heading)),floor.normal);this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length()*(this.lastLandingQuality.signedAlignment<0?-1:1);this.events.push(this.lastLandingQuality.bail?'bail':this.lastLandingQuality.sloppy?'sketchy':'land');return;}
-    const support=this.world.transitionSupport(this.position,this.normal,{wallride:true});
-    if(!support||(support.face.surface&128)||Math.abs(support.normal.y)>=.8){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,1);return;}
-    ride.face=support.face;this.normal.copy(support.normal);this.position.copy(support.point).addScaledVector(this.normal,30/80);this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length();if(Math.hypot(this.velocity.x,this.velocity.z)>.1)this.heading=Math.atan2(this.velocity.x,this.velocity.z);
+    const front=this.world.wallrideFrontContact(old,this.position);
+    if(front){
+      if(!(front.face.surface&256)){this.landWallride(front);return;}
+      this.normal.copy(front.normal);this.position.copy(front.point).addScaledVector(this.normal,30/80);
+    }
+    const floor=this.world.landing(old.clone().addScaledVector(UP,-34.32/80),this.position.clone().addScaledVector(UP,-34.32/80),wallrideCollisionFace);
+    if(floor&&this.velocity.y<=0){this.landWallride(floor);return;}
+    const support=this.world.wallrideSupport(this.position,this.normal),decision=wallrideSupportDecision(!!support,support&&!(support.face.surface&128),(support?.distance??Infinity)*80);
+    if(decision==='exit'){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,1);return;}
+    if(decision==='seat'){
+      const kind=wallrideSurfaceKind(!(support.face.surface&256),Math.round(-support.normal.y*4096));
+      if(kind==='ground'){this.landWallride(support);return;}
+      if(kind==='bounce'){this.position.copy(old);this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,1);return;}
+      ride.face=support.face;this.normal.copy(support.normal);this.position.copy(support.point).addScaledVector(this.normal,30/80);
+    }
+    transportWallrideVelocity(this.velocity,support.normal);this.speed=this.velocity.length();if(Math.hypot(this.velocity.x,this.velocity.z)>.1)this.heading=Math.atan2(this.velocity.x,this.velocity.z);
+  }
+  landWallride(contact){
+    this.endWallRide();this.lastLandingQuality=landingQuality(this.velocity,new Vector3(Math.sin(this.heading),0,Math.cos(this.heading)),contact.normal);this.position.copy(contact.point).addScaledVector(UP,.06);this.normal.copy(contact.normal);this.groundFace=contact.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length()*(this.lastLandingQuality.signedAlignment<0?-1:1);this.events.push(this.lastLandingQuality.bail?'bail':this.lastLandingQuality.sloppy?'sketchy':'land');
   }
   tryGrind(){
     let nearest=null;

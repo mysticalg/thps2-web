@@ -82,3 +82,62 @@ pass is added. Browser/GPU/controller acceptance remains unverified.
 Remaining native wallride work includes fall-line alignment/rotation, swept
 front and support queries, corner velocity transport, skateable-wall exit,
 trick/bail priority, wallie impulse and exact scene scheduler ownership.
+
+## 0.2.95 retail surface queries, transport and ground exits
+
+The retail helper80011bac differs from a plain projection: it projects the
+vector, computes old/new magnitudes using the original SDK square-root table,
+rescales using the quantized magnitudes, and guards a zero new magnitude.
+The browser now uses this integer helper for supported wallride velocity.
+Its world bridge quantizes velocity/normal into original units, reflects Y,
+executes the helper, and converts back. 144 executed captures cover nine
+axis/diagonal/sloped normals, tiny/zero/normal/high speeds and aliased versus
+separate output storage. Every output component matches.
+
+The retail support query starts at root+70*Up and ends128 units back. It
+requires a hit and Face_WallRide permission. Distances<=116 reseat the root;
+a farther hit retains the state without seating. Missing/disallowed support
+exits. The .94 shared transition probe instead used its own .5/1.3-world-unit
+range and a45-degree normal cutoff. Wallrides now have their own original
+probe endpoints and distance decisions, with closest hits using the existing
+collision BVH. A forward sweep also uses the actual native query-building
+arithmetic, including the short-movement extension and zero-motion handling.
+36 executed endpoint captures and32 controlled support decisions match.
+
+A skateable surface transitions to grounded skating even if the skater is
+moving upward; a non-skateable source normalY>=3278 takes the ceiling/bounce
+branch. Fourteen executed branch captures match. The browser shares its
+existing landing score/sound path, converts the contacted root to wheel
+support, and rejects upward underside hits against skateable geometry.
+Tests cover a60-degree seam retaining contact/speed, near/distant/missing
+support, forbidden tags, an upward ramp exit and platform underside safety.
+Marseille charged wallies/score/audio and School II bell integration pass.
+
+The full suite exposed a nearer non-colliding bell decoration being mistaken
+for skateable support. The actual cached-line gate8008b674..8008b6a8 excludes
+surface class1 and, for ordinary queries, trigger-only classes2/3. Twenty
+executed cases now verify this rule, including actual InitLine resetting
+RecordTriggerZoneHits to0. Wallride entry/front/support queries apply the
+filter, including the wheel-height landing fallback; command-point detection
+retains the raw polygons. All five physical
+bell approaches pass again without weakening their trigger requirements.
+Other physics/query owners still need a separate shared face-policy audit.
+
+The retail executable's Face_WallRide check after the support query is
+explicit: the earlier supplied demo decompile omits that check. The retail
+branch is authoritative here. Collision inputs for the branch probe remain
+controlled; native scene intersection, broad phase, face visibility mapping,
+contact/root seating, reflected impulse and landing labels are not fully
+reproduced by these kernel captures. Runtime substep geometry is quantized
+at the source-unit boundary; it is not the original whole30Hz owner or its
+smoothed Up/matrix/acceleration scheduler.
+
+CPU evidence in wallride-cpu-0.2.95.json compares15,360 steps/version on eight
+actual Marseille routes against.94. All unrelated coasting/carving/free-air
+trajectories match byte-for-byte. Median wallride route costs are approximately
+0.0476ms and0.0316ms per step in the two stances, versus0.0502ms and0.0311ms
+for.94 in this run;
+route-average timing is noisy and excludes renderer/GPU work. It is not FPS
+or a claimed performance improvement. No GPU resource or render pass is added.
+Live browser/controller acceptance, native fall-line turning, quarter-normal
+orientation, full collision/exit/bail priority and wallie parity remain open.
