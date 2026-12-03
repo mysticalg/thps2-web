@@ -1,0 +1,104 @@
+{
+  "method": "ffprobe verifies one MP3 stream and manifest duration; ffmpeg decodes every complete file to the null sink. This validates files, not browser/device audibility or autoplay.",
+  "ffmpeg": "ffmpeg version 2026-04-06-git-7fd2be97b9-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "tracks": [
+    {
+      "id": "down-2-tha-last-roach",
+      "path": "assets/music/down-2-tha-last-roach.mp3",
+      "bytes": 10342442,
+      "sha256": "f679ed3c13f8cb4883035219af9e0300dbcc82436b9ae21c0ecd5eda419be2ff",
+      "duration": 470.72,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "fullDecode": true
+    },
+    {
+      "id": "eazy-duz-it",
+      "path": "assets/music/eazy-duz-it.mp3",
+      "bytes": 6441196,
+      "sha256": "bd967b59d6dae1020cd4fd554f1113bbe573741c18ea6202d1a9b02101f9d317",
+      "duration": 259.668753,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "fullDecode": true
+    },
+    {
+      "id": "real-muthaphuckkin-gs",
+      "path": "assets/music/real-muthaphuckkin-gs.mp3",
+      "bytes": 6146635,
+      "sha256": "cc9474dc24067d9af0f86d2ebe5191e70a03e0655770aa7960ff5094672539e3",
+      "duration": 286.394921,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "fullDecode": true
+    },
+    {
+      "id": "so-what-cha-want",
+      "path": "assets/music/so-what-cha-want.mp3",
+      "bytes": 4858871,
+      "sha256": "cf4445ed572c3d7ef16d712216c8f78f2130cfa93ccbea807dca656d98e154d0",
+      "duration": 219.219592,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "fullDecode": true
+    },
+    {
+      "id": "the-power-of-equality",
+      "path": "assets/music/the-power-of-equality.mp3",
+      "bytes": 5928950,
+      "sha256": "4ab2d7b1262fdcfa69c74554be4e92a555bdbd66b7280ddddf7da5f60c7351f1",
+      "duration": 243.541043,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "fullDecode": true
+    },
+    {
+      "id": "painkiller",
+      "path": "assets/music/painkiller.mp3",
+      "bytes": 8239336,
+      "sha256": "a7f0c9f9518370ca193641af6af11cf05e6698b6d3642da36de522d96020bd10",
+      "duration": 368.43102,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "fullDecode": true
+    },
+    {
+      "id": "move-your-body",
+      "path": "assets/music/move-your-body.mp3",
+      "bytes": 3841783,
+      "sha256": "43fee028ac28ca11a5988faef5add556fdc84396872fbadf808671139f95aec2",
+      "duration": 182.578503,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      },
+      "fullDecode": true
+    }
+  ]
+}

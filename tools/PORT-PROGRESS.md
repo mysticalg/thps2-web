@@ -486,3 +486,15 @@ FREE-STATS-MUSIC.md and music-*-296.json. The unfinished collision-face audit
 is preserved in a named stash, including the unresolved Marseille ramp-spawn
 experiment; it is not shipped. Broad native/HD/SFX/gameplay/environment/career
 and real browser/controller/GPU acceptance remain in the unfinished goal.
+
+## 0.2.97 Seventh playlist track
+
+Appended Xpansions - Move Your Body from the supplied local MP4, converted
+to a stereo VBR MP3. All seven complete files decode without errors; source
+duration, hashes and stream metadata are recorded in music-*-297.json.
+Playlist selection includes the seventh entry; playback uses the existing
+streaming player. Collision research remains preserved separately in stashes.
+Browser/device audibility remains unverified.
+
+Validation: all477 automated tests pass, including the actual start/pause
+playlist controls and the seven-track hash/metadata asset check.

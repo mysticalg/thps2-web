@@ -36,6 +36,12 @@
       "title": "Judas Priest - Painkiller",
       "path": "assets/music/painkiller.mp3",
       "duration": 368.43102
+    },
+    {
+      "id": "move-your-body",
+      "title": "Xpansions - Move Your Body",
+      "path": "assets/music/move-your-body.mp3",
+      "duration": 182.578503
     }
   ]
 }

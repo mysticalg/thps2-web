@@ -55,3 +55,8 @@ The unfinished collision-face audit was preserved in a named Git stash before
 this feature work. Its hidden-proxy experiment has an unresolved Marseille
 ramp spawn and is not included in this release. That research and broader
 physics/HD/SFX/environment/career work remain active.
+
+Release 0.2.97 appends Xpansions - Move Your Body as track seven. The supplied
+MP4 was converted with the same recipe; its 182.578503-second audio duration
+is preserved. Import metadata and seven complete decode results are recorded
+in music-import-297.json and music-validation-297.json.

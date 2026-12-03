@@ -1,0 +1,124 @@
+{
+  "method": "User-supplied source audio. ffmpeg libmp3lame VBR quality2, first audio stream, no video, source metadata removed; source files unchanged. ffprobe verifies a single MP3 stream and duration within0.2 seconds. Full decode checks recorded separately in release work logs; not audible/browser playback proof.",
+  "tracks": [
+    {
+      "id": "down-2-tha-last-roach",
+      "sourceName": "Down 2 Tha Last Roach.wav",
+      "sourceSha256": "11064dcaa3cc9a4490015b6744773ffdc6c1d2dd31de49a8d8b5cf4ae1606084",
+      "sourceBytes": 166070084,
+      "sourceDuration": 470.72,
+      "path": "assets/music/down-2-tha-last-roach.mp3",
+      "sha256": "f679ed3c13f8cb4883035219af9e0300dbcc82436b9ae21c0ecd5eda419be2ff",
+      "bytes": 10342442,
+      "duration": 470.72,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    },
+    {
+      "id": "eazy-duz-it",
+      "sourceName": "Eazy-Duz-It.mp4",
+      "sourceSha256": "aedb3a34afd4b7dcae070dd350801036ba9556aa7798530f7335c4491e3c0acf",
+      "sourceBytes": 8564415,
+      "sourceDuration": 259.668753,
+      "path": "assets/music/eazy-duz-it.mp3",
+      "sha256": "bd967b59d6dae1020cd4fd554f1113bbe573741c18ea6202d1a9b02101f9d317",
+      "bytes": 6441196,
+      "duration": 259.668753,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    },
+    {
+      "id": "real-muthaphuckkin-gs",
+      "sourceName": "Eazy-E - Real Muthaphuckkin G's (Music Video).mp4",
+      "sourceSha256": "6d3cedf166da87d3bddc7cebad4590a30c345c0c9a28260cc57253332cb9ef17",
+      "sourceBytes": 190217487,
+      "sourceDuration": 286.394921,
+      "path": "assets/music/real-muthaphuckkin-gs.mp3",
+      "sha256": "cc9474dc24067d9af0f86d2ebe5191e70a03e0655770aa7960ff5094672539e3",
+      "bytes": 6146635,
+      "duration": 286.394921,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    },
+    {
+      "id": "so-what-cha-want",
+      "sourceName": "Beastie Boys - So What Cha Want.mp4",
+      "sourceSha256": "42975c43dd44ef2ca5bab38a55a1c5afe2fb173a3663ebc76d99afba77bbc972",
+      "sourceBytes": 118648037,
+      "sourceDuration": 219.219592,
+      "path": "assets/music/so-what-cha-want.mp3",
+      "sha256": "cf4445ed572c3d7ef16d712216c8f78f2130cfa93ccbea807dca656d98e154d0",
+      "bytes": 4858871,
+      "duration": 219.219592,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    },
+    {
+      "id": "the-power-of-equality",
+      "sourceName": "The Power of Equality.mp4",
+      "sourceSha256": "1a1e280bcad8d6d165f2d5c3878d1c73053ef2727b297f4c4f2f0bdd628831a7",
+      "sourceBytes": 9130682,
+      "sourceDuration": 243.532993,
+      "path": "assets/music/the-power-of-equality.mp3",
+      "sha256": "4ab2d7b1262fdcfa69c74554be4e92a555bdbd66b7280ddddf7da5f60c7351f1",
+      "bytes": 5928950,
+      "duration": 243.541043,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    },
+    {
+      "id": "painkiller",
+      "sourceName": "Judas Priest - Painkiller.mp4",
+      "sourceSha256": "c35c03c45d7d5708b9d8a6ddac2417329bff28dd9970d71fe4f7a73469d82f63",
+      "sourceBytes": 152407988,
+      "sourceDuration": 368.43102,
+      "path": "assets/music/painkiller.mp3",
+      "sha256": "a7f0c9f9518370ca193641af6af11cf05e6698b6d3642da36de522d96020bd10",
+      "bytes": 8239336,
+      "duration": 368.43102,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    },
+    {
+      "id": "move-your-body",
+      "sourceName": "Xpansions - Move Your Body (Official Video).mp4",
+      "sourceSha256": "058af938c361ba18cca69e8582f63e35f003c3ce7488449e15c128480965f995",
+      "sourceBytes": 17362989,
+      "sourceDuration": 182.578503,
+      "path": "assets/music/move-your-body.mp3",
+      "sha256": "43fee028ac28ca11a5988faef5add556fdc84396872fbadf808671139f95aec2",
+      "bytes": 3841783,
+      "duration": 182.578503,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    }
+  ]
+}
