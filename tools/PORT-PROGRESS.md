@@ -709,3 +709,11 @@ normalizer cases. A JavaScript reference reproduces all fields exactly and
 also passes the earlier914 ground-owner captures. Fourteen combined ground
 and air reference tests pass. This advances the runtime integration evidence;
 the native/world/mesh and pivot calibration remains unfinished.
+
+Native render conversion is now captured through434 executions of the retail
+precomputed transform owner. It proves the Up-column correction and resulting
+browser matrix S*N, with original-pose point checks in both stances. Captured
+pitch pivots also convert exactly between body and wheel-seat coordinates.
+AIR-FRAME.md documents the existing extra visible clearance and the remaining
+runtime ownership/cadence work. This calibration increment changes no playable
+per-frame code or asset allocation.

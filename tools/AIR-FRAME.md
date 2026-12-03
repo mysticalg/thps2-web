@@ -156,3 +156,41 @@ The remaining integration work is to calibrate native/world/mesh frames and
 body pivots using actual source owners, then keep those frames consistent in
 contact, ordinary air, landing, replay, camera and multiplayer consumers. The
 reference remains outside dist and adds no playable per-frame work.
+
+## Native render/world/model calibration
+
+The missing reflection is now verified by executing retail M3d_BuildTransform
+8009408c with434 ground-owner output matrices. The controlled precomputed
+path (actor+d8 bit0 set, item scale flag0x200 clear) copies physics matrix N
+from+16fc into model transform+114 and negates its Up column. It leaves N
+unchanged and writes translation as arithmetic (body position>>12). The
+fixture is tests/retail-render-frame-evidence.json; no renderer is emulated.
+
+Asset exporters convert native geometry and animation by S=diag(1,-1,1).
+With native render matrix T=N*S, the browser matrix is S*T*S=S*N. This is a
+row-Y reflection of N, not a guessed local-Z reflection. The reflected native
+ground matrix therefore becomes a proper browser rotation. Mesh Front is
+opposite gameplay travel: native Front for browser direction d is S*(-d).
+Flat heading0 thus uses N=diag(-4096,-4096,-4096), yielding the existing
+browser heading convention diag(-1,1,-1). Stance mirroring remains local X.
+
+native-browser-frame.test.mjs verifies all434 source builds, original skeletal
+points from five clips in both stances, and ground projection/heading mapping
+against the existing orientation code. Source translation quantization is
+captured separately from floating browser interpolation. The tests include
+vertical source frames but do not establish live native rendering parity.
+
+Body/pivot conversion is explicit: ordinary source body = browser wheel-seat
+point + (30/80-.06)*Up; guide skin is.04. The existing visible root adds34.32/80
+to the wheel-seat point, hence has9.12 native units of extra clearance beyond
+the ordinary source body origin. The pitch kernel's70-unit body pivot becomes
+a95.2-unit pivot relative to the ordinary wheel-seat point. A176-case check
+converts captured pitch positions through body coordinates and preserves the
+same pivot before/after. The current visible clearance is not asserted to be
+a recovered native constant. Lip/wallride model-root coordinates must retain
+their separate conversion.
+
+This resolves the controlled frame and pivot conversion for integration.
+Remaining work is runtime ownership/cadence and consistent updates through
+takeoff, native yaw/pitch/upright order, landings, special states, replay,
+camera and multiplayer. The playable build is still0.2.108 at this point.
