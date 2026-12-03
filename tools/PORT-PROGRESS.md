@@ -174,3 +174,14 @@ one HD static draw group and no new texture/actor/query store. NY hydrants,
 train, shortcut6, other linked mechanisms and general inactive rail lifecycle
 across all maps remain open, along with broader HD/native/controller/GPU scope.
 See NY-SUBWAY.md.
+
+Release0.2.78 connects NY's three source hydrant contacts, native kind4 counter,
+delayed water visibility and original burst/water aliases362/363.98 AI ticks,
+25 counter cases and20 radial envelopes execute against the retail binary.
+Short charged Special sidewalk ollies complete the goal in the game loop;
+source water, independent distance-mixed loops and per-run reset/reload pass.
+Ordinary baseline Tony jumps fell short in tested approaches. No jump impulse
+or trigger enlargement masks that unresolved stat/frame fidelity.18 additional
+trigger triangles and visibility cohorts keep work bounded; normal per-skater
+stats/upgrades, native scene scheduling, other actors/HD and live GPU/controller
+acceptance remain open. See NY-HYDRANTS.md.

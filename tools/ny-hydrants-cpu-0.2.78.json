@@ -1,0 +1,44 @@
+{
+  "method": "CPU-only NY rules at first source restarter;24 batches of1000 fixed120Hz steps with4 warm batches omitted. All-open mode keeps three source water scripts running. Excludes physics, animation, actual audio graph/rendering, driver/GPU, scene scheduling, FPS and peak frame latency. Static groups are candidate render groups, not measured GPU calls.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "assetBytes": 6226,
+  "newlyBoundExistingAudio": {
+    "paths": [
+      "assets/audio/ny-16a-raw.wav",
+      "assets/audio/ny-16b-raw.wav"
+    ],
+    "transferBytes": 47296,
+    "decodedFloatBytes": 94416
+  },
+  "rows": [
+    {
+      "mode": "subway-only",
+      "medianMs": 0.007694099999999992,
+      "p95BatchAverageMs": 0.011106899999999996,
+      "storedTriggerTriangles": 390,
+      "waterVoices": 0
+    },
+    {
+      "mode": "closed",
+      "medianMs": 0.014156600000000026,
+      "p95BatchAverageMs": 0.019615999999999984,
+      "storedTriggerTriangles": 408,
+      "waterVoices": 0
+    },
+    {
+      "mode": "all-open",
+      "medianMs": 0.014832300000000033,
+      "p95BatchAverageMs": 0.01673810000000003,
+      "storedTriggerTriangles": 408,
+      "waterVoices": 3
+    }
+  ],
+  "batching": {
+    "before": 233,
+    "after": 242,
+    "initialVisible": 230,
+    "allOpenVisible": 239,
+    "triangles": 8508
+  }
+}

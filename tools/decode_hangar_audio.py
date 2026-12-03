@@ -59,6 +59,7 @@ def convert(src,dest):
    label=NAMES.get(alias,'unmapped-'+str(alias))
    entry=dict(bank=bank,alias=alias,aliasHex=f'{alias:03x}',name=label,path='assets/audio/'+filename,sample=sample,program=program,tone=tone,note=note,center=center,rate=rate,sampleRate=44100,duration=round(len(pcm)/44100,6),nominalDuration=round(len(pcm)/rate,6),loop=loop,loopStart=round(loopstart/44100,9),loopEnd=round((loopend or len(pcm))/44100,9),invalidPredictors=bad,peak=max(map(abs,pcm),default=0),samples=len(pcm),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),mappingConfidence='candidate' if 'candidate' in label else 'demo-code-correlated' if alias in NAMES else 'unmapped')
    entry['volumeModifier']=vol>>16;entry['volumeScale']=(vol>>16)/4096
+   if bank=='ny' and alias in [362,363]:entry['falloff']=vol&65535;entry['mappingConfidence']='retail-NY-hydrant-script'
    records.append(entry)
    if bank in ['skate2','skate2g','hangar','mar']:manifest['effects'][f'{bank}:{alias}']=entry
   manifest['banks'].append(dict(name=bank,sampleCount=samples,aliasCount=len(records),entries=records,unresolvedRecords=unresolved))
@@ -88,6 +89,9 @@ def convert(src,dest):
   for alias in [5,6,28,29,30,162,176,178,185,186,187,188,189,198,199,200,202,203,213,222,231,40,46,48,49,161,266,267,268,285]:
    if alias in lookup:mapped['trick-'+str(alias)]=lookup[alias]
   if 202 in lookup:mapped['land-terrain3-5']=lookup[202]
+  if map_id=='ny-city':
+   for alias in [362,363]:mapped['trick-'+str(alias)]=lookup[alias]
+   for node in [898,899,900]:mapped['hydrant-'+str(node)]=lookup[363]
   manifest['maps'][map_id]=dict(globalBank='skate2',levelBank=level_bank,bindings=mapped)
  # Keep pre0.2.56 clients compatible; current gameplay uses maps[map].bindings.
  for name,raw in list(manifest['bindings'].items()):

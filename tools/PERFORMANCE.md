@@ -262,3 +262,20 @@ See benchmark_ny_subway.mjs and ny-subway-cpu-0.2.77.json. The24 batches of1000
 steps omit4 warm batches. These are batch averages, excluding physics, animation,
 audio, rendering, native scheduling, GPU/driver memory, actual FPS and peak
 frame latency. Candidate draw groups are not measured GPU draw calls.
+
+## New York hydrants (0.2.78)
+
+The map-only script asset is6226bytes. Only18 original contact triangles are
+added to the extra query store (390→408). Existing geometry/texture state is
+reused. No new texture, light, geometry triangle or shadow pass. Cohorts retain
+batching:233→242 candidate HD groups, initial visible230 /all-open239,8508
+unchanged render triangles. Newly bound existing WAVs add47296bytes fetched
+and94416 decoded float bytes; three voices share the same water buffer.
+
+CPU rule-step medians at source spawn: subway-only0.00769ms, closed0.01416ms,
+all-open0.01483ms per120Hz step.24 batches of1000 with4 warm batches omitted.
+See benchmark_ny_hydrants.mjs and ny-hydrants-cpu-0.2.78.json. Excludes physics,
+animation, actual audio graph/rendering, native scene scheduling, driver/GPU,
+FPS and peak frame latency. Three spatial radial envelopes update at source
+interval20 on the30Hz clock, and their voices stop on reset. Native stereo,
+SPU envelopes and real GPU FPS/controller acceptance remain open.

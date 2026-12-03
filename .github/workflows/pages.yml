@@ -36,6 +36,7 @@ jobs:
           node --check dist/school-rules.js
           node --check dist/park-gap-rules.js
           node --check dist/ny-subway.js
+          node --check dist/ny-hydrants.js
           node --check dist/school-environment.js
           node --check dist/gonz-platform.js
           node --check dist/platform-collider.js

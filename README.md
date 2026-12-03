@@ -14,14 +14,25 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.77
+## Current build — 0.2.78
+
+New York's three hydrants now run their source one-shot contacts and counter,
+show the original water after its authored delay, and play the original burst
+and separate water loops with recovered radial falloff. Water resets each run;
+the completed goal saves. Short charged Special ollies from the sidewalk pass
+in the actual game loop. Normal stat/jump-height fidelity remains unfinished.
+All384 automated tests pass. Broader HD, physics, campaign, actor and actual
+browser GPU/controller acceptance remain open.
+See [hydrant evidence and limits](tools/NY-HYDRANTS.md).
+
+Previous build (0.2.77):
 
 New York's five Subway Tokens now unlock the subway through the recovered
 signal script: two original barriers disappear, the access rail enables and
 the unlock saves across runs/reloads. Native AI and rail kernels support the
 implementation; game-loop checks collect tokens and grind the enabled rail.
 The adapter adds a2KiB map-only asset and one static HD render group.
-All380 automated tests pass. Full native scene/campaign scheduling, remaining
+Full native scene/campaign scheduling, remaining
 HD coverage, other park mechanisms and actual browser GPU FPS remain open.
 See [subway evidence and limits](tools/NY-SUBWAY.md).
 

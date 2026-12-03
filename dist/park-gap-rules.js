@@ -1,10 +1,11 @@
-import {SchoolRules} from './school-rules.js?v=0.2.77';
-import {NySubway} from './ny-subway.js?v=0.2.77';
+import {SchoolRules} from './school-rules.js?v=0.2.78';
+import {NySubway} from './ny-subway.js?v=0.2.78';
+import {NyEnvironment} from './ny-hydrants.js?v=0.2.78';
 // Reuse the executed retail gap queue, banking and career kernels. These
-// Only NY's verified token access chain has an adapter here. Other linked
+// NY's verified token access and hydrant chains have adapters here. Other linked
 // effects stay recorded as unsupported rather than completing object goals.
 export class ParkGapRules extends SchoolRules {
- constructor(data,faces,options={}){if(data.nativeProfileVerified===false)throw Error('Legacy park gap table is not verified');const objects=new Set(data.gaps.flatMap(g=>g.objects.map(o=>o.object)));super({...data,actors:[]},faces.filter(f=>objects.has(f.object)),options);this.directedGaps=true;if(data.subway){this.environment=new NySubway(data.subway,options);this.pulse(data.subway.restoreNode);this.environmentEvents();}}
+ constructor(data,faces,options={}){if(data.nativeProfileVerified===false)throw Error('Legacy park gap table is not verified');const objects=new Set([...data.gaps,...(data.hydrants?.contacts||[])].flatMap(g=>g.objects.map(o=>o.object)));super({...data,actors:[]},faces.filter(f=>objects.has(f.object)),options);this.directedGaps=true;if(data.subway){this.environment=data.hydrants?new NyEnvironment(data.subway,{...options,hydrants:data.hydrants}):new NySubway(data.subway,options);this.pulse(data.subway.restoreNode);this.environmentEvents();}}
  collectPickup(pickup){this.environment?.collect(pickup);this.environmentEvents();}
  pulse(node,seen=new Set()){
   if(this.environment?.handles(node)){this.environment.pulse(node,seen);return;}

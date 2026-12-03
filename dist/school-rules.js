@@ -1,7 +1,7 @@
-import {HangarRules} from './level-rules.js?v=0.2.77';
-import {RetailGapQueue} from './retail-gaps.js?v=0.2.77';
-import {CareerGapProgress} from './career-gaps.js?v=0.2.77';
-import {SchoolEnvironment} from './school-environment.js?v=0.2.77';
+import {HangarRules} from './level-rules.js?v=0.2.78';
+import {RetailGapQueue} from './retail-gaps.js?v=0.2.78';
+import {CareerGapProgress} from './career-gaps.js?v=0.2.78';
+import {SchoolEnvironment} from './school-environment.js?v=0.2.78';
 
 // Original School II polygon command graph. Collision entry detection and
 // native actor shatter visuals remain browser adaptations.
