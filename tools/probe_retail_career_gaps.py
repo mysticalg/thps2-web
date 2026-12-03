@@ -9,8 +9,8 @@ PANEL=ACTOR+0x164;NAMES=0x80170000;TABLE=0x800bc52c
 definitions=json.loads((REPO/'dist/assets/school-ii-interactions.json').read_text())['definitions']
 by_id={r['id']:int(r['address'],16) for r in definitions};by_ptr={v:k for k,v in by_id.items()}
 def capture(requests,game=1,editor=0,goals=(),profile='school-ii'):
- definitions=json.loads((REPO/'dist/assets/school-ii-interactions.json').read_text())['definitions'] if profile=='school-ii' else json.loads((REPO/'dist/assets/interactions.json').read_text())['gapDefinitions']
- by_id={r['id']:int(r['address'],16) if 'address' in r else load+r['executableOffset']-2048 for r in definitions};by_ptr={v:k for k,v in by_id.items()};level=1 if profile=='school-ii' else 0
+ definitions=json.loads((REPO/'dist/assets/school-ii-interactions.json').read_text())['definitions'] if profile=='school-ii' else json.loads((REPO/'dist/assets/interactions.json').read_text())['gapDefinitions'] if profile=='hangar' else json.loads((REPO/'dist/assets'/(profile+'-gaps.json')).read_text())['definitions']
+ by_id={r['id']:int(r['address'],16) if 'address' in r else load+r['executableOffset']-2048 for r in definitions};by_ptr={v:k for k,v in by_id.items()};level=json.loads((REPO/'dist/assets/level-career.json').read_text())['maps'][profile]['retailIndex']
  u=Uc(UC_ARCH_MIPS,UC_MODE_MIPS32|UC_MODE_LITTLE_ENDIAN);u.mem_map(0,0x200000);u.mem_write(load&0x1fffffff,d[2048:]);completed=set(goals);calls=[]
  def w(a,v):u.mem_write(a&0x1fffffff,struct.pack('<I',v&0xffffffff))
  def r(a):return struct.unpack('<I',u.mem_read(a&0x1fffffff,4))[0]
@@ -22,7 +22,7 @@ def capture(requests,game=1,editor=0,goals=(),profile='school-ii'):
   elif a==0x80024524:calls.append(reg('A0'));completed.add(reg('A0'));ret()
   elif a==0x800244c4:ret(7) # UI-only goal descriptor lookup
   elif a in [0x8009b8cc,0x80034ea8]:ret()
- u.hook_add(UC_HOOK_CODE,hook);w(0x800d70a8,TABLE);w(0x800d64ec,ACTOR);w(0x800d6270,level);w(0x800d626c,game);w(0x800d7490,editor);w(GP+0x424,3);w(GP+0x428,1);w(GP+0x43c,0);w(GP+0x440,0);w(PANEL,ACTOR)
+ u.hook_add(UC_HOOK_CODE,hook);w(0x800d70a8,TABLE);w(0x800d64ec,ACTOR);w(0x800d6270,level);w(0x800d626c,game);w(0x800d7490,editor);w(GP+0x424,sum(r.get('flags',r.get('metadata',0))>>16==1 for r in definitions));w(GP+0x428,sum(r.get('flags',r.get('metadata',0))>>16==2 for r in definitions));w(GP+0x43c,0);w(GP+0x440,0);w(PANEL,ACTOR)
  generic_base=0x800bbc1c+level*12;u.mem_write(generic_base&0x1fffffff,b'\0'*12)
  def call(address,**args):
   for name,value in dict(GP=GP,SP=0x801f0000,RA=STOP,**args).items():u.reg_write(globals()['UC_MIPS_REG_'+name],value)

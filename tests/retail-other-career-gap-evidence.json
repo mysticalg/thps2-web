@@ -1,0 +1,1248 @@
+{
+  "method": "Execute the existing career-gap kernels for NY, Venice and Philadelphia.\n\nThe required group/trick counts are supplied from recovered definition flags.\nMap/type lookup, bitsets, bank name matching and candidate clearing execute.\nGoal-query/award and UI calls remain controlled boundaries, as in the earlier\nSchool II/Hangar fixture. This does not run the full native level scheduler.\n",
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "cases": [
+    {
+      "profile": "ny-city",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 22421
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 22421,
+          "pendingTrick": null,
+          "generic": [
+            22421
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 1,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22421
+          ],
+          "goals": [
+            2
+          ],
+          "awards": [
+            2
+          ]
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 22408
+          },
+          "groupMask": 1,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 22408,
+          "generic": [
+            22408,
+            22421
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Wrong Trick"
+            ]
+          },
+          "groupMask": 1,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22408,
+            22421
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 22408
+          },
+          "groupMask": 1,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 22408,
+          "generic": [
+            22408,
+            22421
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "FS 50-50"
+            ]
+          },
+          "groupMask": 1,
+          "trickMask": 1,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22408,
+            22421
+          ],
+          "goals": [
+            2,
+            5
+          ],
+          "awards": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "ny-city",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 22421
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 22421,
+          "pendingTrick": null,
+          "generic": [
+            22421
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22421
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "50-50"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22421
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "ny-city",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 22408
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 22408,
+          "generic": [
+            22408
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22408
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "50-50"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22408
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "venice-beach",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 3603
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 3603,
+          "pendingTrick": null,
+          "generic": [
+            3603
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 1,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3603
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 3609
+          },
+          "groupMask": 1,
+          "trickMask": 0,
+          "pendingGroup": 3609,
+          "pendingTrick": null,
+          "generic": [
+            3603,
+            3609
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 3,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3603,
+            3609
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 3620
+          },
+          "groupMask": 3,
+          "trickMask": 0,
+          "pendingGroup": 3620,
+          "pendingTrick": null,
+          "generic": [
+            3603,
+            3609,
+            3620
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 7,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3603,
+            3609,
+            3620
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 3625
+          },
+          "groupMask": 7,
+          "trickMask": 0,
+          "pendingGroup": 3625,
+          "pendingTrick": null,
+          "generic": [
+            3603,
+            3609,
+            3620,
+            3625
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 15,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3603,
+            3609,
+            3620,
+            3625
+          ],
+          "goals": [
+            2
+          ],
+          "awards": [
+            2
+          ]
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 3702
+          },
+          "groupMask": 15,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 3702,
+          "generic": [
+            3603,
+            3609,
+            3620,
+            3625,
+            3702
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Wrong Trick"
+            ]
+          },
+          "groupMask": 15,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3603,
+            3609,
+            3620,
+            3625,
+            3702
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 3702
+          },
+          "groupMask": 15,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 3702,
+          "generic": [
+            3603,
+            3609,
+            3620,
+            3625,
+            3702
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "FS Tailslide"
+            ]
+          },
+          "groupMask": 15,
+          "trickMask": 1,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3603,
+            3609,
+            3620,
+            3625,
+            3702
+          ],
+          "goals": [
+            2,
+            5
+          ],
+          "awards": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "venice-beach",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 3603
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 3603,
+          "pendingTrick": null,
+          "generic": [
+            3603
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3603
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Tailslide"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3603
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "venice-beach",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 3609
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 3609,
+          "pendingTrick": null,
+          "generic": [
+            3609
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3609
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Tailslide"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3609
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "venice-beach",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 3620
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 3620,
+          "pendingTrick": null,
+          "generic": [
+            3620
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3620
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Tailslide"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3620
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "venice-beach",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 3625
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 3625,
+          "pendingTrick": null,
+          "generic": [
+            3625
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3625
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Tailslide"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3625
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "venice-beach",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 3702
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 3702,
+          "generic": [
+            3702
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3702
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Tailslide"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            3702
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "philadelphia",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 22512
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 22512,
+          "pendingTrick": null,
+          "generic": [
+            22512
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 1,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22512
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 22513
+          },
+          "groupMask": 1,
+          "trickMask": 0,
+          "pendingGroup": 22513,
+          "pendingTrick": null,
+          "generic": [
+            22512,
+            22513
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 3,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22512,
+            22513
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 22514
+          },
+          "groupMask": 3,
+          "trickMask": 0,
+          "pendingGroup": 22514,
+          "pendingTrick": null,
+          "generic": [
+            22512,
+            22513,
+            22514
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 7,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22512,
+            22513,
+            22514
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 22515
+          },
+          "groupMask": 7,
+          "trickMask": 0,
+          "pendingGroup": 22515,
+          "pendingTrick": null,
+          "generic": [
+            22512,
+            22513,
+            22514,
+            22515
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank"
+          },
+          "groupMask": 15,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22512,
+            22513,
+            22514,
+            22515
+          ],
+          "goals": [
+            2
+          ],
+          "awards": [
+            2
+          ]
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 12502
+          },
+          "groupMask": 15,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 12502,
+          "generic": [
+            12502,
+            22512,
+            22513,
+            22514,
+            22515
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Wrong Trick"
+            ]
+          },
+          "groupMask": 15,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            12502,
+            22512,
+            22513,
+            22514,
+            22515
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "record",
+            "gap": 12502
+          },
+          "groupMask": 15,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 12502,
+          "generic": [
+            12502,
+            22512,
+            22513,
+            22514,
+            22515
+          ],
+          "goals": [
+            2
+          ],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "FS Blunt"
+            ]
+          },
+          "groupMask": 15,
+          "trickMask": 1,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            12502,
+            22512,
+            22513,
+            22514,
+            22515
+          ],
+          "goals": [
+            2,
+            5
+          ],
+          "awards": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "philadelphia",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 22512
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 22512,
+          "pendingTrick": null,
+          "generic": [
+            22512
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22512
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Blunt"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22512
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "philadelphia",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 22513
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 22513,
+          "pendingTrick": null,
+          "generic": [
+            22513
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22513
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Blunt"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22513
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "philadelphia",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 22514
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 22514,
+          "pendingTrick": null,
+          "generic": [
+            22514
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22514
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Blunt"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22514
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "philadelphia",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 22515
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": 22515,
+          "pendingTrick": null,
+          "generic": [
+            22515
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22515
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Blunt"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            22515
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    },
+    {
+      "profile": "philadelphia",
+      "game": 1,
+      "editor": 0,
+      "initialGoals": [],
+      "steps": [
+        {
+          "input": {
+            "op": "record",
+            "gap": 12502
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": 12502,
+          "generic": [
+            12502
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "clear",
+            "state": 0
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            12502
+          ],
+          "goals": [],
+          "awards": []
+        },
+        {
+          "input": {
+            "op": "bank",
+            "names": [
+              "Blunt"
+            ]
+          },
+          "groupMask": 0,
+          "trickMask": 0,
+          "pendingGroup": null,
+          "pendingTrick": null,
+          "generic": [
+            12502
+          ],
+          "goals": [],
+          "awards": []
+        }
+      ]
+    }
+  ]
+}

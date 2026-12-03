@@ -231,3 +231,19 @@ improvement. Source motion plus changed-pose collision updates averaged
 These component CPU samples exclude rendering, animation, audio, driver/GPU
 work, GTE and peak frame latency. Actual live GPU FPS/memory and controller
 acceptance remain unverified.
+
+## Additional park gap rules (0.2.76)
+
+Eight more retail parks add source gap scoring without any new texture, GPU
+geometry, shadow pass, light or render target. Each park loads only its own
+graph (about7–78KiB for the active profiles). The eight assets total430594bytes.
+The extra polygon query store keeps4246 referenced trigger triangles instead
+of copying all64168 exported collision faces. Physics retains its unchanged
+world mesh/index. Distant bounds reject before ray/triangle temporaries.
+
+CPU-only rule stepping at each exported first restarter measured medians
+0.00298–0.01491ms per120Hz step on the recorded FX-8320. These are24 batches
+of500 steps per park, with4 warm batches omitted. See benchmark_park_gaps.mjs
+and park-gap-cpu-0.2.76.json. Source contact ordering, physics, animation,
+audio, rendering, native scheduling, driver/GPU work and peak frame latency
+are excluded. Actual live GPU FPS/memory and controller acceptance remain open.

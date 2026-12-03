@@ -37,8 +37,10 @@ complete player playthrough and remaining dynamic motion still need checking.
 All150 static TRG pickups now render and collect across the available parks.
 The five career parks use original score/SKATE/local-item/tape goals.
 School II bells, authored gap commands, gym clock/access and static visibility
-portals now work; remaining non-Hangar object/trick/gap goals, dynamic actors
-and other linked secret-area scripts remain unfinished; showing their recovered goal labels does not implement them.
+portals now work. Eight more verified parks have original polygon gap scoring
+and NY/Venice/Philadelphia gap-career bookkeeping. Remaining object goals,
+actor-driven gaps, dynamic actors and other linked secret-area scripts remain
+unfinished; showing their recovered labels does not implement those mechanisms.
 The TRG data and object prototypes are preserved for continued reconstruction.
 
 Physics: automated routes cover many airs, transitions, rails, lips, fakie,
@@ -149,3 +151,15 @@ browser collision/transform/GTE and moving-body carry/push parity remain open.
 See GONZ-PLATFORM.md. No new HD files, render targets or shadow passes are
 introduced. Five programmatic gap endpoints, vehicles, other scripts/campaign,
 remaining HD coverage and actual browser GPU/controller acceptance are unfinished.
+
+Release0.2.76 exports1046 gap commands across ten additional maps and enables
+963 commands/303 definitions in eight verified retail parks. Per-map assets,
+directed source contacts, native queue/state/deferred awards, original cue161,
+banking and saved discoveries are integrated.66 native career operations cover
+NY, Venice and Philadelphia, including high-numbered gap IDs. Game-loop checks
+score/bank a seeded source pair per active park; Venice's four-transfer goal
+also completes through banking. These are not full continuous controller routes.
+Only4246 referenced polygons are retained in the additional query store instead
+of64168 full collision faces. Warehouse/Roswell's legacy gap tables remain
+unverified and disabled; other actor/secret/object/campaign paths and live GPU
+FPS remain open. See PARK-GAPS.md.

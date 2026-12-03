@@ -1,0 +1,79 @@
+{
+  "method": "CPU-only rule stepping at the first exported restarter,24 batches of500 fixed120Hz steps with4 warm batches omitted per map. Stores only original objects used by gap polygons; source triangle counts include all exported collision faces. Excludes native scheduling, physics, audio, animation, rendering, driver and GPU/FPS.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "rows": [
+    {
+      "map": "marseille",
+      "commands": 129,
+      "sourceTriangles": 7233,
+      "storedTriggerTriangles": 492,
+      "assetBytes": 49884,
+      "medianMs": 0.009897199999999998,
+      "p95BatchAverageMs": 0.013430399999999964
+    },
+    {
+      "map": "ny-city",
+      "commands": 102,
+      "sourceTriangles": 9739,
+      "storedTriggerTriangles": 390,
+      "assetBytes": 56294,
+      "medianMs": 0.007284200000000055,
+      "p95BatchAverageMs": 0.01071040000000005
+    },
+    {
+      "map": "venice-beach",
+      "commands": 164,
+      "sourceTriangles": 10325,
+      "storedTriggerTriangles": 590,
+      "assetBytes": 72575,
+      "medianMs": 0.012893399999999928,
+      "p95BatchAverageMs": 0.014781799999999975
+    },
+    {
+      "map": "skatestreet",
+      "commands": 79,
+      "sourceTriangles": 6996,
+      "storedTriggerTriangles": 258,
+      "assetBytes": 40279,
+      "medianMs": 0.006582400000000007,
+      "p95BatchAverageMs": 0.008690200000000004
+    },
+    {
+      "map": "philadelphia",
+      "commands": 145,
+      "sourceTriangles": 9631,
+      "storedTriggerTriangles": 756,
+      "assetBytes": 64161,
+      "medianMs": 0.01009739999999988,
+      "p95BatchAverageMs": 0.01886719999999991
+    },
+    {
+      "map": "bullring",
+      "commands": 174,
+      "sourceTriangles": 8719,
+      "storedTriggerTriangles": 994,
+      "assetBytes": 78419,
+      "medianMs": 0.014911000000000058,
+      "p95BatchAverageMs": 0.02473720000000003
+    },
+    {
+      "map": "chopper-drop",
+      "commands": 17,
+      "sourceTriangles": 1209,
+      "storedTriggerTriangles": 64,
+      "assetBytes": 7152,
+      "medianMs": 0.002983799999999974,
+      "p95BatchAverageMs": 0.006716200000000299
+    },
+    {
+      "map": "skate-heaven",
+      "commands": 153,
+      "sourceTriangles": 10316,
+      "storedTriggerTriangles": 702,
+      "assetBytes": 61830,
+      "medianMs": 0.010621399999999994,
+      "p95BatchAverageMs": 0.019408599999999752
+    }
+  ]
+}

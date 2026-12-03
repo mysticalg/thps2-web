@@ -14,7 +14,19 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.75
+## Current build — 0.2.76
+
+Original gap scoring, cue sounds, banking and saved discoveries now run in
+Marseille, New York, Venice, Skate Street, Philadelphia, Bullring, Chopper Drop
+and Skate Heaven. New York/Venice/Philadelphia gap-based career bookkeeping
+uses recovered native rules; Venice's four-transfer goal is game-loop tested.
+The rules retain only their referenced trigger polygons and load one map's
+graph at a time. Legacy bonus-map gap tables, linked actor/secret mechanisms,
+full campaign/controller acceptance and real GPU FPS remain open. All376
+automated tests pass.
+See [gap evidence and limits](tools/PARK-GAPS.md).
+
+Previous build (0.2.75):
 
 School II's original Gonz support now falls after its authored trigger, with
 recovered motion, sounds, brief camera shake and delayed grind-rail activation.
