@@ -234,6 +234,42 @@ export const GPU_TEXTURES={
   "bytes": 2043604,
   "bc7MipBytes": 2105968
  },
+ "assets/hd/school-ii-hd-05.png": {
+  "path": "assets/gpu/school-ii-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "481b621f0d536862f4cc63c80fbd96efac847e3d0898011ed3152614e7cf8720",
+  "bytes": 2062964,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/school-ii-hd-06.png": {
+  "path": "assets/gpu/school-ii-hd-06.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "a2bd8108bbffd80ba50e753026038978dc8af4980f25b40005336de5840e6691",
+  "bytes": 2066508,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/school-ii-hd-07.png": {
+  "path": "assets/gpu/school-ii-hd-07.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "100f7f22b557378c9fc142394b8b75545df441d8dc6ad88e4df7911610c44db8",
+  "bytes": 1982831,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/school-ii-hd-08.png": {
+  "path": "assets/gpu/school-ii-hd-08.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "d3b0fa0b2839e69b95d7b06f12b972b7da6c3e5f35652ee008b52d7a9519c84d",
+  "bytes": 2079936,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/skater-burnquist.png": {
   "path": "assets/gpu/skater-burnquist.ktx2",
   "width": 1256,

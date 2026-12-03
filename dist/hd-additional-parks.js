@@ -2169,5 +2169,587 @@ export const ADDITIONAL_HD_REGIONS={
   "rows": 4,
   "sourceAlpha": false,
   "atlasWidth": 1254
+ },
+ "assets/school-ii-2baaff5d.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-0c7d47cb.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-0edcaedc.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-39b91aa7.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-e0f7e867.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-e142d09e.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-1bdd06d0.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-7d3e1d63.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-97f55c59.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-524b692e.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-955d2ec0.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-9894c4a0.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-95bde7e4.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-d0d9810f.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-891b73d9.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-c984ce72.png": {
+  "path": "assets/hd/school-ii-hd-05.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-78662223.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-9bf18437.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-1a866eac.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-d6807631.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-52a2c280.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/school-ii-61ea5be7.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-800222a1.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-6daed320.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-3c617f19.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-4a1d9360.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-a5c64561.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-ecaddad1.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-cc1f436b.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-c40104de.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-6cb3b74f.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-aba55a4e.png": {
+  "path": "assets/hd/school-ii-hd-06.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-6f431387.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-42d5ce41.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-9710dc4f.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-b4a73a2b.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-ac31b648.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-a43f0483.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-780e5026.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-8758d767.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-c99eff08.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-7af8d027.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-9dd54c48.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-410edb44.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-7b272ebd.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-574f1d5c.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-8a42424a.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/school-ii-015e00c1.png": {
+  "path": "assets/hd/school-ii-hd-07.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/school-ii-5193cc5d.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-bfe7ee86.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-00879254.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-850a4a7e.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-f59b5ce9.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-b714ac84.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-2439537c.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-cd4eff9d.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-2794efd0.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-05ee4dce.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-79579d90.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-409ec345.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/school-ii-e7d53f41.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/school-ii-4d822d42.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/school-ii-8cb924ec.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/school-ii-6ba53300.png": {
+  "path": "assets/hd/school-ii-hd-08.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
  }
 };

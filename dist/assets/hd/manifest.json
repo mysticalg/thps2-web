@@ -295,6 +295,34 @@
       "height": 1254,
       "bytes": 3340849,
       "sha256": "7436587c825dc0ef5f02c62f5dd102d23ee875909ef52f27841ca21c57331c6e"
+    },
+    {
+      "path": "school-ii-hd-05.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3484142,
+      "sha256": "1484b3e1a856088adb0368d0798406df644d4bc27fcac0a96921fe20d2cd2db5"
+    },
+    {
+      "path": "school-ii-hd-06.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3644963,
+      "sha256": "bfff413abfcdd50dad9a37b8a7317a76ef4385462193042171588e61147da001"
+    },
+    {
+      "path": "school-ii-hd-07.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3272650,
+      "sha256": "4a36605de7c08c0b9832900b80628b3ab69f25080409fb5083084ca95977e822"
+    },
+    {
+      "path": "school-ii-hd-08.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3666854,
+      "sha256": "8581134a85824a2c3cf4b8c0a0cbecb6336afb5eef0462104c797cde23e148b5"
     }
   ]
 }

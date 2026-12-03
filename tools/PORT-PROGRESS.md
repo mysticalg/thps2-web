@@ -14,8 +14,8 @@ individual evidence documents and tests; live acceptance is not inferred.
 HD: Marseille153 source slots and128 skater paths were registered previously.
 The additional-park audit covers1549 source paths. Nineteen exactly match an
 existing restored image. The persistent plan has99 registered4×4 sheets;
-eight Hangar and four School II sheets are admitted, covering223 source paths
-including aliases. Total new registrations are242;1307 additional paths and87
+eight Hangar and eight School II sheets are admitted, covering287 source paths
+including aliases. Total new registrations are306;1243 additional paths and83
 planned sheets remain. All128 tracked Hangar level/object paths now resolve to HD artwork. Final generated PNGs are copied unchanged. Functional blend colours
 and original transparency remain source data. See the generation briefs and
 `hd-additional-parks-layout.json`. Do not claim complete HD park coverage.
@@ -25,7 +25,7 @@ source-geometry parity fixtures, opaque atlas batching and independent
 render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
 controller acceptance remain unverified. Unused character GPU resources now release after the last local/remote body
 leaves; lifecycle regressions cover roster cycling and shared resources.
-All 39 current HD park/skater albedos now use KTX2 with hardware detection,
+All 43 current HD park/skater albedos now use KTX2 with hardware detection,
 two workers and PNG fallback. Source masks and atlas insets are preserved.
 The pinned decoder and traced upload/disposal lifecycle pass automated checks;
 decoded samples were inspected. Real GPU appearance, memory and FPS remain
@@ -88,3 +88,10 @@ the guided board frame; slow/reverse landing cases and Marseille seam routes
 pass. Floating-point projection, native bail transforms, full fixed-point
 parity, exact linking scheduler, campaign/gap identities and ordinary controller
 acceptance remain open. See SCORING.md.
+
+Release0.2.69 adds School II sheets05–08 with64 further source paths, taking
+main-park coverage to136/221. All43 current HD albedos have GPU variants.
+Static School II groups192→142; calculated BC7-plus-remaining-PNG mips
+23.98→31.18MiB, compared with120.99MiB RGBA8 for the new art. These are asset
+budgets, not live GPU measurements. HD production, campaign/scripts and actual
+browser/controller/FPS verification remain incomplete.

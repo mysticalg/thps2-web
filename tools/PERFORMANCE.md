@@ -134,3 +134,20 @@ All 330 tests pass, including actual decoding, fallback/disposal, game startup,
 character replacement, atlas insets and an instrumented Three upload trace.
 Browser access is unavailable; actual GPU FPS and live appearance remain
 unverified. These are CPU/format/API checks and calculated asset budgets.
+
+## School II sheets05–08 (0.2.69)
+
+Four additional unchanged imagegen PNGs supply64 more source paths. Every new
+albedo also has an aligned KTX2 fallback pair. The pinned worker decodes all43
+current compressed albedos; source masks remain original PNGs. Static visible
+School II batching groups fall192→142 with identical source geometry. Images
+fall155→105. Estimated BC7-plus-PNG mips rise23.98→31.18MiB; PNG/RGBA8 mips
+would rise89.84→120.99MiB. Compressed-or-PNG transfer estimate20.07→27.77MiB.
+See render-asset-budget-0.2.69.json. Skaters, dynamic prototypes, skies, shadows,
+framebuffers and driver overhead are excluded from level budgets.
+
+Pack-wide43-image totals:72.29MiB KTX2 transfer,86.36MiB BC7 mips,345.00MiB
+RGBA8 mips. The four new images have RGB PSNR43.31–45.00dB against aligned
+sources; decoded emblem/mural/gate samples were inspected. Originals are
+unchanged. These figures do not establish actual GPU FPS, driver uploads,
+whole-game resident memory or live visual acceptance.

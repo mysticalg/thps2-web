@@ -82,3 +82,11 @@ encoding details are in gpu-texture-pack-evidence.json.
 
 Real browser driver uploads, appearance, frame times and memory during airs
 and wide views still need verification before claiming measured FPS gains.
+
+## Asset pack extension (0.2.69)
+
+School II sheets05–08 add four KTX2 variants. The registry/evidence now include
+43 albedos:72.29MiB KTX2 transfer,86.36MiB BC7 mips versus345.00MiB RGBA8.
+The4 new files retain43.31–45.00dB RGB PSNR; source PNGs remain unchanged.
+The earlier39-image figures describe release0.2.67. Runtime limits, fallback,
+source-mask ownership and the remaining real GPU verification apply unchanged.

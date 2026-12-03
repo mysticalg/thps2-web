@@ -202,3 +202,49 @@ Twelve of99 planned sheets are admitted. Additional paths registered now total
 242 including19 exact prior-image matches;1307 additional paths and87 planned
 sheets remain. School II main park coverage is72 paths; its remaining artwork,
 object textures and full campaign scripts are unfinished.
+
+## School II continuation, 0.2.69
+
+Built-in imagegen edits used the inspected source sheets05–08 as exact layout
+references. Each output was inspected, then copied unchanged into
+`dist/assets/hd/`. These are1254-square 4x4 sheets, about313 pixels per cell,
+not4K individual surfaces. Compression is a separate derived-format conversion.
+
+Common prompt: restore crisp realistic orthographic diffuse artwork; retain
+exactly sixteen equal edge-to-edge cells, no gutters, labels, borders or margins.
+Preserve cell crops, low-frequency colours, silhouettes, trim heights and layout.
+Add fine material grain, grout, paint wear and scratches without scenes,
+perspective, directional lighting, cast shadows, invented architecture or text.
+Keep functional gradients and tonal patterns simple. Original transparency and
+blend-only colour remain source data. Imagegen reconstruction adds inferred
+material detail; it is not a lossless recovery of missing original artwork.
+
+Prompt set and saved outputs:
+
+- school-ii-hd-05.png: brown mottled material, two X-braced metal panels, blue
+  plaster, gray concrete trim, sage window bands, rough gray seam, brickwork,
+  gray panel, dry earth, small plaster window, framed glazing and faded
+  red/yellow graffiti. Source exec-dd4ec3b6-b89c-482c-bdd4-036d42a92e0f.png.
+- school-ii-hd-06.png: blue-gray walls/trim, inset black/gold school plaque,
+  muted olive material, diagonal lattice, blue bands, rainbow mural fragments,
+  pilasters, grass edge, teal door and gray concrete. Longhorn emblem text:
+  RANCHO BUENA VISTA / LONGHORNS. Source
+  exec-281bd3e3-cb92-4912-9c0b-c48888a99154.png.
+- school-ii-hd-07.png: teal/yellow mural fragments, purple/red graffiti,
+  inset black/gold plaque, gray functional bands and T patterns, red/white
+  graffiti on brick, twin green windows, warm gray gradient, concrete, wood
+  planks, blue bands, gray door and framed blue glass. Keep row4/column3 white.
+  Source exec-1c00ab93-e864-4d6e-a006-5c1eb17a2172.png.
+- school-ii-hd-08.png: pale material, tan double panel, angular coloured graffiti,
+  green graffiti fragments, yellow painted mural, red/white brick graffiti,
+  rolling shutter, three dark diagonal vent slots, gray/maroon gradient,
+  badge/poster pictorial layout, vertical bars, beige material, diamond lattice
+  fragments and dry earth. Source exec-205e7fcc-2826-4bc7-85c6-4268059fc84f.png.
+
+References were produced with build_hd_park_plan.py under work/hd269-school.
+All four final images are hashed in assets/hd/manifest.json. The derived KTX2
+files are in assets/gpu with encoding/source hashes in the compression evidence.
+Decoded06 and08 samples were also inspected. Sixteen of99 planned sheets are
+now admitted: eight Hangar and eight School II.306 additional paths are
+registered, including19 exact prior-image matches;1243 paths and83 sheets
+remain. School II now has136 of221 main-park paths restored.

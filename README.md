@@ -14,7 +14,16 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.68
+## Current build — 0.2.69
+
+Four more imagegen sheets restore64 School II texture paths: walls, glazing,
+murals, signs, gates and other details. School II coverage is136 of221 main
+texture paths. All43 current HD park/skater images have GPU-compressed versions
+with PNG fallback. Static School II draw groups fall192→142; calculated texture
+mips are31.18MiB compressed plus remaining PNG versus120.99MiB RGBA8.
+Actual browser GPU FPS remains unverified.
+
+Previous build (0.2.68):
 
 Spin landings now use recovered perfect/sloppy thresholds, score modifiers,
 labels and sound requests. Landing alignment compares board and travel in the
