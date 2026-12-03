@@ -36,3 +36,14 @@ audio and networking and does not establish device FPS. No physical controller
 test or live native whole-scene trace is claimed. Ground smoothing and contact/
 guide solvers remain browser adapters. The broad gameplay/HD/performance goal
 stays open. AIR-FRAME.md records source arithmetic and coordinate calibration.
+
+## 0.2.110: continuous 720 aim
+
+720 pointing applies its actual yaw change continuously, including to the
+pending native-frame preview, rather than extrapolating a small correction
+across an entire 30 Hz tick. A fractional remainder preserves integer yaw
+precision. The sideways-upright owner still advances at 30 Hz; Traditional
+yaw and pitch retain their native tick path. Short positive/negative aim
+corrections stop correctly at 30/60/120 Hz, and partial-frame replay includes
+the yaw remainder. See native-air-frame-cpu-0.2.110.json for the updated CPU
+receipt; the same GPU and physical-controller limitations apply.

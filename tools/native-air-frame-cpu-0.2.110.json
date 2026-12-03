@@ -1,0 +1,45 @@
+{
+  "version": "0.2.110",
+  "method": "CPU process time only. Same semantic inputs on4 Marseille route/control combinations (ordinary sloped air and bowl approach,Traditional/720),240 fixed120Hz steps,12 repetitions per sample,2 warm/3 measured alternating pairs. Shared scene/index construction excluded. Candidate changes trajectories intentionally; counts and height ranges describe these finite routes, not parity or a universal gameplay bound. No rendering, GPU, skinning, shadows, audio, networking, replay serialization or manual device use. Background/power state uncontrolled; not FPS evidence.",
+  "baselineCommit": "2b6013d9049e7d2bc20d938d4268fcac0a4a815d",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "sceneSha256": "469688562ab3b4444784b739e8bd532476381adb2b92de611b63ad0fc8d01837",
+  "candidateSha256": {
+    "physics.js": "b52654d0453f92d0757fad03869703666c1d641ec2b2d9d167f6b041b1d5e2ec",
+    "native-air-frame.js": "95fa1d88e66fb0b58edf42fd7b1f1a47f90ae83d16c31784eafbbbfa1b7ffb72",
+    "air-frame-kernel.js": "26ea1816a68bc9f39e8d0a6ea5311bf77efb6a8b505272a49545308f4d9c5198",
+    "skater-orientation.js": "3328172aca71428c8f4ba03aa0bf03f28306d13bdad3757ca569ed74d0a09e22",
+    "game.js": "05f8437b7f37022176a6c891f7bb51ebe0c8d78004ac396f7fa5a83f9ca17fff"
+  },
+  "baseline": {
+    "msPerStep": 0.04748263888888889,
+    "steps": 11520,
+    "air": 7176,
+    "guide": 2112,
+    "ground": 4344,
+    "minY": -2.1150000000000007,
+    "maxY": 16.034495290120436,
+    "samples": [
+      0.04887152777777778,
+      0.05147569444444444,
+      0.04748263888888889
+    ],
+    "median": 0.04887152777777778
+  },
+  "candidate": {
+    "msPerStep": 0.05017361111111111,
+    "steps": 11520,
+    "air": 7848,
+    "guide": 2112,
+    "ground": 3672,
+    "minY": -2.1150000000000007,
+    "maxY": 16.145855356852195,
+    "samples": [
+      0.05416666666666667,
+      0.05026041666666667,
+      0.05017361111111111
+    ],
+    "median": 0.05026041666666667
+  }
+}

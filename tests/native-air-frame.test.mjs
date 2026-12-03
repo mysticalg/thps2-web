@@ -23,3 +23,9 @@ test('720 pointing and held flip/grab suppress native pitch while a partial fram
  const f=new NativeAirFrame();f.seed(new Quaternion());f.advance(1/120,{nativeAir:true,steerVertical:-128},.02);const s=f.snapshot(),copy=new NativeAirFrame();copy.restore(s);copy.matrix[0]++;assert.notEqual(copy.matrix[0],f.matrix[0]);copy.restore(s);
  for(let i=0;i<50;i++){const input={nativeAir:true,steerVertical:i%3?-128:127,grab:i%7===0};assert(f.advance(1/120,input,.02).distanceTo(copy.advance(1/120,input,.02))<1e-12);assert.deepEqual(f.snapshot(),copy.snapshot());}
 });
+
+test('720 short aim corrections stop at the pointer rather than extrapolating past it for a native tick',()=>{
+ for(const hz of [30,60,120])for(const angle of [-.05,.05]){const f=new NativeAirFrame();f.seed(new Quaternion());f.advance(1/hz,{absolute:true},angle);const restored=new NativeAirFrame();restored.restore(f.snapshot());for(let i=0;i<hz;i++){f.advance(1/hz,{absolute:true},0);restored.advance(1/hz,{absolute:true},0);}assert.deepEqual(restored.snapshot(),f.snapshot());const front=new Vector3(0,0,1).applyQuaternion(f.quaternion),heading=Math.atan2(front.x,front.z);assert(Math.abs(heading-angle)<.002,'no aim overshoot at'+hz+'Hz');assert(f.up.distanceTo(new Vector3(0,1,0))<1e-8);
+  const p=new SkaterPhysics(new World([]));p.position.set(0,20,0);p.heading=Math.PI;const target=p.heading+angle;for(let i=0;i<hz;i++)p.step(1/hz,{absolute:true,aimHeading:target});const body=new Vector3(0,0,-1).applyQuaternion(p.airFrame.quaternion),bodyHeading=Math.atan2(body.x,body.z);assert(Math.abs(Math.atan2(Math.sin(bodyHeading-target),Math.cos(bodyHeading-target)))<.002,'actual physics body agrees with720 aim');
+ }
+});
