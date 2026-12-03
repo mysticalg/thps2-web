@@ -1,0 +1,42 @@
+{
+  "method": "Single-process paired rule-step CPU sampling,24 batches of500 fixed120Hz steps, first4 batches omitted per case. Scenario stays fixed; clocks advance naturally. Static geometry groups include visibility partitions; no driver draw calls, GPU, shadows, animation, audio or whole-game FPS measured.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "rows": [
+    {
+      "environment": false,
+      "scenario": "spawn",
+      "medianMs": 0.0087897999999999,
+      "p95Ms": 0.011155799999999999
+    },
+    {
+      "environment": false,
+      "scenario": "bell contact",
+      "medianMs": 0.010454399999999964,
+      "p95Ms": 0.015314599999999928
+    },
+    {
+      "environment": true,
+      "scenario": "spawn",
+      "medianMs": 0.014144000000000006,
+      "p95Ms": 0.021811599999999997
+    },
+    {
+      "environment": true,
+      "scenario": "bell contact",
+      "medianMs": 0.015343200000000024,
+      "p95Ms": 0.027123000000000046
+    }
+  ],
+  "staticGeometry": {
+    "visibilityPartitions": 10,
+    "previousGroups": 99,
+    "allGroups": 155,
+    "startupVisibleGroups": 89,
+    "gymOpenVisibleGroups": 92,
+    "previousTriangles": 9732,
+    "allTriangles": 9732,
+    "startupVisibleTriangles": 8195,
+    "gymOpenVisibleTriangles": 8255
+  }
+}

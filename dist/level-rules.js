@@ -1,6 +1,6 @@
-import {SCALE} from './physics.js?v=0.2.73';
+import {SCALE} from './physics.js?v=0.2.74';
 import {Vector3,Triangle,Ray} from './vendor/three.module.js';
-import {CareerGapProgress} from './career-gaps.js?v=0.2.73';
+import {CareerGapProgress} from './career-gaps.js?v=0.2.74';
 
 // Swept board/body contact with the original script object's bounds. Inputs are world units.
 export function crossesBox(from,to,bounds,radius=.35,height=1.5){
@@ -21,16 +21,16 @@ export class HangarRules {
     this.reset();
     if(data.gapDefinitions){this.career=new CareerGapProgress(data.gapDefinitions.map(d=>({...d,flags:d.metadata})),{requiredTrick:data.mechanisms.goalConditions.nosegrindTrickName,...options});this.landedGaps=new Set(this.career.generic);}
   }
-  gapContact(objects,from,to){
+  gapContact(objects,from,to,oneSided=false){
     if(!objects.some(object=>crossesBox(from,to,object.bounds,.2,.2)))return false;
     const start=new Vector3(...from),end=new Vector3(...to),direction=end.clone().sub(start),distance=direction.length();
     const ray=new Ray(start,direction.clone().normalize()),hit=new Vector3(),nearest=new Vector3();
     for(const object of objects){
       if(!crossesBox(from,to,object.bounds,.2,.2))continue;
       for(const triangle of this.polygons.get(object.object)||[]){
-        if(distance>1e-8&&ray.intersectTriangle(triangle.a,triangle.b,triangle.c,false,hit)&&hit.distanceTo(start)<=distance+.001)return true;
+        if(distance>1e-8&&ray.intersectTriangle(triangle.a,triangle.b,triangle.c,oneSided,hit)&&hit.distanceTo(start)<=distance+.001)return true;
         // Board volume can touch a trigger while moving parallel to its plane.
-        triangle.closestPointToPoint(end,nearest);if(nearest.distanceTo(end)<.2)return true;
+        if(!oneSided){triangle.closestPointToPoint(end,nearest);if(nearest.distanceTo(end)<.2)return true;}
       }
     }
     return false;

@@ -36,8 +36,9 @@ Hangtime and pipe routes and reconstructed secret switches. An ordinary
 complete player playthrough and remaining dynamic motion still need checking.
 All150 static TRG pickups now render and collect across the available parks.
 The five career parks use original score/SKATE/local-item/tape goals.
-School II bells and authored gap commands now work; remaining non-Hangar
-object/trick/gap goals, dynamic actors and linked secret-area scripts remain unfinished; showing their recovered goal labels does not implement them.
+School II bells, authored gap commands, gym clock/access and static visibility
+portals now work; remaining non-Hangar object/trick/gap goals, dynamic actors
+and other linked secret-area scripts remain unfinished; showing their recovered goal labels does not implement them.
 The TRG data and object prototypes are preserved for continued reconstruction.
 
 Physics: automated routes cover many airs, transitions, rails, lips, fakie,
@@ -123,3 +124,18 @@ Hangar Hangtime/Nosegrind use the shared evaluator. Discovered-gap lists persist
 separately from per-run candidate bits; native per-skater campaign/rewards and
 full mode/frame scheduling remain open. See CAREER-GAPS.md. Other maps' gap
 mechanisms and remaining School II secret/dynamic scripts are still unfinished.
+
+Release0.2.73 completes registration for all221 combined School II texture
+paths using six additional unchanged imagegen sheets and aligned KTX2 files.
+The pack has49 compressed albedos. Static School II groups142→99; calculated
+BC7-plus-PNG texture mips42.72MiB versus168.45MiB RGBA8. These are static asset
+budgets, not GPU/FPS acceptance. Other parks still need1153 planned HD paths.
+
+Release0.2.74 recovers25 visibility commands/60 boxes and two School II clock
+scripts.91 executed visibility cases,12 collision flag cases and3020 AI ticks
+support their kernels. Native gym contacts open the static doorway/interior;
+flag4 saves per map and restores on restart/reload. Returning through portals
+now re-applies visibility after their pulse count is exhausted. Ten visibility
+cohorts retain batching and source triangles; initial visible candidates89,
+gym-open92 (all155). See SCHOOL-ENVIRONMENT.md. Full VM, other actors/secrets,
+native campaign/mode scheduling and live GPU/controller acceptance remain open.

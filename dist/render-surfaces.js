@@ -34,9 +34,9 @@ export function levelSurfaces(meshes,selection={}){
  }
  const groups=new Map();
  for(const f of faces){
-  const key=[f.mesh.texture,f.state.semi,f.state.blend,f.state.doubleSided,f.layer].join('|');
+  const partition=selection.partitions?.get(f.object),key=[f.mesh.texture,f.state.semi,f.state.blend,f.state.doubleSided,f.layer,partition??''].join('|');
   if(!groups.has(key))groups.set(key,{name:f.mesh.name,texture:f.mesh.texture,state:f.state,layer:f.layer,positions:[],uvs:[],colors:[]});
-  const g=groups.get(key);g.positions.push(...f.positions);g.uvs.push(...f.mesh.uvs.slice(f.i*6,f.i*6+6));g.colors.push(...f.mesh.colors.slice(f.i*9,f.i*9+9));
+  const g=groups.get(key);if(partition!==undefined)g.partition=partition;g.positions.push(...f.positions);g.uvs.push(...f.mesh.uvs.slice(f.i*6,f.i*6+6));g.colors.push(...f.mesh.colors.slice(f.i*9,f.i*9+9));
  }
  return [...groups.values()];
 }

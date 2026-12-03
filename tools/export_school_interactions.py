@@ -29,4 +29,5 @@ for index,a in enumerate(range(0x800bc52c,0x800be000,12)):
 assert ids=={d['id'] for d in definitions}, (ids-{d['id'] for d in definitions});assert len([a for a in actors if a['prototype']])==5
 career=json.loads((OUT/'level-career.json').read_text())['maps']['school-ii'];required=next(g['parameter'] for g in career['goals'] if g['kind']==5)
 result=dict(source='sksl2_t.trg + SLUS_010.66',sourceSha256=hashlib.sha256(raw).hexdigest(),retailExeSha256=hashlib.sha256(exe).hexdigest(),requiredTrick=required,points=points,gaps=gaps,definitions=definitions,actors=actors)
-(OUT/'school-ii-interactions.json').write_text(json.dumps(result,separators=(',',':'))+'\n');print('School II:',len(gaps),'gap commands,',len(definitions),'definitions, five bell actors')
+if __name__=='__main__':
+ (OUT/'school-ii-interactions.json').write_text(json.dumps(result,separators=(',',':'))+'\n');print('School II:',len(gaps),'gap commands,',len(definitions),'definitions, five bell actors')

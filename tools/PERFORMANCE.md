@@ -192,3 +192,23 @@ and14 samples were inspected; generated originals remain byte-identical.
 The real pinned worker regression covers all49 compressed albedos. Actual
 browser GPU frame rate, driver uploads, appearance and controller acceptance
 remain unverified; local browser access is unavailable in this chat.
+
+## School II visibility and clocks (0.2.74)
+
+Ten shared visibility cohorts preserve all9732 visible-source triangles while
+supporting room culling and the gym doorway. All-state static groups rise99 to
+155, but initial visible candidates are89 (8195 triangles); opening the gym
+gives92 (8255 triangles). This is a static audit of the relevant states, not
+driver draw counts or GPU FPS. Source meshes and texture residency are unchanged;
+hidden geometry still owns its buffers/textures. Clock stepping uses30Hz ticks.
+Active contact arrays are cached by visibility revision, avoiding per-gap array
+allocation on every120Hz physics step.
+
+Paired single-process rule-step CPU measurements on the recorded FX-8320:
+spawn median0.0088ms before/0.0141ms with environment; bell-contact median
+0.0105/0.0153ms. Sampled p95 with environment0.0218/0.0271ms. See
+school-environment-cpu-0.2.74.json and benchmark_school_environment.mjs for
+method, scenarios and exclusions. Added rules have a small CPU cost; these
+numbers do not measure full physics, animation, audio, rendering or GPU. No
+new HD textures, render targets or shadow passes are introduced. Actual live
+browser/controller appearance and FPS during airs or wide views remain open.

@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.73
+## Current build — 0.2.74
+
+School II's original bell clock now enables the linked gym approach triggers.
+Crossing them opens the static doorway and interior, with access saved across
+runs. Room portals update rendering and collision together and work on return
+visits. The clock matches3020 executed retail AI ticks; visibility selection
+and collision flags have103 executed cases. Static visibility cohorts retain
+batching. Full trigger/actor/campaign parity and real GPU FPS remain open.
+All365 automated tests pass. See [School II environment evidence](tools/SCHOOL-ENVIRONMENT.md).
+
+Previous build (0.2.73):
 
 Six more imagegen sheets complete HD registration for all221 tracked School II
 level/object texture paths. Original masks and functional blend colours remain
