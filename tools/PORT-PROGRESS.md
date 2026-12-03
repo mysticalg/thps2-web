@@ -772,3 +772,15 @@ native/HD/SFX/gameplay/career work remain open.
 The player confirmed that the black flicker has gone in live0.2.112. This is
 acceptance on their setup; broad GPU FPS and the new camera toggle remain
 subject to separate validation.
+
+
+## Release 0.2.114: camera framing choices
+
+Expanded the requested R3/C cycle to Chase, Close, Low, Wide and Free with a
+startup selector and explicit current-view label. Close/Low/Wide frame the
+torso; native Chase remains the default. Free and follow height choices do
+not overwrite each other. Original-mesh portrait/landscape checks caught and
+corrected close-zoom cropping; game tests cycle all five modes on every map.
+No added graphics assets/passes. The player-confirmed flicker fix is retained.
+See CAMERA-VIEWS.md for tuning, source boundaries and live-validation limits.
+The wider implementation goal remains active.

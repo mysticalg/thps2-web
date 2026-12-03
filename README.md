@@ -14,7 +14,16 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.113
+## Current build — 0.2.114
+
+R3 / C cycles **Chase, Close, Low, Wide and Free** camera views. Choose directly
+from the start-screen Camera view selector; the pause camera button also
+cycles views. Chase remains the default. Close/Low/Wide frame the torso;
+transitions ease around the skater. Free-camera high settings stay separate
+from chase-family height. The confirmed black-frame fix remains included.
+See [camera controls, framing checks and CPU limits](tools/CAMERA-VIEWS.md).
+
+Previous build (0.2.113):
 
 Both control styles start with the regular chase camera. Click the right
 stick (R3), press C, or use the pause button to toggle chase/free view. The
@@ -498,7 +507,7 @@ Remaining verification includes a complete playthrough of all ten goals through 
 | Toggle fakie | — | L/R shoulder (LB/RB or L1/R1) |
 | Reset skater | R | View / Back |
 | Pause | Escape or P | Start |
-| Chase / free camera | C | Click R3 |
+| Cycle camera views | C | Click R3 |
 | Camera height | V | Pause menu |
 
 Hold the ollie button to prepare the original crouch pose, then release to jump. A brief hold produces a lower hop; a longer hold gives a stronger ollie.

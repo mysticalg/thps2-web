@@ -1,0 +1,109 @@
+{
+  "version": "0.2.114",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "node": "v24.20.0",
+  "method": "CPU process time, two warm and three measured alternating-order passes per mode, four repetitions of eight two-second authored-face pose sequences. Poses travel synthetic straight lines at 12m/s; these are not physics routes. Native chase advances at120Hz, free framing at60Hz. Previous-free skips the chase rig as the prior runtime did; the new free mode keeps it warm. Toggle cycles the five views every1/3s. Includes collision queries, interpolation and final visibility; excludes scene construction, physics, skins, rendering, GPU, shadows, textures, audio and multiplayer. Not FPS or controller acceptance.",
+  "sourceHashConvention": "UTF-8 with LF line endings",
+  "sourceSha256": {
+    "game.js": "91323ec1a9c4d8d32a00906f7152b94f020b5a11ea19910a32b97c09cb1cd16c",
+    "camera-views.js": "bb644707de6176af6f833f1e62292cb6abe1371dc36b07017a478819314749f5",
+    "control-profiles.js": "2805df26feecac06ea4f7b6415c8de313ff2f7e605f2c7a07830ad931256a192",
+    "skating-camera.js": "e0274a57e526e7acd47b92e3a0c95aa2b5d1f4846099297e76874e114b0e6a79",
+    "arcade-camera.js": "aa6d6cf896876325f8497db5601e40db90537941a97acf7d72aa3a29ca9b9ff8",
+    "camera-orbit.js": "51abc86a67835aa27696bc3b208064139abe1c6342bb76f14992cda1284690fe"
+  },
+  "sceneSha256": "469688562ab3b4444784b739e8bd532476381adb2b92de611b63ad0fc8d01837",
+  "results": {
+    "previous-free": {
+      "cpuMsPerFrame": 0.016666666666666666,
+      "frames": 960,
+      "nativeCastsPerFrame": 0,
+      "visibleCastsPerFrame": 3.4583333333333335,
+      "invalid": 0,
+      "samples": [
+        0.016145833333333335,
+        0.0203125,
+        0.01640625
+      ],
+      "median": 0.01640625
+    },
+    "free": {
+      "cpuMsPerFrame": 0.03229166666666667,
+      "frames": 960,
+      "nativeCastsPerFrame": 1.5,
+      "visibleCastsPerFrame": 3.4583333333333335,
+      "invalid": 0,
+      "samples": [
+        0.032552083333333336,
+        0.024479166666666666,
+        0.028385416666666666
+      ],
+      "median": 0.028385416666666666
+    },
+    "chase": {
+      "cpuMsPerFrame": 0.06458333333333334,
+      "frames": 960,
+      "nativeCastsPerFrame": 1.5,
+      "visibleCastsPerFrame": 1.2010416666666666,
+      "invalid": 0,
+      "samples": [
+        0.01640625,
+        0.0203125,
+        0.01640625
+      ],
+      "median": 0.01640625
+    },
+    "close": {
+      "cpuMsPerFrame": 0.015625,
+      "frames": 960,
+      "nativeCastsPerFrame": 1.5,
+      "visibleCastsPerFrame": 1.2458333333333333,
+      "invalid": 0,
+      "samples": [
+        0.0203125,
+        0.016145833333333335,
+        0.0203125
+      ],
+      "median": 0.0203125
+    },
+    "low": {
+      "cpuMsPerFrame": 0.03333333333333333,
+      "frames": 960,
+      "nativeCastsPerFrame": 1.5,
+      "visibleCastsPerFrame": 1.325,
+      "invalid": 0,
+      "samples": [
+        0.012239583333333333,
+        0.01640625,
+        0.016145833333333335
+      ],
+      "median": 0.016145833333333335
+    },
+    "wide": {
+      "cpuMsPerFrame": 0,
+      "frames": 960,
+      "nativeCastsPerFrame": 1.5,
+      "visibleCastsPerFrame": 1.3416666666666666,
+      "invalid": 0,
+      "samples": [
+        0.0203125,
+        0.0203125,
+        0.020572916666666666
+      ],
+      "median": 0.0203125
+    },
+    "toggle": {
+      "cpuMsPerFrame": 0.015625,
+      "frames": 960,
+      "nativeCastsPerFrame": 1.5,
+      "visibleCastsPerFrame": 1.7375,
+      "invalid": 0,
+      "samples": [
+        0.024479166666666666,
+        0.0203125,
+        0.0203125
+      ],
+      "median": 0.0203125
+    }
+  }
+}

@@ -1,54 +1,81 @@
-# Chase and free camera, 0.2.113
+# Camera views, 0.2.114
 
-Both control profiles now start in the regular chase view. R3 (right-stick
-click), C, or the pause-menu Camera view button toggles chase/free. This is
-independent of Traditional/720 skating controls. Right-stick axes still orbit.
-V and the separate Camera height button retain normal/high presets.
+Both control profiles start in Chase. Click R3, press C, or use the pause
+Camera view button to cycle Chase, Close, Low, Wide and Free. The start-screen
+Camera view selector chooses any directly. Right-stick axes orbit; V and the
+Camera height button retain normal/high height. The selected style survives
+respawn/run restart within the page; a new page defaults to Chase.
 
-Free mode keeps the stable-compass ArcadeCamera used previously by720. Its
-right-stick angle/pitch/high preset continues to save under the existing720
-preference key, including across maps. That saved free pose is restored when
-free mode is selected; it no longer overrides the default chase startup.
-The chosen style survives respawn/run restart within the page; a new page
-starts in chase. Chase orbit recentres after release; free orbit stays set.
+| View | Framing |
+| --- | --- |
+| Chase | Unchanged regular chase owner and focal axis |
+| Close | 72% camera-to-torso distance |
+| Low | 90% distance, 10-degree lower elevation |
+| Wide | 130% distance, 6-degree higher elevation |
+| Free | Previous stable-compass camera and retained orbit |
 
-View changes use a0.45-second angular/radius blend around the body instead of
-interpolating a chord through it. Final visibility checks constrain intermediate
-views. The recovered chase rig updates while free mode is displayed so returning
-does not reuse a stale air/ground pose. This transition is a browser feature,
-not a newly recovered native camera opcode. The chase owner itself is unchanged.
+Close/Low/Wide target a torso focus0.8 world units above the model root.
+Low/Wide elevation is bounded between8 and60 degrees. They are browser
+presentation presets, not newly recovered native camera opcodes. Chase uses
+the existing source-based owner unchanged. Free retains ArcadeCamera.
 
-720 point steering latches the displayed camera heading at the beginning of a
-stick gesture. Camera following/orbiting/switching cannot add an unintended
-turn while a direction remains held. Centre the stick to begin a new gesture
-in the new view. Circling the stick still accumulates rotation. This preserves
-world direction through the newly moving chase camera.
+The existing720 free-view angle/pitch/high preference still restores when
+Free is selected, including across maps. It does not override default Chase
+startup. Follow-height and Free-height choices stay separate, preventing an
+old high free pose from creating an unexpected long chase view.
 
-R3 alone no longer requests a manual. Directional manuals remain, as do I and
-the touch Manual button. Hold L3 then R3 for the controller's equipped-manual
-shortcut; this chord takes priority over camera toggling and nollie. L3 alone
-retains nollie. Pressing/holding R3 cannot repeatedly toggle or create a manual.
+Changes use a0.45-second angular/radius blend around the body rather than a
+chord through it. Final visibility checks constrain intermediate views. The
+chase rig stays updated while Free is displayed, avoiding a stale air/ground
+pose on return. Right-stick orbit recentres in follow views and stays in Free.
 
-## Verification and resource cost
+720 pointing latches the displayed heading at the start of a stick gesture.
+Camera following/orbiting/switching cannot add a turn to a held direction.
+Centre the stick to start a new gesture in the new view. Stick circles still
+accumulate rotation.
 
-Tests cover default chase equivalence with Traditional even with a saved free
-pose, rising-edge R3 presses, keyboard/pause UI, manual-chord precedence,
-free-pose persistence, held720 directions, repeated view changes, frame rates
-and finite normalized outputs. The all-map game test switches between both
-views on all twelve parks while exercising the black-frame resolution fix.
-These use actual game/physics/assets with renderer/audio/DOM boundaries stubbed.
-No browser GPU or physical-controller acceptance is inferred.
+R3 alone no longer requests a manual. Directional manuals, I and the touch
+Manual button remain. Hold L3 then R3 for the equipped-manual shortcut; this
+chord takes priority over camera cycling and nollie. L3 alone retains nollie.
 
-Run `node tools/benchmark_camera_views.mjs` for the versioned CPU receipt.
-Eight authored-face synthetic straight-line pose contexts advance the chase
-owner at120Hz and frame outputs at60Hz; they are not physics routes. Two warm
-and three measured alternating-order passes exclude graphics, physics, skins,
-shadows, textures, audio and multiplayer. On this FX-8320 host, process CPU
-medians are0.0284ms/frame for the prior free-only path,0.0406 for free with
-chase kept warm,0.0203 for chase, and0.0367 while toggling. All camera outputs
-in the validation pass are finite and normalized. These are not device FPS.
-No graphics assets, textures, meshes, lights or render passes were added.
+## Verification
 
-The0.2.112 canvas presentation correction remains included. Live controller
-feel, actual GPU behavior and user acceptance remain to be established;
-the broader decompile/HD/gameplay objective is still active.
+Tests cover default chase equivalence with Traditional even with an old free
+pose saved, rising-edge presses, keyboard/menu/selector control, manual-chord
+precedence, free-pose persistence, separate heights and held720 direction.
+The actual-game test cycles all five views on all twelve parks while exercising
+the canvas presentation correction. The original posed mesh is projected in
+portrait/landscape at both heights. That test caught Close cropping the body
+before the torso-focus correction; all follow presets now frame the full mesh
+in this bounded rest-pose test.
+
+These tests use real assets, physics, scripts and camera code with renderer,
+audio and DOM boundaries stubbed. They do not prove every trick/contact view,
+actual GPU appearance/FPS or physical-controller acceptance. The player
+confirmed the black flicker is gone in0.2.112; that drawing fix is retained.
+The broader native/HD/SFX/gameplay/career objective remains active.
+
+## Bounded CPU evidence
+
+Run `node tools/benchmark_camera_views.mjs` for the versioned receipt. Eight
+authored-face synthetic straight-line contexts advance chase at120Hz and
+outputs at60Hz; these are not physics routes. Two warm and three measured
+alternating-order passes include camera/visibility queries, and exclude scene
+construction, physics, skins, rendering/GPU, shadows, textures, audio and
+multiplayer. Process CPU quantization and background host activity limit
+precision. These are not FPS, peak latency or user-controller measurements.
+
+| Path | Median process CPU ms/frame |
+| --- | --- |
+| previous-free | 0.0164 |
+| free | 0.0284 |
+| chase | 0.0164 |
+| close | 0.0203 |
+| low | 0.0161 |
+| wide | 0.0203 |
+| toggle | 0.0203 |
+
+All validation-pass outputs are finite and normalized. No graphics assets,
+textures, meshes, lights or render passes were added.0.2.113's separate JSON
+receipt remains historical; compare paths within a run rather than inferring
+an across-run speedup from uncontrolled host timing.
