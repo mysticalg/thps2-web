@@ -6,6 +6,7 @@ import {installCpuKtxWorkers} from './helpers/cpu-ktx-worker.mjs';
 import * as THREE from '../dist/vendor/three.module.js';
 import {CHARACTER_STAT_DATA} from '../dist/character-stat-data.js';
 import {GPU_TEXTURES} from '../dist/gpu-textures.js';
+import {SKY_TEXTURES} from '../dist/hd-park.js';
 import {retailJumpVelocity,AIR_GRAVITY} from '../dist/skating-constants.js';
 import {kickSpeedLimit} from '../dist/retail-kick.js';
 import {RetailRandom} from '../dist/retail-balance.js';
@@ -442,6 +443,20 @@ test('actual game initialization and character replacement use the real compress
 
 test('the PNG comparison query preserves HD artwork while bypassing compressed loads',async()=>{
  const app=await boot('hawk',undefined,'hd',{gpu:true,compression:'png'});assert.equal(app.game.performance().compression.residentCompressed,0);assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.compressed,0);const maps=[];app.game.scene.children[1].traverse(o=>{if(o.isMesh)maps.push(o.material.map);});assert(maps.every(t=>!t.isCompressedTexture&&t.userData.assetPath.includes('assets/hd/')));assert.equal(app.errors.length,0);
+});
+
+test('Marseille sky maps share the release-keyed cache, complete before Start and use compressed mip buffers',async()=>{
+ for(const [extensions,format,divisor] of [[['EXT_texture_compression_bptc'],THREE.RGBA_BPTC_Format,1],[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format,2]]){
+  const bridge=installCpuKtxWorkers();let loader;
+  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'marseille',gpu:true,gpuExtensions:extensions,onTextureLoader:value=>loader=value}),bridge.failure]),sky=app.game.scene.children.find(o=>o.material?.uniforms?.clearSky),uniforms=sky.material.uniforms;assert(app.game.state().ready);let bytes=0;const maps=[];
+   for(const [key,uniform] of [['clear','clearSky'],['overcast','overcastSky'],['night','nightSky']]){const texture=uniforms[uniform].value,source=SKY_TEXTURES[key];maps.push(texture);assert(texture.isCompressedTexture);assert.equal(texture.userData.assetPath,source);assert.equal(texture.format,format);assert.equal(texture.image.width,1776);assert.equal(texture.image.height,888);assert.equal(texture.mipmaps.length,11);assert.equal(texture.flipY,false);assert.equal(texture.colorSpace,THREE.SRGBColorSpace);assert.equal(texture.userData.gpuMipBytes,GPU_TEXTURES[source].bc7MipBytes/divisor);bytes+=texture.userData.gpuMipBytes;assert(!app.loadedTextures.some(r=>r.path.includes(source)),'skies bypass PNG when supported');}
+   assert(bytes<7*2**20);assert.equal(app.game.performance().compression.pending,0);assert.equal(app.game.performance().compression.fallbacks,0);let disposed=0;for(const t of maps)t.addEventListener('dispose',()=>disposed++);app.elements.get('character-select').value='muska';await app.elements.get('character-select').onchange();assert.equal(disposed,0,'character changes must retain sky storage');assert.deepEqual([uniforms.clearSky.value,uniforms.overcastSky.value,uniforms.nightSky.value],maps);app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+  }finally{loader?.dispose();await bridge.restore();}
+ }
+});
+
+test('sky PNG comparison and unsupported hardware preserve source image paths and finish loading',async()=>{
+ for(const options of [{gpu:true,compression:'png'},{gpu:false}]){const app=await boot('hawk',undefined,'hd',{map:'marseille',...options}),sky=app.game.scene.children.find(o=>o.material?.uniforms?.clearSky);for(const [key,uniform] of [['clear','clearSky'],['overcast','overcastSky'],['night','nightSky']]){const t=sky.material.uniforms[uniform].value;assert(!t.isCompressedTexture);assert.equal(t.userData.assetPath,SKY_TEXTURES[key]);assert.equal(app.loadedTextures.filter(r=>r.path.includes(SKY_TEXTURES[key])).length,1);}assert(app.game.state().ready);assert.equal(app.game.performance().compression.compressed,0);assert.equal(app.errors.length,0);}
 });
 
 test('NY uses all twelve HD atlases through the pinned GPU worker while original masks and material colours stay available',async()=>{

@@ -25,3 +25,11 @@ uses Marseille wall object119, verifies source pose and sound requests,
 native root placement,500 points and a charged wallie. DOM, WebGL and audio
 outputs are stubbed; these are not GPU or audible parity checks. Entry
 distances, wallie impulse and collision integration are browser adaptations.
+
+## 0.2.93 pose-side correction
+
+The model basis reverses the original side convention. The browser adapter
+now requests the opposite 35/36 clip so the torso remains above the deck on
+both sides and in both stances. Actual skinned geometry tests across all
+twelve characters cover this, independently of collision/state tests. See
+POSE-DIRECTION.md; complete native collision parity remains unverified.

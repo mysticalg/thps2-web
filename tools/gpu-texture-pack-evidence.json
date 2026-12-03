@@ -1,5 +1,5 @@
 {
-  "method": "Offline aligned UASTC albedo pack. Originals unchanged; CPU format/quality measurements, not GPU FPS.",
+  "method": "Offline aligned UASTC albedo/sky pack. Originals unchanged; CPU format/quality measurements, not GPU FPS.",
   "assets": [
     {
       "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
@@ -1389,6 +1389,98 @@
       "pngjsVersion": "7.0.0",
       "node": "v24.20.0",
       "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "e18f4467bfecebe4b8bf4f3a2cde8db72005194b7a16675154eda7db007f4f84",
+      "sourceWidth": 1774,
+      "sourceHeight": 887,
+      "sourcePngBytes": 1497309,
+      "width": 1776,
+      "height": 888,
+      "levels": 11,
+      "ktx2Bytes": 1431575,
+      "ktx2Sha256": "5b229860b1e1d17c6a1c41c90ed7f9fa9194388fd67414d0d62fe67b9f1b0a59",
+      "rgba8MipBytes": 8410444,
+      "bc7MipBytes": 2104384,
+      "psnrRgbAgainstAlignedSource": 56.924875486363945,
+      "encodeMs": 39263.033899999995,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1776,
+          "height": 888,
+          "bc7Bytes": 1577088
+        },
+        {
+          "level": 1,
+          "width": 888,
+          "height": 444,
+          "bc7Bytes": 394272
+        },
+        {
+          "level": 2,
+          "width": 444,
+          "height": 222,
+          "bc7Bytes": 99456
+        },
+        {
+          "level": 3,
+          "width": 222,
+          "height": 111,
+          "bc7Bytes": 25088
+        },
+        {
+          "level": 4,
+          "width": 111,
+          "height": 55,
+          "bc7Bytes": 6272
+        },
+        {
+          "level": 5,
+          "width": 55,
+          "height": 27,
+          "bc7Bytes": 1568
+        },
+        {
+          "level": 6,
+          "width": 27,
+          "height": 13,
+          "bc7Bytes": 448
+        },
+        {
+          "level": 7,
+          "width": 13,
+          "height": 6,
+          "bc7Bytes": 128
+        },
+        {
+          "level": 8,
+          "width": 6,
+          "height": 3,
+          "bc7Bytes": 32
+        },
+        {
+          "level": 9,
+          "width": 3,
+          "height": 1,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/night.png",
+      "path": "assets/gpu/night.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
       "sourceSha256": "f4f75aababe21534293aa6c3468e0549707d1d685360a56555d139bac64dd41e",
       "sourceWidth": 1254,
       "sourceHeight": 1254,
@@ -2484,6 +2576,98 @@
       ],
       "source": "assets/hd/ny-city-hd-12.png",
       "path": "assets/gpu/ny-city-hd-12.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "cf1e07b1142896e5a4e555a8ea68aa668ca73570b1572a4dc08977cb4a1093ad",
+      "sourceWidth": 1774,
+      "sourceHeight": 887,
+      "sourcePngBytes": 1472319,
+      "width": 1776,
+      "height": 888,
+      "levels": 11,
+      "ktx2Bytes": 1667018,
+      "ktx2Sha256": "c58c93ddb247bc7c6ed0808f0b859a8bb17437eae11582ada6c255fe3b688463",
+      "rgba8MipBytes": 8410444,
+      "bc7MipBytes": 2104384,
+      "psnrRgbAgainstAlignedSource": 56.70880369311982,
+      "encodeMs": 37001.5749,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1776,
+          "height": 888,
+          "bc7Bytes": 1577088
+        },
+        {
+          "level": 1,
+          "width": 888,
+          "height": 444,
+          "bc7Bytes": 394272
+        },
+        {
+          "level": 2,
+          "width": 444,
+          "height": 222,
+          "bc7Bytes": 99456
+        },
+        {
+          "level": 3,
+          "width": 222,
+          "height": 111,
+          "bc7Bytes": 25088
+        },
+        {
+          "level": 4,
+          "width": 111,
+          "height": 55,
+          "bc7Bytes": 6272
+        },
+        {
+          "level": 5,
+          "width": 55,
+          "height": 27,
+          "bc7Bytes": 1568
+        },
+        {
+          "level": 6,
+          "width": 27,
+          "height": 13,
+          "bc7Bytes": 448
+        },
+        {
+          "level": 7,
+          "width": 13,
+          "height": 6,
+          "bc7Bytes": 128
+        },
+        {
+          "level": 8,
+          "width": 6,
+          "height": 3,
+          "bc7Bytes": 32
+        },
+        {
+          "level": 9,
+          "width": 3,
+          "height": 1,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/overcast.png",
+      "path": "assets/gpu/overcast.ktx2"
     },
     {
       "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
@@ -5888,6 +6072,98 @@
       ],
       "source": "assets/hd/skater-thomas.png",
       "path": "assets/gpu/skater-thomas.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "dc1843e6fec57a11535b3d8537a32fddf98d54340b917459db5a6ebdc55cc046",
+      "sourceWidth": 1774,
+      "sourceHeight": 887,
+      "sourcePngBytes": 1604017,
+      "width": 1776,
+      "height": 888,
+      "levels": 11,
+      "ktx2Bytes": 1780764,
+      "ktx2Sha256": "ee706491314907595e898bed04ff7d22b30f2181bf7dedfcb8a3aa68a5c28150",
+      "rgba8MipBytes": 8410444,
+      "bc7MipBytes": 2104384,
+      "psnrRgbAgainstAlignedSource": 55.09596720122361,
+      "encodeMs": 32232.738400000002,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1776,
+          "height": 888,
+          "bc7Bytes": 1577088
+        },
+        {
+          "level": 1,
+          "width": 888,
+          "height": 444,
+          "bc7Bytes": 394272
+        },
+        {
+          "level": 2,
+          "width": 444,
+          "height": 222,
+          "bc7Bytes": 99456
+        },
+        {
+          "level": 3,
+          "width": 222,
+          "height": 111,
+          "bc7Bytes": 25088
+        },
+        {
+          "level": 4,
+          "width": 111,
+          "height": 55,
+          "bc7Bytes": 6272
+        },
+        {
+          "level": 5,
+          "width": 55,
+          "height": 27,
+          "bc7Bytes": 1568
+        },
+        {
+          "level": 6,
+          "width": 27,
+          "height": 13,
+          "bc7Bytes": 448
+        },
+        {
+          "level": 7,
+          "width": 13,
+          "height": 6,
+          "bc7Bytes": 128
+        },
+        {
+          "level": 8,
+          "width": 6,
+          "height": 3,
+          "bc7Bytes": 32
+        },
+        {
+          "level": 9,
+          "width": 3,
+          "height": 1,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/sky.png",
+      "path": "assets/gpu/sky.ktx2"
     },
     {
       "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",

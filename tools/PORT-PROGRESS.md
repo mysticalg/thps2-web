@@ -403,3 +403,24 @@ The small local loader patch, unchanged decoder and provenance are documented
 in OPAQUE-ALBEDO.md. Original colour/shadow cutouts and fallback remain tested.
 No new render pass. Broad HD/native/gameplay/SFX/career and live GPU/controller
 acceptance remain open; this release does not complete the goal.
+
+
+##0.2.93 Cornering/wallride pose direction and sky residency
+
+456 regression tests pass.
+
+The source-to-browser pose adapter now leans into the actual turn centre,
+including crouched, mirrored and slow-reverse travel. Wallride side requests
+keep the recovered torso above the board. Original native lean arithmetic,
+clips and steering remain unchanged. Before/after regressions skin all12
+character rigs across384 cornering and192 wallride contexts; see
+POSE-DIRECTION.md. This does not complete native wallride collision parity.
+
+All three Marseille skies now use the shared raw-key texture cache and finish
+loading before Start. Three compressed derivatives preserve the original PNGs
+and all65 prior GPU assets. Both decoder versions match every BC7 mip; sky
+mip estimates23.99MiB RGBA8 to6.02MiB BC7/ASTC or3.01MiB ETC2/S3TC.
+Worker/startup/fallback/upload-stub checks and limits are in SKY-GPU.md.
+Live browser/GPU FPS, controller feel and appearance remain unverified;
+897 remaining additional-park HD paths /61 sheets and broad native/gameplay/
+SFX/environment/career work remain in the unfinished goal.

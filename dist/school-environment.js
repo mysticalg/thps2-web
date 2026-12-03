@@ -1,4 +1,4 @@
-import {GonzPlatform,ScriptCameraShake} from './gonz-platform.js?v=0.2.92';
+import {GonzPlatform,ScriptCameraShake} from './gonz-platform.js?v=0.2.93';
 // Retail item-origin box selection. "Outside" means outside on every axis,
 // rather than the ordinary complement of an inside-box test.
 export function visibilityFlags(position,lo,hi,{inside=true,visible=true,flags=0,player=0,mech=0,players=1,game=1,usable=true}={}){

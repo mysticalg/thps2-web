@@ -1,13 +1,13 @@
-import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.92';
+import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.93';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.92';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.92';
-import {ParkLamps} from './park-lamps.js?v=0.2.92';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.93';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.93';
+import {ParkLamps} from './park-lamps.js?v=0.2.93';
 export class ParkAtmosphere {
- constructor(scene,weather,{loader=new THREE.TextureLoader()}={}){
+ constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
   this.ambient=new THREE.HemisphereLight(0xc8ddff,0x68604f,1.5);this.sun=new THREE.DirectionalLight(0xffe9cb,.8);scene.add(this.ambient,this.sun,this.sun.target);configureSunShadow(this.sun);
-  const load=path=>{const texture=loader.load(releaseAssetUrl(path));texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.wrapS=THREE.RepeatWrapping;return texture;};
+  const load=path=>{const texture=loadTexture(path);texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.wrapS=THREE.RepeatWrapping;return texture;};
   const uniforms={clearSky:{value:load(SKY_TEXTURES.clear)},overcastSky:{value:load(SKY_TEXTURES.overcast)},nightSky:{value:load(SKY_TEXTURES.night)},daylight:{value:1},cloud:{value:0},warmth:{value:0},fogColour:{value:new THREE.Color(0xaac4d6)}};
   const material=new THREE.ShaderMaterial({uniforms,side:THREE.BackSide,depthWrite:false,fog:false,
    vertexShader:'varying vec2 skyUV; void main(){skyUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',

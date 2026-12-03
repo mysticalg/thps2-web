@@ -1,0 +1,67 @@
+{
+  "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+  "ktx2Sha256": "5b229860b1e1d17c6a1c41c90ed7f9fa9194388fd67414d0d62fe67b9f1b0a59",
+  "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+  "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+  "matches": true,
+  "width": 1776,
+  "height": 888,
+  "rows": [
+    {
+      "level": 0,
+      "bytes": 1577088,
+      "sha256": "4f903a9f08f3ebc5fe530af14e17be9cd97532e2cdb419e41548b979685e6265"
+    },
+    {
+      "level": 1,
+      "bytes": 394272,
+      "sha256": "cd38f67b2cd5facc29e40001f90582c150e6d39bde778f26d0fb60c11c2117de"
+    },
+    {
+      "level": 2,
+      "bytes": 99456,
+      "sha256": "b8b3bdce57f1eb4c7a08a346be85efe6a6fa66062d5f572f8c595a0ed41ec23f"
+    },
+    {
+      "level": 3,
+      "bytes": 25088,
+      "sha256": "d23edd0c64ecb1488b8b8e4fc838150f7fc919ab25911c966bea99ff8f1a5c3c"
+    },
+    {
+      "level": 4,
+      "bytes": 6272,
+      "sha256": "2752c936642e7614f79896263343dc1e941a76a70b8274c0a3e37a2f77ee3fad"
+    },
+    {
+      "level": 5,
+      "bytes": 1568,
+      "sha256": "5cfd2983e691a7727cfe968474308e78fa4295d139f74a1dd72441e245fc7647"
+    },
+    {
+      "level": 6,
+      "bytes": 448,
+      "sha256": "0e6cf28669efea29bdf24e6440acf2b117bbfed5bec5224d4c772b3606b356a6"
+    },
+    {
+      "level": 7,
+      "bytes": 128,
+      "sha256": "174d087f9e90274f97568177938c00937b3f131e2c13af47c9fc7574dbbc09b1"
+    },
+    {
+      "level": 8,
+      "bytes": 32,
+      "sha256": "ce4a9d4f75a277a6fc04ebe88fa1e9e23929daf78ee1898ffe1d5a30ad305471"
+    },
+    {
+      "level": 9,
+      "bytes": 16,
+      "sha256": "23e6f761d7bfde51c12d6855014aaa5bed17cee25467ef2168ce119d61902fd6"
+    },
+    {
+      "level": 10,
+      "bytes": 16,
+      "sha256": "568c78ce0cb021c4ac6cb67eacd2352e8f51041d76c2a460ee0f56f7ffb2383f"
+    }
+  ],
+  "rgbaSha256": "1948e796fc95e8d9685efd1612749398400f7b2b6b183512a5de35dda2b2f044"
+}

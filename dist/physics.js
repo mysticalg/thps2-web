@@ -1,18 +1,18 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.92';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.92';
-import {retailBailVelocity} from './bail-script.js?v=0.2.92';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.92';
-import {AirSteering} from './air-steering.js?v=0.2.92';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.92';
-import {advanceFreeAir} from './free-air.js?v=0.2.92';
-import {CharacterStats} from './character-stats.js?v=0.2.92';
-import {SpecialMeter} from './special-meter.js?v=0.2.92';
-import {KickController} from './retail-kick.js?v=0.2.92';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.92';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.92';
-import {landingQuality} from './landing-quality.js?v=0.2.92';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.92';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.93';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.93';
+import {retailBailVelocity} from './bail-script.js?v=0.2.93';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.93';
+import {AirSteering} from './air-steering.js?v=0.2.93';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.93';
+import {advanceFreeAir} from './free-air.js?v=0.2.93';
+import {CharacterStats} from './character-stats.js?v=0.2.93';
+import {SpecialMeter} from './special-meter.js?v=0.2.93';
+import {KickController} from './retail-kick.js?v=0.2.93';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.93';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.93';
+import {landingQuality} from './landing-quality.js?v=0.2.93';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.93';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -348,7 +348,8 @@ export class SkaterPhysics {
       const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0&&(!!input.flipAfter||!!input.rotateAfter||input.animationClip===34),special:this.special.active,speedStat:this.stats.speed,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
       if(!input.absolute){
         const steeringInput=groundSteeringInput(input),unit=4096*80/30;
-        const cues=this.leanPose.step(dt,{lean:this.steering.lean,mirrored:this.stanceMirrored,crouched:!!input.crouch,brake:steeringInput.brake,vertical:steeringInput.vertical,clearSqueak:!steeringInput.left&&!steeringInput.right,clip:this.kick.playback?this.kick.clip:input.animationClip??this.kick.clip,frame:input.animationFrame??0,vx:Math.round(this.velocity.x*unit),vz:Math.round(this.velocity.z*unit),disabled:!!input.manual||this.fakieCooldown>0});
+        // Source yaw is negated in this world frame. Reverse travel also reverses the turn centre.
+        const cues=this.leanPose.step(dt,{lean:this.speed<0?this.steering.lean:-this.steering.lean,mirrored:this.stanceMirrored,crouched:!!input.crouch,brake:steeringInput.brake,vertical:steeringInput.vertical,clearSqueak:!steeringInput.left&&!steeringInput.right,clip:this.kick.playback?this.kick.clip:input.animationClip??this.kick.clip,frame:input.animationFrame??0,vx:Math.round(this.velocity.x*unit),vz:Math.round(this.velocity.z*unit),disabled:!!input.manual||this.fakieCooldown>0});
         for(const cue of cues)this.events.push('truck-squeak');
       }
       if(input.brake)this.speed=Math.sign(this.speed)*Math.max(0,Math.abs(this.speed)-26*dt);
@@ -433,7 +434,8 @@ export class SkaterPhysics {
   }
   beginWallRide(contact){
     this.wallrideCooldown=40/30;this.vertGuide=null;this.guideEligible=false;this.grounded=false;this.kick.interrupt();this.normal.copy(contact.normal);this.position.copy(contact.point).addScaledVector(this.normal,30/80);this.velocity.projectOnPlane(this.normal);
-    const wallRight=new Vector3().crossVectors(UP,this.normal),positive=wallRight.dot(this.velocity)>=0;this.wallride={face:contact.face,time:0,clip:positive!==this.stanceMirrored?'wallride-right':'wallride-left'};this.heading=Math.atan2(this.velocity.x,this.velocity.z);this.speed=this.velocity.length();this.events.push('wallride-start');
+    // Recovered poses face opposite travel; select the side that keeps the torso above the deck.
+    const wallRight=new Vector3().crossVectors(UP,this.normal),positive=wallRight.dot(this.velocity)>=0;this.wallride={face:contact.face,time:0,clip:positive!==this.stanceMirrored?'wallride-left':'wallride-right'};this.heading=Math.atan2(this.velocity.x,this.velocity.z);this.speed=this.velocity.length();this.events.push('wallride-start');
   }
   endWallRide(award=true){
     if(!this.wallride)return;this.wallrideExitNormal=this.normal.clone();this.position.addScaledVector(UP,-34.32/80);this.wallride=null;this.normal.copy(UP);this.grounded=false;this.jumpLock=.1;this.airtime=0;this.wallrideCooldown=Math.max(.2,this.wallrideCooldown);if(award)this.events.push('wallride-end');
