@@ -643,3 +643,10 @@ test('720 keeps its right-stick view after release and remembers its world angle
  g.respawn();g.step({},0);const offset=g.camera.position.clone().sub(g.physics.position),heading=Math.atan2(-offset.x,-offset.z);assert(Math.abs(Math.atan2(Math.sin(heading-after.heading),Math.cos(heading-after.heading)))<.01);assert.equal(app.elements.get('camera-button').textContent,'Camera: high');
  const second=await boot('hawk','720','original',{map:'school-ii',savedEntries:[...app.storage]});second.elements.get('start-button').onclick();second.game.step({},0);const v=second.game.camera.position.clone().sub(second.game.physics.position),angle=Math.atan2(-v.x,-v.z);assert(Math.abs(Math.atan2(Math.sin(angle-after.heading),Math.cos(angle-after.heading)))<.01);assert.equal(second.elements.get('camera-button').textContent,'Camera: high');assert.equal(app.errors.length+second.errors.length,0);
 });
+
+test('the actual game renders retained ordinary-air pitch and shares the same frame with camera support and replay',async()=>{
+ const app=await boot('hawk','traditional','original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();p.position.set(-49,15,50);p.normal.set(0,1,0);p.heading=0;p.velocity.set(0,8,6);p.grounded=false;p.vertGuide=null;p.airFrame.mode='attached';
+ for(let i=0;i<24;i++)g.step({nativeAir:true,steerVertical:-128,direction:1},1/120);
+ assert(!p.grounded&&!p.vertGuide);assert(p.airFrame.up.y<.99);const {skaterPhysicsOrientation,skaterSupportUp}=await import('../dist/skater-orientation.js'),avatar=g.scene.children[1];assert(avatar.quaternion.angleTo(skaterPhysicsOrientation(p))<1e-6);assert(skaterSupportUp(p,new THREE.Vector3(0,1,0)).distanceTo(p.airFrame.up)<1e-9);
+ const {skatingSnapshot,verifySkatingFrame}=await import('../dist/skating-replay.js'),before=skatingSnapshot(p),input={nativeAir:true,steerVertical:-128,direction:1},dt=1/120;p.events.length=0;p.step(dt,input);const after=skatingSnapshot(p);assert(verifySkatingFrame(p,{before,after,input,dt,events:p.events.slice()}).matches);assert.equal(app.errors.length,0);
+});

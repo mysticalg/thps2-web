@@ -1,5 +1,5 @@
 import {Vector3,Matrix4,Quaternion} from './vendor/three.module.js';
-export function skaterSupportUp(physics,fallback){if(physics.grounded&&!physics.grind&&!physics.lip&&physics.groundFace&&physics.world?.supportNormalAt){const up=physics.world.supportNormalAt(physics.groundFace,physics.position);if(up.dot(physics.normal)<0)up.negate();return up;}return physics.grounded||physics.grind||physics.lip||physics.wallride?physics.normal:physics.vertGuide?.normal||fallback;}
+export function skaterSupportUp(physics,fallback){if(!physics.grounded&&!physics.grind&&!physics.lip&&!physics.wallride&&!physics.vertGuide&&physics.airFrame?.mode==='air')return physics.airFrame.up;if(physics.grounded&&!physics.grind&&!physics.lip&&physics.groundFace&&physics.world?.supportNormalAt){const up=physics.world.supportNormalAt(physics.groundFace,physics.position);if(up.dot(physics.normal)<0)up.negate();return up;}return physics.grounded||physics.grind||physics.lip||physics.wallride?physics.normal:physics.vertGuide?.normal||fallback;}
 // Ordinary physics tracks wheel contact. Lip opcode73 already supplies the
 // model root (rail +30*Up), as does wallride state5. Neither receives the
 // wheel-to-root offset.
@@ -35,4 +35,9 @@ export function guideFacingHeading(normal,heading,front){
  const vertical=new Vector3(0,1,0).projectOnPlane(normal).normalize(),facing=front.clone().projectOnPlane(normal).normalize();
  if(vertical.lengthSq()<1e-8||facing.lengthSq()<1e-8)return heading;
  const angle=Math.atan2(new Vector3().crossVectors(vertical,facing).dot(normal),vertical.dot(facing));return heading-(Math.abs(angle)<1e-12?0:angle);
+}
+
+export function skaterPhysicsOrientation(physics,offset=0,pointControl=false){
+ if(!physics.grounded&&!physics.grind&&!physics.lip&&!physics.wallride&&!physics.vertGuide&&physics.airFrame?.mode==='air')return physics.airFrame.quaternion.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(0,1,0),offset));
+ return skaterOrientation(physics.normal,physics.heading+offset,physics.vertGuide?.heading??physics.lip?.entry.guideHeading??null,physics.lip?.entry.pointControl??pointControl);
 }

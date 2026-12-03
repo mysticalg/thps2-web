@@ -717,3 +717,13 @@ pitch pivots also convert exactly between body and wheel-seat coordinates.
 AIR-FRAME.md documents the existing extra visible clearance and the remaining
 runtime ownership/cadence work. This calibration increment changes no playable
 per-frame code or asset allocation.
+
+## Release 0.2.109: retained native ordinary-air orientation
+
+Integrated the recovered pitch, local matrix rotation, body pivot and
+sideways-upright kernels with30Hz native state and120Hz preview. Landing,
+rendering, camera support, replay and airborne fakie use the retained frame.
+Guides keep their owner; Traditional air pitch is suppressed by flip/grab,
+and720 pointing does not become pitch. A body sweep fixes a fast bank contact
+exposed by the new trajectory. See NATIVE-AIR-109.md for validation and limits.
+The broad goal remains active; GPU FPS and full original parity are unproven.

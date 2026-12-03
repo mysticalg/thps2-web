@@ -1,10 +1,9 @@
 # Native air body-frame research
 
-This is a verified reference for runtime integration, not a claim that native
-pitch or retained body orientation is enabled in the playable build0.2.106.
-The current renderer still blends unsupported Up toward world Up and rebuilds
-a quaternion from heading. Native transition-frame retention and the later
-local-roll owner must both be represented when comparing these behaviors.
+The recovered ordinary-air kernels are integrated in0.2.109. The sections
+below record the source evidence and calibration; NATIVE-AIR-109.md describes
+the runtime adapter and its remaining limits. Earlier playable builds rebuilt
+ordinary-air orientation from heading and blended unsupported Up to world Up.
 
 ## Executed source evidence
 

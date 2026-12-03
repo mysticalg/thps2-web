@@ -1,0 +1,44 @@
+{
+  "method": "CPU process time only. Same semantic inputs on4 Marseille route/control combinations (ordinary sloped air and bowl approach,Traditional/720),240 fixed120Hz steps,12 repetitions per sample,2 warm/3 measured alternating pairs. Shared scene/index construction excluded. Candidate changes trajectories intentionally; counts and height ranges describe these finite routes, not parity or a universal gameplay bound. No rendering, GPU, skinning, shadows, audio, networking, replay serialization or manual device use. Background/power state uncontrolled; not FPS evidence.",
+  "baselineCommit": "2b6013d9049e7d2bc20d938d4268fcac0a4a815d",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "sceneSha256": "469688562ab3b4444784b739e8bd532476381adb2b92de611b63ad0fc8d01837",
+  "candidateSha256": {
+    "physics.js": "5828537ffa932ac89d16d09b29ca5994ca63bc61cbb48bb6c27daf5999faa2f5",
+    "native-air-frame.js": "43d05b92bef99a3a0014f5521dc9cc61fe1b67f9828f265006251e35b30e82af",
+    "air-frame-kernel.js": "593e4812832e8f95b09ab7911f0f64379a304577c267c661d247afa376eb5eba",
+    "skater-orientation.js": "67d4b9e5ba7d8e8e2ac46fde46cf3def193e4f83d5163cdf8ade5f1d0acddb61",
+    "game.js": "181de8c6aab1c59f4f3ac811ffc4f6d275767eb4948f1f50b5afe0fbe55497e7"
+  },
+  "baseline": {
+    "msPerStep": 0.058333333333333334,
+    "steps": 11520,
+    "air": 7176,
+    "guide": 2112,
+    "ground": 4344,
+    "minY": -2.1150000000000007,
+    "maxY": 16.034495290120436,
+    "samples": [
+      0.06380208333333333,
+      0.06111111111111111,
+      0.058333333333333334
+    ],
+    "median": 0.06111111111111111
+  },
+  "candidate": {
+    "msPerStep": 0.06510416666666667,
+    "steps": 11520,
+    "air": 7848,
+    "guide": 2112,
+    "ground": 3672,
+    "minY": -2.1150000000000007,
+    "maxY": 16.145855356852195,
+    "samples": [
+      0.08133680555555556,
+      0.07456597222222222,
+      0.06510416666666667
+    ],
+    "median": 0.07456597222222222
+  }
+}

@@ -16,6 +16,11 @@ test('an explicit ollie clears already-latched ride-out intent before guide entr
 
 import {skatingSnapshot,verifySkatingFrame} from '../dist/skating-replay.js';
 import fs from 'node:fs';import {ControlProfile} from '../dist/control-profiles.js';import {OllieInput} from '../dist/ollie-input.js';
+test('a fast grounded step catches the steep Marseille bank at body height instead of passing underneath it',()=>{
+ const w=new World(JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))).collision),p=new SkaterPhysics(w),position=new Vector3(-49.10725827271913,.7839778985189474,44.55768195440326),floor=w.ground(position.x,position.z,.8,.6);assert(floor);
+ p.position.copy(position);p.normal.copy(floor.normal);p.groundFace=floor.face;p.grounded=true;p.heading=Math.PI;p.speed=29.28616851971896;p.velocity.set(.08145036368534855,-.01136516702586254,-29.28616851971896);
+ p.step(1/30,{crouch:true});assert(p.grounded,'body sweep must catch the rising bank');assert(p.position.y>position.y);assert(p.normal.y<.9);for(let i=0;i<4;i++)p.step(1/120,{crouch:true});assert(p.position.y>1,'the caught transition carries motion uphill');
+});
 test('a charged Marseille air keeps its guide and returns despite held forward or720 pointing',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url)));
  for(const mode of ['traditional','720'])for(const hz of [30,60,120]){
