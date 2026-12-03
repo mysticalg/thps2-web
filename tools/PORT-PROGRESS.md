@@ -163,3 +163,14 @@ Only4246 referenced polygons are retained in the additional query store instead
 of64168 full collision faces. Warehouse/Roswell's legacy gap tables remain
 unverified and disabled; other actor/secret/object/campaign paths and live GPU
 FPS remain open. See PARK-GAPS.md.
+
+Release0.2.77 dispatches NY's five original token links into its source signal
+script.61 executed AI ticks include count overflow and delayed one-shot death
+pulses;12 native rail kernel cases support its initial inactive/enable state.
+Two barriers hide in rendering and collision, access rail719 enables, and
+flag5 restores that access on restart/reload. Actual game-loop pickup contacts,
+barrier collision rays and a grind on the unlocked rail pass. The adapter adds
+one HD static draw group and no new texture/actor/query store. NY hydrants,
+train, shortcut6, other linked mechanisms and general inactive rail lifecycle
+across all maps remain open, along with broader HD/native/controller/GPU scope.
+See NY-SUBWAY.md.

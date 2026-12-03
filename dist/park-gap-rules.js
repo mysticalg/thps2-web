@@ -1,10 +1,13 @@
-import {SchoolRules} from './school-rules.js?v=0.2.76';
+import {SchoolRules} from './school-rules.js?v=0.2.77';
+import {NySubway} from './ny-subway.js?v=0.2.77';
 // Reuse the executed retail gap queue, banking and career kernels. These
-// parks have no custom actor/visibility adapter yet: linked effects stay
-// recorded as unsupported rather than completing invented object objectives.
+// Only NY's verified token access chain has an adapter here. Other linked
+// effects stay recorded as unsupported rather than completing object goals.
 export class ParkGapRules extends SchoolRules {
- constructor(data,faces,options={}){if(data.nativeProfileVerified===false)throw Error('Legacy park gap table is not verified');const objects=new Set(data.gaps.flatMap(g=>g.objects.map(o=>o.object)));super({...data,actors:[]},faces.filter(f=>objects.has(f.object)),options);this.directedGaps=true;}
+ constructor(data,faces,options={}){if(data.nativeProfileVerified===false)throw Error('Legacy park gap table is not verified');const objects=new Set(data.gaps.flatMap(g=>g.objects.map(o=>o.object)));super({...data,actors:[]},faces.filter(f=>objects.has(f.object)),options);this.directedGaps=true;if(data.subway){this.environment=new NySubway(data.subway,options);this.pulse(data.subway.restoreNode);this.environmentEvents();}}
+ collectPickup(pickup){this.environment?.collect(pickup);this.environmentEvents();}
  pulse(node,seen=new Set()){
+  if(this.environment?.handles(node)){this.environment.pulse(node,seen);return;}
   if(seen.has(node))return;seen.add(node);const point=this.points.get(node);if(!point){this.unhandled.add(node);return;}
   for(const command of point.commands){const initial=/^SetInitialPulses\((-?\d+)\)/.exec(command);
    if(initial){if(!this.pulseCounts.has(node))this.pulseCounts.set(node,Number(initial[1])&65535);}

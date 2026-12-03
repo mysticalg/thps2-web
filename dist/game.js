@@ -1,55 +1,55 @@
-import {PARKS,parkId,parkLimits} from './parks.js?v=0.2.76';
-import {chainMultiplier,chainScore} from './combo-score.js?v=0.2.76';
-import {StanceScoreBonus,stanceFramesSinceLanding} from './stance-score.js?v=0.2.76';
+import {PARKS,parkId,parkLimits} from './parks.js?v=0.2.77';
+import {chainMultiplier,chainScore} from './combo-score.js?v=0.2.77';
+import {StanceScoreBonus,stanceFramesSinceLanding} from './stance-score.js?v=0.2.77';
 const stanceScore=new StanceScoreBonus();let lastLandedAt=0;
 function naturalStance(){return !!trickBank?.skaters[selectedCharacter]?.naturalMirrored;}
 function updateStanceScore(input={}){stanceScore.update({state:physics.grounded?0:physics.grind?4:physics.lip?8:physics.wallride?5:physics.vertGuide?2:1,framesSinceLanding:stanceFramesSinceLanding(elapsed,lastLandedAt),mirrored:physics.stanceMirrored,naturalMirrored:naturalStance(),nollie:!!input.nollie});}
-import {RetailTrickQueue} from './trick-queue.js?v=0.2.76';
-import {landingQualitySounds} from './landing-quality.js?v=0.2.76';
+import {RetailTrickQueue} from './trick-queue.js?v=0.2.77';
+import {landingQualitySounds} from './landing-quality.js?v=0.2.77';
 const scoreQueue=new RetailTrickQueue();
 function rollbackComboHistory(){scoreQueue.bail();}
-import {FrameBudget,renderingMode,shadowMode} from './render-quality.js?v=0.2.76';
-import {batchParkSurfaces} from './park-batches.js?v=0.2.76';
+import {FrameBudget,renderingMode,shadowMode} from './render-quality.js?v=0.2.77';
+import {batchParkSurfaces} from './park-batches.js?v=0.2.77';
 import * as THREE from './vendor/three.module.js';
-import {HdTextureLoader} from './hd-texture-loader.js?v=0.2.76';
-import {buildRailSegments} from './rails.js?v=0.2.76';
-import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.76';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.76';
-import {OriginalAudio} from './audio.js?v=0.2.76';
-import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.76';
-import {SchoolRules} from './school-rules.js?v=0.2.76';
-import {ParkGapRules} from './park-gap-rules.js?v=0.2.76';
-import {schoolVisibilityPartitions} from './school-environment.js?v=0.2.76';
-import {PlatformCollider} from './platform-collider.js?v=0.2.76';
-import {cashValue,bonusValue,careerGoals,pickupContact} from './collectibles.js?v=0.2.76';
-import {SharedFreeSkate} from './multiplayer.js?v=0.2.76';
-import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.76';
-import {OllieInput} from './ollie-input.js?v=0.2.76';
-import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.76';
+import {HdTextureLoader} from './hd-texture-loader.js?v=0.2.77';
+import {buildRailSegments} from './rails.js?v=0.2.77';
+import {World,SkaterPhysics,SCALE} from './physics.js?v=0.2.77';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.77';
+import {OriginalAudio} from './audio.js?v=0.2.77';
+import {HangarRules,FreeSkateRules} from './level-rules.js?v=0.2.77';
+import {SchoolRules} from './school-rules.js?v=0.2.77';
+import {ParkGapRules} from './park-gap-rules.js?v=0.2.77';
+import {schoolVisibilityPartitions} from './school-environment.js?v=0.2.77';
+import {PlatformCollider} from './platform-collider.js?v=0.2.77';
+import {cashValue,bonusValue,careerGoals,pickupContact} from './collectibles.js?v=0.2.77';
+import {SharedFreeSkate} from './multiplayer.js?v=0.2.77';
+import {samplePose,skinSkater,blendPose} from './skater-pose.js?v=0.2.77';
+import {OllieInput} from './ollie-input.js?v=0.2.77';
+import {selectSkaterAnimation,bailPlayback,landingPlayback,grabTrickName,GrabAnimation,airTrickReady} from './skater-animation.js?v=0.2.77';
 const grabAnimation=new GrabAnimation();
-import {TrickInput} from './trick-input.js?v=0.2.76';
-import {railGrindContext,grindTableIndex,standardGrindCatalog} from './grind-tricks.js?v=0.2.76';
-import {retailSpeed} from './retail-kick.js?v=0.2.76';
-import {lipEntryEligible} from './lip-tricks.js?v=0.2.76';
-import {TrickSequences} from './trick-sequences.js?v=0.2.76';
-import {AirTrickScript} from './trick-script.js?v=0.2.76';
-import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.76';
-import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.76';
-import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.76';
-import {CameraOrbit,readCameraStick} from './camera-orbit.js?v=0.2.76';
-import {ControlProfile,controlMode} from './control-profiles.js?v=0.2.76';
-import {ArcadeCamera} from './arcade-camera.js?v=0.2.76';
-import {MarseilleWeather} from './marseille-weather.js?v=0.2.76';
-import {ParkAtmosphere} from './park-atmosphere.js?v=0.2.76';
-import {LAMP_TEXTURE} from './park-lamps.js?v=0.2.76';
-import {parkTexture,configureParkAtlas,configureBatchedParkAtlas,configureShadowMask,refreshParkAtlasTexture,HD_ATLAS_REGIONS} from './hd-park.js?v=0.2.76';
-import {StanceSwitchAnimation,retailStanceSwitch} from './stance-switch.js?v=0.2.76';
-import {CharacterResources} from './character-resources.js?v=0.2.76';
-import {CharacterLibrary,characterId} from './characters.js?v=0.2.76';
-import {levelSurfaces,smoothSurfaceNormals} from './render-surfaces.js?v=0.2.76';
-import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.76';
-import {helicopterAscent} from './level-animation.js?v=0.2.76';
-import {skatingSoundAlias,grindSoundAlias,grindLoopNames,surfaceRollingSound,surfaceSoundNames,comboSoundCues} from './skating-sounds.js?v=0.2.76';
+import {TrickInput} from './trick-input.js?v=0.2.77';
+import {railGrindContext,grindTableIndex,standardGrindCatalog} from './grind-tricks.js?v=0.2.77';
+import {retailSpeed} from './retail-kick.js?v=0.2.77';
+import {lipEntryEligible} from './lip-tricks.js?v=0.2.77';
+import {TrickSequences} from './trick-sequences.js?v=0.2.77';
+import {AirTrickScript} from './trick-script.js?v=0.2.77';
+import {skaterOrientation,skaterRootPosition,skaterSupportUp} from './skater-orientation.js?v=0.2.77';
+import {SkatingReplay,skatingSnapshot} from './skating-replay.js?v=0.2.77';
+import {SkatingCameraRig,decompiledCameraFov,resolveCameraVisibility} from './skating-camera.js?v=0.2.77';
+import {CameraOrbit,readCameraStick} from './camera-orbit.js?v=0.2.77';
+import {ControlProfile,controlMode} from './control-profiles.js?v=0.2.77';
+import {ArcadeCamera} from './arcade-camera.js?v=0.2.77';
+import {MarseilleWeather} from './marseille-weather.js?v=0.2.77';
+import {ParkAtmosphere} from './park-atmosphere.js?v=0.2.77';
+import {LAMP_TEXTURE} from './park-lamps.js?v=0.2.77';
+import {parkTexture,configureParkAtlas,configureBatchedParkAtlas,configureShadowMask,refreshParkAtlasTexture,HD_ATLAS_REGIONS} from './hd-park.js?v=0.2.77';
+import {StanceSwitchAnimation,retailStanceSwitch} from './stance-switch.js?v=0.2.77';
+import {CharacterResources} from './character-resources.js?v=0.2.77';
+import {CharacterLibrary,characterId} from './characters.js?v=0.2.77';
+import {levelSurfaces,smoothSurfaceNormals} from './render-surfaces.js?v=0.2.77';
+import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.77';
+import {helicopterAscent} from './level-animation.js?v=0.2.77';
+import {skatingSoundAlias,grindSoundAlias,grindLoopNames,surfaceRollingSound,surfaceSoundNames,comboSoundCues} from './skating-sounds.js?v=0.2.77';
 let grindMaterial=0,grindSparks=false;
 const cameraRig=new SkatingCameraRig();
 const cameraOrbit=new CameraOrbit();
@@ -77,7 +77,7 @@ const ollieInput=new OllieInput();
 let physics,world,triggers,skaterData,worldData,objectsData,pickupModels,careerData,careerProfile,animations,animationRig,rails=[],railLibrary=[],pickups=[],parts=new Map(),skaterMeshes=[];
 let characters,selectedCharacter='hawk',characterLoading=false,selectionSequence=0;
 let interactions,rules;const staticObjects=new Map(),actors=new Map(),debris=[];
-let schoolPartitions,gonzCollider;const schoolMeshes=new Map();
+let schoolPartitions,gonzCollider;const schoolMeshes=new Map(),scriptDisabledRails=new Set();
 let multiplayer,networkPose={clip:'ride',phase:0,loop:true};
 let animClock=0,ollieAnimation=0,landingAnimation=0,activeClip='',clipBlend=1,previousPose=null,displayPose=null,trickClip=null,trickAnimationTime=0;
 let landingClip='landing',landingDuration=.35,landingStart=0;
@@ -170,7 +170,7 @@ function meshFrom(data,parent,isSkater=false,selection={}){
       const bodyParts=selection.parts||parts,meshes=selection.meshes||skaterMeshes;let part=bodyParts.get(m.model);
       if(!part){part=new THREE.Group();part.name='body-'+m.model;bodyParts.set(m.model,part);parent.add(part);}
       part.add(mesh);meshes.push(mesh);characterResources.retain(material);geo.attributes.position.setUsage(THREE.DynamicDrawUsage);mesh.frustumCulled=false;
-    }else{parent.add(mesh);if(m.partition!==undefined){if(!schoolMeshes.has(m.partition))schoolMeshes.set(m.partition,[]);schoolMeshes.get(m.partition).push(mesh);}}
+    }else{parent.add(mesh);if(m.partition!==undefined){mesh.userData.levelPartition=m.partition;if(!schoolMeshes.has(m.partition))schoolMeshes.set(m.partition,[]);schoolMeshes.get(m.partition).push(mesh);}}
   }
 }
 async function buildCharacter(id){
@@ -207,7 +207,7 @@ function createActor(actor){
   group.userData.start=group.position.clone();group.userData.rotation=group.rotation.clone();level.add(group);actors.set(actor.node,group);return group;
 }
 function buildLevel(){
-  if(!isHangar){if(mapId==='school-ii')schoolPartitions=schoolVisibilityPartitions(interactions.environment,worldData.objects);meshFrom(worldData,level,false,{partitions:schoolPartitions?.byObject});if(mapId==='school-ii')for(const actor of [...interactions.actors,interactions.environment.gonz])createActor(actor);atmosphere?.setPark(worldData);smoothSurfaceNormals(level.children.filter(m=>m.material?.isMeshStandardMaterial).map(m=>m.geometry));return;}
+  if(!isHangar){if(mapId==='school-ii')schoolPartitions=schoolVisibilityPartitions(interactions.environment,worldData.objects);if(interactions.subway){const barriers=new Set(interactions.subway.crates.flatMap(c=>c.objects));schoolPartitions={byObject:new Map(worldData.objects.map(o=>[o.index,barriers.has(o.index)?'subway-'+o.index:'static']))};}meshFrom(worldData,level,false,{partitions:schoolPartitions?.byObject});if(mapId==='school-ii')for(const actor of [...interactions.actors,interactions.environment.gonz])createActor(actor);atmosphere?.setPark(worldData);smoothSurfaceNormals(level.children.filter(m=>m.material?.isMeshStandardMaterial).map(m=>m.geometry));return;}
   const dynamicIds=new Set(interactions.barrelClusters.flatMap(c=>c.objects.map(o=>o.object)));
   for(const name of ['helicopter','windTunnel'])for(const id of interactions.mechanisms[name].removedStaticObjects)dynamicIds.add(id);
   meshFrom(worldData,level,false,{exclude:dynamicIds});
@@ -216,6 +216,7 @@ function buildLevel(){
   for(const id of actorIds)createActor(interactions.actors.find(a=>a.node===id));
 }
 function resetLevel(){
+  scriptDisabledRails.clear();
   rails=railLibrary.slice();physics.rails=rails;
   rules.reset();world.disabled.clear();for(const g of staticObjects.values())g.visible=true;
   for(const meshes of schoolMeshes.values())for(const mesh of meshes)mesh.visible=true;
@@ -229,6 +230,7 @@ function processLevelEvents(){
     if(event.type==='goal')goal(event.id);
     if(event.type==='career-progress')save();
     if(event.type==='platform-rail'){if(!event.enabled)physics.removeRailNodes(interactions.environment.gonz.railNodes);else physics.rails=railLibrary.slice();rails=physics.rails;}
+    if(event.type==='script-rail'){event.enabled?scriptDisabledRails.delete(event.node):scriptDisabledRails.add(event.node);if(!event.enabled)physics.removeRailNodes([event.node]);physics.rails=railLibrary.filter(r=>!r.id.split(':').some(n=>scriptDisabledRails.has(Number(n))));rails=physics.rails;}
     if(event.type==='visibility'){
       for(const id of event.objects)event.visible?world.enable(mapId,id):world.disable(mapId,id);
       for(const key of new Set(event.objects.map(id=>schoolPartitions?.byObject.get(id))))for(const mesh of schoolMeshes.get(key)||[])mesh.visible=event.visible;
@@ -592,7 +594,7 @@ function simulate(dt,input){
   for(const p of pickups){
     if(p.collected)continue;
     if(pickupContact(from,to,p.base)){
-      p.collected=true;p.mesh.visible=p.halo.visible=false;if(!bonusValue(p.type))sound(/^[SKATE]Pickup$/.test(p.type)?'letter':'pickup');
+      p.collected=true;p.mesh.visible=p.halo.visible=false;rules.collectPickup?.(p);if(!bonusValue(p.type))sound(/^[SKATE]Pickup$/.test(p.type)?'letter':'pickup');
       if(p.type.endsWith('Pickup')&&p.type.length===7){const letters=pickups.filter(x=>/^[SKATE]Pickup$/.test(x.type));const collected=letters.filter(x=>x.collected).map(x=>x.type[0]);notify('S K A T E · '+collected.join(' '));if(collected.length===5)goal('skate');}
       else if(p.type==='LevelPickup'){const n=pickups.filter(x=>x.type==='LevelPickup'&&x.collected).length,count=pickups.filter(x=>x.type==='LevelPickup').length;notify(`${careerProfile.itemLabel} · ${n}/${count}`);if(n===count)goal(isHangar?'wings':'items');}
       else if(cashValue(p.type)){cashCollected.add(p.id);const cash=pickups.filter(x=>cashCollected.has(x.id)).reduce((n,x)=>n+cashValue(x.type),0);notify(`CASH · $${cash} / $${careerProfile.cashTotal}`);}
@@ -705,6 +707,7 @@ async function init(){
     try{$('skater-name').value=localStorage.getItem(nameStorageKey)||'Skater-'+crypto.randomUUID().slice(0,4);}catch{$('skater-name').value='Skater';}
     const load=async path=>{const r=await fetch(releaseAssetUrl(path));if(!r.ok)throw Error(`${path}: ${r.status}`);return r.json();};let roster;
     [worldData,objectsData,roster,triggers,animations,audioManifest,interactions,pickupModels,trickBank,careerData]=await Promise.all([mapId+'.json',mapId+'-objects.json','characters.json',isHangar?'triggers.json':mapId+'-triggers.json','animations.json','audio.json',mapId==='school-ii'?'school-ii-interactions.json':isHangar?'interactions.json':mapId+'-gaps.json','pickup-models.json','trick-table.json','level-career.json'].map(f=>load('assets/'+f)));
+    if(mapId==='ny-city')interactions.subway=await load('assets/ny-subway.json');
     if(mapId==='school-ii')interactions.environment=await load('assets/school-ii-mechanisms.json');
     careerProfile=careerData.maps[mapId];goalDefs=careerGoals(careerProfile,isHangar);for(const id of completed)if(!goalDefs.some(g=>g[0]===id))completed.delete(id);$('goals-button').hidden=!goalDefs.length;
     trickBank.catalog.push(...standardGrindCatalog(trickBank,animations.clips));trickInput=new TrickSequences(trickBank);trickScript=new AirTrickScript(trickBank,animations.clips);

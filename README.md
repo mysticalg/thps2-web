@@ -14,7 +14,18 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.76
+## Current build — 0.2.77
+
+New York's five Subway Tokens now unlock the subway through the recovered
+signal script: two original barriers disappear, the access rail enables and
+the unlock saves across runs/reloads. Native AI and rail kernels support the
+implementation; game-loop checks collect tokens and grind the enabled rail.
+The adapter adds a2KiB map-only asset and one static HD render group.
+All380 automated tests pass. Full native scene/campaign scheduling, remaining
+HD coverage, other park mechanisms and actual browser GPU FPS remain open.
+See [subway evidence and limits](tools/NY-SUBWAY.md).
+
+Previous build (0.2.76):
 
 Original gap scoring, cue sounds, banking and saved discoveries now run in
 Marseille, New York, Venice, Skate Street, Philadelphia, Bullring, Chopper Drop
@@ -22,8 +33,7 @@ and Skate Heaven. New York/Venice/Philadelphia gap-based career bookkeeping
 uses recovered native rules; Venice's four-transfer goal is game-loop tested.
 The rules retain only their referenced trigger polygons and load one map's
 graph at a time. Legacy bonus-map gap tables, linked actor/secret mechanisms,
-full campaign/controller acceptance and real GPU FPS remain open. All376
-automated tests pass.
+full campaign/controller acceptance and real GPU FPS remain open.
 See [gap evidence and limits](tools/PARK-GAPS.md).
 
 Previous build (0.2.75):

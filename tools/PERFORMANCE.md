@@ -247,3 +247,18 @@ of500 steps per park, with4 warm batches omitted. See benchmark_park_gaps.mjs
 and park-gap-cpu-0.2.76.json. Source contact ordering, physics, animation,
 audio, rendering, native scheduling, driver/GPU work and peak frame latency
 are excluded. Actual live GPU FPS/memory and controller acceptance remain open.
+
+## New York subway access (0.2.77)
+
+The source token access adapter adds1997bytes only in NY, a30Hz script counter,
+and three static render cohorts (two barriers and the remaining park).
+HD static groups232→233 retain all triangles. The original390 gap-query
+triangles stay unchanged: neither barrier is a gap polygon. No additional
+textures, actors, GPU buffers for new geometry, lights or shadow passes.
+
+At the exported spawn, rule-step CPU medians are0.00732ms baseline,
+0.00829ms locked and0.00883ms unlocked, per120Hz step on the recorded FX-8320.
+See benchmark_ny_subway.mjs and ny-subway-cpu-0.2.77.json. The24 batches of1000
+steps omit4 warm batches. These are batch averages, excluding physics, animation,
+audio, rendering, native scheduling, GPU/driver memory, actual FPS and peak
+frame latency. Candidate draw groups are not measured GPU draw calls.

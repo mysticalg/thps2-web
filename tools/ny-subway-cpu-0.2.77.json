@@ -1,0 +1,31 @@
+{
+  "method": "CPU-only original NY gap rules at exported spawn,24 batches of1000 fixed120Hz steps,4 warm batches omitted. Locked and unlocked access compared with same rules without subway adapter. Medians of batch averages, not tail frame latency. Excludes physics, rendering, audio, animation, native scheduling, GPU/driver memory and FPS.",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "node": "v24.20.0",
+  "assetBytes": 1997,
+  "rows": [
+    {
+      "mode": "baseline",
+      "medianMs": 0.00732039999999995,
+      "p95BatchAverageMs": 0.008285399999999981,
+      "storedTriggerTriangles": 390
+    },
+    {
+      "mode": "locked",
+      "medianMs": 0.008285400000000038,
+      "p95BatchAverageMs": 0.013754099999999995,
+      "storedTriggerTriangles": 390
+    },
+    {
+      "mode": "unlocked",
+      "medianMs": 0.008832099999999968,
+      "p95BatchAverageMs": 0.01047079999999994,
+      "storedTriggerTriangles": 390
+    }
+  ],
+  "batching": {
+    "before": 232,
+    "after": 233,
+    "partitions": 3
+  }
+}
