@@ -2,8 +2,12 @@
   {
     "path": "dist/vendor/gpu/loaders/KTX2Loader.js",
     "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/loaders/KTX2Loader.js",
-    "sha256": "28268b298a5b82bb43818bd1ed4e712c823b1a0d2693675417c053a1266c762e",
-    "bytes": 27180
+    "sha256": "1234503203f14083170de333ba5f718fca2423ec804499cbde53f81efb905f2f",
+    "bytes": 28144,
+    "baselineCommit": "bde3182a3acceb7ce7b8b0c8496a4496f1d38324",
+    "baselineSha256": "28268b298a5b82bb43818bd1ed4e712c823b1a0d2693675417c053a1266c762e",
+    "patch": "tools/gpu-loader-opaque-292.patch",
+    "patchSha256": "5341ce0879ce51125c145cbc47182de1537e99d2486761f70973a60e49936b5f"
   },
   {
     "path": "dist/vendor/gpu/utils/WorkerPool.js",

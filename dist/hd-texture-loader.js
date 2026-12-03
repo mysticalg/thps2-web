@@ -1,4 +1,5 @@
-import {GPU_TEXTURES} from './gpu-textures.js?v=0.2.91';
+import {GPU_TEXTURES} from './gpu-textures.js?v=0.2.92';
+import {OPAQUE_ALBEDOS} from './gpu-albedo-policy.js?v=0.2.92';
 
 export function gpuTextureSupport(renderer){
  const has=name=>{try{return !!renderer.extensions?.has(name);}catch{return false;}};
@@ -6,7 +7,7 @@ export function gpuTextureSupport(renderer){
 }
 async function createGpuLoader(renderer,support){
  if(typeof Worker!=='function'||typeof WebAssembly!=='object')throw Error('Compressed texture workers unavailable');
- const {KTX2Loader}=await import('./vendor/gpu/loaders/KTX2Loader.js');
+ const {KTX2Loader}=await import('./vendor/gpu/loaders/KTX2Loader.js?v=opaque-albedo-1');
  const loader=new KTX2Loader().setTranscoderPath(new URL('./vendor/gpu/libs/basis/',import.meta.url).href).setWorkerLimit(2).detectSupport(renderer);
  // Avoid legacy formats without a portable sRGB sampling path.
  Object.assign(loader.workerConfig,{astcSupported:support.astc,bptcSupported:support.bptc,etc2Supported:support.etc2,dxtSupported:support.dxt,etc1Supported:false,pvrtcSupported:false});await loader.init();return loader;
@@ -20,20 +21,20 @@ export function validateGpuTexture(texture,entry,THREE){
 // A material keeps the same Texture reference throughout async GPU loading and
 // PNG fallback. Dispose its earlier GL allocation before changing storage type.
 export class HdTextureLoader {
- constructor({THREE,renderer,pngLoader,url=path=>path,configure=()=>{},enabled=true,registry=GPU_TEXTURES,createGpu=createGpuLoader,timeoutMs=15000}){
-  Object.assign(this,{THREE,renderer,pngLoader,url,configure,registry,createGpu,timeoutMs});this.support=gpuTextureSupport(renderer);this.available=enabled&&Object.values(this.support).some(Boolean);this.queue=[];this.active=0;this.stats={compressed:0,png:0,fallbacks:0,failed:0,pending:0};this.closed=false;this.activeCancels=new Set();
+ constructor({THREE,renderer,pngLoader,url=path=>path,configure=()=>{},enabled=true,registry=GPU_TEXTURES,createGpu=createGpuLoader,timeoutMs=15000,opaqueAlbedos=OPAQUE_ALBEDOS}){
+  Object.assign(this,{THREE,renderer,pngLoader,url,configure,registry,createGpu,timeoutMs,opaqueAlbedos});this.support=gpuTextureSupport(renderer);this.available=enabled&&Object.values(this.support).some(Boolean);this.queue=[];this.active=0;this.stats={compressed:0,png:0,fallbacks:0,failed:0,pending:0};this.closed=false;this.activeCancels=new Set();
  }
  getGpu(){if(!this.gpuPending)this.gpuPending=Promise.resolve().then(()=>this.createGpu(this.renderer,this.support)).then(loader=>{if(this.closed){loader.dispose?.();throw Error('Texture loader closed');}return this.gpu=loader;}).catch(error=>{this.available=false;throw error;});return this.gpuPending;}
- timedGpu(path){
+ timedGpu(path,ignoreAlpha=false){
   return new Promise((resolve,reject)=>{
    let finished=false;const finish=(error,texture)=>{if(finished){texture?.dispose();return;}finished=true;clearTimeout(timer);this.activeCancels.delete(cancel);if(error)reject(error);else resolve(texture);};
    const cancel=()=>finish(Error('Texture loader closed')),timer=setTimeout(()=>{this.available=false;finish(Error('Compressed texture timed out'));},this.timeoutMs);this.activeCancels.add(cancel);
-   this.getGpu().then(loader=>{if(finished)throw Error('Compressed load cancelled');return loader.loadAsync(this.url(path));}).then(texture=>finish(null,texture),error=>finish(error));
+   this.getGpu().then(loader=>{if(finished)throw Error('Compressed load cancelled');return loader.loadAsync(this.url(path),undefined,{ignoreAlpha});}).then(texture=>finish(null,texture),error=>finish(error));
   });
  }
- enqueue(path){return new Promise((resolve,reject)=>{this.queue.push({path,resolve,reject});this.drain();});}
+ enqueue(path,ignoreAlpha=false){return new Promise((resolve,reject)=>{this.queue.push({path,ignoreAlpha,resolve,reject});this.drain();});}
  drain(){
-  while(this.active<2&&this.queue.length){const task=this.queue.shift();if(!this.available||this.closed){task.reject(Error('Compressed textures unavailable'));continue;}this.active++;this.timedGpu(task.path).then(task.resolve,task.reject).finally(()=>{this.active--;this.drain();});}
+  while(this.active<2&&this.queue.length){const task=this.queue.shift();if(!this.available||this.closed){task.reject(Error('Compressed textures unavailable'));continue;}this.active++;this.timedGpu(task.path,task.ignoreAlpha).then(task.resolve,task.reject).finally(()=>{this.active--;this.drain();});}
  }
  png(path){return new Promise((resolve,reject)=>this.pngLoader.load(this.url(path),resolve,undefined,reject));}
  load(path,onLoad,_progress,onError){
@@ -41,7 +42,7 @@ export class HdTextureLoader {
   const texture=new this.THREE.Texture();this.configure(texture,path);texture.userData.assetPath=path;let released=false,replacing=false;texture.addEventListener('dispose',()=>{if(!replacing)released=true;});this.stats.pending++;
   const run=async()=>{
    let result,compressed=true;
-   try{result=await this.enqueue(entry.path);if(!validateGpuTexture(result,entry,this.THREE)){result.dispose();throw Error('Invalid compressed texture');}}
+   try{result=await this.enqueue(entry.path,this.opaqueAlbedos.has(path));if(!validateGpuTexture(result,entry,this.THREE)){result.dispose();throw Error('Invalid compressed texture');}}
    catch(error){if(error?.name==='SecurityError'||/worker|WebAssembly|content security policy/i.test(error?.message||''))this.available=false;this.stats.fallbacks++;compressed=false;if(released||this.closed)throw Error('Texture released');result=await this.png(path);}
    if(released||this.closed){result.dispose();throw Error('Texture released');}
    replacing=true;texture.dispose();replacing=false;texture.copy(result);texture.isCompressedTexture=compressed;this.configure(texture,path);texture.userData.assetPath=path;texture.userData.compression=compressed?'gpu':'png';texture.userData.gpuMipBytes=compressed?texture.mipmaps.reduce((s,m)=>s+m.data.byteLength,0):0;result.dispose();texture.needsUpdate=true;

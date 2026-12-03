@@ -387,3 +387,19 @@ HD world compressed/original mip estimate13.93MiB versus49.85MiB RGBA8.
 PHILADELPHIA-HD.md records scope, costs and exclusions.897 additional-park
 paths /61 sheets remain. Live GPU FPS/controller/appearance, other physics,
 SFX, gameplay, actors/career and environment work stay in the broad goal.
+
+
+##0.2.92 Opaque GPU targets for unused atlas alpha
+
+452 tests pass.
+
+A scoped per-task loader policy uses ETC2 RGB/DXT1 for19 alpha-bearing region
+atlases whose shaders use original masks/opaque alpha. Direct mappings retain
+alpha; BC7/ASTC output is unchanged. All65 PNGs/KTX2s are byte-identical to.91;
+colour blocks match every mip under old/new worker comparisons. Full-pack
+ETC2/S3TC mip estimates84.35 to65.27MiB, not scene residency or FPS. Cache keys
+include device flags and alpha policy; input copying protects mixed reuse.
+The small local loader patch, unchanged decoder and provenance are documented
+in OPAQUE-ALBEDO.md. Original colour/shadow cutouts and fallback remain tested.
+No new render pass. Broad HD/native/gameplay/SFX/career and live GPU/controller
+acceptance remain open; this release does not complete the goal.

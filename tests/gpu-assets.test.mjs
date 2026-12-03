@@ -10,6 +10,6 @@ test('all65 GPU albedo files match source/encoded hashes, aligned mip metadata a
 
 
 test('the pinned decoder dependencies match their recorded source hashes and carry license notices',()=>{
- const sources=JSON.parse(fs.readFileSync(new URL('../tools/gpu-vendor-sources.json',import.meta.url)));assert.equal(sources.length,7);for(const row of sources)assert.equal(sha(fs.readFileSync(new URL('../'+row.path,import.meta.url))),row.sha256);
+ const sources=JSON.parse(fs.readFileSync(new URL('../tools/gpu-vendor-sources.json',import.meta.url)));assert.equal(sources.length,7);for(const row of sources){assert.equal(sha(fs.readFileSync(new URL('../'+row.path,import.meta.url))),row.sha256);if(row.patch){assert.equal(sha(fs.readFileSync(new URL('../'+row.patch,import.meta.url))),row.patchSha256);assert.match(row.baselineSha256,/^[0-9a-f]{64}$/);}}
  for(const file of ['NOTICE.txt','libs/KTX-PARSE-LICENSE.txt','libs/ZSTDDEC-LICENSE.txt','libs/ZSTD-LICENSE.txt','libs/basis/LICENSE'])assert(fs.statSync(new URL('../dist/vendor/gpu/'+file,import.meta.url)).size>100);
 });

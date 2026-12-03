@@ -1,0 +1,3576 @@
+{
+  "method": "All65 source PNGs and KTX2 files hash-identical to.91. Actual.91 loader and current local fork use the same pinned WASM under a Node worker/filesystem bridge.19 alpha-bearing region atlases checked in BC7/ASTC/ETC2/S3TC. Every mip size and colour-block hash compared; ETC2/S3TC alpha blocks omitted for the comparison. No fallback. Timing includes initialization/IO, is CPU-only and not a steady frame or GPU FPS measurement. Actual GPU uploads/filtering/appearance/device residency not measured.",
+  "baselineCommit": "bde3182a3acceb7ce7b8b0c8496a4496f1d38324",
+  "images": 65,
+  "optimized": 19,
+  "assetsUnchanged": true,
+  "colourBlocksUnchanged": true,
+  "before": {
+    "ktx2Bytes": 118891985,
+    "bc7MipBytes": 136887920,
+    "etc2MipBytes": 88450656,
+    "s3tcMipBytes": 88450656
+  },
+  "after": {
+    "ktx2Bytes": 118891985,
+    "bc7MipBytes": 136887920,
+    "etc2MipBytes": 68443960,
+    "s3tcMipBytes": 68443960
+  },
+  "rows": [
+    {
+      "source": "assets/hd/bowl.png",
+      "path": "assets/gpu/bowl.ktx2",
+      "sourcePngSha256": "8ceb28f52ee00793ae377675bcc46382eeea04813e8fe7ba252f96c8a516eaf9",
+      "ktx2Sha256": "d1d258e86018b7e798b99a8676766f1d23a473377cafe6b81f822ab19cb44fa3",
+      "ktx2Bytes": 1837774,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/concrete.png",
+      "path": "assets/gpu/concrete.ktx2",
+      "sourcePngSha256": "2f36a5f574c65e1eb65e0d22b41d4aa44c132231b24d947d2a2d5ce8a1319f54",
+      "ktx2Sha256": "1ff226957782285ada79606e3cb8dda9d9d6ef5ab9e0d7b36fc46d37778330e5",
+      "ktx2Bytes": 1715833,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/coping-metal.png",
+      "path": "assets/gpu/coping-metal.ktx2",
+      "sourcePngSha256": "29a7f390b5dce178b349b9e9cb664914f6840274ccc6da35daf5138276d48c1c",
+      "ktx2Sha256": "7377b0b3b90a90af29095200e2ec67f81c8d75fee976ce14ad5d60de4fc31f3c",
+      "ktx2Bytes": 1759233,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/graffiti-atlas-1.png",
+      "path": "assets/gpu/graffiti-atlas-1.ktx2",
+      "sourcePngSha256": "fd9cc3657a36252ebad9cd00522d488b46b5b0d959def924b62f5b58362853d2",
+      "ktx2Sha256": "325d5ea90083e24eeae407df1e2fb35f4a441e8a54e61127dafcd44b35e23828",
+      "ktx2Bytes": 2091787,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/graffiti-atlas-2.png",
+      "path": "assets/gpu/graffiti-atlas-2.ktx2",
+      "sourcePngSha256": "b7418f095664703ae8be2a36f4ca36c622af25b1ddcd7a92ca6ec3885e019917",
+      "ktx2Sha256": "6861264004db43c54ecdbe591c7ba2635067f571b287b2f5115b755b9b1047b4",
+      "ktx2Bytes": 2094404,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/graffiti-atlas-3.png",
+      "path": "assets/gpu/graffiti-atlas-3.ktx2",
+      "sourcePngSha256": "40ac41cd6ea32f439ca9aa59167a31a30f0990c813b4077651badc63b15fabdd",
+      "ktx2Sha256": "219d8c2cff3195061d161a1017e9f9c50751ba720671b2ec5890d20ba7147026",
+      "ktx2Bytes": 2027277,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/grass.png",
+      "path": "assets/gpu/grass.ktx2",
+      "sourcePngSha256": "8ce2cc284733c1420c43221a8beb8b2f9a661e2db6af9e972935f0af72146bba",
+      "ktx2Sha256": "1a36bf37cf0c67f5acd20ab27c32270534dfe002bf009ddf99df39874915141e",
+      "ktx2Bytes": 2029739,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/hangar-hd-01.png",
+      "path": "assets/gpu/hangar-hd-01.ktx2",
+      "sourcePngSha256": "e6b9d316e0018adb68234f3d919528a7112ad4a041d27d3cf8c2b7fbc3456435",
+      "ktx2Sha256": "8063ac33f56b4b8457af02a350494d390b22ff29b796fbf51153cc5bde4839ad",
+      "ktx2Bytes": 2029533,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/hangar-hd-02.png",
+      "path": "assets/gpu/hangar-hd-02.ktx2",
+      "sourcePngSha256": "48e185e666424653e6cef6354ab143f0ecc69bfb0da554ea22b989179c6d6fa4",
+      "ktx2Sha256": "2175501fac31169a8239d3326be29351fc0ee40f4c12c8774ed90ee0215709bc",
+      "ktx2Bytes": 2004483,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/hangar-hd-03.png",
+      "path": "assets/gpu/hangar-hd-03.ktx2",
+      "sourcePngSha256": "7df512becdece4ca6a9f538e549c0fb259e3cf6608a877c320474b02fbb63000",
+      "ktx2Sha256": "a3aadd6d429848b36bc54502cfd21a18095cf2852599264bd43819b53f62623d",
+      "ktx2Bytes": 1978619,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/hangar-hd-04.png",
+      "path": "assets/gpu/hangar-hd-04.ktx2",
+      "sourcePngSha256": "4fd02cf96d7cf4d6a9aa10630e3bf8747eb50e655cd572c3b5a7453774b1a71f",
+      "ktx2Sha256": "d671c58142a22dd3596bb2d56a0076d447600032914e3f4162e425b6eed02de0",
+      "ktx2Bytes": 2089451,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/hangar-hd-05.png",
+      "path": "assets/gpu/hangar-hd-05.ktx2",
+      "sourcePngSha256": "f7a477f8ae8e2ff040f489cc0e4c90dedb333c2be08f8a3b88e634ae56e68bec",
+      "ktx2Sha256": "ba2773dc3f32646b7646c01774523dd139f0872690f5aab4cb3dde584b4ba8e3",
+      "ktx2Bytes": 1981947,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/hangar-hd-06.png",
+      "path": "assets/gpu/hangar-hd-06.ktx2",
+      "sourcePngSha256": "4ec24a109c5012e68e68c9754e6d4e4df329c6cc164c88c810fefc1dcc12af8a",
+      "ktx2Sha256": "78cdb8e88538f7d271a68f06b40df6a6770d961ac65b0b25e71649bfbc5952c0",
+      "ktx2Bytes": 1982315,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/hangar-hd-07.png",
+      "path": "assets/gpu/hangar-hd-07.ktx2",
+      "sourcePngSha256": "ed2787a2cc9530c9d302ce3608e777a76974ebe697c996fc89dd7ab7668a48d6",
+      "ktx2Sha256": "1ce192c33321987a9a9bf8c05274e333865a840bc44956898c68771ff14deeb2",
+      "ktx2Bytes": 1952675,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/hangar-hd-08.png",
+      "path": "assets/gpu/hangar-hd-08.ktx2",
+      "sourcePngSha256": "aa7a55e2f9478f73e626c985e01e8853b0a25b86e8c4d683acea9616a4e72e89",
+      "ktx2Sha256": "cfd5c533276c5e7e0c6c1b533d3567ec2fcbc664ffa1b2f252bbd9e4d3bced2f",
+      "ktx2Bytes": 1356696,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-01.png",
+      "path": "assets/gpu/ny-city-hd-01.ktx2",
+      "sourcePngSha256": "f4f75aababe21534293aa6c3468e0549707d1d685360a56555d139bac64dd41e",
+      "ktx2Sha256": "539b84cdb2a4a657e39dae293d3e4d9718d2a6ca5c0ec98e4bf3896d2218b01d",
+      "ktx2Bytes": 1920604,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-02.png",
+      "path": "assets/gpu/ny-city-hd-02.ktx2",
+      "sourcePngSha256": "58df5422ef1c7b68dd007c7d414c6404a80444b10d62600f4966de779d1c8ffb",
+      "ktx2Sha256": "c0c0f7cbcc3c11be0575f156548614da64dd6c82da6aada156de8a8a97455d4c",
+      "ktx2Bytes": 2060961,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-03.png",
+      "path": "assets/gpu/ny-city-hd-03.ktx2",
+      "sourcePngSha256": "ec467b5004a27a5a69db9980c9d8885b53755d8b9baba51d9788bb71747d5036",
+      "ktx2Sha256": "a6eeb7b46e0fad19fdbe6f862cee5d9b6eccc8f74f4f7b23e622c27d6a438899",
+      "ktx2Bytes": 2054111,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-04.png",
+      "path": "assets/gpu/ny-city-hd-04.ktx2",
+      "sourcePngSha256": "29f850ce4ce48316e367b4f577a9430dd66db3fc6dfa837a6d4634288e88e5b9",
+      "ktx2Sha256": "d45a9401af408ce437fa7ee71d8da3c66d738bfa02fe3ea2ccc74b250c0885c6",
+      "ktx2Bytes": 1998597,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-05.png",
+      "path": "assets/gpu/ny-city-hd-05.ktx2",
+      "sourcePngSha256": "7a24b89423514de5ea1b8a8d83d827228e58596d737ed4533c2d230e6d882194",
+      "ktx2Sha256": "4389988a6258812a664e219b44e8c429b5e50c0d9ab99c484b085234b8c2bbec",
+      "ktx2Bytes": 2073721,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-06.png",
+      "path": "assets/gpu/ny-city-hd-06.ktx2",
+      "sourcePngSha256": "1a33ddff82ec484f5a5fa5340188a1f195a560c5eddfe37fa3cd9ad4dcb80e19",
+      "ktx2Sha256": "523eb439e60166aaa1aa017a60ff6c91eb1620f68b8a2f18c9ca0c70ca524200",
+      "ktx2Bytes": 2056758,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-07.png",
+      "path": "assets/gpu/ny-city-hd-07.ktx2",
+      "sourcePngSha256": "4607e7fef609b5128582aca58963845fddc8894b24e8ed8afd5ff8c7191127ac",
+      "ktx2Sha256": "1eb4d847a166a4d172501be61093da57e6ee385e631f17feb9b9f36a151c706e",
+      "ktx2Bytes": 2088846,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-08.png",
+      "path": "assets/gpu/ny-city-hd-08.ktx2",
+      "sourcePngSha256": "260454c908b3d08d0be3eb24534ff1cf4ebb4f1fe406b4e18e8be5bfcd7d9245",
+      "ktx2Sha256": "0f4896ee67040d3c0848084bf59863c80bc9193a294acade382ee888d9cc1fed",
+      "ktx2Bytes": 1882676,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-09.png",
+      "path": "assets/gpu/ny-city-hd-09.ktx2",
+      "sourcePngSha256": "0b9359dda03bd650664e8457f708709e9fe6ef2713d5c7f4174a78a27f45d364",
+      "ktx2Sha256": "6d1652d2ca7583ba347fb8e0dcf9166b22998d5400f8449b4f644f89f8578ef9",
+      "ktx2Bytes": 2086818,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-10.png",
+      "path": "assets/gpu/ny-city-hd-10.ktx2",
+      "sourcePngSha256": "8716de8619cda79afd6ecf508f6bbdcc20e7fc173aae96893cc3ab33c2ee8db9",
+      "ktx2Sha256": "8d923d1cdfb061a9b9d8b7eef824e83525cc45e92b38bb422712d084aa3e6a75",
+      "ktx2Bytes": 1980399,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-11.png",
+      "path": "assets/gpu/ny-city-hd-11.ktx2",
+      "sourcePngSha256": "9b0f01f4c8c88a63416f2f0e0539871dfce9e4bade5b3d8caa1234b9d98afc55",
+      "ktx2Sha256": "4af37296d3bbbffe5144e50e523b757995454b902cda8e807f4c3576aa542c06",
+      "ktx2Bytes": 1935674,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ny-city-hd-12.png",
+      "path": "assets/gpu/ny-city-hd-12.ktx2",
+      "sourcePngSha256": "de96c8aac9f34eb29e50c594f1d01b9ddf15a84ec0713e7f11b0133504b778c1",
+      "ktx2Sha256": "aba27a28b9e04b713878688b3c11dbdfef19ba8065e023bd9b82d6cc2bca8dd6",
+      "ktx2Bytes": 1515745,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/park-1.png",
+      "path": "assets/gpu/park-1.ktx2",
+      "sourcePngSha256": "5b4129bad29ec35c548070cf0acffd3fbc5898f5473325e21704d1ae8f8536ed",
+      "ktx2Sha256": "9b54967b5837888db80c6a9a51fcee9ca76bdc10ed9cf718f6d09ec109cdb740",
+      "ktx2Bytes": 1892583,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 444.28800000000047,
+          "colourMipSha256": [
+            "cd5bee8980d853cdc887e99c23fc3ddc8f7e6ed1c40b95f8332f5aa375e067b1",
+            "b2492f5d69e764756bcdec0ba82cce310528969c910e622211ff964b05bbd0cc",
+            "80051bd46230b54aa331717c720dfce0d1c217d75d8457ab0c371706ba1b9670",
+            "1a048abab47833d45b490a4096f04f67a0b5f46f5c2cee3e552d763890f84c85",
+            "da28f8b59e34db0ea1c75f9d0ec3239725274f8e64cfbd877bf053887b0c0bf3",
+            "0d6fe7b0c0be8a51b306dce32fa948ece68e7d75080c58e421b1c4c47312806a",
+            "871ba32461bdb7570e5bd01b8523176c8e5cce2205d7c146ad01bc9a423281db",
+            "d64be41f9cd77eaf5e2b0bb3e603cede043712faef2d8eafd54578117fbae337",
+            "6c035f0584d1b0c04cde1da7f8c1d1dc57133a6b01efebc482e5152809581085",
+            "b36c5c081a6f28a8e435611f7bcc41d0e64afc75a27bfb8d2166abb67e8461b1",
+            "07b7249c74959f5f0c06f98501103b644941e551383353d39765dc8cc8e13ba6"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 315.7982000000011,
+          "colourMipSha256": [
+            "cc7b9c24e49fe42cf1af5729c03bc09e7ba02ec8a53e7401b0fa12930db58b88",
+            "3187ed18d50970a26dd8f55fe7146fb6800677c819f30aead450012e0cc354e4",
+            "3b17e35074c6b1a76bbaaec2342b2250f8a63fc5cf3474769aa5e7750bfe7b06",
+            "6966138d7f0cc03c500530e2bde91860327af9416b7b1636f269057386bd68c7",
+            "67a179c2e829b193303ae60d8f2c41445c1cba67a98fc8f417ca47f9001cafd7",
+            "5be9305917d40d8c5e47aae61d7290c76698a5477b9c8d96eb49c42a101ec523",
+            "ebc102f577acae1d5f77fa77bcc1fae2b58b843e9d9c5a5582ca8dee72cbb977",
+            "ea6243a745b7d909f877cca89a75912d6815d7c85cc4132b757fa0889bb22c1b",
+            "326c082bbe00276ccc430ce3c6c305047bff0a5d4f3a3cb0edcb8b840efb7eae",
+            "132371366935a6f1cea8dd29c97bcfb59d10eae90a2e13159fc13656585ddb31",
+            "7de534b9f4cf82b96e526eec57f19f6285cfa7c491f61bde47a96a0a04abaaf0"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 345.7391000000025,
+          "colourMipSha256": [
+            "598d00f148ea31b304bfd3168563ee175dac12176498cc16355126412a23f6c6",
+            "16c74839b44da0ac79a1a812ad721d56c35f18b9ec742071f4e1470e0682878a",
+            "913b98de4035756795af8555225d134e7a2477076357dd7add61fb595d0eba74",
+            "4e7d75846fd52ab085f485f4cc87f563aa1b026e9061d94632369b5985696a19",
+            "40c8168d17ecb438cd464115cb760445310199c08dc1fe7acbeacac7f27452a9",
+            "8a5b2ceb8550d3ad72b8464936912f8e735adf401eba2d822db2adbfba47beef",
+            "a448eefefa42f81c747a911e89e8bcacaca6dfb2775b16ce939a365cb9aa631d",
+            "99d8d7b9d6c831add1e78ba6bd19bf3f8f8c838480911a9413df6cbed7f654b3",
+            "539bc7afc70e74840405e7dc1104183bd05b4dc132ec2f3a4bbba16c2f2e0f3e",
+            "4af247bb5e26ae6ba044816adea64aca12376202384f574fc082f7d0cb627d5c",
+            "412083eb9446180ccb642e81338f51e1a8c59b35d5a9c665d73badc1e13ac62b"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 373.6782999999996,
+          "colourMipSha256": [
+            "5eae906b4695ea9796bd54a25cc05017210c2f57edce77f3ffbf656f10427f9c",
+            "a4a8b360326841d9bbf57a4c072683a6f6aa0050922c786e4f0ddd8fbe772568",
+            "a14e649aa15be28b0313a559e284379bb6a2e1ed1a50a17405996a70909fa8ca",
+            "b794a55cd3f0f6682053b0c63cf5ca23c9227a4703f27a1f2d2a59defc74bf72",
+            "333578f9d0f8a07b9d55d13fb37975e842fde99ca77b97544bbf651feca2d222",
+            "e60666bda810f3ad9ab6a01eb933eebd45e712553e3c011a3c8c75fce86c32b3",
+            "21b0373dd8269a2f9ef3c6fda6cd5f64ea9003a142dfc043e8385d4d2ef2295e",
+            "9b730b2016b2ceea2f57c2b60a15f828da5c990e2b6f5d197f8c06eafcd46edc",
+            "85b392f1b007c376b0511db7c2df03568d5ccac9f97806b3bb3cf3452662682a",
+            "08f2b734087d4432472a33e751a99f748f005cc86144e6db8c30ddb70b9ce5f6",
+            "3d01ca7a179fb69351f4adea3885a47ab790929f21992afe7e0772d83c32d760"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 366.21689999999944,
+          "colourMipSha256": [
+            "cd5bee8980d853cdc887e99c23fc3ddc8f7e6ed1c40b95f8332f5aa375e067b1",
+            "b2492f5d69e764756bcdec0ba82cce310528969c910e622211ff964b05bbd0cc",
+            "80051bd46230b54aa331717c720dfce0d1c217d75d8457ab0c371706ba1b9670",
+            "1a048abab47833d45b490a4096f04f67a0b5f46f5c2cee3e552d763890f84c85",
+            "da28f8b59e34db0ea1c75f9d0ec3239725274f8e64cfbd877bf053887b0c0bf3",
+            "0d6fe7b0c0be8a51b306dce32fa948ece68e7d75080c58e421b1c4c47312806a",
+            "871ba32461bdb7570e5bd01b8523176c8e5cce2205d7c146ad01bc9a423281db",
+            "d64be41f9cd77eaf5e2b0bb3e603cede043712faef2d8eafd54578117fbae337",
+            "6c035f0584d1b0c04cde1da7f8c1d1dc57133a6b01efebc482e5152809581085",
+            "b36c5c081a6f28a8e435611f7bcc41d0e64afc75a27bfb8d2166abb67e8461b1",
+            "07b7249c74959f5f0c06f98501103b644941e551383353d39765dc8cc8e13ba6"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 320.1928000000007,
+          "colourMipSha256": [
+            "cc7b9c24e49fe42cf1af5729c03bc09e7ba02ec8a53e7401b0fa12930db58b88",
+            "3187ed18d50970a26dd8f55fe7146fb6800677c819f30aead450012e0cc354e4",
+            "3b17e35074c6b1a76bbaaec2342b2250f8a63fc5cf3474769aa5e7750bfe7b06",
+            "6966138d7f0cc03c500530e2bde91860327af9416b7b1636f269057386bd68c7",
+            "67a179c2e829b193303ae60d8f2c41445c1cba67a98fc8f417ca47f9001cafd7",
+            "5be9305917d40d8c5e47aae61d7290c76698a5477b9c8d96eb49c42a101ec523",
+            "ebc102f577acae1d5f77fa77bcc1fae2b58b843e9d9c5a5582ca8dee72cbb977",
+            "ea6243a745b7d909f877cca89a75912d6815d7c85cc4132b757fa0889bb22c1b",
+            "326c082bbe00276ccc430ce3c6c305047bff0a5d4f3a3cb0edcb8b840efb7eae",
+            "132371366935a6f1cea8dd29c97bcfb59d10eae90a2e13159fc13656585ddb31",
+            "7de534b9f4cf82b96e526eec57f19f6285cfa7c491f61bde47a96a0a04abaaf0"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 390.72429999999804,
+          "colourMipSha256": [
+            "598d00f148ea31b304bfd3168563ee175dac12176498cc16355126412a23f6c6",
+            "16c74839b44da0ac79a1a812ad721d56c35f18b9ec742071f4e1470e0682878a",
+            "913b98de4035756795af8555225d134e7a2477076357dd7add61fb595d0eba74",
+            "4e7d75846fd52ab085f485f4cc87f563aa1b026e9061d94632369b5985696a19",
+            "40c8168d17ecb438cd464115cb760445310199c08dc1fe7acbeacac7f27452a9",
+            "8a5b2ceb8550d3ad72b8464936912f8e735adf401eba2d822db2adbfba47beef",
+            "a448eefefa42f81c747a911e89e8bcacaca6dfb2775b16ce939a365cb9aa631d",
+            "99d8d7b9d6c831add1e78ba6bd19bf3f8f8c838480911a9413df6cbed7f654b3",
+            "539bc7afc70e74840405e7dc1104183bd05b4dc132ec2f3a4bbba16c2f2e0f3e",
+            "4af247bb5e26ae6ba044816adea64aca12376202384f574fc082f7d0cb627d5c",
+            "412083eb9446180ccb642e81338f51e1a8c59b35d5a9c665d73badc1e13ac62b"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 375.16300000000047,
+          "colourMipSha256": [
+            "5eae906b4695ea9796bd54a25cc05017210c2f57edce77f3ffbf656f10427f9c",
+            "a4a8b360326841d9bbf57a4c072683a6f6aa0050922c786e4f0ddd8fbe772568",
+            "a14e649aa15be28b0313a559e284379bb6a2e1ed1a50a17405996a70909fa8ca",
+            "b794a55cd3f0f6682053b0c63cf5ca23c9227a4703f27a1f2d2a59defc74bf72",
+            "333578f9d0f8a07b9d55d13fb37975e842fde99ca77b97544bbf651feca2d222",
+            "e60666bda810f3ad9ab6a01eb933eebd45e712553e3c011a3c8c75fce86c32b3",
+            "21b0373dd8269a2f9ef3c6fda6cd5f64ea9003a142dfc043e8385d4d2ef2295e",
+            "9b730b2016b2ceea2f57c2b60a15f828da5c990e2b6f5d197f8c06eafcd46edc",
+            "85b392f1b007c376b0511db7c2df03568d5ccac9f97806b3bb3cf3452662682a",
+            "08f2b734087d4432472a33e751a99f748f005cc86144e6db8c30ddb70b9ce5f6",
+            "3d01ca7a179fb69351f4adea3885a47ab790929f21992afe7e0772d83c32d760"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/park-2.png",
+      "path": "assets/gpu/park-2.ktx2",
+      "sourcePngSha256": "43d161d22b9ad820f225ccfe9ce02312bc134c7ff301d73bfe1dc2af7b172268",
+      "ktx2Sha256": "be91dd70ed9a283f2a50c3d15106063ffa714f0567a9b9235dfd2773c392cb49",
+      "ktx2Bytes": 1921258,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 123.00170000000071,
+          "colourMipSha256": [
+            "816ae9f695ebdba5ba80b7c1d0dcb5c3f8cc5ab26735088f29da7b7ce96077b9",
+            "45e6123344411ef1ab78480f5c4415bc112a8c9f5ee5233f2ba2634fbf15daef",
+            "7b20b5e3fb97978b137b1cf6b4b3cf269ac11897f7c49d16ac57989b3175a189",
+            "0ca3cbb65efa16ff435470fb188b6ef404a4c0e9a4175fc37379c0d45fe142da",
+            "3790bc2f83203c05280c5d0389b70adae87f45ebf8fe0672fa1cd8f30da68385",
+            "160e023201b73395d298c923577a9cee269a14aa391eee7a352fcc07e079df03",
+            "ae906be724affdbd43ec0d10f6495099abf6f32a983a2ca4c646ae9a83396e29",
+            "cd7c00d60df31285931881913a12b96feff4764368f094973c2c729b195a6475",
+            "21da48e2f9aa96e1cb02a3cbda36b67d4c3eec4d0ce46cdcfbcfcfe8a73cfb12",
+            "1c8fa190fef55f960b5503c427601b04b7c15362f22ab77a68a700f2201b384f",
+            "f5f9d508da0dff2567c44c09176d4eb24d343cbc2625a9c894de4ca360f550d7"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 71.04500000000189,
+          "colourMipSha256": [
+            "41af07cad8d4ab27458e8cee1ce6b523b2d086e18076f74b232672543d996fc7",
+            "815047fd8efb7146596a8438c70b4a60dc59d0c17a608a22ed3068727b960e4f",
+            "aa474c96f60c67ad241d0b3cd0757a0ebe4d5d7e71b97a50a8ab4110e1e3ddcc",
+            "1340720754f49fa3d360d5ac856fdbb9e148eccca676da61c1a1c8198241b88c",
+            "58195c1ff88d6b8224022b3b75a0f0b54d2d1ca192cc11341b58aa8407522982",
+            "566bab7f671cc9ff911f0aed95680bf724ac1116cca988c33a1eded93db9ecf1",
+            "b095f218b6237b5d96d2d60d2225d13c80915b1eca5829da851c74ffda00007a",
+            "3c76c331f90bf53c163f4713cf5fd9deceb261a73a214028bdaeb43d69ba2c6f",
+            "967e0c48605e24e62a0d6d95f7f6657d0d06043913fa4b689e97cb3077101777",
+            "2cf53babbebf96004942b77292e25020692996daa9654adcf38da8ca956fe1b2",
+            "5bd9a66677c4b7b8fb94d5983e4c0badb5b5ca082c65c2efff9987695313dc3d"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 153.9291000000012,
+          "colourMipSha256": [
+            "2aa78d98e374f8505e32fa8592b493d7279868632c251208e9d2b51e4e56835c",
+            "99451cd339063024379b1339d18ab7055e521e8843b4dd1c93dcd1d49be2e745",
+            "2da22724abcbce2c4c7aab5decdb1e77d7e82e3e5ef2dfb1856857bf2a973572",
+            "44a1741bb57d935cf890769ecd6375a63cfa4c8a0582d192ede989f531eede41",
+            "17fddb9076bc587978e1131c364b3c2c947adf5991f580f0294fb3772b3002b0",
+            "8df08112ab610bb659ebd4e5125e6984e5fcb60502aa9a0eea98b59ac995f1d4",
+            "9ed81dba878d785dd594a6e57f50d1c64bba7c31af97baa2925f0e61f421b808",
+            "b7227ec885aad0a3071254f505ad32a2f878b52d77198ada5d0e33b48dbbf31c",
+            "9952a7a2f5169f644005a4298f23b0865b4016ec0f578b7f30b0a8ae12cda85a",
+            "9905d478a1676e7860ce256ad341bbf1f3e2712d494ffe23f0fbd1d804a3455c",
+            "5a850d7db0d863eb62655343c675067a179ff0920f4d11ec942f872fc8b45f41"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 128.43559999999707,
+          "colourMipSha256": [
+            "1b13a617b305ded55726617482b3944b6ba84178ee091a10ffd9514eff239414",
+            "c966afc9d3d29f6735958e9e02baf2a49249e479b0059aab233e78a67ec57766",
+            "7a3b7026bd802c72aa4b803982260438c2ea893ddb4d146dce1dc52e3a8343af",
+            "840931197be704ad345b913521bb9dfacf83ea0b87895028c0763ce85cec8ed3",
+            "c578120885ca879a7d05e1450178ffc941006535f811afc5f122d6848b99dc49",
+            "ba811166f528cd5922a7dc6ef9511989ea65cd37c86d7425f02e7112494a6a01",
+            "4eff63795c9ace85eeb5b1b1c3dfa26ff52d9984168d40ca9472cb8eef83ca56",
+            "87b6266599af057615c4445dd0771461f6762fe4d81d02c8d5f449788f9b3216",
+            "d042911afe308ec7d3267044e5eff28ba70f81b615fb0125fd8b1cf85c7213cb",
+            "88d6f454f703ece838a7cb33e50b1016f8d046ea29b0b05d019fa9d9a64f1684",
+            "c55c15714e4d9b94f72bfdc5a2ad00506df075c974e9e0474ecc4470dbc351ac"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 116.09819999999672,
+          "colourMipSha256": [
+            "816ae9f695ebdba5ba80b7c1d0dcb5c3f8cc5ab26735088f29da7b7ce96077b9",
+            "45e6123344411ef1ab78480f5c4415bc112a8c9f5ee5233f2ba2634fbf15daef",
+            "7b20b5e3fb97978b137b1cf6b4b3cf269ac11897f7c49d16ac57989b3175a189",
+            "0ca3cbb65efa16ff435470fb188b6ef404a4c0e9a4175fc37379c0d45fe142da",
+            "3790bc2f83203c05280c5d0389b70adae87f45ebf8fe0672fa1cd8f30da68385",
+            "160e023201b73395d298c923577a9cee269a14aa391eee7a352fcc07e079df03",
+            "ae906be724affdbd43ec0d10f6495099abf6f32a983a2ca4c646ae9a83396e29",
+            "cd7c00d60df31285931881913a12b96feff4764368f094973c2c729b195a6475",
+            "21da48e2f9aa96e1cb02a3cbda36b67d4c3eec4d0ce46cdcfbcfcfe8a73cfb12",
+            "1c8fa190fef55f960b5503c427601b04b7c15362f22ab77a68a700f2201b384f",
+            "f5f9d508da0dff2567c44c09176d4eb24d343cbc2625a9c894de4ca360f550d7"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 69.0857999999971,
+          "colourMipSha256": [
+            "41af07cad8d4ab27458e8cee1ce6b523b2d086e18076f74b232672543d996fc7",
+            "815047fd8efb7146596a8438c70b4a60dc59d0c17a608a22ed3068727b960e4f",
+            "aa474c96f60c67ad241d0b3cd0757a0ebe4d5d7e71b97a50a8ab4110e1e3ddcc",
+            "1340720754f49fa3d360d5ac856fdbb9e148eccca676da61c1a1c8198241b88c",
+            "58195c1ff88d6b8224022b3b75a0f0b54d2d1ca192cc11341b58aa8407522982",
+            "566bab7f671cc9ff911f0aed95680bf724ac1116cca988c33a1eded93db9ecf1",
+            "b095f218b6237b5d96d2d60d2225d13c80915b1eca5829da851c74ffda00007a",
+            "3c76c331f90bf53c163f4713cf5fd9deceb261a73a214028bdaeb43d69ba2c6f",
+            "967e0c48605e24e62a0d6d95f7f6657d0d06043913fa4b689e97cb3077101777",
+            "2cf53babbebf96004942b77292e25020692996daa9654adcf38da8ca956fe1b2",
+            "5bd9a66677c4b7b8fb94d5983e4c0badb5b5ca082c65c2efff9987695313dc3d"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 96.34879999999976,
+          "colourMipSha256": [
+            "2aa78d98e374f8505e32fa8592b493d7279868632c251208e9d2b51e4e56835c",
+            "99451cd339063024379b1339d18ab7055e521e8843b4dd1c93dcd1d49be2e745",
+            "2da22724abcbce2c4c7aab5decdb1e77d7e82e3e5ef2dfb1856857bf2a973572",
+            "44a1741bb57d935cf890769ecd6375a63cfa4c8a0582d192ede989f531eede41",
+            "17fddb9076bc587978e1131c364b3c2c947adf5991f580f0294fb3772b3002b0",
+            "8df08112ab610bb659ebd4e5125e6984e5fcb60502aa9a0eea98b59ac995f1d4",
+            "9ed81dba878d785dd594a6e57f50d1c64bba7c31af97baa2925f0e61f421b808",
+            "b7227ec885aad0a3071254f505ad32a2f878b52d77198ada5d0e33b48dbbf31c",
+            "9952a7a2f5169f644005a4298f23b0865b4016ec0f578b7f30b0a8ae12cda85a",
+            "9905d478a1676e7860ce256ad341bbf1f3e2712d494ffe23f0fbd1d804a3455c",
+            "5a850d7db0d863eb62655343c675067a179ff0920f4d11ec942f872fc8b45f41"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 115.03349999999773,
+          "colourMipSha256": [
+            "1b13a617b305ded55726617482b3944b6ba84178ee091a10ffd9514eff239414",
+            "c966afc9d3d29f6735958e9e02baf2a49249e479b0059aab233e78a67ec57766",
+            "7a3b7026bd802c72aa4b803982260438c2ea893ddb4d146dce1dc52e3a8343af",
+            "840931197be704ad345b913521bb9dfacf83ea0b87895028c0763ce85cec8ed3",
+            "c578120885ca879a7d05e1450178ffc941006535f811afc5f122d6848b99dc49",
+            "ba811166f528cd5922a7dc6ef9511989ea65cd37c86d7425f02e7112494a6a01",
+            "4eff63795c9ace85eeb5b1b1c3dfa26ff52d9984168d40ca9472cb8eef83ca56",
+            "87b6266599af057615c4445dd0771461f6762fe4d81d02c8d5f449788f9b3216",
+            "d042911afe308ec7d3267044e5eff28ba70f81b615fb0125fd8b1cf85c7213cb",
+            "88d6f454f703ece838a7cb33e50b1016f8d046ea29b0b05d019fa9d9a64f1684",
+            "c55c15714e4d9b94f72bfdc5a2ad00506df075c974e9e0474ecc4470dbc351ac"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/park-3.png",
+      "path": "assets/gpu/park-3.ktx2",
+      "sourcePngSha256": "b2509614a70c35e72be0aa793cd328b4589a08e4d8a800c1e55a5d8af3362771",
+      "ktx2Sha256": "5955c4edbefea4d052ca1e84e9cda0072b95729262178b9bc17ae75edcca9574",
+      "ktx2Bytes": 1895288,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 113.32359999999971,
+          "colourMipSha256": [
+            "fffe445372e483e80af2e97b09646b59bb01f358d57e7c8bf5f3500015dd01b7",
+            "d7579336559f35f6368a725c6767c07aab2de15a9a80ba5522c939dd4c98eed8",
+            "1e020c77ea27a38aaf3291fb43a39713e743628cde76affd5258f87f5c0c367c",
+            "f1944f8a7681fa40609ae7799e1cca9485a551b4ed642151ebd9e5eddcde1ab8",
+            "42fb46eaf223d65e8ce096210ed0a55d5300331be697b25a265f260d15b2eb2c",
+            "d9420738fd4bb6845fcff298a4fedf9fd52d8a30d0a1049ffe689151038be220",
+            "b87a761ae7b6e9d4cdd2a3ef96eb756138154e60ad4e3f068994d62528975795",
+            "8cdb6a3f46a3463a279d21fe0cf990d80e0e63247d5ae5e55855f7bbc68adb7f",
+            "7332efe30ee06a88e897d9962acc02c4da1d4c17ab4818978d6d2cb6ce70de75",
+            "f9ef4eba06e4e393b1343dad1d2b2797b2fd695462ed1c6653f7b7db7d91c9d9",
+            "4a98ef2a1b1ebbcbe1cb14aba03ebf228146554dd5c855a6c5278bab5f1d391f"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 66.84079999999813,
+          "colourMipSha256": [
+            "9057218febcf73c771e1f9c7cd78d68cd4bf6b3c4c92f1804b04b95f08dd21bc",
+            "1617d04e64e7daaf26fa50036eccf9ce4e925c00039737ea325b7a7dff4a9714",
+            "87beaf4a35e7fefa587b8902fef44a984a5cf18ba840dfa5b47564a472e2f9cd",
+            "04e8f7846b165d83bb160e985329fbc8d041a71fe52d0e6fd1c7f8173acf0ec1",
+            "cbef2d37e58fbba96b3e7dd3f3b2a8e8c8a2f4948724db0c28c0219a05073317",
+            "fda6e56000512d57506661a77354ca9947085434b16f677f0c535e187a62cced",
+            "813ac7b928526c0ed7e9825c6a0f2740dde68a2d6c2dddc7d628d70110d72eeb",
+            "0953944c093f7aed8eb6f798701e0cea662e3f41cd5deae9c1ce46ecf1c1f596",
+            "50ab865620e64e19120f4b5485176d45cc696965d6a35aa77c7803bcfc8333a8",
+            "594d18aeca8bb0a7d44108d10e5940a4573a2f56ac9beb9d6999547188497062",
+            "a5fc31d7e4ad6f7dd4f1e3a8abb01b6b21fc637763ac4df8b419ff9504f289b1"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 117.28229999999894,
+          "colourMipSha256": [
+            "26148b24f289b6c17e1cd678b332e0d11f404f7eda4cd19963d588d4064c5ec3",
+            "a8a5ce68b9fc94c4b4a4a0103aca4899f01aaf327a15bf77787b290d84a39ec0",
+            "43d6a90d5f37372543f5085645b902c4a838170b94f57e21896e1de5ee131784",
+            "a87d5e3bc3be357e20f4a86e8ab8574a993c941dfa628de50d93e31e55dfbd87",
+            "358cd490ff3381c0fca066e294ff355ba697a86300cddf1c2ed72efa6c8392b6",
+            "7aa9ac544b5c5f2d3c74c9bb8cf135e59fe500cfa4d75cea841f9e00b75d6310",
+            "361c7748a2d849b0c502ed67ce9ac900d0ce841e4cbfcbfed261074ee0685a2d",
+            "730d6c114afae74288f847c4565450731640418322efc352bdf3b688c77bc698",
+            "f7f129b1c4e44218f5d938f30e7cd635b53a5b7c59d7845c51d26bf466e0f9e3",
+            "6732132333885cbfa3bc59203c3a89100ad0b79748675c6812fbd1b0c48697a2",
+            "7376069cf89dd04edbdd1746ea3030fe12f31819733d776ce1b90e670ed68e79"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 128.40140000000247,
+          "colourMipSha256": [
+            "3fa01eaf3f395987e995f8c1375747ee10ef6fe6c9876c6f01e7e511599df71b",
+            "0a40ffa4fbd5d367d6b34045331045dd610b79a747191e768b477147d9d06303",
+            "dd730b701c08580ab3351c6434aef3588123fec73280475a536e30300f5644d0",
+            "125bd060813eca1e3780265081e8c6b4712768e1c6bf631f22eaa930280d8209",
+            "c5b7ddae518796e55867ddf72878838dd8753748ee257d7ccb776088fec94103",
+            "4baa23294c98869d617a3e18c552d3aab6a63aaa60114047a2764fe81e2a6080",
+            "0d25ef74b466ca12270c218e412be4f1cd0a661af62c54434cfa020312a5328c",
+            "483468134894ab3852a5ec366fed83d151ce28858e043a1357f3666204ed906d",
+            "253601abf6782c7fc67c7599244128d90b82e38e0e3eddae1bec417feee6901a",
+            "d072df088eeb2487ee4a5e65fe73672c8943461ce5f8f1ab9f21df465d783bcc",
+            "9e53a61e04a2e220b8dd259121c67cf39a565847b21e330a0ec64844a4aef424"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 109.18090000000302,
+          "colourMipSha256": [
+            "fffe445372e483e80af2e97b09646b59bb01f358d57e7c8bf5f3500015dd01b7",
+            "d7579336559f35f6368a725c6767c07aab2de15a9a80ba5522c939dd4c98eed8",
+            "1e020c77ea27a38aaf3291fb43a39713e743628cde76affd5258f87f5c0c367c",
+            "f1944f8a7681fa40609ae7799e1cca9485a551b4ed642151ebd9e5eddcde1ab8",
+            "42fb46eaf223d65e8ce096210ed0a55d5300331be697b25a265f260d15b2eb2c",
+            "d9420738fd4bb6845fcff298a4fedf9fd52d8a30d0a1049ffe689151038be220",
+            "b87a761ae7b6e9d4cdd2a3ef96eb756138154e60ad4e3f068994d62528975795",
+            "8cdb6a3f46a3463a279d21fe0cf990d80e0e63247d5ae5e55855f7bbc68adb7f",
+            "7332efe30ee06a88e897d9962acc02c4da1d4c17ab4818978d6d2cb6ce70de75",
+            "f9ef4eba06e4e393b1343dad1d2b2797b2fd695462ed1c6653f7b7db7d91c9d9",
+            "4a98ef2a1b1ebbcbe1cb14aba03ebf228146554dd5c855a6c5278bab5f1d391f"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 71.30210000000079,
+          "colourMipSha256": [
+            "9057218febcf73c771e1f9c7cd78d68cd4bf6b3c4c92f1804b04b95f08dd21bc",
+            "1617d04e64e7daaf26fa50036eccf9ce4e925c00039737ea325b7a7dff4a9714",
+            "87beaf4a35e7fefa587b8902fef44a984a5cf18ba840dfa5b47564a472e2f9cd",
+            "04e8f7846b165d83bb160e985329fbc8d041a71fe52d0e6fd1c7f8173acf0ec1",
+            "cbef2d37e58fbba96b3e7dd3f3b2a8e8c8a2f4948724db0c28c0219a05073317",
+            "fda6e56000512d57506661a77354ca9947085434b16f677f0c535e187a62cced",
+            "813ac7b928526c0ed7e9825c6a0f2740dde68a2d6c2dddc7d628d70110d72eeb",
+            "0953944c093f7aed8eb6f798701e0cea662e3f41cd5deae9c1ce46ecf1c1f596",
+            "50ab865620e64e19120f4b5485176d45cc696965d6a35aa77c7803bcfc8333a8",
+            "594d18aeca8bb0a7d44108d10e5940a4573a2f56ac9beb9d6999547188497062",
+            "a5fc31d7e4ad6f7dd4f1e3a8abb01b6b21fc637763ac4df8b419ff9504f289b1"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 96.0837999999967,
+          "colourMipSha256": [
+            "26148b24f289b6c17e1cd678b332e0d11f404f7eda4cd19963d588d4064c5ec3",
+            "a8a5ce68b9fc94c4b4a4a0103aca4899f01aaf327a15bf77787b290d84a39ec0",
+            "43d6a90d5f37372543f5085645b902c4a838170b94f57e21896e1de5ee131784",
+            "a87d5e3bc3be357e20f4a86e8ab8574a993c941dfa628de50d93e31e55dfbd87",
+            "358cd490ff3381c0fca066e294ff355ba697a86300cddf1c2ed72efa6c8392b6",
+            "7aa9ac544b5c5f2d3c74c9bb8cf135e59fe500cfa4d75cea841f9e00b75d6310",
+            "361c7748a2d849b0c502ed67ce9ac900d0ce841e4cbfcbfed261074ee0685a2d",
+            "730d6c114afae74288f847c4565450731640418322efc352bdf3b688c77bc698",
+            "f7f129b1c4e44218f5d938f30e7cd635b53a5b7c59d7845c51d26bf466e0f9e3",
+            "6732132333885cbfa3bc59203c3a89100ad0b79748675c6812fbd1b0c48697a2",
+            "7376069cf89dd04edbdd1746ea3030fe12f31819733d776ce1b90e670ed68e79"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 118.34610000000248,
+          "colourMipSha256": [
+            "3fa01eaf3f395987e995f8c1375747ee10ef6fe6c9876c6f01e7e511599df71b",
+            "0a40ffa4fbd5d367d6b34045331045dd610b79a747191e768b477147d9d06303",
+            "dd730b701c08580ab3351c6434aef3588123fec73280475a536e30300f5644d0",
+            "125bd060813eca1e3780265081e8c6b4712768e1c6bf631f22eaa930280d8209",
+            "c5b7ddae518796e55867ddf72878838dd8753748ee257d7ccb776088fec94103",
+            "4baa23294c98869d617a3e18c552d3aab6a63aaa60114047a2764fe81e2a6080",
+            "0d25ef74b466ca12270c218e412be4f1cd0a661af62c54434cfa020312a5328c",
+            "483468134894ab3852a5ec366fed83d151ce28858e043a1357f3666204ed906d",
+            "253601abf6782c7fc67c7599244128d90b82e38e0e3eddae1bec417feee6901a",
+            "d072df088eeb2487ee4a5e65fe73672c8943461ce5f8f1ab9f21df465d783bcc",
+            "9e53a61e04a2e220b8dd259121c67cf39a565847b21e330a0ec64844a4aef424"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/park-4.png",
+      "path": "assets/gpu/park-4.ktx2",
+      "sourcePngSha256": "970d9a3308d2cecc06344dec2e28693844d39d6d7938150a8e37ba382039b0e2",
+      "ktx2Sha256": "01e104e7be4a2d3cf22e01ff066b380f5bc199104d00235665d6ead20cf35972",
+      "ktx2Bytes": 1876010,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 123.53340000000026,
+          "colourMipSha256": [
+            "8d9a992fb5ea1312d5a58c7fcdbfc4542b3548c4e917200672f43ebca61ab7b1",
+            "7422b6bdc8286999e5fe00dada29d914c97c90206933c4bd6fc67cf996fab8f2",
+            "abd8458ba92aa0bfdd7df5915d573ec0f303525117601acef01b4fec2db5b6c4",
+            "2720821868c7e7da01474500897f32ba34fb58e51d543c96178a2bd119831db3",
+            "c17706a6ea0f89192ea92f06aca3c47b784371b88750f807249b7f435941adcb",
+            "171fcaffe7e2673c593fbdea934fbfa9e146037d007f20acfb69222c669e15d0",
+            "3a70941ddf54416d4ba99ad02b0750d9867e5e44d91088c6e7ba3c15b342ac95",
+            "95cb527d0dd43ba6313c0f3f4922d8fbc80c914a800c45dd75447e634c6d5d02",
+            "b83041d6d59e76760a7792a7e33a948457e51f17ace0e7bd2c5381f4eb892a98",
+            "5e3792ceecd765fcdb80bf7ef88f3ec8c5cff108d2c0180f68be368de3d07f77",
+            "48873c358dc3a29ab70ff902702e4c8e99c847b898e7c59d9ae4da5a5100d31d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 76.13000000000102,
+          "colourMipSha256": [
+            "b7bcff1d83af9eec12b3f81a9565b0fcdff854f1d75fd3133c94c45a91ea17ff",
+            "3cf7c70e7c7245c9cbc2eb5066f47f46d5cbdb5e12bc82e88b9a223939d1d93c",
+            "51edb12d3ea38bfbfd6d45d8b1fc5087db722fb7c17681e3a224e849af06fcef",
+            "f5e4abf0841b77de1a91f2612c1429739718b2a6105332c84ba51db1ee0d832b",
+            "681525d6800a98185286745e30df8fe73ee3e686897cb2dbddaba278199c9f02",
+            "ca5fc3d9836184886d2707f7865465053835ddcec04e7cd935792343f1ace735",
+            "dd5210431a32616b9eede044daea55ee895fec53699d8ddcffbb31923f5a984c",
+            "04f0f32f89cb47bb668771fb008bb1aa8ac3fc234978317de4cfe709c7c60c61",
+            "9af52ac2c1a09502052f7fcb375312ee629bcf2d74712f823d2ba3da59f958de",
+            "d25e9deab54023874ff8a5450bd64c44199b9959bc1537055eeeb91ffd60a33c",
+            "2987957cc721274fdc3bbf802a3384d6c282067340a526f7a5c54198ea01cdce"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 118.45910000000003,
+          "colourMipSha256": [
+            "ff181b49d4a60b87655734dda536d7a2159ea67868536d77df7bca00b9242872",
+            "fe438ed11a91a6ea9bcd67868193ac5bb0e518a24c1fd178179b4c1ce7405fa9",
+            "b05ad453157fdd6892baf3ee8ca7363f6939b48a3450bb1df6d0b9813a15a275",
+            "cef22102aac77b1afe8cf4f2f62be6002b6d6e52ee76fd5017f166f9f097d176",
+            "93e8b81eeccc32cc96051ba14cac655b7c37774fdc1a4e1de88b9f63ad95b3b4",
+            "b070d803c34d4a78bbff1ac6b310d595a68f822483cf518e9c36fd4ffdbab89d",
+            "44bcaa24fe42f77d0279e53125a165a36584742082d65d1365b57edfdd52ff8f",
+            "adf781f9d86a03781488794f0eb99b639f9e34e20d071ab9473aee5b7b097ad5",
+            "562a4a13853f22497ddb1431dedbfeeb916f97d0ef9fa6032c1b63dba61f2f46",
+            "098757659867d0911d2abb31be46d31fcb377d642bd7ff7c92fb2e3c998e4f75",
+            "737c9202ae2f7d8201240f54aaf10101e598abfe3a69b48e7e67cb85f07f6677"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 125.95730000000185,
+          "colourMipSha256": [
+            "3b3d53400e8c303b22404ec0328c2b7a5fd6357ed9b3e815cf312e41bd71d4ea",
+            "4184ba0004fc5c263aeea67814b2b50800bf9eb8ab8db37ed4806302bad22ebb",
+            "c3900ad59cfbd157545e8b389a9c69cbfdc2b5861c386f8997c55694a8473523",
+            "e47867516a0c907eb167bdf9d99cb676aae49bf90028c42d18f886ee764a06a1",
+            "9c761ebdbfb7f7d9a8f42686a638d492f82f2016085074c31b107964e8ea574b",
+            "24fa5135afb51bcbead7a8605ddd8df3b06b3913e1673702970f8a763546a229",
+            "5c765b577e492fe597e91b37047b2c7746cb862a59f974ff99ee6dbfcdc7671f",
+            "7a9a0a0b1acf3bf0de34dc065eb8b5ec3b8f9685033128bfb6bdf42e659e0741",
+            "a7248d3c6074edfea6ba2a5bc7e6117ef30e4500823fa3a690c59aa0f3ed975a",
+            "d52119033cc04c235f051905ec955d86662aa44e227cd1c81eea4358ed186e17",
+            "aa6c71e50e0b52464ffaf5042ac1a89a3035d52942ef51a3219df6a591dadc26"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 110.45939999999973,
+          "colourMipSha256": [
+            "8d9a992fb5ea1312d5a58c7fcdbfc4542b3548c4e917200672f43ebca61ab7b1",
+            "7422b6bdc8286999e5fe00dada29d914c97c90206933c4bd6fc67cf996fab8f2",
+            "abd8458ba92aa0bfdd7df5915d573ec0f303525117601acef01b4fec2db5b6c4",
+            "2720821868c7e7da01474500897f32ba34fb58e51d543c96178a2bd119831db3",
+            "c17706a6ea0f89192ea92f06aca3c47b784371b88750f807249b7f435941adcb",
+            "171fcaffe7e2673c593fbdea934fbfa9e146037d007f20acfb69222c669e15d0",
+            "3a70941ddf54416d4ba99ad02b0750d9867e5e44d91088c6e7ba3c15b342ac95",
+            "95cb527d0dd43ba6313c0f3f4922d8fbc80c914a800c45dd75447e634c6d5d02",
+            "b83041d6d59e76760a7792a7e33a948457e51f17ace0e7bd2c5381f4eb892a98",
+            "5e3792ceecd765fcdb80bf7ef88f3ec8c5cff108d2c0180f68be368de3d07f77",
+            "48873c358dc3a29ab70ff902702e4c8e99c847b898e7c59d9ae4da5a5100d31d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 76.9509999999973,
+          "colourMipSha256": [
+            "b7bcff1d83af9eec12b3f81a9565b0fcdff854f1d75fd3133c94c45a91ea17ff",
+            "3cf7c70e7c7245c9cbc2eb5066f47f46d5cbdb5e12bc82e88b9a223939d1d93c",
+            "51edb12d3ea38bfbfd6d45d8b1fc5087db722fb7c17681e3a224e849af06fcef",
+            "f5e4abf0841b77de1a91f2612c1429739718b2a6105332c84ba51db1ee0d832b",
+            "681525d6800a98185286745e30df8fe73ee3e686897cb2dbddaba278199c9f02",
+            "ca5fc3d9836184886d2707f7865465053835ddcec04e7cd935792343f1ace735",
+            "dd5210431a32616b9eede044daea55ee895fec53699d8ddcffbb31923f5a984c",
+            "04f0f32f89cb47bb668771fb008bb1aa8ac3fc234978317de4cfe709c7c60c61",
+            "9af52ac2c1a09502052f7fcb375312ee629bcf2d74712f823d2ba3da59f958de",
+            "d25e9deab54023874ff8a5450bd64c44199b9959bc1537055eeeb91ffd60a33c",
+            "2987957cc721274fdc3bbf802a3384d6c282067340a526f7a5c54198ea01cdce"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 105.60379999999714,
+          "colourMipSha256": [
+            "ff181b49d4a60b87655734dda536d7a2159ea67868536d77df7bca00b9242872",
+            "fe438ed11a91a6ea9bcd67868193ac5bb0e518a24c1fd178179b4c1ce7405fa9",
+            "b05ad453157fdd6892baf3ee8ca7363f6939b48a3450bb1df6d0b9813a15a275",
+            "cef22102aac77b1afe8cf4f2f62be6002b6d6e52ee76fd5017f166f9f097d176",
+            "93e8b81eeccc32cc96051ba14cac655b7c37774fdc1a4e1de88b9f63ad95b3b4",
+            "b070d803c34d4a78bbff1ac6b310d595a68f822483cf518e9c36fd4ffdbab89d",
+            "44bcaa24fe42f77d0279e53125a165a36584742082d65d1365b57edfdd52ff8f",
+            "adf781f9d86a03781488794f0eb99b639f9e34e20d071ab9473aee5b7b097ad5",
+            "562a4a13853f22497ddb1431dedbfeeb916f97d0ef9fa6032c1b63dba61f2f46",
+            "098757659867d0911d2abb31be46d31fcb377d642bd7ff7c92fb2e3c998e4f75",
+            "737c9202ae2f7d8201240f54aaf10101e598abfe3a69b48e7e67cb85f07f6677"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 119.9091000000044,
+          "colourMipSha256": [
+            "3b3d53400e8c303b22404ec0328c2b7a5fd6357ed9b3e815cf312e41bd71d4ea",
+            "4184ba0004fc5c263aeea67814b2b50800bf9eb8ab8db37ed4806302bad22ebb",
+            "c3900ad59cfbd157545e8b389a9c69cbfdc2b5861c386f8997c55694a8473523",
+            "e47867516a0c907eb167bdf9d99cb676aae49bf90028c42d18f886ee764a06a1",
+            "9c761ebdbfb7f7d9a8f42686a638d492f82f2016085074c31b107964e8ea574b",
+            "24fa5135afb51bcbead7a8605ddd8df3b06b3913e1673702970f8a763546a229",
+            "5c765b577e492fe597e91b37047b2c7746cb862a59f974ff99ee6dbfcdc7671f",
+            "7a9a0a0b1acf3bf0de34dc065eb8b5ec3b8f9685033128bfb6bdf42e659e0741",
+            "a7248d3c6074edfea6ba2a5bc7e6117ef30e4500823fa3a690c59aa0f3ed975a",
+            "d52119033cc04c235f051905ec955d86662aa44e227cd1c81eea4358ed186e17",
+            "aa6c71e50e0b52464ffaf5042ac1a89a3035d52942ef51a3219df6a591dadc26"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/park-5.png",
+      "path": "assets/gpu/park-5.ktx2",
+      "sourcePngSha256": "4d47a7c8ad1aa837a580b82645dd4f1ae2266997d193bf15c4bbfb6d4f5e892f",
+      "ktx2Sha256": "d38a6c860e3b445cb39e0748b9d26e494273e6a75ece7c60539c3e161dc676d8",
+      "ktx2Bytes": 1465555,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 92.47659999999814,
+          "colourMipSha256": [
+            "55a8bc8d03d6ec272af901e0ea0dad40ff87967d769f40a25e2e9c1339940873",
+            "82032c82e389fa9a1daa31601e442f81cd6cfba48f44d7ce682814734f9ee740",
+            "c63f110e75d4f9e08085098c0663e10645f28174f6bbf20e644c9e9c635f627c",
+            "7dc004fd3e4282777120d7b2deb757fa023b0b22a8c407d4ea958de34912b245",
+            "9b68f56dc232cd896800c026f264dc6676f95bf7f43d91ec187ae75c814bfb7f",
+            "6ba42946b22a565872ca95c5290f80f6c0710aa49f0587cb5ea537b3045671be",
+            "0b091b1b67582b9632b0fdaaccbf4f446b0ba551ad4de7e43b4a1549777cd39c",
+            "1add6f3dfc9b5a38046a876423d5295689d4c36dda8e10e8d52fac29c2171087",
+            "6b9bad48ec6c641ba0fd9e2c6aea5a14ea5a0415656c3d037ba42a307c6ec94f",
+            "d23d69d5d9006fb25a0c386cb738c97ed42270258afc341de2617d4bef3b93e6",
+            "eaf785de2eeb180b77b610b3621aaafc74c6d509a6595d6cadf994afcfd8af8c"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 54.46249999999782,
+          "colourMipSha256": [
+            "611e8faff93ec61a255dbd0284ceff99d2624a97337124bc0468da52b5644941",
+            "15f585c3a924aebb53f97cbbe2da679a88e7cbc953b790aaa229aa1e3bc757fa",
+            "305cabab2e1fac7ec128c7e8023b8b5d7c4e1955978fccd3956c0ef8a6615c6b",
+            "79f06f0ef482f16fdd79f71e2fef79027334a89240bb11c517967dcfe26aa5cb",
+            "adc30f7e75cc6b147e36d61d780c9f6a08a4c0cebab72fa1a5744a89c4a61e2e",
+            "81562758220214da8c3560cd960984aa9ce61a410172db1a7e5cb2668f063350",
+            "e4bc3afaa7487a05336104603d1462ec9d773df7423b16a35705e9b2a9c3fd53",
+            "d52f5dee5070f1b9999e60b7abbb6fddda76ee91a7213e8e4c30b5941f512b4c",
+            "f651e0af38c1536e26388a7bf13aad07e1217ac688e7fd0f772596914ab89003",
+            "d423d58d4151383f029f7ec486a40218308a1d2b4ab16b21b8e33d46f85ad21e",
+            "147ec4668362cf7aa15533340a0a86acd79e5cc44c364baa4f194d036f6e4521"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 97.59799999999814,
+          "colourMipSha256": [
+            "9b82b60c50e968a7fc2c6d8fdd6f8c9c4b5ac4f5d5b996e7a037891eefb45d25",
+            "f592e1a24e5253418c44173fb6b3c74ea62ae2521cf2dd892793c498a5e55a4b",
+            "d420f9c0c207ed6a7d8ec246886c3d4dbe59d14ad0e9cf5bedad2e83063abd70",
+            "a86086f8b6e5fc112a83b161672e46ff69a7e393f6c52072f7519835a5ef5fb0",
+            "0ba39ca8c3d64b24ea30b48aa33bc9212bed0e5aa201ff01443a839ef27b6957",
+            "4d89e12b947dc4ce37612dfa7bfa179ad201df26afa1e3109bc4ece49c1c58f2",
+            "fc31cbdc136940594e86c113a5b9018ed9ba928355f60f39956e957ad0e252b2",
+            "040b76fddb62eb72a2b4fa51017aedc2bde76c5552cb560aa9fa4b9bef52a6a6",
+            "ffa4a45f1da7f3a4e069e67d6a9afbc83b372b526ac2e2096c5f7cc90d5c93fa",
+            "1b5461d15cd27ab76a111ade4fc8dbc3e0fa7f1b2bb36e92ebd4db543019a95b",
+            "7fc51fe4a82f85397fd33c0dab461ef256fd9405ec6b80de9f4212d41e35f75c"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 96.30739999999787,
+          "colourMipSha256": [
+            "0f226459756c71d1721462292f0eb472a603eb5c5868c321255a5e97676c656b",
+            "5cac20e2cba3856815be6ca00c35990e4b7388038bfb404d979a8beaf8cefdff",
+            "2e25a7f63ba7d5e1b8b20b5d88519d846ee5be05f95672f578df8a0ff456f05a",
+            "cbd6b3e14708499248602b05390594161ee7033a0cdf009f530fab00f04d8722",
+            "e7815040c33ee9c7f7cab6ddf0a26ec2c9eccc391d3ec8cd647d4221acaa5ea8",
+            "c389e49952a2dc4102f526099337799a3fc7013b64af587e0752d1d465363d2e",
+            "6096cd6873105a1fd7a168767ec8203e928f84b66c6aaad1cfee57f3728578e3",
+            "63264ec70ce3ee4ab107202389d420aba6c12661b3498cd2cb528baf6b79cab2",
+            "f87d66e892254bf1923d267d41fe5a9299b116739913cd80011d8d34fcce5f4c",
+            "a4fae99a81a060a313697b0422dd7a8f9030a505761aeef3c47f6f6093f59d03",
+            "c811c9f6f306b7db4f231b7e4abf109e17a4b41a1711af547996e7a7410e0f51"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 93.872800000001,
+          "colourMipSha256": [
+            "55a8bc8d03d6ec272af901e0ea0dad40ff87967d769f40a25e2e9c1339940873",
+            "82032c82e389fa9a1daa31601e442f81cd6cfba48f44d7ce682814734f9ee740",
+            "c63f110e75d4f9e08085098c0663e10645f28174f6bbf20e644c9e9c635f627c",
+            "7dc004fd3e4282777120d7b2deb757fa023b0b22a8c407d4ea958de34912b245",
+            "9b68f56dc232cd896800c026f264dc6676f95bf7f43d91ec187ae75c814bfb7f",
+            "6ba42946b22a565872ca95c5290f80f6c0710aa49f0587cb5ea537b3045671be",
+            "0b091b1b67582b9632b0fdaaccbf4f446b0ba551ad4de7e43b4a1549777cd39c",
+            "1add6f3dfc9b5a38046a876423d5295689d4c36dda8e10e8d52fac29c2171087",
+            "6b9bad48ec6c641ba0fd9e2c6aea5a14ea5a0415656c3d037ba42a307c6ec94f",
+            "d23d69d5d9006fb25a0c386cb738c97ed42270258afc341de2617d4bef3b93e6",
+            "eaf785de2eeb180b77b610b3621aaafc74c6d509a6595d6cadf994afcfd8af8c"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 57.13850000000093,
+          "colourMipSha256": [
+            "611e8faff93ec61a255dbd0284ceff99d2624a97337124bc0468da52b5644941",
+            "15f585c3a924aebb53f97cbbe2da679a88e7cbc953b790aaa229aa1e3bc757fa",
+            "305cabab2e1fac7ec128c7e8023b8b5d7c4e1955978fccd3956c0ef8a6615c6b",
+            "79f06f0ef482f16fdd79f71e2fef79027334a89240bb11c517967dcfe26aa5cb",
+            "adc30f7e75cc6b147e36d61d780c9f6a08a4c0cebab72fa1a5744a89c4a61e2e",
+            "81562758220214da8c3560cd960984aa9ce61a410172db1a7e5cb2668f063350",
+            "e4bc3afaa7487a05336104603d1462ec9d773df7423b16a35705e9b2a9c3fd53",
+            "d52f5dee5070f1b9999e60b7abbb6fddda76ee91a7213e8e4c30b5941f512b4c",
+            "f651e0af38c1536e26388a7bf13aad07e1217ac688e7fd0f772596914ab89003",
+            "d423d58d4151383f029f7ec486a40218308a1d2b4ab16b21b8e33d46f85ad21e",
+            "147ec4668362cf7aa15533340a0a86acd79e5cc44c364baa4f194d036f6e4521"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 72.78150000000096,
+          "colourMipSha256": [
+            "9b82b60c50e968a7fc2c6d8fdd6f8c9c4b5ac4f5d5b996e7a037891eefb45d25",
+            "f592e1a24e5253418c44173fb6b3c74ea62ae2521cf2dd892793c498a5e55a4b",
+            "d420f9c0c207ed6a7d8ec246886c3d4dbe59d14ad0e9cf5bedad2e83063abd70",
+            "a86086f8b6e5fc112a83b161672e46ff69a7e393f6c52072f7519835a5ef5fb0",
+            "0ba39ca8c3d64b24ea30b48aa33bc9212bed0e5aa201ff01443a839ef27b6957",
+            "4d89e12b947dc4ce37612dfa7bfa179ad201df26afa1e3109bc4ece49c1c58f2",
+            "fc31cbdc136940594e86c113a5b9018ed9ba928355f60f39956e957ad0e252b2",
+            "040b76fddb62eb72a2b4fa51017aedc2bde76c5552cb560aa9fa4b9bef52a6a6",
+            "ffa4a45f1da7f3a4e069e67d6a9afbc83b372b526ac2e2096c5f7cc90d5c93fa",
+            "1b5461d15cd27ab76a111ade4fc8dbc3e0fa7f1b2bb36e92ebd4db543019a95b",
+            "7fc51fe4a82f85397fd33c0dab461ef256fd9405ec6b80de9f4212d41e35f75c"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 101.62750000000233,
+          "colourMipSha256": [
+            "0f226459756c71d1721462292f0eb472a603eb5c5868c321255a5e97676c656b",
+            "5cac20e2cba3856815be6ca00c35990e4b7388038bfb404d979a8beaf8cefdff",
+            "2e25a7f63ba7d5e1b8b20b5d88519d846ee5be05f95672f578df8a0ff456f05a",
+            "cbd6b3e14708499248602b05390594161ee7033a0cdf009f530fab00f04d8722",
+            "e7815040c33ee9c7f7cab6ddf0a26ec2c9eccc391d3ec8cd647d4221acaa5ea8",
+            "c389e49952a2dc4102f526099337799a3fc7013b64af587e0752d1d465363d2e",
+            "6096cd6873105a1fd7a168767ec8203e928f84b66c6aaad1cfee57f3728578e3",
+            "63264ec70ce3ee4ab107202389d420aba6c12661b3498cd2cb528baf6b79cab2",
+            "f87d66e892254bf1923d267d41fe5a9299b116739913cd80011d8d34fcce5f4c",
+            "a4fae99a81a060a313697b0422dd7a8f9030a505761aeef3c47f6f6093f59d03",
+            "c811c9f6f306b7db4f231b7e4abf109e17a4b41a1711af547996e7a7410e0f51"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/philadelphia-hd-01.png",
+      "path": "assets/gpu/philadelphia-hd-01.ktx2",
+      "sourcePngSha256": "d610e9f967e54a5cf7700cae18156276bfcef008856f9fc5f9b3c65264309462",
+      "ktx2Sha256": "93c173484a1b11c30632223add25a5c19675469b8f03fb71ee14672a670314ac",
+      "ktx2Bytes": 1774380,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 111.03449999999793,
+          "colourMipSha256": [
+            "37b53dc69a4958f55867bc8c2c36337e19bd166dc9597b50db461bef5679b76e",
+            "ba6c231eb1b24049560dfbc8e208113cde16eb1d3794f8b3c8b01af2ab889241",
+            "6d82ab44c12b0319531812dcb492b1f636f7b941f37e9e073a7f8a939b045c42",
+            "5a57b4b237092110a39e04659d2220173379c86ff0288f3c8902a3c1f1885cc5",
+            "c1dd4a94d866cfd4de84b96e136d424c10870fa3e7e22979b3000c570f25d396",
+            "15603359425ec367ac89ca38a8ffb93be1af8dfe88b6b3eb0ae496e9d5e0be8a",
+            "432811cb9c99992b6895546e9553afd41031ba21484a38bad06ee7220097e084",
+            "078a79008123b00f7f0d0359c0515ba68e53b6549a4313158dd896840af6e1f0",
+            "637776e9e852f80e0f0502d346c4987c04ef4d101b27a0a3771ce91d9d01997b",
+            "bf49f783d6657bf4cc6260056091c3a052d1f5367b0e22dc3c5c1c1f3a395834",
+            "ee6daae088385d360042de9722eb18e898c81a6d008a781436d8774fcbac2379"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 73.56500000000233,
+          "colourMipSha256": [
+            "ad212e97bb72e96ec2491c55fc19f1ec42dd913fc4477a2a7d5fa20e9ba29c87",
+            "b3b50824a5eac0d9f6f961638029cee79a6a1448a7ea96653e6bce2d6d496c56",
+            "3dab46084449efc09a3c34dbc2b55950967a3b9ce1bf1d6e0f74a0d1f81fb15f",
+            "ab7a3e6222a2e9abc5933a73ed3ca6e6d63fa3d48be778a8c9454b06a6655c9e",
+            "6199742c4a23d35795e995e058d92d1593ac8c6ebea04d1c035b153430b25c4b",
+            "d86f756339be7fddcc0cb5d06655d61c6888d580026e24168ab710adbb0390dc",
+            "c4d0213775960a7927da045182e7cd16abf3b6343020cc507cba6579ced6772a",
+            "666490bd00e4fa132045cbe716639185560358ef4d37e5fc403f081b9897a73a",
+            "8ae3385633fff11256c5f7f8cf294f384664e50e225d60c38a722209c0bffc39",
+            "bddd2475795a5b261d9e707a9ff80345903db9c72ef0ed80c708a3a320f9aa37",
+            "758810e7ff3809923c870464ba996022f7d1a83d7adceb4368d76903f9f4e8d9"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 116.55999999999767,
+          "colourMipSha256": [
+            "f6f3345e9494a5ff9d8d7ba9be56b7c7c7d85f4bc503f3a1281e5d1d6b3f08b1",
+            "d9a06385201f679e70b65a58653b66661a07ad9f5477c6739960c13f4cdf911c",
+            "7c359f9d0f9cad3f539a37b53b31a135199446ee23e309183630e5919dc8eec8",
+            "21c2918bde7736b71373e68e1bfdf80bea3cf21a6c58b68494b3809ea76f508b",
+            "d7ed5fd4e606abec4b5216d1a1d3c05b6bac2bbff1dfbf3b9c9fe9ed73c06bb8",
+            "cb78864a7c05181f88ef02e06fe5edd8cd8a6cf9c3d6d50d6f41f8a62fbfc19f",
+            "387bc224e955066ecca13415fdd0bbc77eb9f7da36b780e43e42b148d0dd86d3",
+            "167e9e955999b2cf5e2538c64f03012315f4c3af8ddf299c7cbcac62341681b1",
+            "32d68672baba2ad56aaaab7e5a3b5a81f433abd3a768057a22aa387d557bc0c7",
+            "4c5f3ba43ea0675214de7e44d75cf0106fb97bf045eee9eb8a6388b318b9607e",
+            "61c76f4d82393b3af29187b643408ad5704f302d674b2729527458651e808e4c"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 126.01039999999921,
+          "colourMipSha256": [
+            "5dadf2d942a8ac4fdfa6aabb9bb786b7322491469211ac4b4d492f2a5a712e16",
+            "7f8df5f14e6295bb8933873eae91365ad39a4f4fb367ce86b08d127e772dcf73",
+            "ce381fbd7cc274255fddf45da56869cbb26adae1a6fa16db60ccb789a03f7767",
+            "d38a8168cd0fec5c7015bfe656713e64aa574bc7d84d2f63dd4cbbaf1c9f60c1",
+            "952433a07e250ca231b7b1309f4a6b099b62e0e7abf65b0b2630843fea13311d",
+            "a84a459ba408fd53408eae1f0f1fabc081e14e47a0d04d21f66a4c120020a560",
+            "96ae387b9101b51ed2ee488ba473257e56bf237ad440a520b848de604c236d17",
+            "99a88dce83a8c28a947581415bd53db832a1cde17c24ac88b87f5fbae2d0189c",
+            "7bca5abe72c39603403c46515ff2840424a8a72f5d90480d639283f244c7c834",
+            "99077989964264f9a4815bbadd8c325bfb51d9bf9956153c33b7658cc7d004b0",
+            "7658ce19c1829fa80046f75a6e2dab22384ae5f29a00bc0a80dac0ccaa1a425d"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 115.16530000000057,
+          "colourMipSha256": [
+            "37b53dc69a4958f55867bc8c2c36337e19bd166dc9597b50db461bef5679b76e",
+            "ba6c231eb1b24049560dfbc8e208113cde16eb1d3794f8b3c8b01af2ab889241",
+            "6d82ab44c12b0319531812dcb492b1f636f7b941f37e9e073a7f8a939b045c42",
+            "5a57b4b237092110a39e04659d2220173379c86ff0288f3c8902a3c1f1885cc5",
+            "c1dd4a94d866cfd4de84b96e136d424c10870fa3e7e22979b3000c570f25d396",
+            "15603359425ec367ac89ca38a8ffb93be1af8dfe88b6b3eb0ae496e9d5e0be8a",
+            "432811cb9c99992b6895546e9553afd41031ba21484a38bad06ee7220097e084",
+            "078a79008123b00f7f0d0359c0515ba68e53b6549a4313158dd896840af6e1f0",
+            "637776e9e852f80e0f0502d346c4987c04ef4d101b27a0a3771ce91d9d01997b",
+            "bf49f783d6657bf4cc6260056091c3a052d1f5367b0e22dc3c5c1c1f3a395834",
+            "ee6daae088385d360042de9722eb18e898c81a6d008a781436d8774fcbac2379"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 80.70499999999811,
+          "colourMipSha256": [
+            "ad212e97bb72e96ec2491c55fc19f1ec42dd913fc4477a2a7d5fa20e9ba29c87",
+            "b3b50824a5eac0d9f6f961638029cee79a6a1448a7ea96653e6bce2d6d496c56",
+            "3dab46084449efc09a3c34dbc2b55950967a3b9ce1bf1d6e0f74a0d1f81fb15f",
+            "ab7a3e6222a2e9abc5933a73ed3ca6e6d63fa3d48be778a8c9454b06a6655c9e",
+            "6199742c4a23d35795e995e058d92d1593ac8c6ebea04d1c035b153430b25c4b",
+            "d86f756339be7fddcc0cb5d06655d61c6888d580026e24168ab710adbb0390dc",
+            "c4d0213775960a7927da045182e7cd16abf3b6343020cc507cba6579ced6772a",
+            "666490bd00e4fa132045cbe716639185560358ef4d37e5fc403f081b9897a73a",
+            "8ae3385633fff11256c5f7f8cf294f384664e50e225d60c38a722209c0bffc39",
+            "bddd2475795a5b261d9e707a9ff80345903db9c72ef0ed80c708a3a320f9aa37",
+            "758810e7ff3809923c870464ba996022f7d1a83d7adceb4368d76903f9f4e8d9"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 98.40160000000105,
+          "colourMipSha256": [
+            "f6f3345e9494a5ff9d8d7ba9be56b7c7c7d85f4bc503f3a1281e5d1d6b3f08b1",
+            "d9a06385201f679e70b65a58653b66661a07ad9f5477c6739960c13f4cdf911c",
+            "7c359f9d0f9cad3f539a37b53b31a135199446ee23e309183630e5919dc8eec8",
+            "21c2918bde7736b71373e68e1bfdf80bea3cf21a6c58b68494b3809ea76f508b",
+            "d7ed5fd4e606abec4b5216d1a1d3c05b6bac2bbff1dfbf3b9c9fe9ed73c06bb8",
+            "cb78864a7c05181f88ef02e06fe5edd8cd8a6cf9c3d6d50d6f41f8a62fbfc19f",
+            "387bc224e955066ecca13415fdd0bbc77eb9f7da36b780e43e42b148d0dd86d3",
+            "167e9e955999b2cf5e2538c64f03012315f4c3af8ddf299c7cbcac62341681b1",
+            "32d68672baba2ad56aaaab7e5a3b5a81f433abd3a768057a22aa387d557bc0c7",
+            "4c5f3ba43ea0675214de7e44d75cf0106fb97bf045eee9eb8a6388b318b9607e",
+            "61c76f4d82393b3af29187b643408ad5704f302d674b2729527458651e808e4c"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 106.54839999999967,
+          "colourMipSha256": [
+            "5dadf2d942a8ac4fdfa6aabb9bb786b7322491469211ac4b4d492f2a5a712e16",
+            "7f8df5f14e6295bb8933873eae91365ad39a4f4fb367ce86b08d127e772dcf73",
+            "ce381fbd7cc274255fddf45da56869cbb26adae1a6fa16db60ccb789a03f7767",
+            "d38a8168cd0fec5c7015bfe656713e64aa574bc7d84d2f63dd4cbbaf1c9f60c1",
+            "952433a07e250ca231b7b1309f4a6b099b62e0e7abf65b0b2630843fea13311d",
+            "a84a459ba408fd53408eae1f0f1fabc081e14e47a0d04d21f66a4c120020a560",
+            "96ae387b9101b51ed2ee488ba473257e56bf237ad440a520b848de604c236d17",
+            "99a88dce83a8c28a947581415bd53db832a1cde17c24ac88b87f5fbae2d0189c",
+            "7bca5abe72c39603403c46515ff2840424a8a72f5d90480d639283f244c7c834",
+            "99077989964264f9a4815bbadd8c325bfb51d9bf9956153c33b7658cc7d004b0",
+            "7658ce19c1829fa80046f75a6e2dab22384ae5f29a00bc0a80dac0ccaa1a425d"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/philadelphia-hd-02.png",
+      "path": "assets/gpu/philadelphia-hd-02.ktx2",
+      "sourcePngSha256": "26139364c755622ed63277f804ba5b9fbbb9fdaa816e1f9c9c346892fa4552c6",
+      "ktx2Sha256": "f7b3dcc0393d72007e221a04b271c426cdb30d67d101a2ad75ce45a8c64644b6",
+      "ktx2Bytes": 2067767,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/philadelphia-hd-03.png",
+      "path": "assets/gpu/philadelphia-hd-03.ktx2",
+      "sourcePngSha256": "f61506e5006055ce8ab8aa6f6212ff2c6d23a3e2c4fc40675ac0df772f9895b7",
+      "ktx2Sha256": "b0e6606b1bb4c41c547c56c819f36c11a1c18e97efcdca4fd6a55e7e944c8b07",
+      "ktx2Bytes": 1805104,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 116.37299999999959,
+          "colourMipSha256": [
+            "1b757d4acc0aff839ca4a76718b1135af4228e4ad65d6c5ce064d9cd32f4bb15",
+            "c41f6ea9f1057482c1cbfb780897298fdf7df049eab148f57e665bf07f119e73",
+            "80543c1630f79da02a148552d9696a6323631b40e0626b24cf9e8eaf4a1af172",
+            "558482d3a85f18b427ba5163fa0894bce5f40f97237610579fe001c2b582947b",
+            "7d6fff174d97d1f8af38f0f5c58ae72aa13e004357311ea1fd8f775a6442f2af",
+            "fa89220612096e33aaa2ed58944637fc4fb091ced6ea7983480932df1ab7959c",
+            "4ab6f7d9b030ec5d8cd4b0ce9eb89eeda316dda17a07187585a9b5c7a2e0f996",
+            "0a0a8b299b187c3ced1379c088c7e32062b120e904beac98d69073e044185eeb",
+            "f863422de7c66ac60d3f8778ba3f4e2f719d8a76edb2b17dcefe78aaef5102de",
+            "07bf189259ec316850e7efea0251e4f82552ec4c36b6ed78170eeab9e6912618",
+            "318eb7890e2a97dde85a900d3292a55701e25f375acc818b1394883c0159287d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 70.5389000000032,
+          "colourMipSha256": [
+            "67d18e48cc0481e234f0eef5985ed7753c7c161d460f74012c10e64c499912c9",
+            "4daa5d385a791f4e6fef0c75a0b83e1785c3f88f71b579a52324e31aa8fa57d0",
+            "4c68f900924a1c4a6bb2d01265d0c59809b7fa3e5d5c6978f7ca686506f5c05e",
+            "de62df4ef9c0a37e36e1649953380c2ffeedd6354947a715af2f015d58c6e10f",
+            "72d0474a7a807b56760f7a9314f724e87b9f6e50b1376bc44bf5a6c505958091",
+            "f4b752e231d7cfada2df7c0213a7cc6b1c2233e02cf291401b87e931099d6705",
+            "bbb5feacc001daf7534210c5a84d37aa5161b05277c2c872dd57f0e398702a73",
+            "0f45554e34f5025dad344e15b8447d3c559e541718f1ca0d0209e4bb63551768",
+            "fbc3a9a7d4bc2955e636fb3e80cea1be294a91d252dc77c70142f0be4046fa74",
+            "a756b499f8c9ff15fe059d8b28911c072b0026fc6a9f52172c881be34370733e",
+            "3cbf3c428bbb5c318602a336cb7e9dc657bc09ba0f8e183c2dd850d7b597e33a"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 118.65380000000005,
+          "colourMipSha256": [
+            "cd06799595c6d8706c28de201051c8db765919afda2a6a2f3c6c7695b3180832",
+            "307f17ed2a34ce228e29a6a9752c2f4e133841f842798bd68ef0a2ee47aee276",
+            "4f523b649136b9c95c28bd9dcd2272fd04544954ef423d1b59b811172ff1d6ca",
+            "a80326401414aa0dd5c5402149c9bd48b18f1785b4f023a56fa7198c771d2ab1",
+            "f408f85b612a9119fc26924790ae95d68b5510c3abf86b839d3ef8668e507560",
+            "b9fe8fd72e741dfeb069459eb26336ca30725b26f2995b554e424ea8ed70560a",
+            "cf0f7dc152feefb027170dfd05854060ea54fcf660600c9938b95a9d98ee0451",
+            "00d3d1a4c2698822fcfd18129fcc7d7f93fff9516f59cdfcab37349a8bff8371",
+            "0fa2b14ee7edfcd08e33d277e540468472702cc0d3a373a19e2695c97bb30381",
+            "717e15d3fdfff73d9cec6d4fde28bb1d97872addbf655ec574649708399393d4",
+            "2b898f83d81f6f00281f9a57e046fd7f0eb7cb7599a10e3e6ab112f286c79c1a"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 124.18910000000324,
+          "colourMipSha256": [
+            "bd8159001457f0b06fcd6e263f816abe8574e043b949825bf64abedd2ddd5bc1",
+            "8c1318e5028e06e89469822c0e4b3ce6902b2d1d27438fffabb8d9371a0f4664",
+            "792f48ea2b978555ab9be8b06939a36c5e1f29057badc9dc3d536c821a7cfa5a",
+            "b540df8595261fa92dda2061e520065d41cc90aa883dd6d05cd1c44fbd15a470",
+            "2ae868345f7f1f476bfad25221be9cc82a9884c51b48b876d4e17cfc2307005d",
+            "59066a2b78add2930b981e1d3b7487d352a406635e96bb786a41db0670555490",
+            "58072cdaced95bc88cc6153974428fcaf5c2c37321538579ee10c1ea01703561",
+            "8885930d06a3950c54e473c4a72974c088d3c2258a171b9e508bf2815ff20894",
+            "637953a70199bee7c48581d85c047d84057093cd121d06e18cda057d9e96d211",
+            "1cf0bc8be8b3df0af6e1d2e5321a67113aee95401e1d98b55a45569da939cbf4",
+            "92e988801abd0a280a11d6785cdf0765546bd41e3a2e04ab83291f9519589d51"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 108.98809999999867,
+          "colourMipSha256": [
+            "1b757d4acc0aff839ca4a76718b1135af4228e4ad65d6c5ce064d9cd32f4bb15",
+            "c41f6ea9f1057482c1cbfb780897298fdf7df049eab148f57e665bf07f119e73",
+            "80543c1630f79da02a148552d9696a6323631b40e0626b24cf9e8eaf4a1af172",
+            "558482d3a85f18b427ba5163fa0894bce5f40f97237610579fe001c2b582947b",
+            "7d6fff174d97d1f8af38f0f5c58ae72aa13e004357311ea1fd8f775a6442f2af",
+            "fa89220612096e33aaa2ed58944637fc4fb091ced6ea7983480932df1ab7959c",
+            "4ab6f7d9b030ec5d8cd4b0ce9eb89eeda316dda17a07187585a9b5c7a2e0f996",
+            "0a0a8b299b187c3ced1379c088c7e32062b120e904beac98d69073e044185eeb",
+            "f863422de7c66ac60d3f8778ba3f4e2f719d8a76edb2b17dcefe78aaef5102de",
+            "07bf189259ec316850e7efea0251e4f82552ec4c36b6ed78170eeab9e6912618",
+            "318eb7890e2a97dde85a900d3292a55701e25f375acc818b1394883c0159287d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 126.88920000000144,
+          "colourMipSha256": [
+            "67d18e48cc0481e234f0eef5985ed7753c7c161d460f74012c10e64c499912c9",
+            "4daa5d385a791f4e6fef0c75a0b83e1785c3f88f71b579a52324e31aa8fa57d0",
+            "4c68f900924a1c4a6bb2d01265d0c59809b7fa3e5d5c6978f7ca686506f5c05e",
+            "de62df4ef9c0a37e36e1649953380c2ffeedd6354947a715af2f015d58c6e10f",
+            "72d0474a7a807b56760f7a9314f724e87b9f6e50b1376bc44bf5a6c505958091",
+            "f4b752e231d7cfada2df7c0213a7cc6b1c2233e02cf291401b87e931099d6705",
+            "bbb5feacc001daf7534210c5a84d37aa5161b05277c2c872dd57f0e398702a73",
+            "0f45554e34f5025dad344e15b8447d3c559e541718f1ca0d0209e4bb63551768",
+            "fbc3a9a7d4bc2955e636fb3e80cea1be294a91d252dc77c70142f0be4046fa74",
+            "a756b499f8c9ff15fe059d8b28911c072b0026fc6a9f52172c881be34370733e",
+            "3cbf3c428bbb5c318602a336cb7e9dc657bc09ba0f8e183c2dd850d7b597e33a"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 92.4255000000012,
+          "colourMipSha256": [
+            "cd06799595c6d8706c28de201051c8db765919afda2a6a2f3c6c7695b3180832",
+            "307f17ed2a34ce228e29a6a9752c2f4e133841f842798bd68ef0a2ee47aee276",
+            "4f523b649136b9c95c28bd9dcd2272fd04544954ef423d1b59b811172ff1d6ca",
+            "a80326401414aa0dd5c5402149c9bd48b18f1785b4f023a56fa7198c771d2ab1",
+            "f408f85b612a9119fc26924790ae95d68b5510c3abf86b839d3ef8668e507560",
+            "b9fe8fd72e741dfeb069459eb26336ca30725b26f2995b554e424ea8ed70560a",
+            "cf0f7dc152feefb027170dfd05854060ea54fcf660600c9938b95a9d98ee0451",
+            "00d3d1a4c2698822fcfd18129fcc7d7f93fff9516f59cdfcab37349a8bff8371",
+            "0fa2b14ee7edfcd08e33d277e540468472702cc0d3a373a19e2695c97bb30381",
+            "717e15d3fdfff73d9cec6d4fde28bb1d97872addbf655ec574649708399393d4",
+            "2b898f83d81f6f00281f9a57e046fd7f0eb7cb7599a10e3e6ab112f286c79c1a"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 115.64949999999953,
+          "colourMipSha256": [
+            "bd8159001457f0b06fcd6e263f816abe8574e043b949825bf64abedd2ddd5bc1",
+            "8c1318e5028e06e89469822c0e4b3ce6902b2d1d27438fffabb8d9371a0f4664",
+            "792f48ea2b978555ab9be8b06939a36c5e1f29057badc9dc3d536c821a7cfa5a",
+            "b540df8595261fa92dda2061e520065d41cc90aa883dd6d05cd1c44fbd15a470",
+            "2ae868345f7f1f476bfad25221be9cc82a9884c51b48b876d4e17cfc2307005d",
+            "59066a2b78add2930b981e1d3b7487d352a406635e96bb786a41db0670555490",
+            "58072cdaced95bc88cc6153974428fcaf5c2c37321538579ee10c1ea01703561",
+            "8885930d06a3950c54e473c4a72974c088d3c2258a171b9e508bf2815ff20894",
+            "637953a70199bee7c48581d85c047d84057093cd121d06e18cda057d9e96d211",
+            "1cf0bc8be8b3df0af6e1d2e5321a67113aee95401e1d98b55a45569da939cbf4",
+            "92e988801abd0a280a11d6785cdf0765546bd41e3a2e04ab83291f9519589d51"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/philadelphia-hd-04.png",
+      "path": "assets/gpu/philadelphia-hd-04.ktx2",
+      "sourcePngSha256": "991414cdbb6dc978ae2be8b1041ff6db77f173240f543b1f9d0fd5b4def2d1f1",
+      "ktx2Sha256": "1f7863b0758519169aa0411084520f44309eb84857506f1e6adebf8983adfae8",
+      "ktx2Bytes": 2074060,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/plywood.png",
+      "path": "assets/gpu/plywood.ktx2",
+      "sourcePngSha256": "7aedbe3cf76024f64623e16bc7443a0918b3f03c334b093b125ffb558786fef8",
+      "ktx2Sha256": "07c1dd6910ab86b1ddefe842aaec8a2ca6cac5a597851cd080ff9057d15db8d8",
+      "ktx2Bytes": 1739943,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/ramp-panel.png",
+      "path": "assets/gpu/ramp-panel.ktx2",
+      "sourcePngSha256": "a36ca4eb4a6474d6c866d712a58e0be92aa7aa82a577e343e9f57379e18dc188",
+      "ktx2Sha256": "ade249c2a69fa6708a5d859d8c0a96710442962b97b7c31e76b8e05b3db2630a",
+      "ktx2Bytes": 2035860,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-01.png",
+      "path": "assets/gpu/school-ii-hd-01.ktx2",
+      "sourcePngSha256": "a484c52f6ac64415a5646617ea2ea12582146d04ae8071e465c8706e18d8cd96",
+      "ktx2Sha256": "638c56c123228316b30ae68d85c40ce457fbf9f7a46dd99969aca1c356aa765f",
+      "ktx2Bytes": 1875328,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-02.png",
+      "path": "assets/gpu/school-ii-hd-02.ktx2",
+      "sourcePngSha256": "0d71f3a0ef09e8286e052ddcf9281a1f8417ecc559457dd85dcf6cc95efdc94d",
+      "ktx2Sha256": "428813dd6f67f06c11784bb44072dd547cd57138c49ebe79f87bfcc023291067",
+      "ktx2Bytes": 1950622,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-03.png",
+      "path": "assets/gpu/school-ii-hd-03.ktx2",
+      "sourcePngSha256": "dc6e40c4411e9096c5f9871153545b728cf33a96ebd9c472f7e9932600f29be9",
+      "ktx2Sha256": "6ca684207733f3eddb962c380e0189b216c6397543fc1e67c40300ecb0ca5fa9",
+      "ktx2Bytes": 2012243,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-04.png",
+      "path": "assets/gpu/school-ii-hd-04.ktx2",
+      "sourcePngSha256": "7436587c825dc0ef5f02c62f5dd102d23ee875909ef52f27841ca21c57331c6e",
+      "ktx2Sha256": "b329673d4c7a9837c04657d60e2b3f412af0ede3f5d1dfe6740d7c91838a3d86",
+      "ktx2Bytes": 2043604,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-05.png",
+      "path": "assets/gpu/school-ii-hd-05.ktx2",
+      "sourcePngSha256": "1484b3e1a856088adb0368d0798406df644d4bc27fcac0a96921fe20d2cd2db5",
+      "ktx2Sha256": "481b621f0d536862f4cc63c80fbd96efac847e3d0898011ed3152614e7cf8720",
+      "ktx2Bytes": 2062964,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-06.png",
+      "path": "assets/gpu/school-ii-hd-06.ktx2",
+      "sourcePngSha256": "bfff413abfcdd50dad9a37b8a7317a76ef4385462193042171588e61147da001",
+      "ktx2Sha256": "a2bd8108bbffd80ba50e753026038978dc8af4980f25b40005336de5840e6691",
+      "ktx2Bytes": 2066508,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-07.png",
+      "path": "assets/gpu/school-ii-hd-07.ktx2",
+      "sourcePngSha256": "4a36605de7c08c0b9832900b80628b3ab69f25080409fb5083084ca95977e822",
+      "ktx2Sha256": "100f7f22b557378c9fc142394b8b75545df441d8dc6ad88e4df7911610c44db8",
+      "ktx2Bytes": 1982831,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-08.png",
+      "path": "assets/gpu/school-ii-hd-08.ktx2",
+      "sourcePngSha256": "8581134a85824a2c3cf4b8c0a0cbecb6336afb5eef0462104c797cde23e148b5",
+      "ktx2Sha256": "d3b0fa0b2839e69b95d7b06f12b972b7da6c3e5f35652ee008b52d7a9519c84d",
+      "ktx2Bytes": 2079936,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-09.png",
+      "path": "assets/gpu/school-ii-hd-09.ktx2",
+      "sourcePngSha256": "06a816bd97d4f902cb01706fd087fc925d9e724760e76e6cee5c25864f79067e",
+      "ktx2Sha256": "c20b9b6a18c8016403af56f010f7b987f3d697f631f0adeb80e24a0fe8aae759",
+      "ktx2Bytes": 2058277,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-10.png",
+      "path": "assets/gpu/school-ii-hd-10.ktx2",
+      "sourcePngSha256": "5e5e16b04653a790df9ab7800728a68ebcaadbd29d7d06031614ad576f1fc0e9",
+      "ktx2Sha256": "d18fb14b36cf2c7eed8cbc1bbbea3823a4d25c2406c73b00eaefe403c44f73da",
+      "ktx2Bytes": 2064183,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-11.png",
+      "path": "assets/gpu/school-ii-hd-11.ktx2",
+      "sourcePngSha256": "786f722ca18fae023a3751709b5bffe84b4c91bef9facf7c02cb259e7f884981",
+      "ktx2Sha256": "a8b52ba5e9ff082da3ae23ee98095207598934269f95544006139e58434b1027",
+      "ktx2Bytes": 1999704,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-12.png",
+      "path": "assets/gpu/school-ii-hd-12.ktx2",
+      "sourcePngSha256": "135830131121147dcea50490c2afb6c0277459b4ee944db9dad61555ea1bdc5d",
+      "ktx2Sha256": "e8bc794f46aed109c92eb97e6ee360fc4f1a692c6babab2f890959f07644cd81",
+      "ktx2Bytes": 2072391,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-13.png",
+      "path": "assets/gpu/school-ii-hd-13.ktx2",
+      "sourcePngSha256": "35652ffb0890c1a0304f9bab6a4e414cc70be261ad64dbe8d6ba15b56b6c3a3f",
+      "ktx2Sha256": "3fff954bc2ad58b155da826508754f922196ac45120fd9e7e81b11a0cd5ea57f",
+      "ktx2Bytes": 2056313,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/school-ii-hd-14.png",
+      "path": "assets/gpu/school-ii-hd-14.ktx2",
+      "sourcePngSha256": "a2c2e9213b66b29646457a431188267973c709dccf83556aba0d7f5c34c3ad25",
+      "ktx2Sha256": "0826bd90fd165a2f167fe9188b5ec3bc752de9b0307ce6b941877035730e4525",
+      "ktx2Bytes": 1458939,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    },
+    {
+      "source": "assets/hd/skater-burnquist.png",
+      "path": "assets/gpu/skater-burnquist.ktx2",
+      "sourcePngSha256": "4427165387f6b1c9e6c9a8092940000472523ded64b3d5187cf241e74cd46bbe",
+      "ktx2Sha256": "52511ece1170e4ae880113c5848a4e3381441803c0b4ab5d2406e22ad2fba897",
+      "ktx2Bytes": 1462795,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 96.9926000000014,
+          "colourMipSha256": [
+            "d2e34807de0c559bbcf86616cf9fb69a726535bc1afe646b40ac47c552af577f",
+            "0320a7c7c4a41e54c0c6a846e2d99691b56640832be3b17073ad786e50108b53",
+            "9a6b9578940c724d2fccbf3bfcdf9e23c5f7952cdf099d04634d2816082f3796",
+            "45794417658f55372841b42949b5cf956b97cf21ca845c1260fb7b310b85d370",
+            "511fe9c09390e454d9c1ec275bd10035a5ba6a58fa49527d3979bbc1c7ecad08",
+            "07888990cbf7ade47a5bf1b7f2b125018acf53ab65df6ccfd75f13db8704bc1c",
+            "1b6c6185ec23e7b92a3c666efa3c04aeae164e7e22af7efc1f2bae0fa5d13604",
+            "b2c509afff77a7e592e7238bab4a0bbbea440c39babddd9bf63654a4441b03fe",
+            "23dab546aa3d2cd1fada29f22363fff1328e75d433c4dd2c73de7268439a18cf",
+            "2cf7e3510b30814cea8eedd93bd30c47249f6b010e942cd62c5b3674a56531ef",
+            "8d2327b4bc247dd02eb232dac25f594437caf5b91f8ebf1c8da2ebed3874b877"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 55.024499999999534,
+          "colourMipSha256": [
+            "66c673988056c61e3ad7f67d75602b0e5f9647ab542a2883694cf575593cb14c",
+            "92b017c6d2d7f32e698b8a2ecf6a6f8d43b6fd931dbd7bfd4128b0b94534a1ce",
+            "c51f33574df7000f1dd52d86c0a6eb7174030ad4195ad5cb04505364148a315d",
+            "4b86aad9a04bd25928773785b3e96cfa684112b01d096d95f1dcb585f445a5a6",
+            "928212e8a14d7fc20d107d44b02e874f2542d688afadf722d4b04c0208b0e41e",
+            "86d774c3b0c20249794b64530748fbf2afdc89e4c779c4160f2ced602c4a5a1c",
+            "5ca401fa669af79c4faeb1de077e4db060e2521795cad6e9b4962c036eabcdf8",
+            "23e55710f46e36cdb5f5709a262112b1103a5d3cf6d542161675e497b5a24256",
+            "2feb8c1d76d5f20ca8548035f9c1d216c459e67173b9dcdde84e9ed717abbc6b",
+            "fdf4bfb707e5e6a4b241599be88694cbb1def8f412d9b5923670b47fa9f89a0c",
+            "e6afa74c362e714540c36b220237efc7cb5b64f824e2899e06fa244821484d9b"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 94.71750000000247,
+          "colourMipSha256": [
+            "2c559674fc6468c5e8654ad1e9b658f876db3e170c3372f05d81dfafedaafa2a",
+            "fa1f92d92feb37e9cf9963718b6ac020c595fcdb3fbdf5989d15076808017bc4",
+            "e266a978ca0fe80d5fce71680aa4de1a68b339c1ddef72c8b8ef1175cab219d6",
+            "30176bd4f31ead555d47f09a8d1d2e271084e3ea63780e80c81c1ef91d2f6b6b",
+            "3d75b2bdba9433621119f762aef5314b1be6789c415b39093a84b2d4ab4d257a",
+            "2668644f7a9f835dc0b01f0fd98758c19616d7608225614282db40555a5402d4",
+            "9d2164e2d0c9b9b789965abcd473f6d88d304152f7d563388a3be5a028ff3892",
+            "0dfe9e4b6385a6fb7f1f766ff8a0a8600ff0609a16f139ba93abf2693603516c",
+            "17eb829c9e7bf4be2277365de040f9d154d365612495f32e8614e8db73a68e6f",
+            "55cad77ae02f079dde756e8207bd081090bccb3f552d1179947ab8c950c6f4e3",
+            "2801ba44d159a363d87460a0657ae16376994ab92add4d3c6c36407972247e94"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 97.24579999999696,
+          "colourMipSha256": [
+            "667044651ae274daa9d025e3319fea1d2481eadff84973d25ac09b58c91d1679",
+            "7f40319635368198c0a70420336fe4423a2df83d0ea359df32db99908b7d074e",
+            "6cd30cca2725247eb8dd5c805b8fce4976195010899ec2841933e884bcfe8ff6",
+            "7a1835dc2143c73c1968dfb03b8e34a8cc2daac519e2822882a441801bc35d6d",
+            "55463e75290603bea4367906b3348dc1e8bb9101810b54ee8349fa8ff39b16d3",
+            "55de580da1f751391cdea6ee1988a5c363767018d879fbcad4d5b6c19755bfe1",
+            "a7049c6d2c9689294f5cff0657f6383056c29aaa742f1457d43c6eb0a0d015cc",
+            "248e9231936f38df598dac52be08e8bc677b927afc801a60996208771738a68a",
+            "f6ee46e78a53ad75ba92a27610988ab87204b41de28edaee34602c9eadcab9aa",
+            "6abef1f51bffa05e344401c13000b822d8b29b861d672c15525d4da645258a85",
+            "2455f2022d063e2e481b6fd22d477b5e9a2cbbefb7d39a527dd2b1bcea33f663"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 94.29140000000189,
+          "colourMipSha256": [
+            "d2e34807de0c559bbcf86616cf9fb69a726535bc1afe646b40ac47c552af577f",
+            "0320a7c7c4a41e54c0c6a846e2d99691b56640832be3b17073ad786e50108b53",
+            "9a6b9578940c724d2fccbf3bfcdf9e23c5f7952cdf099d04634d2816082f3796",
+            "45794417658f55372841b42949b5cf956b97cf21ca845c1260fb7b310b85d370",
+            "511fe9c09390e454d9c1ec275bd10035a5ba6a58fa49527d3979bbc1c7ecad08",
+            "07888990cbf7ade47a5bf1b7f2b125018acf53ab65df6ccfd75f13db8704bc1c",
+            "1b6c6185ec23e7b92a3c666efa3c04aeae164e7e22af7efc1f2bae0fa5d13604",
+            "b2c509afff77a7e592e7238bab4a0bbbea440c39babddd9bf63654a4441b03fe",
+            "23dab546aa3d2cd1fada29f22363fff1328e75d433c4dd2c73de7268439a18cf",
+            "2cf7e3510b30814cea8eedd93bd30c47249f6b010e942cd62c5b3674a56531ef",
+            "8d2327b4bc247dd02eb232dac25f594437caf5b91f8ebf1c8da2ebed3874b877"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 254.5724999999984,
+          "colourMipSha256": [
+            "66c673988056c61e3ad7f67d75602b0e5f9647ab542a2883694cf575593cb14c",
+            "92b017c6d2d7f32e698b8a2ecf6a6f8d43b6fd931dbd7bfd4128b0b94534a1ce",
+            "c51f33574df7000f1dd52d86c0a6eb7174030ad4195ad5cb04505364148a315d",
+            "4b86aad9a04bd25928773785b3e96cfa684112b01d096d95f1dcb585f445a5a6",
+            "928212e8a14d7fc20d107d44b02e874f2542d688afadf722d4b04c0208b0e41e",
+            "86d774c3b0c20249794b64530748fbf2afdc89e4c779c4160f2ced602c4a5a1c",
+            "5ca401fa669af79c4faeb1de077e4db060e2521795cad6e9b4962c036eabcdf8",
+            "23e55710f46e36cdb5f5709a262112b1103a5d3cf6d542161675e497b5a24256",
+            "2feb8c1d76d5f20ca8548035f9c1d216c459e67173b9dcdde84e9ed717abbc6b",
+            "fdf4bfb707e5e6a4b241599be88694cbb1def8f412d9b5923670b47fa9f89a0c",
+            "e6afa74c362e714540c36b220237efc7cb5b64f824e2899e06fa244821484d9b"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 78.06880000000092,
+          "colourMipSha256": [
+            "2c559674fc6468c5e8654ad1e9b658f876db3e170c3372f05d81dfafedaafa2a",
+            "fa1f92d92feb37e9cf9963718b6ac020c595fcdb3fbdf5989d15076808017bc4",
+            "e266a978ca0fe80d5fce71680aa4de1a68b339c1ddef72c8b8ef1175cab219d6",
+            "30176bd4f31ead555d47f09a8d1d2e271084e3ea63780e80c81c1ef91d2f6b6b",
+            "3d75b2bdba9433621119f762aef5314b1be6789c415b39093a84b2d4ab4d257a",
+            "2668644f7a9f835dc0b01f0fd98758c19616d7608225614282db40555a5402d4",
+            "9d2164e2d0c9b9b789965abcd473f6d88d304152f7d563388a3be5a028ff3892",
+            "0dfe9e4b6385a6fb7f1f766ff8a0a8600ff0609a16f139ba93abf2693603516c",
+            "17eb829c9e7bf4be2277365de040f9d154d365612495f32e8614e8db73a68e6f",
+            "55cad77ae02f079dde756e8207bd081090bccb3f552d1179947ab8c950c6f4e3",
+            "2801ba44d159a363d87460a0657ae16376994ab92add4d3c6c36407972247e94"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 88.27170000000478,
+          "colourMipSha256": [
+            "667044651ae274daa9d025e3319fea1d2481eadff84973d25ac09b58c91d1679",
+            "7f40319635368198c0a70420336fe4423a2df83d0ea359df32db99908b7d074e",
+            "6cd30cca2725247eb8dd5c805b8fce4976195010899ec2841933e884bcfe8ff6",
+            "7a1835dc2143c73c1968dfb03b8e34a8cc2daac519e2822882a441801bc35d6d",
+            "55463e75290603bea4367906b3348dc1e8bb9101810b54ee8349fa8ff39b16d3",
+            "55de580da1f751391cdea6ee1988a5c363767018d879fbcad4d5b6c19755bfe1",
+            "a7049c6d2c9689294f5cff0657f6383056c29aaa742f1457d43c6eb0a0d015cc",
+            "248e9231936f38df598dac52be08e8bc677b927afc801a60996208771738a68a",
+            "f6ee46e78a53ad75ba92a27610988ab87204b41de28edaee34602c9eadcab9aa",
+            "6abef1f51bffa05e344401c13000b822d8b29b861d672c15525d4da645258a85",
+            "2455f2022d063e2e481b6fd22d477b5e9a2cbbefb7d39a527dd2b1bcea33f663"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-campbell.png",
+      "path": "assets/gpu/skater-campbell.ktx2",
+      "sourcePngSha256": "b36755ebd4b7f8356e108aa3e17b5faced48a71205e277e659d4ce54c3c35815",
+      "ktx2Sha256": "60f502f5549396354d0ce6ed0d433eea96d9677bd5acc261a1fd26f1b6851152",
+      "ktx2Bytes": 1235712,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 91.5659999999989,
+          "colourMipSha256": [
+            "73e8cb2260d9b43a78aa3c339ce3a6f96e82707dba4d4a1bcc7c80117438bc39",
+            "520515f31c13c7b6a6d059ef5a304819deab7fb0c8b28459abf44b50ae857886",
+            "282a655e228d1e3b7666850cbd89085a5cb5cd4c5121cdc62db04e8bb53eb77e",
+            "126375614da8eef1d9925baeca761a17625491664ecc522b7e9da3a4e956629d",
+            "f5e0b632fe39037152a829610a4d004bca516ab873494bb4cd639fcfa7807fb2",
+            "e67f6609959e6ac5af84c42ba453156fa7e3b5369010eaaf8d3185a5476ae152",
+            "4c43aafa92b69b2f1ef84a53b1f526f03ff5f7e2082dd1aea690bd428a1de40d",
+            "aaa1894fd4de2c898a82af9fce2ba73d0b93bf2960d27ee5538b7ccfcb0b2a44",
+            "470baa64acfe7f851b8f66cad2f63e9276b99434807870c3ff6a7a8d55bee5da",
+            "035d32f79ed02a2d5ecdbb8521c820785391de496f97e41889380c0598c21351",
+            "dd3c4296163bd8ca3bb0f7905b4fda836b7a136373336f18cc2b31c52c3cf5aa"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 47.72929999999906,
+          "colourMipSha256": [
+            "a5ed5959356a756f7707799d24511a5390863a016154d289541baea11489cbac",
+            "75bb67390c6021adac11cc54f2d4681fe504516b0ee261e1b2a4024c5a6a8d99",
+            "a08de57cd60b72ca35c03c60e985b8c4453c20f928998fc345b19522b292a610",
+            "b0b84061f3cfad233394bcf037a402ce3802a6cb3b26a22384cafcbb3fb9f56c",
+            "84bdc4c75da58ded57a95f3df03a0946987f220465d8a87222947a0a7a60534a",
+            "83b541479f50c2dff2f83d6a9bf2a0d4e4e3efa3a883031d3250ca028031fe53",
+            "d087a6e89b8753f644fd24e26a3b04d0807c2596cae9c49d38dfba711607966f",
+            "ee4be57b4025191c9105d35bb31d205f86c4f078f3ee4bd51b1ac71b5e393e44",
+            "92f333999221d8e9548d1e6e1932ef0cf7c593b240b0a8d39e23ff99312af0c2",
+            "086e156971bfd5e492c4855610c7ff6e0db795912062658d216a8cd6fefa53b3",
+            "856fc069b290202fa047e19aa80bb483075c5cdc54963724333bfb3d0be50a75"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 85.92879999999786,
+          "colourMipSha256": [
+            "2ad3b1932e95f0e4dcca7c3bdd7e328c237767179a6092e2a6248c2699e1eca0",
+            "d361711a132770cba57b982a4ea09b5aa2ad4b2d9bfa849918f66be835019a6e",
+            "3d36ffbbf9ed810f2761108a4f316c047d555285865a0045c7939a64f5d3eb66",
+            "eb24a2d299c00128608cafdc7ad7831dee814d4667d2a8245d54017eb42be642",
+            "58f601e80bec4fce34c7a143ab0b501aeab45a262b79eb8647972bcae7648f84",
+            "f6c0dfd44177d626d47b14fe8d4ea8f8974cdeaef9449efb3373ec961bc43bab",
+            "7feacb25b76d8841902c50bb462c29b576d566dbbaf3baae7d77b9aaa310f671",
+            "1a24a413a03e7a4941b8adb8f6bd33fe8852f11992b8883308cd5dfbbb1618f7",
+            "cec9e82b1722b3db593ccb162aa1cec845f9a6fb636a5f0999e1e0c30e29f942",
+            "d4d7ad8083ee3dfa3993e8a2a14aa407b5754c3ea2309088b9c00b3a2f197507",
+            "3ecdd9e5d10cbfc3486f33af104e3f331b7cae0845e99b17b109a5cbd18fb354"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 91.74020000000019,
+          "colourMipSha256": [
+            "f317398ff39e203dd01dbdd5bc4133afafa18ca280e3590c43f311f605906d74",
+            "7dcb35a957f3d61563bbe1198da434a9a959c4dbc95492dc9b1b3ebf1de55e3e",
+            "6a05649e8a7ac71d1a8e2fa23da4bee7ee57338d84bc2c4e3dacf1b2bd1de522",
+            "9d72f159d8abeeac95b4ef616d30f548219718da1f347458eadf6783e391030c",
+            "f6a08d247f5cfde83a98a6fb41b22b5bf85400ada81ee8a125d4e4296e80c946",
+            "e8517851d95b985814fa15d8cffffeed4fa20265e6c362b6473e7238eb0914b0",
+            "0440c4c9a4b794a9196d8931822904fe9bc882189a7b0b222c3138fb031da5d9",
+            "4a1e85269a11fa9b1a4a775c4224e536ce301c73f1387a311b9812f46f9ef43e",
+            "2a82d0dba25e52c2c34a8f33ddcd2f5b0a1b46623349efe57ecf08c6625b5adb",
+            "8d877ca1b80b122ab81b7e1a1e317b80f5ee2a2877dc0d234d457289aa5ced05",
+            "4a15486c76614d48283919bd5ea69ecc4c58c64275e7c217758eeef51fa92607"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 92.1942999999992,
+          "colourMipSha256": [
+            "73e8cb2260d9b43a78aa3c339ce3a6f96e82707dba4d4a1bcc7c80117438bc39",
+            "520515f31c13c7b6a6d059ef5a304819deab7fb0c8b28459abf44b50ae857886",
+            "282a655e228d1e3b7666850cbd89085a5cb5cd4c5121cdc62db04e8bb53eb77e",
+            "126375614da8eef1d9925baeca761a17625491664ecc522b7e9da3a4e956629d",
+            "f5e0b632fe39037152a829610a4d004bca516ab873494bb4cd639fcfa7807fb2",
+            "e67f6609959e6ac5af84c42ba453156fa7e3b5369010eaaf8d3185a5476ae152",
+            "4c43aafa92b69b2f1ef84a53b1f526f03ff5f7e2082dd1aea690bd428a1de40d",
+            "aaa1894fd4de2c898a82af9fce2ba73d0b93bf2960d27ee5538b7ccfcb0b2a44",
+            "470baa64acfe7f851b8f66cad2f63e9276b99434807870c3ff6a7a8d55bee5da",
+            "035d32f79ed02a2d5ecdbb8521c820785391de496f97e41889380c0598c21351",
+            "dd3c4296163bd8ca3bb0f7905b4fda836b7a136373336f18cc2b31c52c3cf5aa"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 150.9896000000008,
+          "colourMipSha256": [
+            "a5ed5959356a756f7707799d24511a5390863a016154d289541baea11489cbac",
+            "75bb67390c6021adac11cc54f2d4681fe504516b0ee261e1b2a4024c5a6a8d99",
+            "a08de57cd60b72ca35c03c60e985b8c4453c20f928998fc345b19522b292a610",
+            "b0b84061f3cfad233394bcf037a402ce3802a6cb3b26a22384cafcbb3fb9f56c",
+            "84bdc4c75da58ded57a95f3df03a0946987f220465d8a87222947a0a7a60534a",
+            "83b541479f50c2dff2f83d6a9bf2a0d4e4e3efa3a883031d3250ca028031fe53",
+            "d087a6e89b8753f644fd24e26a3b04d0807c2596cae9c49d38dfba711607966f",
+            "ee4be57b4025191c9105d35bb31d205f86c4f078f3ee4bd51b1ac71b5e393e44",
+            "92f333999221d8e9548d1e6e1932ef0cf7c593b240b0a8d39e23ff99312af0c2",
+            "086e156971bfd5e492c4855610c7ff6e0db795912062658d216a8cd6fefa53b3",
+            "856fc069b290202fa047e19aa80bb483075c5cdc54963724333bfb3d0be50a75"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 68.71460000000297,
+          "colourMipSha256": [
+            "2ad3b1932e95f0e4dcca7c3bdd7e328c237767179a6092e2a6248c2699e1eca0",
+            "d361711a132770cba57b982a4ea09b5aa2ad4b2d9bfa849918f66be835019a6e",
+            "3d36ffbbf9ed810f2761108a4f316c047d555285865a0045c7939a64f5d3eb66",
+            "eb24a2d299c00128608cafdc7ad7831dee814d4667d2a8245d54017eb42be642",
+            "58f601e80bec4fce34c7a143ab0b501aeab45a262b79eb8647972bcae7648f84",
+            "f6c0dfd44177d626d47b14fe8d4ea8f8974cdeaef9449efb3373ec961bc43bab",
+            "7feacb25b76d8841902c50bb462c29b576d566dbbaf3baae7d77b9aaa310f671",
+            "1a24a413a03e7a4941b8adb8f6bd33fe8852f11992b8883308cd5dfbbb1618f7",
+            "cec9e82b1722b3db593ccb162aa1cec845f9a6fb636a5f0999e1e0c30e29f942",
+            "d4d7ad8083ee3dfa3993e8a2a14aa407b5754c3ea2309088b9c00b3a2f197507",
+            "3ecdd9e5d10cbfc3486f33af104e3f331b7cae0845e99b17b109a5cbd18fb354"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 75.92820000000211,
+          "colourMipSha256": [
+            "f317398ff39e203dd01dbdd5bc4133afafa18ca280e3590c43f311f605906d74",
+            "7dcb35a957f3d61563bbe1198da434a9a959c4dbc95492dc9b1b3ebf1de55e3e",
+            "6a05649e8a7ac71d1a8e2fa23da4bee7ee57338d84bc2c4e3dacf1b2bd1de522",
+            "9d72f159d8abeeac95b4ef616d30f548219718da1f347458eadf6783e391030c",
+            "f6a08d247f5cfde83a98a6fb41b22b5bf85400ada81ee8a125d4e4296e80c946",
+            "e8517851d95b985814fa15d8cffffeed4fa20265e6c362b6473e7238eb0914b0",
+            "0440c4c9a4b794a9196d8931822904fe9bc882189a7b0b222c3138fb031da5d9",
+            "4a1e85269a11fa9b1a4a775c4224e536ce301c73f1387a311b9812f46f9ef43e",
+            "2a82d0dba25e52c2c34a8f33ddcd2f5b0a1b46623349efe57ecf08c6625b5adb",
+            "8d877ca1b80b122ab81b7e1a1e317b80f5ee2a2877dc0d234d457289aa5ced05",
+            "4a15486c76614d48283919bd5ea69ecc4c58c64275e7c217758eeef51fa92607"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-glifberg.png",
+      "path": "assets/gpu/skater-glifberg.ktx2",
+      "sourcePngSha256": "4cb1a9e1de7ffda0ccc370b1fe3eca9e00291d091ae8b35f8abdb7fb3185d564",
+      "ktx2Sha256": "1d5b3882ad1c44118e3bfc0d0a65a8a7fb2428d5a1aec3d05222b857d8ee7fae",
+      "ktx2Bytes": 1225671,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 88.8143999999993,
+          "colourMipSha256": [
+            "0f95494b3a0e362c3159a18667c1295b0cdaa08e5224f9d86b1df0e74bbafd74",
+            "5a84191cff45ff59c54b8aea50dc8a97f0e1dda142cb6844021138846b4b36ba",
+            "4f215d9f532ddf8e8f69318768aad78007600172799ff7c4c1c8e94fc40795bc",
+            "61fd259e0b6f0991c4479444e8cb89a1798ddbe7f332fc4b0f9969a41cafd51f",
+            "54c0c334302919a3381e05da01d89f3bd9942f476c3239552e4230207034fa2d",
+            "bd35d0b745c61e0413b63958b48f1960cab756652a51966cb19bb7085d1abe34",
+            "b4d1a9604e47c50555a2e80792758367ce5b56fca4e8d604191a0fa7a8302fb1",
+            "034c62a81e89397da5fd2d22caaa01844b7047d6cb69094930bdff3ee04f4a2f",
+            "e6fbc2d949c5445ccc423b0908a6f1aeb2bae7967c05bed1314ea0b4a1df59b2",
+            "171c1d40e6c37c856e8582fe69b39e359ba1018d1f3b9da876b83bdf9cb7f4fb",
+            "71aaec80cd8d7f7af9874dc2a9a1a15638b489d7b26f5fc82285edf925c1627d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 56.44220000000132,
+          "colourMipSha256": [
+            "f92b80e7e5b56ace7a94eea30e1af3f59b24f879e1312f19fb73cceac5fc9f41",
+            "bc7c2b093a42ea64bd39b11b760154b28fba15aec30d5aa35bb280954517aedd",
+            "b543001596203c6b4091b0a24ebb24dba7c969c8e1b80891afcfe32872d894b6",
+            "5c48fd7af39c74a1374040fd1f4ace1a3628c213d219463a77cb8d1ee96f663e",
+            "2bded6649dde017bcec058441246092b6bc54f293e6e25f3197be8e934917b38",
+            "c87ce746972b42e49749134ffe6a5e59b0ac00c1118fbfb52835ad6146c566ad",
+            "88c493401250b55eea881d7a1d17800dacc7a51c0b38a0a633eeb8f0d91af6d9",
+            "c302b0060a5e86f9c446680276b7efb13d0ca6505e8898e7804deb0ce30777f4",
+            "36f4d397eb31a1323219c696edadd51a81f2afd9502d08eeb1f636327a152b7b",
+            "03d4531fed1537661dba4b46e42f4640f451c6e2c9a431eb48499eec575b9b9a",
+            "eee6dc1e95ff24059df04f3fd250eaf89a733ce5d21938285a744ca7030ebf37"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 77.33980000000156,
+          "colourMipSha256": [
+            "0064b08c6a0f8aa6efe452835ad44a6f2ccee55ecef032208d432f6245788426",
+            "9c10de6332817a61ee8970e487b3990fd15706f6ec53fbec5f1df58eb3c3310c",
+            "aad43ae25e1c41e960f99df529988f06a315512ce6446d1e5523b82f4d89b78e",
+            "c15122cebb3f38750e27e13e3cef727cc837fb8352dadff4f882fe72a590af54",
+            "cb38cfb5df8f19e70d840fabdde59b2ed3a6776667015d82575a379e2b9aca4e",
+            "5032a285d2c9853c0a6b552f02bdb2e28c575cdbace107ab557257855c70ee66",
+            "16521fa2532d990f8e2ca27c0a7842da1e7a0fe05cbc59954ae30217963f5468",
+            "d219b2ed88d9521a10232d972eb0c9a7238533ba70eb5ff21c6305baa45e335c",
+            "8f9cfe9dff1ad4c2592b952dc41b9eed62cc308a6aa3b7d79b1e5ff7633ce6e0",
+            "b10b854ea27c8882ec33c0d211846d33462951f4bc0adb3a76e49ae506fc9948",
+            "720b69a25e11fa7aa91372226c8d1fb0a2af3fe3ae5219440cfd97d535969253"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 113.46680000000197,
+          "colourMipSha256": [
+            "d5d0f876761d1248144ee5d12d3856067e13649750378db913df423e02dfe9e0",
+            "9b62d2e9838ea8e9ae8ef65c9d3280600e50ab8a94ff962181628f988992ff08",
+            "5c3e557abaf9d64acae835167c9cf9548832eabb249f0263382811d69779f68f",
+            "311dd4fb057dd9678e713010334502e4ceb53ce500d9f6d67c6d1d6b7a3bbad2",
+            "5a6e80e0ccb428e44712fedba0fd307c54ef7becde39b306148a4b8277cb95cd",
+            "bfa9f570522c53e05d9e45a06a9b8a044ce81d68baf2e448145e32bf930773e7",
+            "40e2597423655cc1f0e8bb70fc252cffe9fc7e03449bf713750b5fbe9951268d",
+            "e170ed6f10125a20c01383ad6c4b7e72fccaa4b2c236b37a212345c62cf5c5f1",
+            "b26d6764dd02f33004518a1b13627a05b58f4f335e51ebf28a3e67968ff4a13a",
+            "a3cfce0567a16afa354b0b31c6ff90853d78c3988907dfdb591ec90043f1f3b6",
+            "01d261e97338445066017c605a0f7f9196fe10759f5bb0dedd315f65d1fadb56"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 87.16229999999996,
+          "colourMipSha256": [
+            "0f95494b3a0e362c3159a18667c1295b0cdaa08e5224f9d86b1df0e74bbafd74",
+            "5a84191cff45ff59c54b8aea50dc8a97f0e1dda142cb6844021138846b4b36ba",
+            "4f215d9f532ddf8e8f69318768aad78007600172799ff7c4c1c8e94fc40795bc",
+            "61fd259e0b6f0991c4479444e8cb89a1798ddbe7f332fc4b0f9969a41cafd51f",
+            "54c0c334302919a3381e05da01d89f3bd9942f476c3239552e4230207034fa2d",
+            "bd35d0b745c61e0413b63958b48f1960cab756652a51966cb19bb7085d1abe34",
+            "b4d1a9604e47c50555a2e80792758367ce5b56fca4e8d604191a0fa7a8302fb1",
+            "034c62a81e89397da5fd2d22caaa01844b7047d6cb69094930bdff3ee04f4a2f",
+            "e6fbc2d949c5445ccc423b0908a6f1aeb2bae7967c05bed1314ea0b4a1df59b2",
+            "171c1d40e6c37c856e8582fe69b39e359ba1018d1f3b9da876b83bdf9cb7f4fb",
+            "71aaec80cd8d7f7af9874dc2a9a1a15638b489d7b26f5fc82285edf925c1627d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 60.510699999998906,
+          "colourMipSha256": [
+            "f92b80e7e5b56ace7a94eea30e1af3f59b24f879e1312f19fb73cceac5fc9f41",
+            "bc7c2b093a42ea64bd39b11b760154b28fba15aec30d5aa35bb280954517aedd",
+            "b543001596203c6b4091b0a24ebb24dba7c969c8e1b80891afcfe32872d894b6",
+            "5c48fd7af39c74a1374040fd1f4ace1a3628c213d219463a77cb8d1ee96f663e",
+            "2bded6649dde017bcec058441246092b6bc54f293e6e25f3197be8e934917b38",
+            "c87ce746972b42e49749134ffe6a5e59b0ac00c1118fbfb52835ad6146c566ad",
+            "88c493401250b55eea881d7a1d17800dacc7a51c0b38a0a633eeb8f0d91af6d9",
+            "c302b0060a5e86f9c446680276b7efb13d0ca6505e8898e7804deb0ce30777f4",
+            "36f4d397eb31a1323219c696edadd51a81f2afd9502d08eeb1f636327a152b7b",
+            "03d4531fed1537661dba4b46e42f4640f451c6e2c9a431eb48499eec575b9b9a",
+            "eee6dc1e95ff24059df04f3fd250eaf89a733ce5d21938285a744ca7030ebf37"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 66.97190000000046,
+          "colourMipSha256": [
+            "0064b08c6a0f8aa6efe452835ad44a6f2ccee55ecef032208d432f6245788426",
+            "9c10de6332817a61ee8970e487b3990fd15706f6ec53fbec5f1df58eb3c3310c",
+            "aad43ae25e1c41e960f99df529988f06a315512ce6446d1e5523b82f4d89b78e",
+            "c15122cebb3f38750e27e13e3cef727cc837fb8352dadff4f882fe72a590af54",
+            "cb38cfb5df8f19e70d840fabdde59b2ed3a6776667015d82575a379e2b9aca4e",
+            "5032a285d2c9853c0a6b552f02bdb2e28c575cdbace107ab557257855c70ee66",
+            "16521fa2532d990f8e2ca27c0a7842da1e7a0fe05cbc59954ae30217963f5468",
+            "d219b2ed88d9521a10232d972eb0c9a7238533ba70eb5ff21c6305baa45e335c",
+            "8f9cfe9dff1ad4c2592b952dc41b9eed62cc308a6aa3b7d79b1e5ff7633ce6e0",
+            "b10b854ea27c8882ec33c0d211846d33462951f4bc0adb3a76e49ae506fc9948",
+            "720b69a25e11fa7aa91372226c8d1fb0a2af3fe3ae5219440cfd97d535969253"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 77.33049999999639,
+          "colourMipSha256": [
+            "d5d0f876761d1248144ee5d12d3856067e13649750378db913df423e02dfe9e0",
+            "9b62d2e9838ea8e9ae8ef65c9d3280600e50ab8a94ff962181628f988992ff08",
+            "5c3e557abaf9d64acae835167c9cf9548832eabb249f0263382811d69779f68f",
+            "311dd4fb057dd9678e713010334502e4ceb53ce500d9f6d67c6d1d6b7a3bbad2",
+            "5a6e80e0ccb428e44712fedba0fd307c54ef7becde39b306148a4b8277cb95cd",
+            "bfa9f570522c53e05d9e45a06a9b8a044ce81d68baf2e448145e32bf930773e7",
+            "40e2597423655cc1f0e8bb70fc252cffe9fc7e03449bf713750b5fbe9951268d",
+            "e170ed6f10125a20c01383ad6c4b7e72fccaa4b2c236b37a212345c62cf5c5f1",
+            "b26d6764dd02f33004518a1b13627a05b58f4f335e51ebf28a3e67968ff4a13a",
+            "a3cfce0567a16afa354b0b31c6ff90853d78c3988907dfdb591ec90043f1f3b6",
+            "01d261e97338445066017c605a0f7f9196fe10759f5bb0dedd315f65d1fadb56"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-hawk.png",
+      "path": "assets/gpu/skater-hawk.ktx2",
+      "sourcePngSha256": "0df9114f473fa612a9b2236a5c815836282990f9f5d721c2869db83e1bb69a4d",
+      "ktx2Sha256": "e27ead582702387a3f2034233b122688ac270b0c87a31e928673591cdd5ee857",
+      "ktx2Bytes": 1806727,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 108.92250000000058,
+          "colourMipSha256": [
+            "9bc571ec84b3ba3b43c96f035e5429fb6c4e6e00181a9abd8527325f0db913b9",
+            "e757d2cb65d30b1dae84db84c6fee98bb2eca6c5cdc47c51d1487335ad0a1568",
+            "1a91293a0233a996ceaabdf37c78762d3216e5b3930f306ba7efeb922f2cadae",
+            "ae656812408937d7e38e15764642dcccf5d6b6748f7608780b82a6c8b9c2396d",
+            "e6e3040124073e6e37e8c0815771c49daaf980ccb48499768868e18f746a574e",
+            "9db18f5db1f452f1327ac3ba4d7f9beaadc637a93f1ec7fdaea70a66b95e1131",
+            "501cbe5cd788d3b64241194bf3d7bea88642eb722a584ef3d92d720115758499",
+            "fc0024758068a9020cb684c69a6c9fd2f1e7d7a7465eeb41cda0c0fd323f8095",
+            "d93e3f4cccc804945b0b0405c8bf50339b74b4e06b5b66a1dbb5bdbdfdb65f81",
+            "559d3fd43550244ca28c80a8623ffd3d58614da73cf9ca6098b4150f9be161cb",
+            "c74ef5f1b258e935fa51be110707c361402be0ac6732c42a210c9107c4e06a4a"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 68.48760000000038,
+          "colourMipSha256": [
+            "0640761d12630c866853099b9108e5362db2114be95a34ecdbf0146299e788ba",
+            "21e839f78af18000562712a7ee73fde512e67680bbf008d6b4d6160963d270a7",
+            "f9907c688dcbbe793f8c2259191f676fb113ce1f58075eac58f38d37a947e6b3",
+            "50eb700a87fc8146f63382a1db83a27465bf7d526279daa681c24e987f1bb105",
+            "e0328979442691f9d84211be434eacedd2c4c17ef349ae80b67976f2c8fb2e06",
+            "e3eccdba8ac812bc6f2f9ca74343742537705f50e6df906fe0f0f6463ca86d2d",
+            "cf04a6c6df884937178cd683302bda3a39df3d7cbb52e561e6f9353fedda9def",
+            "459a5dec0fc0f8569847a7cfedcd8789a78464146dc8f5a02de64674e1fd2b53",
+            "e0d812350e16e6ab0d4b3c0ba6d4e91ecb7809ac2d3be332a093b1013e996f5b",
+            "3ec73d6c2b0f4da48c8b2e4e3c459d8ff10ff47ffac551b6038fe8b0e9364542",
+            "22c871bd9bc99634bf5400636e10632b3e41853fdee4990af9f0610bec26c821"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 112.0844999999972,
+          "colourMipSha256": [
+            "b3e1a987301a73f7e796f01af74e7d8e6e922083413ab5f00e3c4aa73464f7ff",
+            "bc55e064e1749608f8b177ba13881ac345901406b8ae3c25a74df67e72f4aeb4",
+            "1bc80836634b170b75bdeba3d5d8ee20d87072aa27587526ab8454a0cff60e30",
+            "45b7ab9ff4a712289c1b78a74d5a6cceca69b17d2f71b636cdbb4fbb26a4e5d9",
+            "1a2729925f7ed711069405ec766b88904529edd288e0464716c6a9f885e4dadd",
+            "db42dac752394bcb9718c1b985c9a852c38ce737713a1518f7fcf0d4403f8693",
+            "a82ea1e0f1b39d3cd45eedc3d1578d3030c11d8c82120adbdd2095437ad3bbfc",
+            "b5666981f2b41997899f1171ed1460b0fb6e50781a3ef5136f96c0e5de1e3ef1",
+            "66506d49179e18d6803f5e5b60a7a03468cee8fe57017bcb5e296b6e56178ea5",
+            "d5548e56309b42d7c03c7ec49e3b0043db8cf622f83c1676b0ca369fdb11a532",
+            "e9824b4113b27e1d92d2b327f96ca30fb63408a7521b66957444c1307498c079"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 122.94279999999708,
+          "colourMipSha256": [
+            "d46cf8c4325fcf65ffcc7a608009125c052a9e61ae397d0f2602523e5d51a9c3",
+            "23096e61b1280829d91e19afaf4d39ab1c2cb6b825055ec94ea440761fe77ecc",
+            "4d3779a4fd3e5ae719e4b8be56893784a66aa7fa79edb181b67a092196bd163b",
+            "eb2ca55c27e7bb7175fd47c311afad6791dd2c0bca85fd64de0bd1bf46ee14cb",
+            "971a671c54b1a96e08ac474765a95018df52ae4f0a8999c93d09223174041c9c",
+            "0d6d2bfb8798a254610f0c7086c8164cc9c7386f9063de5a3d8007a231c179fa",
+            "f0eb70e346773c5a0c0ed65c33581c75cabd65998a7179ac57ed68d43b2bc09a",
+            "87a3e70f2e9c601fc00e0d30062ac346a9f890cff2424e25d5bc76c7953947b7",
+            "00e5861fb0571341b1d29bf962feeecb7e76a884253db2341d960cf58f8d592f",
+            "37c4a47f8e8570c55b295424c2f36f95f77eb3d369181a82ff86f488efeb500d",
+            "0d45fabdb9e2667bfaea6418649d2c9141361676c74c63e71c7b65d424ae7656"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 111.90419999999722,
+          "colourMipSha256": [
+            "9bc571ec84b3ba3b43c96f035e5429fb6c4e6e00181a9abd8527325f0db913b9",
+            "e757d2cb65d30b1dae84db84c6fee98bb2eca6c5cdc47c51d1487335ad0a1568",
+            "1a91293a0233a996ceaabdf37c78762d3216e5b3930f306ba7efeb922f2cadae",
+            "ae656812408937d7e38e15764642dcccf5d6b6748f7608780b82a6c8b9c2396d",
+            "e6e3040124073e6e37e8c0815771c49daaf980ccb48499768868e18f746a574e",
+            "9db18f5db1f452f1327ac3ba4d7f9beaadc637a93f1ec7fdaea70a66b95e1131",
+            "501cbe5cd788d3b64241194bf3d7bea88642eb722a584ef3d92d720115758499",
+            "fc0024758068a9020cb684c69a6c9fd2f1e7d7a7465eeb41cda0c0fd323f8095",
+            "d93e3f4cccc804945b0b0405c8bf50339b74b4e06b5b66a1dbb5bdbdfdb65f81",
+            "559d3fd43550244ca28c80a8623ffd3d58614da73cf9ca6098b4150f9be161cb",
+            "c74ef5f1b258e935fa51be110707c361402be0ac6732c42a210c9107c4e06a4a"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 71.21160000000236,
+          "colourMipSha256": [
+            "0640761d12630c866853099b9108e5362db2114be95a34ecdbf0146299e788ba",
+            "21e839f78af18000562712a7ee73fde512e67680bbf008d6b4d6160963d270a7",
+            "f9907c688dcbbe793f8c2259191f676fb113ce1f58075eac58f38d37a947e6b3",
+            "50eb700a87fc8146f63382a1db83a27465bf7d526279daa681c24e987f1bb105",
+            "e0328979442691f9d84211be434eacedd2c4c17ef349ae80b67976f2c8fb2e06",
+            "e3eccdba8ac812bc6f2f9ca74343742537705f50e6df906fe0f0f6463ca86d2d",
+            "cf04a6c6df884937178cd683302bda3a39df3d7cbb52e561e6f9353fedda9def",
+            "459a5dec0fc0f8569847a7cfedcd8789a78464146dc8f5a02de64674e1fd2b53",
+            "e0d812350e16e6ab0d4b3c0ba6d4e91ecb7809ac2d3be332a093b1013e996f5b",
+            "3ec73d6c2b0f4da48c8b2e4e3c459d8ff10ff47ffac551b6038fe8b0e9364542",
+            "22c871bd9bc99634bf5400636e10632b3e41853fdee4990af9f0610bec26c821"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 94.5685999999987,
+          "colourMipSha256": [
+            "b3e1a987301a73f7e796f01af74e7d8e6e922083413ab5f00e3c4aa73464f7ff",
+            "bc55e064e1749608f8b177ba13881ac345901406b8ae3c25a74df67e72f4aeb4",
+            "1bc80836634b170b75bdeba3d5d8ee20d87072aa27587526ab8454a0cff60e30",
+            "45b7ab9ff4a712289c1b78a74d5a6cceca69b17d2f71b636cdbb4fbb26a4e5d9",
+            "1a2729925f7ed711069405ec766b88904529edd288e0464716c6a9f885e4dadd",
+            "db42dac752394bcb9718c1b985c9a852c38ce737713a1518f7fcf0d4403f8693",
+            "a82ea1e0f1b39d3cd45eedc3d1578d3030c11d8c82120adbdd2095437ad3bbfc",
+            "b5666981f2b41997899f1171ed1460b0fb6e50781a3ef5136f96c0e5de1e3ef1",
+            "66506d49179e18d6803f5e5b60a7a03468cee8fe57017bcb5e296b6e56178ea5",
+            "d5548e56309b42d7c03c7ec49e3b0043db8cf622f83c1676b0ca369fdb11a532",
+            "e9824b4113b27e1d92d2b327f96ca30fb63408a7521b66957444c1307498c079"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 118.5561000000016,
+          "colourMipSha256": [
+            "d46cf8c4325fcf65ffcc7a608009125c052a9e61ae397d0f2602523e5d51a9c3",
+            "23096e61b1280829d91e19afaf4d39ab1c2cb6b825055ec94ea440761fe77ecc",
+            "4d3779a4fd3e5ae719e4b8be56893784a66aa7fa79edb181b67a092196bd163b",
+            "eb2ca55c27e7bb7175fd47c311afad6791dd2c0bca85fd64de0bd1bf46ee14cb",
+            "971a671c54b1a96e08ac474765a95018df52ae4f0a8999c93d09223174041c9c",
+            "0d6d2bfb8798a254610f0c7086c8164cc9c7386f9063de5a3d8007a231c179fa",
+            "f0eb70e346773c5a0c0ed65c33581c75cabd65998a7179ac57ed68d43b2bc09a",
+            "87a3e70f2e9c601fc00e0d30062ac346a9f890cff2424e25d5bc76c7953947b7",
+            "00e5861fb0571341b1d29bf962feeecb7e76a884253db2341d960cf58f8d592f",
+            "37c4a47f8e8570c55b295424c2f36f95f77eb3d369181a82ff86f488efeb500d",
+            "0d45fabdb9e2667bfaea6418649d2c9141361676c74c63e71c7b65d424ae7656"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-koston.png",
+      "path": "assets/gpu/skater-koston.ktx2",
+      "sourcePngSha256": "cb8cf695882887faa8027ed67a7f792a02de7809372d81540a324f7c8bbc1a36",
+      "ktx2Sha256": "3cbf78b5ee5bd121cf20521af6bfa7821f8dfa7fb7e5b608ebb7283ebfe587fa",
+      "ktx2Bytes": 1226884,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 91.78900000000067,
+          "colourMipSha256": [
+            "c3a7ce688c1055fef492c6e9cc95c9c990af4a8d80b2c89e7b0319690debe4e6",
+            "aaec4819b4600715464eaf65b8ef391a7c1a61b01ab7c3f2d8e791399357db17",
+            "48e8c6dc75d456056977441b287b705b0253517ff8598eddefc9d1075500719a",
+            "c4a02e032ad739ff6da848f8ba58afa89fb06fe0cb8031aebec7cdd227509a50",
+            "2da2af94bfb16cf28b1a9a255b3d3a0fe20dfb43a018a781125678a86ba45713",
+            "af405bf4c28573cbfdec5a5e9de38de73fe9b9289eb18bee8c06aadb1e759c59",
+            "ff7ea1de443e69f1d9e4f5fabc8e72fb326367ceddce229b9a751e74d07b12c2",
+            "fa3f36a8f410d59e8a63e4c88bfe7195412cf3a03b0dfa758b1a2496b4feeb1b",
+            "1c4f8abb4c56894ea6b4419fdb3b5e9b90b25fd749f5fd6aeeaa63eadd11aa0c",
+            "c2c4403d262cea6693a57b59580cf19568ce6ac22e63facb97000f163456058e",
+            "7c7e4a5ce95b43a486d5df6495f81d9b036204a51670cade9c4b249436af3fa2"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 52.21050000000105,
+          "colourMipSha256": [
+            "e5c0357535a4102eb024d47658455af375ec04b0b76d1eee88f19ae4732da74d",
+            "fb14c5f892e0b58e3def0f38e3ba663ac632c4bb56106778130f94f798b16bd0",
+            "20ddff7639a0864f9fc2610d4170cc5d79b906dbc21e413e9fb4c0578b3b524a",
+            "b4d62b08c848a35c3cbb0e4d3bb509466ae19428361e1b5d3cd2c55989dccb24",
+            "3c869b932f19e12abac39d9359d94afa737cfb62b0037931636a77a2fa7e932a",
+            "d4d56f234f1a1dfed4e85a9d8bef4ba9cf7b450adbfbd001097bb195b25d4343",
+            "2e5e11e6a56f1cccc3371ebe3c036242169d43552bfebde5f6be3c7161e6b5ad",
+            "8a30d607afef20c3f26018832784125a5db3fa8a279519db66ca8cf0073322bf",
+            "ee9854522068ef12706b296a8139630f6b15c00de8d9c60795a9f0897625dfac",
+            "693cd0d822baef295d508412be16328fc3ed6ef2edaae75c417723a58bd175f9",
+            "c86ebda476bee390e80440169ed0c406e18465e593ba48dd259015c41db2fdb5"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 92.83530000000246,
+          "colourMipSha256": [
+            "763e3bf7c8d7737edbe6b3d71163164b652258065924df649cb4476fb9644b13",
+            "0ba128836262334929a5316b0207e692e212b39970545c37c3313db3522b88f2",
+            "42787cb2595024a8bb1e20b15f1702ce8765e2db980e14a3e40c5a2822658f95",
+            "c3facc424f118d24885eb4d80e653586fab4d905a8eafff91b3fc09fbed18f4f",
+            "16f1a591a1e2011ab22daf2bbf8d8aeb3bde309bb91ef1cca70ab2c1cab190e4",
+            "20b3722994726d0fc863830f03fbce6cee88ad07604a7b83540583f4f028cc5d",
+            "6aec0c03001fa03942494ac4fb5416782388bc2bf0cfb157aad1cb6e893ffb9b",
+            "e387ce8b73f0541e0155cfa8fcf5b26cd119cf5de2cd6641d6f778544882795c",
+            "439383a96608aa3e46df54b7023df165d5efef8647cdf5fe98fc658358204f91",
+            "803f830fb4459e5feb516ac85856c17e15209f38d6aa673a956539f8a8cc3042",
+            "cae3c420ee5b06ac5aecf31e28dc04be591387329d5e92eb337de43ac59a253a"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 88.07690000000002,
+          "colourMipSha256": [
+            "06114000fe5da8c8f416e96af6e776b4764ecc346703aaf2332cd8b6344a80b0",
+            "20372815fcacc60d3841275827e78624d655c6a7b7037e9f5c87de828c6454e4",
+            "82344506f977ded330379341b8e100bd97bf464544d901f719e8a2fb82907cfa",
+            "1b2f38718bf27185c8cb1a6f9f24db103dadff55c8df7123ee4559e8b024d77b",
+            "4903b45961df4be61d1834e1ed1ce1fc65b78283e9c92e63aca158dc14180c9a",
+            "6da823d8c4bdee365a01bc6b08568678bdb9688e0b89faca3f6231a95515cd4d",
+            "602b4cebd0e5d90fe1fa6011ac74bff66b58713ea873fb679c9e6aa3fc5a6bbc",
+            "57d0990b60f7febe9a26753cab7ec524b1b9b49c7e1c5cdcd120219fefc25c1f",
+            "ec1550afd7ffa161adfe3677be9cd18bfb694500aa4ca555df053fc64f4fd6fb",
+            "7990b7be1dd3bb1cdf5756e3620a8b604310dfe37272b85af37905df0ca526c2",
+            "8f1e08d8f1229cd233127271f30041a59113886675183921c5991d895ddc4d0f"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 88.47179999999935,
+          "colourMipSha256": [
+            "c3a7ce688c1055fef492c6e9cc95c9c990af4a8d80b2c89e7b0319690debe4e6",
+            "aaec4819b4600715464eaf65b8ef391a7c1a61b01ab7c3f2d8e791399357db17",
+            "48e8c6dc75d456056977441b287b705b0253517ff8598eddefc9d1075500719a",
+            "c4a02e032ad739ff6da848f8ba58afa89fb06fe0cb8031aebec7cdd227509a50",
+            "2da2af94bfb16cf28b1a9a255b3d3a0fe20dfb43a018a781125678a86ba45713",
+            "af405bf4c28573cbfdec5a5e9de38de73fe9b9289eb18bee8c06aadb1e759c59",
+            "ff7ea1de443e69f1d9e4f5fabc8e72fb326367ceddce229b9a751e74d07b12c2",
+            "fa3f36a8f410d59e8a63e4c88bfe7195412cf3a03b0dfa758b1a2496b4feeb1b",
+            "1c4f8abb4c56894ea6b4419fdb3b5e9b90b25fd749f5fd6aeeaa63eadd11aa0c",
+            "c2c4403d262cea6693a57b59580cf19568ce6ac22e63facb97000f163456058e",
+            "7c7e4a5ce95b43a486d5df6495f81d9b036204a51670cade9c4b249436af3fa2"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 49.963800000001356,
+          "colourMipSha256": [
+            "e5c0357535a4102eb024d47658455af375ec04b0b76d1eee88f19ae4732da74d",
+            "fb14c5f892e0b58e3def0f38e3ba663ac632c4bb56106778130f94f798b16bd0",
+            "20ddff7639a0864f9fc2610d4170cc5d79b906dbc21e413e9fb4c0578b3b524a",
+            "b4d62b08c848a35c3cbb0e4d3bb509466ae19428361e1b5d3cd2c55989dccb24",
+            "3c869b932f19e12abac39d9359d94afa737cfb62b0037931636a77a2fa7e932a",
+            "d4d56f234f1a1dfed4e85a9d8bef4ba9cf7b450adbfbd001097bb195b25d4343",
+            "2e5e11e6a56f1cccc3371ebe3c036242169d43552bfebde5f6be3c7161e6b5ad",
+            "8a30d607afef20c3f26018832784125a5db3fa8a279519db66ca8cf0073322bf",
+            "ee9854522068ef12706b296a8139630f6b15c00de8d9c60795a9f0897625dfac",
+            "693cd0d822baef295d508412be16328fc3ed6ef2edaae75c417723a58bd175f9",
+            "c86ebda476bee390e80440169ed0c406e18465e593ba48dd259015c41db2fdb5"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 70.1427999999978,
+          "colourMipSha256": [
+            "763e3bf7c8d7737edbe6b3d71163164b652258065924df649cb4476fb9644b13",
+            "0ba128836262334929a5316b0207e692e212b39970545c37c3313db3522b88f2",
+            "42787cb2595024a8bb1e20b15f1702ce8765e2db980e14a3e40c5a2822658f95",
+            "c3facc424f118d24885eb4d80e653586fab4d905a8eafff91b3fc09fbed18f4f",
+            "16f1a591a1e2011ab22daf2bbf8d8aeb3bde309bb91ef1cca70ab2c1cab190e4",
+            "20b3722994726d0fc863830f03fbce6cee88ad07604a7b83540583f4f028cc5d",
+            "6aec0c03001fa03942494ac4fb5416782388bc2bf0cfb157aad1cb6e893ffb9b",
+            "e387ce8b73f0541e0155cfa8fcf5b26cd119cf5de2cd6641d6f778544882795c",
+            "439383a96608aa3e46df54b7023df165d5efef8647cdf5fe98fc658358204f91",
+            "803f830fb4459e5feb516ac85856c17e15209f38d6aa673a956539f8a8cc3042",
+            "cae3c420ee5b06ac5aecf31e28dc04be591387329d5e92eb337de43ac59a253a"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 80.6707000000024,
+          "colourMipSha256": [
+            "06114000fe5da8c8f416e96af6e776b4764ecc346703aaf2332cd8b6344a80b0",
+            "20372815fcacc60d3841275827e78624d655c6a7b7037e9f5c87de828c6454e4",
+            "82344506f977ded330379341b8e100bd97bf464544d901f719e8a2fb82907cfa",
+            "1b2f38718bf27185c8cb1a6f9f24db103dadff55c8df7123ee4559e8b024d77b",
+            "4903b45961df4be61d1834e1ed1ce1fc65b78283e9c92e63aca158dc14180c9a",
+            "6da823d8c4bdee365a01bc6b08568678bdb9688e0b89faca3f6231a95515cd4d",
+            "602b4cebd0e5d90fe1fa6011ac74bff66b58713ea873fb679c9e6aa3fc5a6bbc",
+            "57d0990b60f7febe9a26753cab7ec524b1b9b49c7e1c5cdcd120219fefc25c1f",
+            "ec1550afd7ffa161adfe3677be9cd18bfb694500aa4ca555df053fc64f4fd6fb",
+            "7990b7be1dd3bb1cdf5756e3620a8b604310dfe37272b85af37905df0ca526c2",
+            "8f1e08d8f1229cd233127271f30041a59113886675183921c5991d895ddc4d0f"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-lasek.png",
+      "path": "assets/gpu/skater-lasek.ktx2",
+      "sourcePngSha256": "d75e70262f727c2bed5be45851b147862d7b2036bea19c1320cff41d3c79b142",
+      "ktx2Sha256": "58c1194bcaabf5c6d3db9730eef06c84f8bd5493b4a672ad24c778430e8240fd",
+      "ktx2Bytes": 1529297,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 104.369200000001,
+          "colourMipSha256": [
+            "861d425929c030a0b2dc8ecc027c8e34da1cbd96c39d1281841b4ecaaf6db9e1",
+            "31fc59f3ce6c19aa4f8850b7634963b1c7a02eb532789f1518dca2d3261e79aa",
+            "54e1456d95dcf602f3409036d722fb040ce18fc741aeb9d87f050540f73b7e8c",
+            "a3ace4dffd4e990e43d03fbca998365ff0b5bb3a49483426d72aa30ac637d1b4",
+            "d1cb27705dda93265d0c7983bd285c98275958a15101e209d513c94d93112a83",
+            "87c81cb5efd7a97315da8bf9d7d66c0a428bf0a4cfc3ef84254b13855046673d",
+            "8bc6080d3620c9a29deaa9793a3b7381981a450b6ed545c0b3fdabffccc5aee0",
+            "6d1302e78cc91d29705457a7aa19334db7d8b01fdc8e6404783fbca0caa7f6c0",
+            "e14e0f085cb1e112013a8e048651d9ed28a04a51fc84518754cd205fc40600cf",
+            "a0dd59f54d16d1a1e8a57fe772f6647faae873df439b9b489a82d55e052fd67c",
+            "aeab3b7313d524522c3383f3f063a22e3414eba7d6d7fc86996c1e5f29dfce29"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 59.21570000000065,
+          "colourMipSha256": [
+            "740aedcf275c3f4d90a6ffc8ea3a1eea95b5fdbb4c8b093efa730867f96b27ae",
+            "0df0982b1f5b2dd56d123b874bba25ca8b8dca05bd4dce0b9bc6877bdf4ccef7",
+            "d27494d25e59613b63315cb864083e2fbaab3e7496613136938727b2a389af54",
+            "df0159b7ce41e29dea09d2359fcda294aaea5a5a70b5fc64becc335fba1cae5b",
+            "610a53be4f9820ec4b62528690fe6faacf65d18b8a6a4c0939ed193d912eeda4",
+            "358a2fe1a5bdd6409f81bbd2f773a469b3add2fd9b50e6c1e853bd71e9029413",
+            "7271f01fafdb4c35288ddb8cdf137f7a4907be59736773df7c6a7a1a1eb2c5e8",
+            "283d55b74f9598fa597841dcc5877e647b54c9f84e369619a9ec1720b0efc46a",
+            "cf425b2e67c10cba9c727007478ee545fe4d31a6339a079a69242e1ab04f7ffa",
+            "86c17f1f217cffdded5c51f35828cd5430c5bbfa5c65cf14780a4227f0e6b102",
+            "93db7fcc7de73fc35fd012ee9b92860c50177a369d0dcac4dc8e2d8828abcfcd"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 124.5122999999985,
+          "colourMipSha256": [
+            "1e17b18ee968ee241713f83d47c614a69f2c6821b5110541f809fa79704dc81c",
+            "275839047faee91bbb2bb6d4590c88b127ea041b2a03454d148260560a336e1f",
+            "d138519b319782762d43852dfef69181d80cda6070b7be302ecaed9de22da667",
+            "77730f0045e7635feada4e62fcecd1db3707293c8f80bf1f45d46d6a5457e489",
+            "d4c2802e5bbf9f5856d4a547c1b7a2203a7a8c98b8d1b9ee4b5e89f185e26f46",
+            "9bc14d2deadb29739a0c0f84fa94ee8e9e3ec6b8059c30003b7ff3ea31b8f5ea",
+            "bc6b0b528288fc952213a3de538ef6e26f2585b68f0805815e5ade3786fa9cbd",
+            "a84fd692b28312bf0f7227f3e031e57d1b2ee64311d5df95958f9e9b182954ba",
+            "7edfa7c8b9c882867788ea1f7a87929a277471e5a06bacf46b7f4fa598b6a971",
+            "0f4be604148c8dfe7b5541d4af3df1d68a0c9282db99cf0ced862ed52dbe34d2",
+            "1de40da129f558b58d317cb1d89851c3048995e97f5c4a9e7ee77ae0ce1df01a"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 108.97070000000531,
+          "colourMipSha256": [
+            "82cf5769988b9982fbc5c8f3688271af0a2bb4f03bc0c8fb7c8e8b544479da3c",
+            "1859fc070d2edd7ed8e483293895184688ad7164aac481c81a6b8f32879b95ba",
+            "3da4e53dbcc822ef0dd787aee9bbb5540fd1c539f96e3219eded83a7624fa1bb",
+            "de8e87a8778a6224a2d4ce753f4359c33930335ae468b92caa705dfca5ac2904",
+            "32c61949a5677aad6e8a66365e1f34ee631d7bb3329e2c5d46505277cf57774a",
+            "e7eec212fbcd1f4648011362bab6fd5f307a5a05faa90e4404d89cc7f9b7203c",
+            "92d3bc195cef56ae2e0a8712ddd6981111f3dbfeb3692fa55c842a1fd0480650",
+            "53696223950ab6a26af347e18d90edbf52c9caa196f3e2a6cf941d23b370bec4",
+            "826ca6ef3ab0f7825cb06c20901c86252b7830479ace04dd8707c22983ff35a6",
+            "9e51e9598643e65b55c52ab4939dae5d40ec85c935618b49b92deeac1a1f0f91",
+            "a864ba3da4d49c583dc4ee996e768cb0f5e9182ff6514768c0e8098aefaff97f"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 102.53510000000097,
+          "colourMipSha256": [
+            "861d425929c030a0b2dc8ecc027c8e34da1cbd96c39d1281841b4ecaaf6db9e1",
+            "31fc59f3ce6c19aa4f8850b7634963b1c7a02eb532789f1518dca2d3261e79aa",
+            "54e1456d95dcf602f3409036d722fb040ce18fc741aeb9d87f050540f73b7e8c",
+            "a3ace4dffd4e990e43d03fbca998365ff0b5bb3a49483426d72aa30ac637d1b4",
+            "d1cb27705dda93265d0c7983bd285c98275958a15101e209d513c94d93112a83",
+            "87c81cb5efd7a97315da8bf9d7d66c0a428bf0a4cfc3ef84254b13855046673d",
+            "8bc6080d3620c9a29deaa9793a3b7381981a450b6ed545c0b3fdabffccc5aee0",
+            "6d1302e78cc91d29705457a7aa19334db7d8b01fdc8e6404783fbca0caa7f6c0",
+            "e14e0f085cb1e112013a8e048651d9ed28a04a51fc84518754cd205fc40600cf",
+            "a0dd59f54d16d1a1e8a57fe772f6647faae873df439b9b489a82d55e052fd67c",
+            "aeab3b7313d524522c3383f3f063a22e3414eba7d6d7fc86996c1e5f29dfce29"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 57.9343000000008,
+          "colourMipSha256": [
+            "740aedcf275c3f4d90a6ffc8ea3a1eea95b5fdbb4c8b093efa730867f96b27ae",
+            "0df0982b1f5b2dd56d123b874bba25ca8b8dca05bd4dce0b9bc6877bdf4ccef7",
+            "d27494d25e59613b63315cb864083e2fbaab3e7496613136938727b2a389af54",
+            "df0159b7ce41e29dea09d2359fcda294aaea5a5a70b5fc64becc335fba1cae5b",
+            "610a53be4f9820ec4b62528690fe6faacf65d18b8a6a4c0939ed193d912eeda4",
+            "358a2fe1a5bdd6409f81bbd2f773a469b3add2fd9b50e6c1e853bd71e9029413",
+            "7271f01fafdb4c35288ddb8cdf137f7a4907be59736773df7c6a7a1a1eb2c5e8",
+            "283d55b74f9598fa597841dcc5877e647b54c9f84e369619a9ec1720b0efc46a",
+            "cf425b2e67c10cba9c727007478ee545fe4d31a6339a079a69242e1ab04f7ffa",
+            "86c17f1f217cffdded5c51f35828cd5430c5bbfa5c65cf14780a4227f0e6b102",
+            "93db7fcc7de73fc35fd012ee9b92860c50177a369d0dcac4dc8e2d8828abcfcd"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 100.11449999999968,
+          "colourMipSha256": [
+            "1e17b18ee968ee241713f83d47c614a69f2c6821b5110541f809fa79704dc81c",
+            "275839047faee91bbb2bb6d4590c88b127ea041b2a03454d148260560a336e1f",
+            "d138519b319782762d43852dfef69181d80cda6070b7be302ecaed9de22da667",
+            "77730f0045e7635feada4e62fcecd1db3707293c8f80bf1f45d46d6a5457e489",
+            "d4c2802e5bbf9f5856d4a547c1b7a2203a7a8c98b8d1b9ee4b5e89f185e26f46",
+            "9bc14d2deadb29739a0c0f84fa94ee8e9e3ec6b8059c30003b7ff3ea31b8f5ea",
+            "bc6b0b528288fc952213a3de538ef6e26f2585b68f0805815e5ade3786fa9cbd",
+            "a84fd692b28312bf0f7227f3e031e57d1b2ee64311d5df95958f9e9b182954ba",
+            "7edfa7c8b9c882867788ea1f7a87929a277471e5a06bacf46b7f4fa598b6a971",
+            "0f4be604148c8dfe7b5541d4af3df1d68a0c9282db99cf0ced862ed52dbe34d2",
+            "1de40da129f558b58d317cb1d89851c3048995e97f5c4a9e7ee77ae0ce1df01a"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 93.03949999999895,
+          "colourMipSha256": [
+            "82cf5769988b9982fbc5c8f3688271af0a2bb4f03bc0c8fb7c8e8b544479da3c",
+            "1859fc070d2edd7ed8e483293895184688ad7164aac481c81a6b8f32879b95ba",
+            "3da4e53dbcc822ef0dd787aee9bbb5540fd1c539f96e3219eded83a7624fa1bb",
+            "de8e87a8778a6224a2d4ce753f4359c33930335ae468b92caa705dfca5ac2904",
+            "32c61949a5677aad6e8a66365e1f34ee631d7bb3329e2c5d46505277cf57774a",
+            "e7eec212fbcd1f4648011362bab6fd5f307a5a05faa90e4404d89cc7f9b7203c",
+            "92d3bc195cef56ae2e0a8712ddd6981111f3dbfeb3692fa55c842a1fd0480650",
+            "53696223950ab6a26af347e18d90edbf52c9caa196f3e2a6cf941d23b370bec4",
+            "826ca6ef3ab0f7825cb06c20901c86252b7830479ace04dd8707c22983ff35a6",
+            "9e51e9598643e65b55c52ab4939dae5d40ec85c935618b49b92deeac1a1f0f91",
+            "a864ba3da4d49c583dc4ee996e768cb0f5e9182ff6514768c0e8098aefaff97f"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-mullen.png",
+      "path": "assets/gpu/skater-mullen.ktx2",
+      "sourcePngSha256": "7b25f9b2b6e39f739cb51468247c5abaf549c7aa3758b3502e506757bca70096",
+      "ktx2Sha256": "e03c721db8e3545f34ae58e5193dd93d2f4faf7a04a8686cde65401fcdf5b378",
+      "ktx2Bytes": 1228780,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 85.47350000000006,
+          "colourMipSha256": [
+            "8fae0eccae3e9e6532834e5c385c327d0ac33dc21493766e180d183f9bff3b63",
+            "f322f089c07a6a888f06e9c007375d47c552ba842ba7eb122b3b552afa71d5be",
+            "c71124acb3e7f0ebb7290c3e1da32d630172360e7e8a49fdd413fc9fb9b735ab",
+            "b14e3c7f2054d35affe2f70325acae88e6cfdb29c16bfbf48deb969762d1389f",
+            "1dc4ce89a1c4b9b62b0d42c35f05f4b416efd078cbd7b7e57403eed1423f8070",
+            "f02e7299895f1deeae54477c9415c4cfac94940cf63a4de0228a7be4cf5a3f2e",
+            "c88b0d126841216608b130fefed31267c2ba9403c5722418d76ab98ae6271e00",
+            "7c7cb649fa5bf39748dcd43416e97970698f615e6232f263ac5f76bd099321d6",
+            "eb56d9c8196043379bfa963815c0a3d76eb6eaacfb2e467354cf2b3daf122204",
+            "f354765633eef276862077b2c590e348933846755dd713da3ba765024f85855a",
+            "9349c000053774eb32ea51828fdbd581409e8ea22b1b0c5a9001806dc56a2e6d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 48.08380000000034,
+          "colourMipSha256": [
+            "cc698573d0888f6969e4d23f91564fd439e283d320789a7bb3f7d113ac0343a4",
+            "719111dc297b5099d7ae55c27b6f07b577fd3c532bbd00cb55d3ffec58ca210a",
+            "18515b37565340aea91c3566c55c4442fe048546c4ae80a2dd4f8e9f24106b1e",
+            "eeccd014d09987a2e86ab0e4ed5b5d9915ceebadfad681c65954551b109cbe3a",
+            "a0bf40439a8caad618d8ba8b4821b60f8e0a01a191ae670a11e7523cc04fda50",
+            "40cfbb42880155934c2e9b219ff57a4b13e33056289f7ed3df447310d8e8bb8a",
+            "21394f5751bbaecfeebf197eb0ba750cab0a17411f2a87ab69a5c6e1bd8029f4",
+            "b05409bcb52c1cf1fbde2dfe553aa2e272861a8fe327827b0d55a45294d72cfe",
+            "84cc0d411c69ed5c55a772c6201f4ddeb1575f3e6e12c180b87e885dd36b696d",
+            "5868fadf7e5f1d28041aea63a714a7bda18488050f0f3201bc458659eeab5e61",
+            "6da4be2fc538001033bbd504a410ef170ecca2fc8eeb0669f4b7fdc9dd6c0989"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 91.44599999999991,
+          "colourMipSha256": [
+            "6c8362c4ae4eb37393a3656a63e43a95ec30d63ea98308ab18b7cb47adf6fc47",
+            "2c4fdc3801494513d9931906aa12b0d3bec962ede7996f31096ea29fe4fecf85",
+            "919d6467688728c20d5149a93d453c9c4b7bb7d282ded34a6916aff7c212851d",
+            "ee74f29b37162d171256a11e5f170a59f903153ef0470fdce7d1f07e1d74dea7",
+            "91d4dc77e741a624b27e64a434667e9a97ae5cd2f9f5ce04f53e006c69fe9e1f",
+            "2283e924fbf59045adfc51a6b83111fcc84fd98bc25ec85e1636108a65210582",
+            "4c862c89c3e44478c4edc591edd7678754bdc66ae90409663ffcbf55111551a1",
+            "77e8362097676597efb5fe588064154d936e8ab26d7827b2e5dcc23d386f006c",
+            "93769071f18055207d203bd112fdb6b7a0f624e852ecbbfe83d5d99e4a2079d4",
+            "04b38577b6e44c3609067189a146e6f907ed092d2f1a64b6ee251f42d35398d0",
+            "c2576fcdf88f50489a7cb5e4ac90911ffb9a9a0fe85dc1bbcb94cb6cf28a7b0d"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 80.09330000000045,
+          "colourMipSha256": [
+            "556dc64c840d444cbb141e5c0df9ad73e631bb42b4409d8a4a8bc61139339a79",
+            "9c3786ce548b6a6a808349567a770843cd416e417530531ed3771f4794081b32",
+            "6527fbfa69f1b0ac1a8c464dcaa55f56e83c8fc5ae4a15b8ee1fd5eeb251f9ef",
+            "75f63b930bff7d06ea6733d8ff55376bf0a141fddb053cb6189215b0f88da235",
+            "0f6c89acd124f19be437b38d799d08f2689511c1b8a830fa15e776e9cd1ed773",
+            "1719f62407e964693b46b11569ae677a8a5329ce87ad6b0f71840b7398eef1f8",
+            "b400738dc6f1f374794bba3a33dc5f880ae77d3e9c7d6138b9bc72e34431a288",
+            "d9d978dace00f94e203220d8877ff89ff59890d79f40cdec603ba3e9096e7a04",
+            "86feb5d64681a4087af9f4403c45fe47c2db0359b1cc53ddc3ddcefdbca24507",
+            "25b6edfd9c2636ae658a7e7fccf15364e4455b9cd31643cd2e48f9979663cf21",
+            "ec0bc9290a01f059d225e8891da13a872826979a5933c616c961fffe69f2ee8d"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 89.47079999999914,
+          "colourMipSha256": [
+            "8fae0eccae3e9e6532834e5c385c327d0ac33dc21493766e180d183f9bff3b63",
+            "f322f089c07a6a888f06e9c007375d47c552ba842ba7eb122b3b552afa71d5be",
+            "c71124acb3e7f0ebb7290c3e1da32d630172360e7e8a49fdd413fc9fb9b735ab",
+            "b14e3c7f2054d35affe2f70325acae88e6cfdb29c16bfbf48deb969762d1389f",
+            "1dc4ce89a1c4b9b62b0d42c35f05f4b416efd078cbd7b7e57403eed1423f8070",
+            "f02e7299895f1deeae54477c9415c4cfac94940cf63a4de0228a7be4cf5a3f2e",
+            "c88b0d126841216608b130fefed31267c2ba9403c5722418d76ab98ae6271e00",
+            "7c7cb649fa5bf39748dcd43416e97970698f615e6232f263ac5f76bd099321d6",
+            "eb56d9c8196043379bfa963815c0a3d76eb6eaacfb2e467354cf2b3daf122204",
+            "f354765633eef276862077b2c590e348933846755dd713da3ba765024f85855a",
+            "9349c000053774eb32ea51828fdbd581409e8ea22b1b0c5a9001806dc56a2e6d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 55.518299999999726,
+          "colourMipSha256": [
+            "cc698573d0888f6969e4d23f91564fd439e283d320789a7bb3f7d113ac0343a4",
+            "719111dc297b5099d7ae55c27b6f07b577fd3c532bbd00cb55d3ffec58ca210a",
+            "18515b37565340aea91c3566c55c4442fe048546c4ae80a2dd4f8e9f24106b1e",
+            "eeccd014d09987a2e86ab0e4ed5b5d9915ceebadfad681c65954551b109cbe3a",
+            "a0bf40439a8caad618d8ba8b4821b60f8e0a01a191ae670a11e7523cc04fda50",
+            "40cfbb42880155934c2e9b219ff57a4b13e33056289f7ed3df447310d8e8bb8a",
+            "21394f5751bbaecfeebf197eb0ba750cab0a17411f2a87ab69a5c6e1bd8029f4",
+            "b05409bcb52c1cf1fbde2dfe553aa2e272861a8fe327827b0d55a45294d72cfe",
+            "84cc0d411c69ed5c55a772c6201f4ddeb1575f3e6e12c180b87e885dd36b696d",
+            "5868fadf7e5f1d28041aea63a714a7bda18488050f0f3201bc458659eeab5e61",
+            "6da4be2fc538001033bbd504a410ef170ecca2fc8eeb0669f4b7fdc9dd6c0989"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 74.9330000000009,
+          "colourMipSha256": [
+            "6c8362c4ae4eb37393a3656a63e43a95ec30d63ea98308ab18b7cb47adf6fc47",
+            "2c4fdc3801494513d9931906aa12b0d3bec962ede7996f31096ea29fe4fecf85",
+            "919d6467688728c20d5149a93d453c9c4b7bb7d282ded34a6916aff7c212851d",
+            "ee74f29b37162d171256a11e5f170a59f903153ef0470fdce7d1f07e1d74dea7",
+            "91d4dc77e741a624b27e64a434667e9a97ae5cd2f9f5ce04f53e006c69fe9e1f",
+            "2283e924fbf59045adfc51a6b83111fcc84fd98bc25ec85e1636108a65210582",
+            "4c862c89c3e44478c4edc591edd7678754bdc66ae90409663ffcbf55111551a1",
+            "77e8362097676597efb5fe588064154d936e8ab26d7827b2e5dcc23d386f006c",
+            "93769071f18055207d203bd112fdb6b7a0f624e852ecbbfe83d5d99e4a2079d4",
+            "04b38577b6e44c3609067189a146e6f907ed092d2f1a64b6ee251f42d35398d0",
+            "c2576fcdf88f50489a7cb5e4ac90911ffb9a9a0fe85dc1bbcb94cb6cf28a7b0d"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 72.53300000000309,
+          "colourMipSha256": [
+            "556dc64c840d444cbb141e5c0df9ad73e631bb42b4409d8a4a8bc61139339a79",
+            "9c3786ce548b6a6a808349567a770843cd416e417530531ed3771f4794081b32",
+            "6527fbfa69f1b0ac1a8c464dcaa55f56e83c8fc5ae4a15b8ee1fd5eeb251f9ef",
+            "75f63b930bff7d06ea6733d8ff55376bf0a141fddb053cb6189215b0f88da235",
+            "0f6c89acd124f19be437b38d799d08f2689511c1b8a830fa15e776e9cd1ed773",
+            "1719f62407e964693b46b11569ae677a8a5329ce87ad6b0f71840b7398eef1f8",
+            "b400738dc6f1f374794bba3a33dc5f880ae77d3e9c7d6138b9bc72e34431a288",
+            "d9d978dace00f94e203220d8877ff89ff59890d79f40cdec603ba3e9096e7a04",
+            "86feb5d64681a4087af9f4403c45fe47c2db0359b1cc53ddc3ddcefdbca24507",
+            "25b6edfd9c2636ae658a7e7fccf15364e4455b9cd31643cd2e48f9979663cf21",
+            "ec0bc9290a01f059d225e8891da13a872826979a5933c616c961fffe69f2ee8d"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-muska.png",
+      "path": "assets/gpu/skater-muska.ktx2",
+      "sourcePngSha256": "3a0c03374372da8901cb4efa8e4a6d2b2f91c6a8f6acd1b78464b00369b6f134",
+      "ktx2Sha256": "b77c21fdc2da23025066b9b4d1758bbc1432132ab20c5489be71a0ef16b385f1",
+      "ktx2Bytes": 1336489,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 89.49539999999979,
+          "colourMipSha256": [
+            "7b40fa54ddf98b1b8f56dccece27566b91aed887f4b9252ed80e3b603fb5e34c",
+            "837eccfe3af3eef402a7ade00a205070676650d75a5a18af2b1f3742083006e8",
+            "195558c70e79c91db1b0084672f38fbdf2a8702fe231a562c60bd2b32ed7d2d2",
+            "1e6b3033e87497ef1f9516663dce330bd8e014a7639ed509e30ad7824c3f2a53",
+            "76cb382b460efc73b1a27f38ecdf23916bf5dfbdffe2c8dcd6bf0ef1557ffc94",
+            "eecd5e68408266338685e9012f831f6bb41f6387d9b28118e63a5fac055c1bba",
+            "50d0e9b2deeb836eb16824cab64581cbb8a0519ad547e2474d4ea64835858052",
+            "dd5fa5a74e28e0632a5e47e53c285890f45384bfe6466bc264a9534765c91e36",
+            "fdccf4a4b80aac3fbc8e767cbfc322ec8cbb014ce8e6a2935516b50fbdf4e5a3",
+            "dd4c98a83c6abeac5300066bcea59bd9f3b1b4e831df0b2aa06f9d310fc9c983",
+            "da5eaab39aa26ace21f14e8f4809d0a94f38d6647ce6c0bcb15778c4ae9fb668"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 53.18120000000272,
+          "colourMipSha256": [
+            "3d80ef3eac64b5e9b4fd781aeedea8dd494ee97cf865116fd147be71f4386dcc",
+            "b0bbc0fccd25f0c400311ce5efd50ca57037150119c3dcc3af958a5fd9e2d2bf",
+            "8f0b7ef1130a9a486cff0a56ff64deba9ee8af49db6ae1482d0354f9f2a3e054",
+            "1efd76a21601721c008b0351c4d70718ac9c7d14604a768784357e205668e35a",
+            "ccc5f38a1cb2b077332f18e133d2ae91494da61808c61e1c43b3a371a081f2dc",
+            "0a203e2ae24e31ab1c69cc64c4f5ffd3618117a3a2d75801305562dd9921e1e4",
+            "0a94a2a534b98fc4e031d53283e517e98490c85b47976b77471aa7a7832d8561",
+            "c2801976958bf1505b34a69f2e85bb39cc49af4cb13aa1edaf3f299a5ccbe8bf",
+            "50eef276457cc2ea46bfbf343aaed89ab72407c7be25db4f454ec7c3b252328d",
+            "14701899d374dbd31db0189d3485cc0eea429ff2875d34d046d5d54bbf408869",
+            "4ab11ee1bafc82c26364151293be5bbb79cfbf9b079a594c8ea5bc31bbffc428"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 85.75210000000152,
+          "colourMipSha256": [
+            "3eafb18d1d6c0d7698dc0cb78fedf28464653edd2ea1fa3fab02b99646f7ebb1",
+            "2e3002427107012021bd2025fa6fdf0ccf8e513ccbb97d1a43cb814e960908b0",
+            "e4e270a048a3991a4f5b2a162ffb3aa807fc4165b1d5c8ab57772fc63fb0c96e",
+            "f79e0fbd797f7fe939df9717633ad6b23c281162eb198a92ed871f3cbac6d038",
+            "5dd69c31190fc1436f7ae101af5251a97281b98c29c79c2cb293534fa4fda9f4",
+            "12d498b036504285823e06973480953548069fd21bc7fe9ffcc72b7e077ab7ad",
+            "ebe463cf9f3d32281813a70a6017ba589789b88d883fd7c6836f1fe66fe66209",
+            "22591d85b722bd8b67dc0b0cad44998a14db679831a647b73ec01b4f01bddcf0",
+            "cc17257437bf9ac9a2f49ea286945e4554aaff32c1d00b8a01a90edecde422cf",
+            "3f0f0f9871f6a40284350219e8369e32c04f107903e38f8a4d173dff50e23882",
+            "3bbdfd5ef32a99bd89191ce2c37467fe5aea85dba019ddc0a75635a3e14f6856"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 95.07209999999759,
+          "colourMipSha256": [
+            "4cac023c4a739716447a141c337aeb1115adeaca2ac673e71a6a61b110b82be9",
+            "5be9f53983d04b51e3f74e5d6310ade5e097a7e2799a2d9c8e8ab0471e94e369",
+            "8102bf055fe367eb97de264ec77e5f1effea6b32335c6188a0a721d410350be8",
+            "a52c73d4e447e7c426868ae4f57133cbf2fd9c9279692ac6a3850b37cfc35e4b",
+            "98c2ac7f16ac258e1445a437f5d6878348a255ee04079f8c12151cbcbcd34507",
+            "d0d0635778b780d0f78cd96f77dd0dfa18a4e847c61236b81ecc7ddb37e57ec3",
+            "2e1c88e73ef21b8fb5bdefeb5cd1b6a49d5f0cacd0bfc23ad770d3ef793598e7",
+            "b3894d2a9fb2e1d5159fc46471306f4a286c229ec123643efbd18813e390cd37",
+            "068e8d60340f6b053af202fd39f8b2598bbec3f0c645b054e7bdeb2c5300dc90",
+            "9354c26b5425b16af10807ff70e07dac170acd83af59e692ceed78a3212059a8",
+            "e2ea2c1463fd4d561218b0148b4c7bca98a32a221f80c71ff1c0300764178bfb"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 96.15460000000166,
+          "colourMipSha256": [
+            "7b40fa54ddf98b1b8f56dccece27566b91aed887f4b9252ed80e3b603fb5e34c",
+            "837eccfe3af3eef402a7ade00a205070676650d75a5a18af2b1f3742083006e8",
+            "195558c70e79c91db1b0084672f38fbdf2a8702fe231a562c60bd2b32ed7d2d2",
+            "1e6b3033e87497ef1f9516663dce330bd8e014a7639ed509e30ad7824c3f2a53",
+            "76cb382b460efc73b1a27f38ecdf23916bf5dfbdffe2c8dcd6bf0ef1557ffc94",
+            "eecd5e68408266338685e9012f831f6bb41f6387d9b28118e63a5fac055c1bba",
+            "50d0e9b2deeb836eb16824cab64581cbb8a0519ad547e2474d4ea64835858052",
+            "dd5fa5a74e28e0632a5e47e53c285890f45384bfe6466bc264a9534765c91e36",
+            "fdccf4a4b80aac3fbc8e767cbfc322ec8cbb014ce8e6a2935516b50fbdf4e5a3",
+            "dd4c98a83c6abeac5300066bcea59bd9f3b1b4e831df0b2aa06f9d310fc9c983",
+            "da5eaab39aa26ace21f14e8f4809d0a94f38d6647ce6c0bcb15778c4ae9fb668"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 53.432300000000396,
+          "colourMipSha256": [
+            "3d80ef3eac64b5e9b4fd781aeedea8dd494ee97cf865116fd147be71f4386dcc",
+            "b0bbc0fccd25f0c400311ce5efd50ca57037150119c3dcc3af958a5fd9e2d2bf",
+            "8f0b7ef1130a9a486cff0a56ff64deba9ee8af49db6ae1482d0354f9f2a3e054",
+            "1efd76a21601721c008b0351c4d70718ac9c7d14604a768784357e205668e35a",
+            "ccc5f38a1cb2b077332f18e133d2ae91494da61808c61e1c43b3a371a081f2dc",
+            "0a203e2ae24e31ab1c69cc64c4f5ffd3618117a3a2d75801305562dd9921e1e4",
+            "0a94a2a534b98fc4e031d53283e517e98490c85b47976b77471aa7a7832d8561",
+            "c2801976958bf1505b34a69f2e85bb39cc49af4cb13aa1edaf3f299a5ccbe8bf",
+            "50eef276457cc2ea46bfbf343aaed89ab72407c7be25db4f454ec7c3b252328d",
+            "14701899d374dbd31db0189d3485cc0eea429ff2875d34d046d5d54bbf408869",
+            "4ab11ee1bafc82c26364151293be5bbb79cfbf9b079a594c8ea5bc31bbffc428"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 73.03959999999643,
+          "colourMipSha256": [
+            "3eafb18d1d6c0d7698dc0cb78fedf28464653edd2ea1fa3fab02b99646f7ebb1",
+            "2e3002427107012021bd2025fa6fdf0ccf8e513ccbb97d1a43cb814e960908b0",
+            "e4e270a048a3991a4f5b2a162ffb3aa807fc4165b1d5c8ab57772fc63fb0c96e",
+            "f79e0fbd797f7fe939df9717633ad6b23c281162eb198a92ed871f3cbac6d038",
+            "5dd69c31190fc1436f7ae101af5251a97281b98c29c79c2cb293534fa4fda9f4",
+            "12d498b036504285823e06973480953548069fd21bc7fe9ffcc72b7e077ab7ad",
+            "ebe463cf9f3d32281813a70a6017ba589789b88d883fd7c6836f1fe66fe66209",
+            "22591d85b722bd8b67dc0b0cad44998a14db679831a647b73ec01b4f01bddcf0",
+            "cc17257437bf9ac9a2f49ea286945e4554aaff32c1d00b8a01a90edecde422cf",
+            "3f0f0f9871f6a40284350219e8369e32c04f107903e38f8a4d173dff50e23882",
+            "3bbdfd5ef32a99bd89191ce2c37467fe5aea85dba019ddc0a75635a3e14f6856"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 83.58209999999963,
+          "colourMipSha256": [
+            "4cac023c4a739716447a141c337aeb1115adeaca2ac673e71a6a61b110b82be9",
+            "5be9f53983d04b51e3f74e5d6310ade5e097a7e2799a2d9c8e8ab0471e94e369",
+            "8102bf055fe367eb97de264ec77e5f1effea6b32335c6188a0a721d410350be8",
+            "a52c73d4e447e7c426868ae4f57133cbf2fd9c9279692ac6a3850b37cfc35e4b",
+            "98c2ac7f16ac258e1445a437f5d6878348a255ee04079f8c12151cbcbcd34507",
+            "d0d0635778b780d0f78cd96f77dd0dfa18a4e847c61236b81ecc7ddb37e57ec3",
+            "2e1c88e73ef21b8fb5bdefeb5cd1b6a49d5f0cacd0bfc23ad770d3ef793598e7",
+            "b3894d2a9fb2e1d5159fc46471306f4a286c229ec123643efbd18813e390cd37",
+            "068e8d60340f6b053af202fd39f8b2598bbec3f0c645b054e7bdeb2c5300dc90",
+            "9354c26b5425b16af10807ff70e07dac170acd83af59e692ceed78a3212059a8",
+            "e2ea2c1463fd4d561218b0148b4c7bca98a32a221f80c71ff1c0300764178bfb"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-reynolds.png",
+      "path": "assets/gpu/skater-reynolds.ktx2",
+      "sourcePngSha256": "b4897d8d669b9c3ef602c3a09810c76eb005a13d6040ac4e801596edbca77551",
+      "ktx2Sha256": "79f11ee763e9b396cfc6d8b5323391314598c75ac2a4c7af1c8aab221799e216",
+      "ktx2Bytes": 1205420,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 86.916500000003,
+          "colourMipSha256": [
+            "f07004ff2c54d157b39772de6dece0c874c215c12e83c623b2480380c89e8183",
+            "0a510c486276ed27126bca9d51fb0b98e6242530f66bb49723e568094da3138a",
+            "7ebb14ce1a9b049066475804958d53c47bf89ecefb484973be54cbe789f26ec4",
+            "32e496ce0edfec852f468ae19fc2cccb0b82c3580c04897eb7ac58ed790d626b",
+            "a5f7d38457fe0bcaf11ba18de326eca5b55b3fe9c4e381ff62cab7344fb123c8",
+            "c8c10098aca3569c78cfd4beb19241e3f211aecdf4fb3cf6a477be7c0f3af902",
+            "3ffff9b8b434f429ec223180fe590718fdcfa94ffd04badba0f9ab0472234e9e",
+            "e9812b21e90b98425653226444817c94eab9ceda4ed1ac93f4e01aa50632cf48",
+            "ad18116497c4e0596e1825dc0bac531d01f81dd599d3dd43d0cbb7c308d72162",
+            "be562de2d7d7cb5ef0b053a4d184317a11d7d903f23f83305cd8b9bdf0be7c0f",
+            "7e6fa09db442098c66099450d0c3c2cf6d65f0967176ef3076ce5ca66b96ca9d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 49.52230000000054,
+          "colourMipSha256": [
+            "de6c9e40f4bebc80ea1f947517880bd95f66427235db8a29b031b6d9a6ff1f23",
+            "b178a85fd8fbcc64bbe3b8b42a50486e72626e1ce4d29cbfc4cfa084059ea167",
+            "ac80b33844028a96ee8c0ff32b82022f02d4df1420f65d0c882878d8fc1b7f76",
+            "dbe1fa6d0b88af92a7ac049143035c369462c0a724bb93310e544e7247e9b560",
+            "b5661232134bf574934a9f98de551f2ec9a075d038250c2d8dfa645736614522",
+            "8ab42c56ab02572d36af09db663ac1b20f14979a503144fc54d134f094488f68",
+            "3e6c43c7dba7127a1dffeef4aceec325b25aa5be497147602fed84f6274a174b",
+            "1039238a881dda1ca6a7e13d4d5bd0f9d5a0cb1b61bd67b077aea8c173054d13",
+            "a8637b8c72a4d921ec06241eac8769eba2923dd63b40ec049b27c01468476dbe",
+            "84c4502c0546281a7a75b9fa5a2cde025dd6b20445fe5156a19b68e7e391496e",
+            "af88663dbd5155351aba3cdabfced4f3ef1220deefbb549d015e8a4302e25bab"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 78.1846000000005,
+          "colourMipSha256": [
+            "b3b7835478f9c47bc8ea6ad5dacd59685d7372446a7d4a23d68659639263cbfd",
+            "e37e1721c2bda427d5c99b4325736d75aa881d78a64700de46db3e410ff8bd2b",
+            "0a0ea21f1aaf7165f813227363b335d1b09845accbffa50ff301bd93ebb3897d",
+            "697579fd23662bf341761eec0d06059ec2134c44f4eed4881646db3cf6c69f1f",
+            "2f36b3a1a8eecd3e2fdd712f692499ff294711f657393182e455b433c4c69115",
+            "1fa1508c4e2260d4eb0cfe7318943c9e8e50cc57a3723f298d6ac9eac1952eb3",
+            "bcacfd42cd77529b9fd8ed66ba21ac3d7dbb65e08ad01b16665a1d11ebd5d538",
+            "f98f7726918876fbe9636c796f98ea10a7e2816430f343906384f5c84d31ec6f",
+            "ea67b0044d23782090431e9e90a7842967a3b3a652d86209001774de31d87d11",
+            "e0bd3d7e9f6381963bf2e7e2031f2d92fe8dad8759c0d4af187c213dd8f9ad23",
+            "2c0f962961c402bfe189981bff7b5f7133e859af66919871805195920bbf6b00"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 82.32600000000093,
+          "colourMipSha256": [
+            "f10ed2ef6de840b37ccef9ca32e03d5d115c2c4705d1f6fa1e5d44f1b0d06298",
+            "c368d0a1b5216674e1bef330ab791e458cf43275975a0fc9dcaf4d0c07b4460f",
+            "f7697c3b8198594e15529bb8b4b5ad3957900a25c1d5e3be53036d3f4f77c702",
+            "6183e4feeaff31da427f39ca756455d698416a8a02bf5792f838b3c1b722cd9f",
+            "174a30a908540a8021515804b16c9d14526117e9cfd3ad33d01287a1c24c51bb",
+            "2360b4a93ee6b4fcaa5a09de2a537b2c0721e6dcccd940f3962f8bb3f52e058a",
+            "232c3d85a8c57a51a4d620551eed8cd8ce30104ce31c268c9abc0f313775b79f",
+            "d9114a9ad032a09b9bf81cdcae0b77b069780d5cde17dc7b09dda7187c1edccd",
+            "49d3b970dd7364313aedea9140f8340b46d6136375b416144b43f61161072b1f",
+            "d49b59941d3081712616b33a5067c92970a55f4fbdbe876324d3ca47e11895c2",
+            "2672e41ce426f56a77bddb4ca963f492ab22110ced2bbe5abd819a0731f4f0af"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 92.3775999999998,
+          "colourMipSha256": [
+            "f07004ff2c54d157b39772de6dece0c874c215c12e83c623b2480380c89e8183",
+            "0a510c486276ed27126bca9d51fb0b98e6242530f66bb49723e568094da3138a",
+            "7ebb14ce1a9b049066475804958d53c47bf89ecefb484973be54cbe789f26ec4",
+            "32e496ce0edfec852f468ae19fc2cccb0b82c3580c04897eb7ac58ed790d626b",
+            "a5f7d38457fe0bcaf11ba18de326eca5b55b3fe9c4e381ff62cab7344fb123c8",
+            "c8c10098aca3569c78cfd4beb19241e3f211aecdf4fb3cf6a477be7c0f3af902",
+            "3ffff9b8b434f429ec223180fe590718fdcfa94ffd04badba0f9ab0472234e9e",
+            "e9812b21e90b98425653226444817c94eab9ceda4ed1ac93f4e01aa50632cf48",
+            "ad18116497c4e0596e1825dc0bac531d01f81dd599d3dd43d0cbb7c308d72162",
+            "be562de2d7d7cb5ef0b053a4d184317a11d7d903f23f83305cd8b9bdf0be7c0f",
+            "7e6fa09db442098c66099450d0c3c2cf6d65f0967176ef3076ce5ca66b96ca9d"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 49.924699999999575,
+          "colourMipSha256": [
+            "de6c9e40f4bebc80ea1f947517880bd95f66427235db8a29b031b6d9a6ff1f23",
+            "b178a85fd8fbcc64bbe3b8b42a50486e72626e1ce4d29cbfc4cfa084059ea167",
+            "ac80b33844028a96ee8c0ff32b82022f02d4df1420f65d0c882878d8fc1b7f76",
+            "dbe1fa6d0b88af92a7ac049143035c369462c0a724bb93310e544e7247e9b560",
+            "b5661232134bf574934a9f98de551f2ec9a075d038250c2d8dfa645736614522",
+            "8ab42c56ab02572d36af09db663ac1b20f14979a503144fc54d134f094488f68",
+            "3e6c43c7dba7127a1dffeef4aceec325b25aa5be497147602fed84f6274a174b",
+            "1039238a881dda1ca6a7e13d4d5bd0f9d5a0cb1b61bd67b077aea8c173054d13",
+            "a8637b8c72a4d921ec06241eac8769eba2923dd63b40ec049b27c01468476dbe",
+            "84c4502c0546281a7a75b9fa5a2cde025dd6b20445fe5156a19b68e7e391496e",
+            "af88663dbd5155351aba3cdabfced4f3ef1220deefbb549d015e8a4302e25bab"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 63.59569999999803,
+          "colourMipSha256": [
+            "b3b7835478f9c47bc8ea6ad5dacd59685d7372446a7d4a23d68659639263cbfd",
+            "e37e1721c2bda427d5c99b4325736d75aa881d78a64700de46db3e410ff8bd2b",
+            "0a0ea21f1aaf7165f813227363b335d1b09845accbffa50ff301bd93ebb3897d",
+            "697579fd23662bf341761eec0d06059ec2134c44f4eed4881646db3cf6c69f1f",
+            "2f36b3a1a8eecd3e2fdd712f692499ff294711f657393182e455b433c4c69115",
+            "1fa1508c4e2260d4eb0cfe7318943c9e8e50cc57a3723f298d6ac9eac1952eb3",
+            "bcacfd42cd77529b9fd8ed66ba21ac3d7dbb65e08ad01b16665a1d11ebd5d538",
+            "f98f7726918876fbe9636c796f98ea10a7e2816430f343906384f5c84d31ec6f",
+            "ea67b0044d23782090431e9e90a7842967a3b3a652d86209001774de31d87d11",
+            "e0bd3d7e9f6381963bf2e7e2031f2d92fe8dad8759c0d4af187c213dd8f9ad23",
+            "2c0f962961c402bfe189981bff7b5f7133e859af66919871805195920bbf6b00"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 79.32070000000385,
+          "colourMipSha256": [
+            "f10ed2ef6de840b37ccef9ca32e03d5d115c2c4705d1f6fa1e5d44f1b0d06298",
+            "c368d0a1b5216674e1bef330ab791e458cf43275975a0fc9dcaf4d0c07b4460f",
+            "f7697c3b8198594e15529bb8b4b5ad3957900a25c1d5e3be53036d3f4f77c702",
+            "6183e4feeaff31da427f39ca756455d698416a8a02bf5792f838b3c1b722cd9f",
+            "174a30a908540a8021515804b16c9d14526117e9cfd3ad33d01287a1c24c51bb",
+            "2360b4a93ee6b4fcaa5a09de2a537b2c0721e6dcccd940f3962f8bb3f52e058a",
+            "232c3d85a8c57a51a4d620551eed8cd8ce30104ce31c268c9abc0f313775b79f",
+            "d9114a9ad032a09b9bf81cdcae0b77b069780d5cde17dc7b09dda7187c1edccd",
+            "49d3b970dd7364313aedea9140f8340b46d6136375b416144b43f61161072b1f",
+            "d49b59941d3081712616b33a5067c92970a55f4fbdbe876324d3ca47e11895c2",
+            "2672e41ce426f56a77bddb4ca963f492ab22110ced2bbe5abd819a0731f4f0af"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-rowley.png",
+      "path": "assets/gpu/skater-rowley.ktx2",
+      "sourcePngSha256": "1329bc9116e54f5593017817befc4249bb9566c4a78361e1346555eff636501f",
+      "ktx2Sha256": "7d6093ace9589b14eff10a33e2c90d4441fd972c95badcddad4b14b24c184adb",
+      "ktx2Bytes": 1228283,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 87.51239999999962,
+          "colourMipSha256": [
+            "1cd88c5a0104203e619e476ffe637a0f4c5a7358f747d2624ecc392f13d6463e",
+            "79a662666aac6124eb101de6dc81a98ef898ae6e2e857a7ea6f598ec4b0ae305",
+            "87fec8e0ea24183a732211ba7954a41c92ba26eca87ebc9c34b72707ec8f56d0",
+            "c7b2a77361292dce5f28ae0d91100f41d626f0252773f27f17407319d4775aec",
+            "c9119a2712ba2f0d6fe909522870fde71a5d2d1c986464b32aafe4b7321730ee",
+            "b309eb62bee9f9be15ece513b4b4f16ebaff9064c1ef38e2fb95b17b685d597c",
+            "590769119d5b2d0f24e436606f3c3281acac15a7e775472113c314df67aaac57",
+            "2ea9208c06b6ca0962e2504b02c46455e40c4af2ed17a8ad5b3bf921f6281ecb",
+            "3179a6d34fafaf473171d9436798783760d26119151e0e41585bb1b66442665c",
+            "c3b8382587166355d79ed06d4d54e777acff496edaa21548cba1f8c6356405a6",
+            "874799fa3cc777cb1e54a980ca9e99b025c1e02bdb9a98da0a44dcf529f96db3"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 48.91259999999966,
+          "colourMipSha256": [
+            "5b3099ef432746841d73ac616bd6649a46d004549c9f828a0371f1d619c1af84",
+            "a9fe77140ebbaad66658de12c45ab33feafbbbe6e7a94fc74a38845906dfe0da",
+            "56873cc541e9ae9d814de1ea4aea860687ebf35c9bd1d8de585a6c2925313488",
+            "ea4214e9bdd0fd5438f2a2eb28bcdfd3807bc105210673d76072ab0efc7279c8",
+            "345fbd371f51ce84e3f8d6cc11f1aefde47704627345b51dc14dfc085455460b",
+            "1c8ec1c5f07e2dec7eada70398cd9d8bb75562effb963be867613df94911b4bf",
+            "95e3dd1b746fe584b2e28238ad7e9e728adf5cd8dd3975c1d4f63efb1b0e553f",
+            "15962df873898911ab51ca3906ebc66924d975ff41540f8262753bb2ca62ebb4",
+            "fe8ef472f00438910bf68c9c1ac54e4ee7cf5eedece11724b3772e62a5def785",
+            "95d13456a02ecce554d20bdae501886569b54c9de02b68366ab5db30fd4a3f9d",
+            "bbfbf67b829c4168fbb4e03de0cec9175afd7f240f1af1ed81a7abd2c8629e4f"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 90.9936000000016,
+          "colourMipSha256": [
+            "32035a84d8afe6c163e25d7b7d797ce4ab2b2ce621b16220156998df6405384d",
+            "2d04229825a6f961f7358043c7b95bc6c4762a39d8c1827fd90b9537ec90b3c5",
+            "d0c47f80f0aa8c0c7fd610039577f31197e06b8074a09e23b0618c364ec213d6",
+            "d975bc43c890a22b7b310be15f58281f84329cbc8cb13fed8c2f2329e6abd7e7",
+            "822f82511f695a2f35b869cc52c163fc3d283e3d741376e5ba33cc7f6fd44450",
+            "9e4478202fcc65688d7eb2489095f290020a059bb11ee36094fba89fb99820ab",
+            "ca74ecdf1c05d2d738374263a2617dfbb95943e5b5cdcd2d468c4a52183aa1ca",
+            "0a89d3d8704bcb953f4cc7f595dfb7148231c56eed2a42c7854ba8a447988ba9",
+            "97ea72117a0e8e2b0b4bc956f120ec0dd71dd8d22017bb6c9ffe27acfe3af1e4",
+            "1cb4f77989a2aa1d2e995520e00190424968c63a1e7871d4964266404e5fac46",
+            "164a8c6061189d794abe99cc2d433b0cd4fbc4d8e6882e595e438023045ecfc0"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 86.42450000000099,
+          "colourMipSha256": [
+            "32547e9b6f9fbcb2f450cf89d36c34e5c67f1083eec91c51da47df7555fe6001",
+            "4a8a814030686f2675711be90d91ccb8e4c0764a90a7b80aed180964b0c1e0ce",
+            "1fc9dd7525ef747a8087136d3111b34bd51e6ffded3839a9ce908b4b0f9237cb",
+            "17c67b00830aed1d49c83b91f1c9118e6f279236823c63ceef9b5acd1f4e7819",
+            "c45c407dacfd3c10c829cefe1909fb0b60cc0d98bd14041c62822bfa1a7f9716",
+            "fdf373aa47316c6ff9a955b44c3ea9f5eaff63c2c518ff8dff85db5613cb9cad",
+            "fdb4d3280a024d02c42704cdc92bd1b563cfa02357266ea6caaab93e727617f8",
+            "644f2afb5abdbcbf059696ef9f6a2971ca6ac6555c3ed99840f8309def715eec",
+            "e14be0f3792aec50e53b550deb10c64319b8dbd55bd93ef2f4262add1a0354b0",
+            "160e8e56addb40b72e630f79b3a49aa04dc717962316d461d8da757272ca7df4",
+            "22f85e4e9eceacc6f61566e21e0d1dd71e45e076293fa7d10ea6f0dbfa63d519"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 96.03340000000026,
+          "colourMipSha256": [
+            "1cd88c5a0104203e619e476ffe637a0f4c5a7358f747d2624ecc392f13d6463e",
+            "79a662666aac6124eb101de6dc81a98ef898ae6e2e857a7ea6f598ec4b0ae305",
+            "87fec8e0ea24183a732211ba7954a41c92ba26eca87ebc9c34b72707ec8f56d0",
+            "c7b2a77361292dce5f28ae0d91100f41d626f0252773f27f17407319d4775aec",
+            "c9119a2712ba2f0d6fe909522870fde71a5d2d1c986464b32aafe4b7321730ee",
+            "b309eb62bee9f9be15ece513b4b4f16ebaff9064c1ef38e2fb95b17b685d597c",
+            "590769119d5b2d0f24e436606f3c3281acac15a7e775472113c314df67aaac57",
+            "2ea9208c06b6ca0962e2504b02c46455e40c4af2ed17a8ad5b3bf921f6281ecb",
+            "3179a6d34fafaf473171d9436798783760d26119151e0e41585bb1b66442665c",
+            "c3b8382587166355d79ed06d4d54e777acff496edaa21548cba1f8c6356405a6",
+            "874799fa3cc777cb1e54a980ca9e99b025c1e02bdb9a98da0a44dcf529f96db3"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 47.54009999999835,
+          "colourMipSha256": [
+            "5b3099ef432746841d73ac616bd6649a46d004549c9f828a0371f1d619c1af84",
+            "a9fe77140ebbaad66658de12c45ab33feafbbbe6e7a94fc74a38845906dfe0da",
+            "56873cc541e9ae9d814de1ea4aea860687ebf35c9bd1d8de585a6c2925313488",
+            "ea4214e9bdd0fd5438f2a2eb28bcdfd3807bc105210673d76072ab0efc7279c8",
+            "345fbd371f51ce84e3f8d6cc11f1aefde47704627345b51dc14dfc085455460b",
+            "1c8ec1c5f07e2dec7eada70398cd9d8bb75562effb963be867613df94911b4bf",
+            "95e3dd1b746fe584b2e28238ad7e9e728adf5cd8dd3975c1d4f63efb1b0e553f",
+            "15962df873898911ab51ca3906ebc66924d975ff41540f8262753bb2ca62ebb4",
+            "fe8ef472f00438910bf68c9c1ac54e4ee7cf5eedece11724b3772e62a5def785",
+            "95d13456a02ecce554d20bdae501886569b54c9de02b68366ab5db30fd4a3f9d",
+            "bbfbf67b829c4168fbb4e03de0cec9175afd7f240f1af1ed81a7abd2c8629e4f"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 65.30830000000424,
+          "colourMipSha256": [
+            "32035a84d8afe6c163e25d7b7d797ce4ab2b2ce621b16220156998df6405384d",
+            "2d04229825a6f961f7358043c7b95bc6c4762a39d8c1827fd90b9537ec90b3c5",
+            "d0c47f80f0aa8c0c7fd610039577f31197e06b8074a09e23b0618c364ec213d6",
+            "d975bc43c890a22b7b310be15f58281f84329cbc8cb13fed8c2f2329e6abd7e7",
+            "822f82511f695a2f35b869cc52c163fc3d283e3d741376e5ba33cc7f6fd44450",
+            "9e4478202fcc65688d7eb2489095f290020a059bb11ee36094fba89fb99820ab",
+            "ca74ecdf1c05d2d738374263a2617dfbb95943e5b5cdcd2d468c4a52183aa1ca",
+            "0a89d3d8704bcb953f4cc7f595dfb7148231c56eed2a42c7854ba8a447988ba9",
+            "97ea72117a0e8e2b0b4bc956f120ec0dd71dd8d22017bb6c9ffe27acfe3af1e4",
+            "1cb4f77989a2aa1d2e995520e00190424968c63a1e7871d4964266404e5fac46",
+            "164a8c6061189d794abe99cc2d433b0cd4fbc4d8e6882e595e438023045ecfc0"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 75.59889999999723,
+          "colourMipSha256": [
+            "32547e9b6f9fbcb2f450cf89d36c34e5c67f1083eec91c51da47df7555fe6001",
+            "4a8a814030686f2675711be90d91ccb8e4c0764a90a7b80aed180964b0c1e0ce",
+            "1fc9dd7525ef747a8087136d3111b34bd51e6ffded3839a9ce908b4b0f9237cb",
+            "17c67b00830aed1d49c83b91f1c9118e6f279236823c63ceef9b5acd1f4e7819",
+            "c45c407dacfd3c10c829cefe1909fb0b60cc0d98bd14041c62822bfa1a7f9716",
+            "fdf373aa47316c6ff9a955b44c3ea9f5eaff63c2c518ff8dff85db5613cb9cad",
+            "fdb4d3280a024d02c42704cdc92bd1b563cfa02357266ea6caaab93e727617f8",
+            "644f2afb5abdbcbf059696ef9f6a2971ca6ac6555c3ed99840f8309def715eec",
+            "e14be0f3792aec50e53b550deb10c64319b8dbd55bd93ef2f4262add1a0354b0",
+            "160e8e56addb40b72e630f79b3a49aa04dc717962316d461d8da757272ca7df4",
+            "22f85e4e9eceacc6f61566e21e0d1dd71e45e076293fa7d10ea6f0dbfa63d519"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-steamer.png",
+      "path": "assets/gpu/skater-steamer.ktx2",
+      "sourcePngSha256": "dca20968cbc76cd5d800130fa7cf296c05888d48eeb30d7bf007f06258291356",
+      "ktx2Sha256": "e36aec90b6f41d27c32cc77ae3ca195b5722cbbfd64572ef7b5a70bc49df1286",
+      "ktx2Bytes": 1362330,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 120.2586999999985,
+          "colourMipSha256": [
+            "6c911930cf6806c2eb77d9bed10710da375710ca86152824244e221aa1100bfa",
+            "e6bac094b20141756ff94b1d137a80b0693ff46a4b027196c2aa9d432742dce7",
+            "953d18cac887d5c88ac694fb220e867c64a3f86706a4a5cf367ba36c81ae857b",
+            "abab02b7e8325f5b031684e3722f1d3bf862f089220c153985f65314565fa2db",
+            "cb6d3d64246fd5fd058c508ca2b1403536ff801c1d0dbff4eea316e95dfb5662",
+            "a49794f449cf604d63b6c69b8097ac49da202d930d7a19a2ecad9c2d3f2ed503",
+            "1531dd28f4fb65122f01802bfcb403e68c60f1b0503f37754101f6f18656e742",
+            "d130b874a9424ba64d3b5516bf78451397b92f7b62b683acfe5d8ccb8dc01d52",
+            "f968847f934e506d768aa78eea88e4377a6844759458c0bcaf42b6deab2739f6",
+            "2e1dcfc2bff4c0b0ed91b2cbf95f20ed7f6024b00c006d8742571e40fd0719cb",
+            "af4981b07f38aecf1f183735da5268b976c97f6b578e2b3f28a2029538725207"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 59.2712999999967,
+          "colourMipSha256": [
+            "94b81be13504162635cb080fb34d54d58174cf7706bcf8551c744e4fbc3fcbf6",
+            "c1d5e8682ef0fbb199fca5d76cb9cdede20e54e6217763c7a73bdef2eae86039",
+            "c8cd4bef043ac08c9e4ad191df4504787cc6e05a8d805d9aeae93e41c779813e",
+            "ccb0305ddcd57c7a385336e890e74666a681d5a91e273633724e21ae5d3c3026",
+            "ad617e4d52020770657e544ad4adcad7031f2bd17cdc9f02ebab59c1565d0743",
+            "392ecb8760b22007add19168fb050ba1613603fe58d4f4a2478a25815efa868d",
+            "e1404b5118a26b251bf003bb82c269daf3ebdd52f7c81b03baa93645fa345c62",
+            "e6937481df80946a55b0eff1d9d7fa9fc9dca56d93d9d385c5c65f4a68ed4ecc",
+            "a01f92e71222b90250c47e2754a6ba4d9c16bf6855dcb7060db5d11a06759d12",
+            "2daaf7c675d3ddd8dc93685dfc3f5de7c5d1dfd1f6abab9b5dddf29b6b45988a",
+            "517c35c7fb801d366a0ee272cd88d491999f353a826c8f6b22cba18dc50b9a05"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 91.61279999999897,
+          "colourMipSha256": [
+            "57bc5cb148fa5c6c2c1611286df73141d4fe92c71517ec52e4b49b8a115d7c73",
+            "4d95ff6d12521757ebb5b384b8c8e9007af3ed3797de2fc242f8158aa54a22f9",
+            "969073ce2584be06df9f0c70fe3f0a78e61a3a5effd8753488b0127f6b58098a",
+            "3123d5edf5bcd041826f8533ea2cb24964628d6bc70567959b96b8c6055a21d2",
+            "9c18e86a1f6e47e4c903493d2baa102f0e929d15973deb14b03914cf21cbeabf",
+            "19a4ba71e787ad79a98207092ed63da4ece17a5d635d79eee55b0a32661c84bc",
+            "b5df54910bf76a11bd802d6bab717b4812d247fe9af96437aa66ba5d39708554",
+            "f6c57e85dd5bda9a78db8dd3bd96c326c6046af10628e802aac7e7c8465a9798",
+            "c49b35af8b2ec2eb24325f37446e7bb24f46d381b0dee2819fed339c967ea7ff",
+            "e417a7728303e2ed40c5f377e5371afb903afbf9ee4eca4a3da3b128c93e1c29",
+            "a4a7354040febbf258e91b5fab8130b655b82312ad7033c8864cc10b2deb9415"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 117.00560000000405,
+          "colourMipSha256": [
+            "ec6a4d433be00a57294803456fb41aa5d51b30f6ca271173870568436c3b36ac",
+            "916a66996e5cdb1e963650b7238487438f8b382ba86c882b9f1bcc19839225be",
+            "02e6a08020ac25ef3486932c7b1645fea7751e4a1f4a295283fddf80984f91cb",
+            "f8286ba986205e756a4bbcbfdf841a513310c44a9fd493b07fe84a4513f0c515",
+            "e5d41886ece21e981a0fc52c7d611f63cbc5cc098851bb6d6491748315f3f8c4",
+            "cd8f07b31d6d03c1ab06b63b49dd2993158ef8d6e71f64057da8d9942488bcec",
+            "2572d009e79754d9fa7b56ec99d47a99ea30139f5f31586d1af6e5bcee344d67",
+            "f1283b65ec69786fd96dd78d7ed9da35cd218a22e64c483fd0389ce3e437d642",
+            "0085119c5a959ade016bac4c39fef67b939046197cb9b18cdcdf36f601c66be3",
+            "133d991d650755e61aef1f250688aed28d3be4be1976c1c275bec45f4c9c71d2",
+            "dd9f50529b13d7218c23f83a8bdffeb6684ba10a091dfebcd5630b440a2967e9"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 93.74250000000029,
+          "colourMipSha256": [
+            "6c911930cf6806c2eb77d9bed10710da375710ca86152824244e221aa1100bfa",
+            "e6bac094b20141756ff94b1d137a80b0693ff46a4b027196c2aa9d432742dce7",
+            "953d18cac887d5c88ac694fb220e867c64a3f86706a4a5cf367ba36c81ae857b",
+            "abab02b7e8325f5b031684e3722f1d3bf862f089220c153985f65314565fa2db",
+            "cb6d3d64246fd5fd058c508ca2b1403536ff801c1d0dbff4eea316e95dfb5662",
+            "a49794f449cf604d63b6c69b8097ac49da202d930d7a19a2ecad9c2d3f2ed503",
+            "1531dd28f4fb65122f01802bfcb403e68c60f1b0503f37754101f6f18656e742",
+            "d130b874a9424ba64d3b5516bf78451397b92f7b62b683acfe5d8ccb8dc01d52",
+            "f968847f934e506d768aa78eea88e4377a6844759458c0bcaf42b6deab2739f6",
+            "2e1dcfc2bff4c0b0ed91b2cbf95f20ed7f6024b00c006d8742571e40fd0719cb",
+            "af4981b07f38aecf1f183735da5268b976c97f6b578e2b3f28a2029538725207"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 54.64589999999953,
+          "colourMipSha256": [
+            "94b81be13504162635cb080fb34d54d58174cf7706bcf8551c744e4fbc3fcbf6",
+            "c1d5e8682ef0fbb199fca5d76cb9cdede20e54e6217763c7a73bdef2eae86039",
+            "c8cd4bef043ac08c9e4ad191df4504787cc6e05a8d805d9aeae93e41c779813e",
+            "ccb0305ddcd57c7a385336e890e74666a681d5a91e273633724e21ae5d3c3026",
+            "ad617e4d52020770657e544ad4adcad7031f2bd17cdc9f02ebab59c1565d0743",
+            "392ecb8760b22007add19168fb050ba1613603fe58d4f4a2478a25815efa868d",
+            "e1404b5118a26b251bf003bb82c269daf3ebdd52f7c81b03baa93645fa345c62",
+            "e6937481df80946a55b0eff1d9d7fa9fc9dca56d93d9d385c5c65f4a68ed4ecc",
+            "a01f92e71222b90250c47e2754a6ba4d9c16bf6855dcb7060db5d11a06759d12",
+            "2daaf7c675d3ddd8dc93685dfc3f5de7c5d1dfd1f6abab9b5dddf29b6b45988a",
+            "517c35c7fb801d366a0ee272cd88d491999f353a826c8f6b22cba18dc50b9a05"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 68.91909999999916,
+          "colourMipSha256": [
+            "57bc5cb148fa5c6c2c1611286df73141d4fe92c71517ec52e4b49b8a115d7c73",
+            "4d95ff6d12521757ebb5b384b8c8e9007af3ed3797de2fc242f8158aa54a22f9",
+            "969073ce2584be06df9f0c70fe3f0a78e61a3a5effd8753488b0127f6b58098a",
+            "3123d5edf5bcd041826f8533ea2cb24964628d6bc70567959b96b8c6055a21d2",
+            "9c18e86a1f6e47e4c903493d2baa102f0e929d15973deb14b03914cf21cbeabf",
+            "19a4ba71e787ad79a98207092ed63da4ece17a5d635d79eee55b0a32661c84bc",
+            "b5df54910bf76a11bd802d6bab717b4812d247fe9af96437aa66ba5d39708554",
+            "f6c57e85dd5bda9a78db8dd3bd96c326c6046af10628e802aac7e7c8465a9798",
+            "c49b35af8b2ec2eb24325f37446e7bb24f46d381b0dee2819fed339c967ea7ff",
+            "e417a7728303e2ed40c5f377e5371afb903afbf9ee4eca4a3da3b128c93e1c29",
+            "a4a7354040febbf258e91b5fab8130b655b82312ad7033c8864cc10b2deb9415"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 81.33659999999509,
+          "colourMipSha256": [
+            "ec6a4d433be00a57294803456fb41aa5d51b30f6ca271173870568436c3b36ac",
+            "916a66996e5cdb1e963650b7238487438f8b382ba86c882b9f1bcc19839225be",
+            "02e6a08020ac25ef3486932c7b1645fea7751e4a1f4a295283fddf80984f91cb",
+            "f8286ba986205e756a4bbcbfdf841a513310c44a9fd493b07fe84a4513f0c515",
+            "e5d41886ece21e981a0fc52c7d611f63cbc5cc098851bb6d6491748315f3f8c4",
+            "cd8f07b31d6d03c1ab06b63b49dd2993158ef8d6e71f64057da8d9942488bcec",
+            "2572d009e79754d9fa7b56ec99d47a99ea30139f5f31586d1af6e5bcee344d67",
+            "f1283b65ec69786fd96dd78d7ed9da35cd218a22e64c483fd0389ce3e437d642",
+            "0085119c5a959ade016bac4c39fef67b939046197cb9b18cdcdf36f601c66be3",
+            "133d991d650755e61aef1f250688aed28d3be4be1976c1c275bec45f4c9c71d2",
+            "dd9f50529b13d7218c23f83a8bdffeb6684ba10a091dfebcd5630b440a2967e9"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/skater-thomas.png",
+      "path": "assets/gpu/skater-thomas.ktx2",
+      "sourcePngSha256": "a226b6597dbfa1cf69ca3de8d0a828385198b79a129a0a37c433aef3cbc88f5e",
+      "ktx2Sha256": "97125ddbaad84e3d853f7e77415262f5b5a48daa017539bf0668f8a6eab525f0",
+      "ktx2Bytes": 1179404,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": true,
+      "optimized": true,
+      "before": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 98.01420000000144,
+          "colourMipSha256": [
+            "a1dfb3971e03abe8e5500a923fc7c9c549a10230f9e570d51d11d56cb6284752",
+            "b1437350f7f01b8e8b323b3777c0f66bf1d0e421350bfdb8a62efb39d0f8bd94",
+            "e7e3daa31f8d07d72930d56addd6d3507a924bf67b17589f106fac09bc72f8ec",
+            "d943bd313571b5a78fb7ec3f58425d717abde25564f58101b07618b51d0bc924",
+            "55b9488823ca6d020cb368c9c334efcbc9c0c9a81392a718b62876f5c7d03019",
+            "5ca66e4b198fb923b6391c34a574c8498b46db3b73b23fede010ea8e8a2f6158",
+            "cb27c0267907de8b4a982b2950c91c2644c8e2370d82e28bfa3e947edc5d74b4",
+            "6d725b9c440d516c7b75af20757bce7677aad9c39a47a5e22ca1311df770a9e0",
+            "2f7a1c53b8adc0f29ae0d7d170cdcf056cf3107ac22653e31d293468cd6cd936",
+            "b8d06b7e69091845805858ca9b6773feff06632dff657c0db459e4f7728beb6a",
+            "e5b815ec753baacde0db956ccabea2f0d818d6ee2b50f04c2b267ca88e9e21bb"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 46.617700000002515,
+          "colourMipSha256": [
+            "2cd14b406fa2b8eedec49b57fe6423c3fb80f6e6a24d5e28b59f9625607e7d43",
+            "74d0135f598bc1146d48a5d3744f79e9cc87b5368753ce1329f15b334dc5d861",
+            "f1c276dd8267327de02c91e6733d2512ad6c855b2df0eb4f764c5960294a262f",
+            "ee163c9460f4b720f5b0ea0a9490cabf7dc3faaf62cf3ea0324fd2e2dd0b8724",
+            "96eeae9ebf5d42a7c4e25f3bed4388cf3a8011422b70464872af75611d8105f3",
+            "1342b93dc48bb6a0a6ec082eadc43da7decf9971630751a447c4b6e094e6ebae",
+            "cb771d59d20f21e94805b026c1e4e5b76869bff35a4bb6a5219c4b238ee8a03b",
+            "94adaa8d5f7503736365d08afff79cac36996fce68e56400ef96c41563f7c774",
+            "4404b66732d02855c365dc8d0c5f395621f82e23209c01830b2dfbaa1b592f8f",
+            "a453fe5194d42011d0cab30390554116dce0a097faba4b45bae0171527374639",
+            "28f78dd7c88b8368841042c83745b3fa4d08aed206fd4bdb14520b839cc3c542"
+          ]
+        },
+        "etc2": {
+          "format": 37496,
+          "mipBytes": 2105968,
+          "workerLoadMs": 73.23080000000118,
+          "colourMipSha256": [
+            "4c953d956362fa1282a35c086e36ba88de4406bbb5d2899c38322ebd6ad0b446",
+            "7e252177f329763118c863f8a606460386179e86084209e30c4f40832e34cfa2",
+            "ada40fd385211af57b7b6d08bf4f74ddfaeddd118498be563633a56942304043",
+            "77896955e5a84f2e39421b7d2cea8dc486784855aa8bf183250fab0779cff661",
+            "c3483abbac74a44d90b7072f05ee1bec4143e5357fc8940406122856597de0d6",
+            "8bca7bcb59da9663fadedc2b941f767d289fae02a36adda4a9ae107e584ac334",
+            "87972c271acb9b7dc1947b9d35d7bb3f5d5d83baefd0ddad7328d23691262bb5",
+            "6a9047b1acf6bee9f1618c65e0cb05ba7760aa538691dab593021d0c76d29b4c",
+            "e4c7134259798fa617f46d5f98a790aa21db2965ab99d4f90c18c5cd84f8a884",
+            "664b4b4ba44cb07097634745c20265ab1dc281934366a4295e7fc8ca05073666",
+            "7ddf2c233762446b08fe80c3b285613c536892a85f557197a9fc5b4aff57c712"
+          ]
+        },
+        "s3tc": {
+          "format": 33779,
+          "mipBytes": 2105968,
+          "workerLoadMs": 86.54899999999907,
+          "colourMipSha256": [
+            "d89ce83bba1efdb2134bca451572b8594ba97801102ed8417c09bab55cc326fa",
+            "0dfd1a08b38b4f8ae79fd29eaf0b630a7db9856e8efc50c057ce3b971604859e",
+            "49889b482e6bac6b6bee70bc2ae27b36236c4ee2b4f456aaced64ac4027095a9",
+            "906fb909a41561d480dbf1d9fae9944acbb6b32f69b0e9942a82f20be766c064",
+            "5f87b64ac00fee57312107f4a5af5087c893ca741a3810b6d67ca9ed83e78043",
+            "12003095294f22b56ed794ad69575664d0b3c083f11b9c95576b6915ed23ba99",
+            "2fed2bcd196b51717b0dee7a4b5a4bd44e8caa3c59109071b0838ecd837a8989",
+            "402930d4af50070f38f8232aae8f4420204c34fdc0409b4d258c6b25642e61fe",
+            "069dbe1a18bce218bba9945fbbd7a9958923914e9b0ced0364e79a55a31ed1ec",
+            "82708a86291b4187a5af2052f374c506c664eb5352c88c664e3066256e8a9b7b",
+            "ee42c494b2506917b1cd092bf8585487742f7a76b7d551993c3ba7957cdcea01"
+          ]
+        }
+      },
+      "after": {
+        "bc7": {
+          "format": 36492,
+          "mipBytes": 2105968,
+          "workerLoadMs": 96.07879999999932,
+          "colourMipSha256": [
+            "a1dfb3971e03abe8e5500a923fc7c9c549a10230f9e570d51d11d56cb6284752",
+            "b1437350f7f01b8e8b323b3777c0f66bf1d0e421350bfdb8a62efb39d0f8bd94",
+            "e7e3daa31f8d07d72930d56addd6d3507a924bf67b17589f106fac09bc72f8ec",
+            "d943bd313571b5a78fb7ec3f58425d717abde25564f58101b07618b51d0bc924",
+            "55b9488823ca6d020cb368c9c334efcbc9c0c9a81392a718b62876f5c7d03019",
+            "5ca66e4b198fb923b6391c34a574c8498b46db3b73b23fede010ea8e8a2f6158",
+            "cb27c0267907de8b4a982b2950c91c2644c8e2370d82e28bfa3e947edc5d74b4",
+            "6d725b9c440d516c7b75af20757bce7677aad9c39a47a5e22ca1311df770a9e0",
+            "2f7a1c53b8adc0f29ae0d7d170cdcf056cf3107ac22653e31d293468cd6cd936",
+            "b8d06b7e69091845805858ca9b6773feff06632dff657c0db459e4f7728beb6a",
+            "e5b815ec753baacde0db956ccabea2f0d818d6ee2b50f04c2b267ca88e9e21bb"
+          ]
+        },
+        "astc": {
+          "format": 37808,
+          "mipBytes": 2105968,
+          "workerLoadMs": 50.58970000000045,
+          "colourMipSha256": [
+            "2cd14b406fa2b8eedec49b57fe6423c3fb80f6e6a24d5e28b59f9625607e7d43",
+            "74d0135f598bc1146d48a5d3744f79e9cc87b5368753ce1329f15b334dc5d861",
+            "f1c276dd8267327de02c91e6733d2512ad6c855b2df0eb4f764c5960294a262f",
+            "ee163c9460f4b720f5b0ea0a9490cabf7dc3faaf62cf3ea0324fd2e2dd0b8724",
+            "96eeae9ebf5d42a7c4e25f3bed4388cf3a8011422b70464872af75611d8105f3",
+            "1342b93dc48bb6a0a6ec082eadc43da7decf9971630751a447c4b6e094e6ebae",
+            "cb771d59d20f21e94805b026c1e4e5b76869bff35a4bb6a5219c4b238ee8a03b",
+            "94adaa8d5f7503736365d08afff79cac36996fce68e56400ef96c41563f7c774",
+            "4404b66732d02855c365dc8d0c5f395621f82e23209c01830b2dfbaa1b592f8f",
+            "a453fe5194d42011d0cab30390554116dce0a097faba4b45bae0171527374639",
+            "28f78dd7c88b8368841042c83745b3fa4d08aed206fd4bdb14520b839cc3c542"
+          ]
+        },
+        "etc2": {
+          "format": 37492,
+          "mipBytes": 1052984,
+          "workerLoadMs": 66.14090000000579,
+          "colourMipSha256": [
+            "4c953d956362fa1282a35c086e36ba88de4406bbb5d2899c38322ebd6ad0b446",
+            "7e252177f329763118c863f8a606460386179e86084209e30c4f40832e34cfa2",
+            "ada40fd385211af57b7b6d08bf4f74ddfaeddd118498be563633a56942304043",
+            "77896955e5a84f2e39421b7d2cea8dc486784855aa8bf183250fab0779cff661",
+            "c3483abbac74a44d90b7072f05ee1bec4143e5357fc8940406122856597de0d6",
+            "8bca7bcb59da9663fadedc2b941f767d289fae02a36adda4a9ae107e584ac334",
+            "87972c271acb9b7dc1947b9d35d7bb3f5d5d83baefd0ddad7328d23691262bb5",
+            "6a9047b1acf6bee9f1618c65e0cb05ba7760aa538691dab593021d0c76d29b4c",
+            "e4c7134259798fa617f46d5f98a790aa21db2965ab99d4f90c18c5cd84f8a884",
+            "664b4b4ba44cb07097634745c20265ab1dc281934366a4295e7fc8ca05073666",
+            "7ddf2c233762446b08fe80c3b285613c536892a85f557197a9fc5b4aff57c712"
+          ]
+        },
+        "s3tc": {
+          "format": 33777,
+          "mipBytes": 1052984,
+          "workerLoadMs": 81.5176000000065,
+          "colourMipSha256": [
+            "d89ce83bba1efdb2134bca451572b8594ba97801102ed8417c09bab55cc326fa",
+            "0dfd1a08b38b4f8ae79fd29eaf0b630a7db9856e8efc50c057ce3b971604859e",
+            "49889b482e6bac6b6bee70bc2ae27b36236c4ee2b4f456aaced64ac4027095a9",
+            "906fb909a41561d480dbf1d9fae9944acbb6b32f69b0e9942a82f20be766c064",
+            "5f87b64ac00fee57312107f4a5af5087c893ca741a3810b6d67ca9ed83e78043",
+            "12003095294f22b56ed794ad69575664d0b3c083f11b9c95576b6915ed23ba99",
+            "2fed2bcd196b51717b0dee7a4b5a4bd44e8caa3c59109071b0838ecd837a8989",
+            "402930d4af50070f38f8232aae8f4420204c34fdc0409b4d258c6b25642e61fe",
+            "069dbe1a18bce218bba9945fbbd7a9958923914e9b0ced0364e79a55a31ed1ec",
+            "82708a86291b4187a5af2052f374c506c664eb5352c88c664e3066256e8a9b7b",
+            "ee42c494b2506917b1cd092bf8585487742f7a76b7d551993c3ba7957cdcea01"
+          ]
+        }
+      }
+    },
+    {
+      "source": "assets/hd/wall.png",
+      "path": "assets/gpu/wall.ktx2",
+      "sourcePngSha256": "de7e6b1e8a308e9c437316a16fab4cee49f8b769af6cc9c1ee3942a00385bfd0",
+      "ktx2Sha256": "e8b05506bec656d1efaecc7d27f026525ff22bd51273ed8f0ec18a44bc386655",
+      "ktx2Bytes": 1945866,
+      "bc7MipBytes": 2105968,
+      "hasAlpha": false,
+      "optimized": false,
+      "before": {},
+      "after": {}
+    }
+  ]
+}

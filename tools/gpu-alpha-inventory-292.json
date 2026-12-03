@@ -1,0 +1,590 @@
+{
+  "method": "Metadata inventory of encoded KTX2 files and renderer mapping roles. ETC2 estimates8-byte opaque blocks or16-byte alpha blocks using BC7 mip/block counts. No GPU upload, scene residency, filtering or FPS measurement.",
+  "rows": [
+    {
+      "source": "assets/hd/bowl.png",
+      "path": "assets/gpu/bowl.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": false,
+      "ktx2Bytes": 1837774,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/concrete.png",
+      "path": "assets/gpu/concrete.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": false,
+      "ktx2Bytes": 1715833,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/coping-metal.png",
+      "path": "assets/gpu/coping-metal.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": false,
+      "ktx2Bytes": 1759233,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/graffiti-atlas-1.png",
+      "path": "assets/gpu/graffiti-atlas-1.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2091787,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/graffiti-atlas-2.png",
+      "path": "assets/gpu/graffiti-atlas-2.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2094404,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/graffiti-atlas-3.png",
+      "path": "assets/gpu/graffiti-atlas-3.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2027277,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/grass.png",
+      "path": "assets/gpu/grass.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": false,
+      "ktx2Bytes": 2029739,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/hangar-hd-01.png",
+      "path": "assets/gpu/hangar-hd-01.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2029533,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/hangar-hd-02.png",
+      "path": "assets/gpu/hangar-hd-02.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2004483,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/hangar-hd-03.png",
+      "path": "assets/gpu/hangar-hd-03.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1978619,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/hangar-hd-04.png",
+      "path": "assets/gpu/hangar-hd-04.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2089451,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/hangar-hd-05.png",
+      "path": "assets/gpu/hangar-hd-05.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1981947,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/hangar-hd-06.png",
+      "path": "assets/gpu/hangar-hd-06.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1982315,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/hangar-hd-07.png",
+      "path": "assets/gpu/hangar-hd-07.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1952675,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/hangar-hd-08.png",
+      "path": "assets/gpu/hangar-hd-08.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1356696,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-01.png",
+      "path": "assets/gpu/ny-city-hd-01.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1920604,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-02.png",
+      "path": "assets/gpu/ny-city-hd-02.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2060961,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-03.png",
+      "path": "assets/gpu/ny-city-hd-03.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2054111,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-04.png",
+      "path": "assets/gpu/ny-city-hd-04.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1998597,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-05.png",
+      "path": "assets/gpu/ny-city-hd-05.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2073721,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-06.png",
+      "path": "assets/gpu/ny-city-hd-06.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2056758,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-07.png",
+      "path": "assets/gpu/ny-city-hd-07.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2088846,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-08.png",
+      "path": "assets/gpu/ny-city-hd-08.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1882676,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-09.png",
+      "path": "assets/gpu/ny-city-hd-09.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2086818,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-10.png",
+      "path": "assets/gpu/ny-city-hd-10.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1980399,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-11.png",
+      "path": "assets/gpu/ny-city-hd-11.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1935674,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ny-city-hd-12.png",
+      "path": "assets/gpu/ny-city-hd-12.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1515745,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/park-1.png",
+      "path": "assets/gpu/park-1.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1892583,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/park-2.png",
+      "path": "assets/gpu/park-2.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1921258,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/park-3.png",
+      "path": "assets/gpu/park-3.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1895288,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/park-4.png",
+      "path": "assets/gpu/park-4.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1876010,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/park-5.png",
+      "path": "assets/gpu/park-5.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1465555,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/philadelphia-hd-01.png",
+      "path": "assets/gpu/philadelphia-hd-01.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1774380,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/philadelphia-hd-02.png",
+      "path": "assets/gpu/philadelphia-hd-02.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2067767,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/philadelphia-hd-03.png",
+      "path": "assets/gpu/philadelphia-hd-03.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1805104,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/philadelphia-hd-04.png",
+      "path": "assets/gpu/philadelphia-hd-04.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2074060,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/plywood.png",
+      "path": "assets/gpu/plywood.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": false,
+      "ktx2Bytes": 1739943,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/ramp-panel.png",
+      "path": "assets/gpu/ramp-panel.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": false,
+      "ktx2Bytes": 2035860,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-01.png",
+      "path": "assets/gpu/school-ii-hd-01.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1875328,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-02.png",
+      "path": "assets/gpu/school-ii-hd-02.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1950622,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-03.png",
+      "path": "assets/gpu/school-ii-hd-03.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2012243,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-04.png",
+      "path": "assets/gpu/school-ii-hd-04.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2043604,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-05.png",
+      "path": "assets/gpu/school-ii-hd-05.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2062964,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-06.png",
+      "path": "assets/gpu/school-ii-hd-06.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2066508,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-07.png",
+      "path": "assets/gpu/school-ii-hd-07.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1982831,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-08.png",
+      "path": "assets/gpu/school-ii-hd-08.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2079936,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-09.png",
+      "path": "assets/gpu/school-ii-hd-09.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2058277,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-10.png",
+      "path": "assets/gpu/school-ii-hd-10.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2064183,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-11.png",
+      "path": "assets/gpu/school-ii-hd-11.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1999704,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-12.png",
+      "path": "assets/gpu/school-ii-hd-12.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2072391,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-13.png",
+      "path": "assets/gpu/school-ii-hd-13.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 2056313,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/school-ii-hd-14.png",
+      "path": "assets/gpu/school-ii-hd-14.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": true,
+      "ktx2Bytes": 1458939,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    },
+    {
+      "source": "assets/hd/skater-burnquist.png",
+      "path": "assets/gpu/skater-burnquist.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1462795,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-campbell.png",
+      "path": "assets/gpu/skater-campbell.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1235712,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-glifberg.png",
+      "path": "assets/gpu/skater-glifberg.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1225671,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-hawk.png",
+      "path": "assets/gpu/skater-hawk.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1806727,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-koston.png",
+      "path": "assets/gpu/skater-koston.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1226884,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-lasek.png",
+      "path": "assets/gpu/skater-lasek.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1529297,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-mullen.png",
+      "path": "assets/gpu/skater-mullen.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1228780,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-muska.png",
+      "path": "assets/gpu/skater-muska.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1336489,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-reynolds.png",
+      "path": "assets/gpu/skater-reynolds.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1205420,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-rowley.png",
+      "path": "assets/gpu/skater-rowley.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1228283,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-steamer.png",
+      "path": "assets/gpu/skater-steamer.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1362330,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/skater-thomas.png",
+      "path": "assets/gpu/skater-thomas.ktx2",
+      "hasAlpha": true,
+      "atlasOnly": true,
+      "ktx2Bytes": 1179404,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 2105968
+    },
+    {
+      "source": "assets/hd/wall.png",
+      "path": "assets/gpu/wall.ktx2",
+      "hasAlpha": false,
+      "atlasOnly": false,
+      "ktx2Bytes": 1945866,
+      "bc7MipBytes": 2105968,
+      "etc2MipBytes": 1052984
+    }
+  ]
+}

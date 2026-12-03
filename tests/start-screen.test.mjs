@@ -5,6 +5,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {installCpuKtxWorkers} from './helpers/cpu-ktx-worker.mjs';
 import * as THREE from '../dist/vendor/three.module.js';
 import {CHARACTER_STAT_DATA} from '../dist/character-stat-data.js';
+import {GPU_TEXTURES} from '../dist/gpu-textures.js';
 import {retailJumpVelocity,AIR_GRAVITY} from '../dist/skating-constants.js';
 import {kickSpeedLimit} from '../dist/retail-kick.js';
 import {RetailRandom} from '../dist/retail-balance.js';
@@ -21,7 +22,7 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:selector=>selector==='[data-mode]'?modeButtons:[],addEventListener(){}};
  let frame,pad,blocked,release,failTexture,audio;const loadedTextures=[];
  class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();loadedTextures.push({path,texture,disposed:false});texture.addEventListener('dispose',()=>{loadedTextures.find(row=>row.texture===texture).disposed=true;});queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError?.();return;}texture.image={complete:true};onLoad?.(texture);});return texture;}}
- class Renderer {constructor(){this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};this.extensions={has:name=>!!options.gpu&&name==='EXT_texture_compression_bptc'};}setPixelRatio(){}setSize(){}render(){}}
+ class Renderer {constructor(){this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};this.extensions={has:name=>!!options.gpu&&(options.gpuExtensions||['EXT_texture_compression_bptc']).includes(name)};}setPixelRatio(){}setSize(){}render(){}}
  class Audio {constructor(manifest,options){this.manifest=options?.map&&manifest.maps?.[options.map]?{...manifest,bindings:manifest.maps[options.map].bindings}:manifest;this.loopCalls=[];this.stopCalls=[];this.ready=true;this.calls=[];audio=this;}start(){return Promise.resolve();}play(...args){this.calls.push(args);}loop(...args){this.loopCalls.push(args);}stop(...args){this.stopCalls.push(args);}pause(){}mute(){}}
  const context={document,window:{},location:{search:'?qa'+(graphics==='original'?'&graphics=original':'')+(options.map?'&map='+options.map:'')+(options.compression?'&compression='+options.compression:''),href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
  context.fetch=async path=>{const url=new URL(path);if(blocked&&url.pathname.endsWith(blocked))await new Promise(resolve=>{release=resolve;});return {ok:true,json:()=>JSON.parse(fs.readFileSync(url,'utf8'))};};
@@ -452,6 +453,13 @@ test('NY uses all twelve HD atlases through the pinned GPU worker while original
 test('Philadelphia loads its four HD sheets through the actual compressed worker and retains original cutouts and functional colours',async()=>{
  const bridge=installCpuKtxWorkers();let loader;
  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'philadelphia',gpu:true,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();app.game.scene.traverse(m=>{if(m.isMesh&&m.material?.map?.userData.assetPath?.includes('assets/hd/philadelphia-hd-'))maps.set(m.material.map.userData.assetPath,m.material.map);if(m.material?.userData.sourceMap)assert(!m.material.userData.sourceMap.isCompressedTexture);});assert.equal(maps.size,4);for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);}assert.equal(app.game.performance().compression.fallbacks,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/philadelphia-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/philadelphia-')));app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+ }finally{loader?.dispose();await bridge.restore();}
+});
+
+test('Marseille ETC2 albedos use RGB mip buffers while original colour and shadow cutouts remain active',async()=>{
+ const bridge=installCpuKtxWorkers();let loader;
+ try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'marseille',gpu:true,gpuExtensions:['WEBGL_compressed_texture_etc'],onTextureLoader:value=>loader=value}),bridge.failure]);let compressed=0,masks=0;
+  app.game.scene.traverse(m=>{if(!m.isMesh)return;const map=m.material?.map;if(map?.isCompressedTexture){compressed++;assert.equal(map.format,THREE.RGB_ETC2_Format);assert.equal(map.userData.gpuMipBytes,GPU_TEXTURES[map.userData.assetPath].bc7MipBytes/2);}const mask=m.material?.userData.sourceMap;if(mask){masks++;assert(!mask.isCompressedTexture);const shader={uniforms:{},fragmentShader:'#include <map_fragment>'};m.material.onBeforeCompile(shader);assert.equal(shader.uniforms.parkSourceMap.value,mask);assert(!shader.fragmentShader.includes('sampledDiffuseColor.a'));for(const depth of [m.customDepthMaterial,m.customDistanceMaterial]){assert(depth);const s={uniforms:{},fragmentShader:'#include <map_fragment>'};depth.map=map;depth.onBeforeCompile(s);assert.equal(s.uniforms.parkSourceMap.value,mask);}}});assert(compressed>10&&masks>10);assert.equal(app.game.performance().compression.fallbacks,0);app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
  }finally{loader?.dispose();await bridge.restore();}
 });
 

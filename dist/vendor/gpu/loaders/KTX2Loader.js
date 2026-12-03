@@ -243,7 +243,13 @@ class KTX2Loader extends Loader {
 
 	}
 
-	load( url, onLoad, onProgress, onError ) {
+	loadAsync( url, onProgress, taskConfig = {} ) {
+
+		return new Promise( ( resolve, reject ) => this.load( url, resolve, onProgress, reject, taskConfig ) );
+
+	}
+
+	load( url, onLoad, onProgress, onError, taskConfig = {} ) {
 
 		if ( this.workerConfig === null ) {
 
@@ -258,13 +264,13 @@ class KTX2Loader extends Loader {
 
 		loader.load( url, ( buffer ) => {
 
-			this.parse( buffer, onLoad, onError );
+			this.parse( buffer, onLoad, onError, taskConfig );
 
 		}, onProgress, onError );
 
 	}
 
-	parse( buffer, onLoad, onError ) {
+	parse( buffer, onLoad, onError, taskConfig = {} ) {
 
 		if ( this.workerConfig === null ) {
 
@@ -272,17 +278,18 @@ class KTX2Loader extends Loader {
 
 		}
 
-		// Check for an existing task using this buffer. A transferred buffer cannot be transferred
-		// again from this thread.
-		if ( _taskCache.has( buffer ) ) {
+		// Local patch: reuse by device capabilities and alpha policy. The input
+		// buffer remains readable for another policy or renderer.
+		const cacheKey = JSON.stringify( [ this.workerConfig, taskConfig.ignoreAlpha === true ] );
+		if ( _taskCache.get( buffer )?.[ cacheKey ] ) {
 
-			const cachedTask = _taskCache.get( buffer );
+			const cachedTask = _taskCache.get( buffer )[ cacheKey ];
 
 			return cachedTask.promise.then( onLoad ).catch( onError );
 
 		}
 
-		this._createTexture( buffer )
+		this._createTexture( buffer, taskConfig )
 			.then( ( texture ) => onLoad ? onLoad( texture ) : null )
 			.catch( onError );
 
@@ -351,14 +358,18 @@ class KTX2Loader extends Loader {
 
 		//
 		const taskConfig = config;
+		// Local patch: retain input for source/RGB tasks sharing a cached buffer.
+		const taskBuffer = buffer.slice( 0 );
 		const texturePending = this.init().then( () => {
 
-			return this.workerPool.postMessage( { type: 'transcode', buffer, taskConfig: taskConfig }, [ buffer ] );
+			return this.workerPool.postMessage( { type: 'transcode', buffer: taskBuffer, taskConfig: taskConfig }, [ taskBuffer ] );
 
 		} ).then( ( e ) => this._createTextureFrom( e.data, container ) );
 
 		// Cache the task result.
-		_taskCache.set( buffer, { promise: texturePending } );
+		const cachedTasks = _taskCache.get( buffer ) || {};
+		cachedTasks[ JSON.stringify( [ this.workerConfig, taskConfig.ignoreAlpha === true ] ) ] = { promise: texturePending };
+		_taskCache.set( buffer, cachedTasks );
 
 		return texturePending;
 
@@ -459,7 +470,7 @@ KTX2Loader.BasisWorker = function () {
 
 					try {
 
-						const { faces, buffers, width, height, hasAlpha, format, type, dfdFlags } = transcode( message.buffer );
+						const { faces, buffers, width, height, hasAlpha, format, type, dfdFlags } = transcode( message.buffer, message.taskConfig );
 
 						self.postMessage( { type: 'transcode', id: message.id, data: { faces, width, height, hasAlpha, format, type, dfdFlags } }, buffers );
 
@@ -499,7 +510,7 @@ KTX2Loader.BasisWorker = function () {
 
 	}
 
-	function transcode( buffer ) {
+	function transcode( buffer, taskConfig = {} ) {
 
 		const ktx2File = new BasisModule.KTX2File( new Uint8Array( buffer ) );
 
@@ -545,7 +556,10 @@ KTX2Loader.BasisWorker = function () {
 		const hasAlpha = ktx2File.getHasAlpha();
 		const dfdFlags = ktx2File.getDFDFlags();
 
-		const { transcoderFormat, engineFormat, engineType } = getTranscoderFormat( basisFormat, width, height, hasAlpha );
+		// Local albedo policy changes target selection, never file metadata/data.
+		// Premultiplied and non-UASTC input retain their source alpha semantics.
+		const ignoreAlpha = taskConfig.ignoreAlpha === true && basisFormat === BasisFormat.UASTC && ! ( dfdFlags & 1 );
+		const { transcoderFormat, engineFormat, engineType } = getTranscoderFormat( basisFormat, width, height, hasAlpha && ! ignoreAlpha );
 
 		if ( ! width || ! height || ! levelCount ) {
 
