@@ -297,6 +297,7 @@ function resetSkaterAnimation(){
 }
 function respawn(name='Start'){
   rollbackComboHistory();
+  rules?.clearAttempt();
   const start=triggers.restarts.find(r=>r.name===name)||triggers.restarts[0];physics.respawn(new THREE.Vector3(...start.position).multiplyScalar(SCALE),Math.PI-start.angles[1]*Math.PI/2048);
   // Spawn on the original roll-in, heading toward the park.
   if(name==='Start'&&isHangar)physics.heading=Math.PI;

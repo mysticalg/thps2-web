@@ -50,7 +50,8 @@ Tests validate all bell pulse graphs, rejection of air/grind attempts, repeated
 contact, reset and banking. Short SkaterPhysics routes cross both trigger planes
 at all five authored bells using the original walls. A separate actual game-loop
 route enters a wallride, scores the gap, plays both cue requests, hides actor592
-once and restores it on restart. These deterministic approaches start near each
+once and restores it on restart. Resetting position discards pending gap attempts
+while retaining bells already completed in the current run. These deterministic approaches start near each
 bell; they do not establish a full ordinary controller playthrough.
 
 Still missing: School II Roll Call and TC Roof career bookkeeping, programmatic
