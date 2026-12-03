@@ -31,3 +31,13 @@ test('a late coping release uses the active ramp Up vector, while a rail jump us
  p.jump(1);assert.equal(p.velocity.y,4+retailJumpVelocity(11,0));assert(p.vertGuide,'a late boost must retain its ramp attachment');
  const {p:rail}=catchRail(true);const previous=rail.velocity.y;rail.jump(1);assert.equal(rail.grind,null);assert.equal(rail.vertGuide,null);assert.equal(rail.velocity.y,previous+retailJumpVelocity(11,.8));
 });
+
+import {ControlProfile} from '../dist/control-profiles.js';
+test('720 held aim does not unwind old complete turns after rolling or jumping off a rail',()=>{
+ for(const hz of [30,60,120])for(const winding of [-4*Math.PI,4*Math.PI])for(const exit of ['roll','jump']){
+  const rail={a:new Vector3(0,2,0),b:new Vector3(0,2,4),chain:1},p=new SkaterPhysics(new World([]),[rail]),controls=new ControlProfile('720'),pad={axes:[0,-1,0,0],buttons:[]};p.respawn(new Vector3(0,2.1,.5),winding);p.velocity.set(0,0,20);p.speed=20;p.jumpLock=0;controls.read({pad,heading:p.heading});p.tryGrind({absolute:true});assert(p.grind);const heading=p.heading;
+  const input=()=>controls.read({pad,heading:p.heading,grounded:p.grounded,attached:!!(p.grounded||p.grind||p.lip||p.wallride)});
+  for(let tick=0;p.grind&&tick<hz;tick++)p.step(1/hz,{...input(),grind:true,jump:exit==='jump'&&tick===0});assert(!p.grind,'leave rail via '+exit);
+  for(let tick=0;tick<hz/2;tick++){p.step(1/hz,input());assert(Math.abs(p.heading-heading)<.01,'held aim must not queue an old full turn: '+[hz,winding,exit]);assert(p.velocity.z>0,'air rotation must not reverse travel');}
+ }
+});

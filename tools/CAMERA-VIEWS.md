@@ -1,81 +1,91 @@
-# Camera views, 0.2.114
+# Stable720 camera and zoom levels, 0.2.115
 
-Both control profiles start in Chase. Click R3, press C, or use the pause
-Camera view button to cycle Chase, Close, Low, Wide and Free. The start-screen
-Camera view selector chooses any directly. Right-stick axes orbit; V and the
-Camera height button retain normal/high height. The selected style survives
-respawn/run restart within the page; a new page defaults to Chase.
+The player rejected chase-style framing for720.720 now always uses the
+stable world-compass camera: turning or grinding does not turn the camera
+behind the skater, and no native chase owner runs for that profile. Traditional
+retains its regular source-based follow camera. Normal is the initial zoom.
 
-| View | Framing |
-| --- | --- |
-| Chase | Unchanged regular chase owner and focal axis |
-| Close | 72% camera-to-torso distance |
-| Low | 90% distance, 10-degree lower elevation |
-| Wide | 130% distance, 6-degree higher elevation |
-| Free | Previous stable-compass camera and retained orbit |
+R3/right-stick click, C, the pause Camera zoom button (and V in720) cycle only
+Normal, Close and Wide. Right-stick axes set the angle.720 retains that angle
+across zoom changes, respawn and maps through the existing camera preference.
+Legacy saved high-view values cannot force a high/long720 shot. The height
+button is hidden in720; V still changes height in Traditional.
 
-Close/Low/Wide target a torso focus0.8 world units above the model root.
-Low/Wide elevation is bounded between8 and60 degrees. They are browser
-presentation presets, not newly recovered native camera opcodes. Chase uses
-the existing source-based owner unchanged. Free retains ArcadeCamera.
+| Choice |720 stable-camera scale | Traditional follow scale |
+| --- | --- | --- |
+| Normal |0.8 of the old stable boom | Unchanged native follow |
+| Close |0.6 of the old stable boom |0.72 toward the torso focus |
+| Wide |1.05 of the old stable boom |1.3 from the torso focus |
 
-The existing720 free-view angle/pitch/high preference still restores when
-Free is selected, including across maps. It does not override default Chase
-startup. Follow-height and Free-height choices stay separate, preventing an
-old high free pose from creating an unexpected long chase view.
+720 zoom is applied before obstruction queries; it is not extended after the
+collision guard. Automatic avoidance can raise the view to60 degrees, while
+explicit manual orbit remains available. Zoom changes ease around the body
+focus without changing compass. Body position follows immediately; this does
+not add a slow world-position lag or a long tracking shot.
 
-Changes use a0.45-second angular/radius blend around the body rather than a
-chord through it. Final visibility checks constrain intermediate views. The
-chase rig stays updated while Free is displayed, avoiding a stale air/ground
-pose on return. Right-stick orbit recentres in follow views and stays in Free.
+## Optional Cinematic
 
-720 pointing latches the displayed heading at the start of a stick gesture.
-Camera following/orbiting/switching cannot add a turn to a held direction.
-Centre the stick to start a new gesture in the new view. Stick circles still
-accumulate rotation.
+Cinematic is selected directly from the startup Camera selector or the
+separate pause Cinematic camera button. R3 never cycles into it; pressing R3
+from Cinematic returns to Normal. It uses the stable camera in both profiles,
+with a0.75 boom scale,15-degree side angle and a gentle six-degree sinusoidal
+drift (about31 seconds per cycle). The target stays on the skater, and the
+world-up horizon stays level. It does not follow body yaw or switch shots
+when a trick starts. This is a browser presentation choice, not a recovered
+native camera opcode. Collision/visibility protection still applies.
 
-R3 alone no longer requests a manual. Directional manuals, I and the touch
-Manual button remain. Hold L3 then R3 for the equipped-manual shortcut; this
-chord takes priority over camera cycling and nollie. L3 alone retains nollie.
+## Controls and transitions
 
-## Verification
+720 pointing latches the displayed world heading at the start of a gesture.
+A held direction cannot gain rotation from moving the view or changing zoom.
+Centre the stick to start a new gesture in the new view; circles still
+accumulate rotation. The rail-exit correction is documented in720-GRIND-EXIT.md.
 
-Tests cover default chase equivalence with Traditional even with an old free
-pose saved, rising-edge presses, keyboard/menu/selector control, manual-chord
-precedence, free-pose persistence, separate heights and held720 direction.
-The actual-game test cycles all five views on all twelve parks while exercising
-the canvas presentation correction. The original posed mesh is projected in
-portrait/landscape at both heights. That test caught Close cropping the body
-before the torso-focus correction; all follow presets now frame the full mesh
-in this bounded rest-pose test.
+R3 alone no longer starts a manual. Directional manuals, I and the touch
+Manual button remain. Hold L3 then R3 for the equipped-manual shortcut; that
+chord takes priority over zoom cycling and nollie. L3 alone retains nollie.
+Transitions use a0.45-second angular/radius blend rather than cutting through
+the skater. Traditional keeps its chase state warm during optional Cinematic.
 
-These tests use real assets, physics, scripts and camera code with renderer,
-audio and DOM boundaries stubbed. They do not prove every trick/contact view,
-actual GPU appearance/FPS or physical-controller acceptance. The player
-confirmed the black flicker is gone in0.2.112; that drawing fix is retained.
-The broader native/HD/SFX/gameplay/career objective remains active.
+## Verification and limits
+
+Actual-game tests keep the720 camera fixed while body heading changes, cycle
+only zoom levels, preserve saved angles, reject old high framing, exercise
+Cinematic separately and retain the manual chord. They cover the available
+choices on all twelve parks while exercising automatic resolution changes.
+The original posed mesh is projected in portrait/landscape for Traditional's
+follow zooms. The stable/Cinematic owners are checked at30/60/120Hz for fixed
+bearing, changed range, gentle drift, normalized orientation and level horizon.
+
+These use real assets/physics/scripts with DOM, renderer and audio boundaries
+stubbed. They are not actual GPU screenshots/FPS or physical-controller proof.
+The player confirmed the black flicker is gone in0.2.112; that drawing fix
+remains. Other native/HD/SFX/gameplay/career work remains active.
 
 ## Bounded CPU evidence
 
-Run `node tools/benchmark_camera_views.mjs` for the versioned receipt. Eight
-authored-face synthetic straight-line contexts advance chase at120Hz and
-outputs at60Hz; these are not physics routes. Two warm and three measured
-alternating-order passes include camera/visibility queries, and exclude scene
-construction, physics, skins, rendering/GPU, shadows, textures, audio and
-multiplayer. Process CPU quantization and background host activity limit
-precision. These are not FPS, peak latency or user-controller measurements.
+Run `node tools/benchmark_camera_views.mjs` for the versioned JSON receipt.
+Eight authored-face synthetic straight-line pose contexts are not physics
+routes. Two warm and three measured alternating-order passes include camera
+and visibility work, excluding scene construction, physics, skins, rendering,
+GPU, shadows, textures, audio and multiplayer. Timing quantization/background
+host activity limits precision; these are not device FPS or peak latency.
+720 makes zero native-chase queries in every measured path.
 
 | Path | Median process CPU ms/frame |
 | --- | --- |
-| previous-free | 0.0164 |
-| free | 0.0284 |
-| chase | 0.0164 |
-| close | 0.0203 |
-| low | 0.0161 |
-| wide | 0.0203 |
-| toggle | 0.0203 |
+| previous-free | 0.0242 |
+| 720-normal | 0.0203 |
+| 720-close | 0.0122 |
+| 720-wide | 0.0203 |
+| 720-cinematic | 0.0203 |
+| 720-cycle | 0.0206 |
+| traditional-normal | 0.0161 |
+| traditional-close | 0.0164 |
+| traditional-wide | 0.0203 |
+| traditional-cinematic | 0.0326 |
 
-All validation-pass outputs are finite and normalized. No graphics assets,
-textures, meshes, lights or render passes were added.0.2.113's separate JSON
-receipt remains historical; compare paths within a run rather than inferring
-an across-run speedup from uncontrolled host timing.
+All validation outputs are finite and normalized. No image, texture, mesh,
+light or render pass was added. Older versioned receipts remain historical;
+compare paths within a run rather than claiming an uncontrolled across-run
+speedup. The goal remains active, including live acceptance and broader work.

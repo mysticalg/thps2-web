@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.114
+## Current build — 0.2.115
+
+720 uses a stable camera again, with no chase/body-yaw following. R3 / C cycles
+Normal, Close and Wide zoom; right-stick angles stay remembered. Traditional
+keeps its regular follow view. Cinematic is a separate optional selection in
+the startup selector or pause menu. Old high-view settings no longer force
+long720 shots. Held720 aim also stops carrying old full turns out of grinds.
+The confirmed black-frame correction remains included.
+See [camera controls](tools/CAMERA-VIEWS.md) and [rail-exit evidence](tools/720-GRIND-EXIT.md).
+
+Previous build (0.2.114):
 
 R3 / C cycles **Chase, Close, Low, Wide and Free** camera views. Choose directly
 from the start-screen Camera view selector; the pause camera button also
@@ -507,7 +517,7 @@ Remaining verification includes a complete playthrough of all ten goals through 
 | Toggle fakie | — | L/R shoulder (LB/RB or L1/R1) |
 | Reset skater | R | View / Back |
 | Pause | Escape or P | Start |
-| Cycle camera views | C | Click R3 |
+| Cycle camera zoom | C | Click R3 |
 | Camera height | V | Pause menu |
 
 Hold the ollie button to prepare the original crouch pose, then release to jump. A brief hold produces a lower hop; a longer hold gives a stronger ollie.

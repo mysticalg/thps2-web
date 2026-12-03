@@ -4,7 +4,7 @@ const UP=new Vector3(0,1,0);
 // rotating the view whenever the skater turns; right-stick orbit still works.
 export class ArcadeCamera {
  constructor(){this.reset(Math.PI);}
- reset(heading){this.reference=heading;this.anchor=null;this.range=null;this.highBlend=0;this.lastPosition=null;this.probeClock=0;this.velocity=new Vector3();this.zoom=null;this.heldZoom=1;this.zoomHold=0;this.avoidance=0;this.avoidTarget=0;this.avoidHold=0;}
+ reset(heading){this.reference=heading;this.anchor=null;this.range=null;this.highBlend=0;this.lastPosition=null;this.probeClock=0;this.velocity=new Vector3();this.zoom=null;this.heldZoom=1;this.zoomHold=0;this.avoidance=0;this.avoidTarget=0;this.avoidHold=0;this.cinematicTime=0;}
  frame(position,high=false){
   return this.pose(position,high?16:11,high?12:7);
  }
@@ -13,14 +13,16 @@ export class ArcadeCamera {
   const camera=focus.clone().add(new Vector3(-Math.sin(this.reference)*distance,height,-Math.cos(this.reference)*distance));
   return {camera,quaternion:new Quaternion().setFromRotationMatrix(new Matrix4().lookAt(camera,focus,UP))};
  }
- follow(position,dt,high=false,orbit=null,cast=null){
+ follow(position,dt,high=false,orbit=null,cast=null,framing={}){
   const elapsed=Math.max(0,Math.min(.1,dt)),first=this.anchor===null,move=this.lastPosition?position.clone().sub(this.lastPosition):new Vector3();
   if(first){this.anchor=position.clone();this.highBlend=high?1:0;}
   this.anchor.x=position.x;this.anchor.z=position.z;
   this.anchor.y+=(position.y-this.anchor.y)*(1-Math.exp(-10*elapsed));
   this.highBlend+=((high?1:0)-this.highBlend)*(1-Math.exp(-6*elapsed));
-  let view=this.pose(this.anchor,11+5*this.highBlend,7+5*this.highBlend);if(orbit)view=orbit.apply(view,this.anchor);
-  const focus=position.clone().addScaledVector(UP,.8),delta=view.camera.clone().sub(focus),desired=delta.length(),horizontal=delta.clone().setY(0),baseAngle=Math.atan2(delta.y,horizontal.length()),maxExtra=Math.max(0,1.43-baseAngle);
+  const scale=Number.isFinite(framing.zoom)?Math.max(.35,Math.min(2,framing.zoom)):1;
+  let view=this.pose(this.anchor,(11+5*this.highBlend)*scale,(7+5*this.highBlend)*scale);if(orbit)view=orbit.apply(view,this.anchor);
+  if(framing.cinematic){this.cinematicTime+=elapsed;const center=this.anchor.clone().addScaledVector(UP,.8),offset=view.camera.clone().sub(center);offset.applyAxisAngle(UP,Math.PI/12+Math.sin(this.cinematicTime*.2)*Math.PI/30);view.camera.copy(center).add(offset);view.quaternion.setFromRotationMatrix(new Matrix4().lookAt(view.camera,center,UP));}
+  const focus=position.clone().addScaledVector(UP,.8),delta=view.camera.clone().sub(focus),desired=delta.length(),horizontal=delta.clone().setY(0),baseAngle=Math.atan2(delta.y,horizontal.length()),maxExtra=Math.max(0,(Number.isFinite(framing.maxElevation)?Math.max(baseAngle,Math.min(1.43,framing.maxElevation)):1.43)-baseAngle);
   if(horizontal.lengthSq()<1e-10)horizontal.set(-Math.sin(this.reference),0,-Math.cos(this.reference));horizontal.normalize();
   const offsetAt=extra=>horizontal.clone().multiplyScalar(desired*Math.cos(baseAngle+extra)).addScaledVector(UP,desired*Math.sin(baseAngle+extra));
   const safeRange=(from,offset)=>{const hit=cast?.(from,from.clone().add(offset)),d=typeof hit==='number'?hit:hit?.point?from.distanceTo(hit.point):hit?.distance;return Number.isFinite(d)&&d<desired?Math.max(.02,Math.max(d*.5,d-.35)):desired;};

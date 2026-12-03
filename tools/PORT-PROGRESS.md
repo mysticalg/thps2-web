@@ -784,3 +784,21 @@ corrected close-zoom cropping; game tests cycle all five modes on every map.
 No added graphics assets/passes. The player-confirmed flicker fix is retained.
 See CAMERA-VIEWS.md for tuning, source boundaries and live-validation limits.
 The wider implementation goal remains active.
+
+
+## Release 0.2.115: stable720 zooms, optional Cinematic and rail-exit aim
+
+The player rejected chase views for720. That profile now always uses the
+stable-compass camera with only Normal/Close/Wide in the R3/C cycle. Cinematic
+is separately selectable and never chases body yaw. Its gentle drift retains
+body framing and world-up horizon. Legacy high free-view values are ignored
+for720, and zoom scales are applied before collision checks. Traditional
+retains native follow. No native chase owner runs for720.
+
+A reproduced720 rail-exit problem kept unwrapped full-turn targets while the
+rail rebuilt a wrapped heading. Attached-state rebasing now covers rail/lip/
+wallride contact, preserving intended circles only after takeoff. Synthetic
+30/60/120Hz and original Marseille controller/script jumps cover the fix.
+CAMERA-VIEWS.md and720-GRIND-EXIT.md give scope, CPU evidence and limits.
+The earlier black flicker correction was confirmed by the player. New GPU/
+controller acceptance and the broad native/HD/gameplay goal remain open.

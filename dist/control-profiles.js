@@ -18,7 +18,7 @@ export class ControlProfile {
  constructor(mode='traditional'){this.point=new PointSteering();this.setMode(mode);}
  setMode(mode){this.mode=controlMode(mode);this.reset();}
  reset(){this.point.reset();}
- read({pressed=()=>false,pad=null,heading=0,reference=0,enabled=true,grounded=false}={}){
+ read({pressed=()=>false,pad=null,heading=0,reference=0,enabled=true,grounded=false,attached=grounded}={}){
   const b=i=>!!pad?.buttons?.[i]?.pressed,axis=i=>Number.isFinite(pad?.axes?.[i])?clamp(pad.axes[i],-1,1):0;
   let x=(pressed('right')?1:0)-(pressed('left')?1:0)+(b(15)?1:0)-(b(14)?1:0),y=(pressed('brake')?1:0)-(pressed('push')?1:0)+(b(13)?1:0)-(b(12)?1:0);
   if(Math.abs(axis(0))>.18)x+=axis(0);if(Math.abs(axis(1))>.18)y+=axis(1);x=clamp(x,-1,1);y=clamp(y,-1,1);
@@ -27,7 +27,7 @@ export class ControlProfile {
    manualExit:pressed('hardBrake')||b(6),crouch:pressed('jump')||b(0),flip:pressed('flip')||(arcade?b(7)&&!transfer:b(2)),grab:pressed('grab')||b(1),grind:pressed('grind')||b(3),manual:pressed('manual')||b(10)&&b(11),fakie:b(4)||b(5),nollie:pressed('nollie')||b(10)&&!b(11),
    nativeAir:!arcade,spinRate:arcade?0:undefined,absolute:arcade,balance:x,balanceY:y,roll:arcade?Math.hypot(x,y)>.22:y<-.25,transfer:arcade?transfer:y<-.25};
   const bits=(y<-.25?1:0)|(y>.25?2:0)|(x<-.3?4:0)|(x>.3?8:0);input.direction=[0,1,2,2,3,5,7,7,4,6,8,8,4,6,8,8][bits];
-  if(arcade){if(grounded)this.point.rebase(heading);const aim=this.point.update(x,y,heading,reference,enabled);if(aim!==undefined)input.aimHeading=aim;}else this.point.reset();
+  if(arcade){if(attached)this.point.rebase(heading);const aim=this.point.update(x,y,heading,reference,enabled);if(aim!==undefined)input.aimHeading=aim;}else this.point.reset();
   return input;
  }
 }
