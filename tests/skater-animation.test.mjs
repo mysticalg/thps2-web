@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {selectSkaterAnimation as select} from '../dist/skater-animation.js';
+import {RIDE_PLAYBACK_RATE} from '../dist/skater-animation.js';import {animationFrame} from '../dist/skater-pose.js';
 import {bailPlayback,landingPlayback} from '../dist/skater-animation.js';import fs from 'node:fs';
 test('recovered side and forward bails use their complete non-looping clip duration',()=>{
  const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
@@ -10,6 +11,12 @@ test('recovered side and forward bails use their complete non-looping clip durat
  }
 });
 const base={clock:10,bail:0,trick:null,trickTime:0,grounded:true,grind:false,grindName:'50-50',grindTime:0,manual:false,manualClip:'manual',manualTime:0,crouching:false,holdTime:0,landing:0,ollie:0,grab:0,holdCrouch:false,push:false,speed:10};
+
+test('the normal riding hip sway takes six seconds per cycle, with native action timing unchanged',()=>{
+ const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))),ride=clips.clips.find(c=>c.name==='ride');
+ for(const clock of [0,1.5,3,4.5,6,7.5,12]){const pose=select({...base,clock});assert.equal(pose.name,'ride');assert.equal(pose.time,clock*RIDE_PLAYBACK_RATE);assert(Math.abs(animationFrame(ride,pose.time)-clock%6/6*ride.frameCount)<1e-8);}
+ assert.equal(select({...base,kick:{name:'push',time:.2}}).time,.2);assert.equal(select({...base,grounded:false,clock:3}).time,3);assert.equal(select({...base,trick:{name:'kickflip'},nativeTrick:true,trickTime:.4}).time,.4);
+});
 test('normal and crouched landings reach their recovered final poses instead of being cut at 0.35 seconds',()=>{
  const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;
  for(const crouching of [false,true]){

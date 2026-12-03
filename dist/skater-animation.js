@@ -1,3 +1,5 @@
+// Slow only the ordinary twelve-frame riding sway; action clips keep native time.
+export const RIDE_PLAYBACK_RATE=(12/30)/6;
 // Playback selection shared by the renderer and deterministic transition checks.
 export class GrabAnimation {
  constructor(){this.reset();}
@@ -82,5 +84,6 @@ export function selectSkaterAnimation(s){
   else if(s.crouching&&s.grounded){name='crouch';time=Math.min(19/30,s.holdTime*19/9);loop=false;}
   else if(!s.grounded&&s.ollie>0){name='ollie';time=.7-s.ollie;loop=false;}
   else if(!s.grounded){name=s.grab>0||s.holdCrouch?'air-crouched':'air';}
+  if(name==='ride')time*=RIDE_PLAYBACK_RATE;
   return {name,time,loop};
 }

@@ -26,7 +26,7 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:selector=>selector==='[data-mode]'?modeButtons:[],addEventListener(){}};
  let frame,pad,blocked,release,failTexture,audio;const loadedTextures=[];
  class TextureLoader {load(path,onLoad,_progress,onError){const texture=new THREE.Texture();loadedTextures.push({path,texture,disposed:false});texture.addEventListener('dispose',()=>{loadedTextures.find(row=>row.texture===texture).disposed=true;});queueMicrotask(()=>{if(failTexture&&path.includes(failTexture)){onError?.();return;}texture.image={complete:true};onLoad?.(texture);});return texture;}}
- class Renderer {constructor(){this.shadowMap={};this.surfaceBlank=true;this.bufferChanges=[];this.capabilities={getMaxAnisotropy:()=>8};this.extensions={has:name=>!!options.gpu&&(options.gpuExtensions||['EXT_texture_compression_bptc']).includes(name)};}setPixelRatio(ratio){this.surfaceBlank=true;this.bufferChanges.push({kind:'ratio',ratio});}setSize(width,height){this.surfaceBlank=true;this.bufferChanges.push({kind:'size',width,height});}setDrawingBufferSize(width,height,ratio){this.surfaceBlank=true;this.bufferChanges.push({kind:'buffer',width,height,ratio});}render(){this.surfaceBlank=false;}}
+ class Renderer {constructor(){this.shadowMap={};this.surfaceBlank=true;this.bufferChanges=[];this.capabilities={getMaxAnisotropy:()=>8};this.renderTarget=null;this.draws=[];this.extensions={has:name=>!!options.gpu&&(options.gpuExtensions||['EXT_texture_compression_bptc']).includes(name)};}setPixelRatio(ratio){this.surfaceBlank=true;this.bufferChanges.push({kind:'ratio',ratio});}setSize(width,height){this.surfaceBlank=true;this.bufferChanges.push({kind:'size',width,height});}setDrawingBufferSize(width,height,ratio){this.surfaceBlank=true;this.bufferChanges.push({kind:'buffer',width,height,ratio});}getRenderTarget(){return this.renderTarget;}setRenderTarget(target){this.renderTarget=target;}render(scene,camera){this.surfaceBlank=false;this.draws.push({target:this.renderTarget,scene,camera});}}
  class Audio {constructor(manifest,options){this.manifest=options?.map&&manifest.maps?.[options.map]?{...manifest,bindings:manifest.maps[options.map].bindings}:manifest;this.loopCalls=[];this.stopCalls=[];this.ready=true;this.calls=[];audio=this;}start(){return Promise.resolve();}play(...args){this.calls.push(args);}loop(...args){this.loopCalls.push(args);}stop(...args){this.stopCalls.push(args);}pause(){}mute(){}}
  const context={document,window:{},location:{search:'?qa'+(graphics==='original'?'&graphics=original':'')+(options.map?'&map='+options.map:'')+(options.compression?'&compression='+options.compression:''),href:'http://127.0.0.1:8765/?qa'},URL,URLSearchParams,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},innerWidth:1280,innerHeight:720,devicePixelRatio:options.deviceRatio??1,performance,crypto,console:{error:(...args)=>errors.push(args)},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),navigator:{getGamepads:()=>pad?[pad]:[]},requestAnimationFrame:callback=>{frame=callback;},addEventListener:(name,fn)=>events.set(name,fn),HTMLInputElement:Element,HTMLSelectElement:Element,HTMLTextAreaElement:Element};
  context.fetch=async path=>{const url=new URL(path);if(blocked&&url.pathname.endsWith(blocked))await new Promise(resolve=>{release=resolve;});return {ok:true,json:()=>JSON.parse(fs.readFileSync(url,'utf8'))};};
@@ -170,11 +170,26 @@ test('Free Skate can equip another skater’s special, play its real script and 
  assert.match(app.elements.get('combo-name').textContent,/Christ Air/);assert(app.audio().calls.some(c=>c[0]==='trick-162'&&Math.abs(c[1]-8192/16383)<1e-9));assert.equal(app.errors.length,0);
 });
 test('startup defaults to Traditional, offers both profiles and remembers explicit choices',async()=>{
- const app=await boot('hawk');assert.equal(app.elements.get('controls-select').value,'traditional');assert.match(app.elements.get('controls-copy').textContent,/Up pushes/);assert.equal(app.elements.get('flip-key').textContent,'J / X');
+ const app=await boot('hawk');assert.equal(app.elements.get('controls-select').value,'traditional');assert.match(app.elements.get('controls-copy').textContent,/Up or X pushes/);assert.equal(app.elements.get('flip-key').textContent,'J / RT');
  app.elements.get('controls-select').value='720';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'720');assert.equal(app.elements.get('flip-key').textContent,'J / RT');
  const arcade=await boot('hawk','720');assert.equal(arcade.elements.get('controls-select').value,'720');assert.match(arcade.elements.get('controls-copy').textContent,/X kicks/);
- app.elements.get('controls-select').value='traditional';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'traditional');assert.equal(app.elements.get('flip-key').textContent,'J / X');assert(app.elements.get('touch-kick').hidden);
- const restored=await boot('hawk','traditional');assert.equal(restored.elements.get('controls-select').value,'traditional');assert.match(restored.elements.get('controls-copy').textContent,/Up pushes/);
+ app.elements.get('controls-select').value='traditional';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'traditional');assert.equal(app.elements.get('flip-key').textContent,'J / RT');assert(app.elements.get('touch-kick').hidden);
+ const restored=await boot('hawk','traditional');assert.equal(restored.elements.get('controls-select').value,'traditional');assert.match(restored.elements.get('controls-copy').textContent,/Up or X pushes/);
+});
+
+test('actual controller LT grabs and RT kickflips in both modes, with matching help and no trigger transfer chord',async()=>{
+ for(const mode of ['traditional','720']){
+  const app=await boot('hawk',mode,'original'),g=app.game,p=g.physics,pad={connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
+  assert.match(app.elements.get('trick-input-help').textContent,/J \/ RT for flip and K \/ LT for grab/);assert.doesNotMatch(app.elements.get('movement-help').textContent,/both triggers/);
+  app.elements.get('start-button').onclick();app.pad(pad);let time=0;app.frame(time);
+  for(const [button,name] of [[6,/Indy/],[7,/Kickflip/]]){
+   g.respawn();p.position.set(0,100,0);p.grounded=false;p.velocity.set(0,0,0);p.vertGuide=null;p.airtime=.3;pad.buttons[button]={pressed:false,value:.8};
+   const seen=new Set();for(let i=0;i<80;i++){app.frame(time+=1000/120);seen.add(g.multiplayer.latest.clip);}
+   assert.match(g.state().trick,name,mode+' trigger '+button);assert([...seen].some(clip=>new RegExp(name.source,'i').test(clip)));assert(!p.airTransfer);assert.equal(p.kick.playback,null);
+   pad.buttons[button].value=0;for(let i=0;i<10;i++)app.frame(time+=1000/120);
+  }
+  assert.equal(app.errors.length,0);
+ }
 });
 
 test('original manual inputs animate and score on the real park, suppress kicks and exit into an ollie',async()=>{
@@ -726,4 +741,28 @@ test('legacy high free-camera settings cannot force720 into an overhead high pre
 test('actual720 controller input cannot carry old full turns from a Marseille grind into its charged jump',async()=>{
  const app=await boot('hawk','720','original'),g=app.game,p=g.physics,pad={connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))};app.elements.get('start-button').onclick();app.pad(pad);let time=0;
  for(const winding of [-4*Math.PI,4*Math.PI]){g.respawn();g.step({},0);const reference=Math.atan2(g.camera.getWorldDirection(new THREE.Vector3()).x,g.camera.getWorldDirection(new THREE.Vector3()).z),rail=approachRail(app),direction=rail.b.clone().sub(rail.a).normalize(),target=Math.atan2(direction.x,direction.z),angle=reference-target;p.heading=target+winding;pad.axes[0]=Math.sin(angle);pad.axes[1]=-Math.cos(angle);pad.buttons[3].pressed=true;pad.buttons[0].pressed=false;app.frame(time);p.tryGrind({absolute:true});assert(p.grind);app.frame(time+=16);pad.buttons[0].pressed=true;for(let tick=0;tick<20;tick++)app.frame(time+=16);assert(p.grind,'charge on the original long rail');pad.buttons[0].pressed=false;app.frame(time+=16);assert(!p.grind&&!p.grounded,'charged controller release leaves the rail');const heading=p.heading;let air=0;for(let tick=0;tick<30&&!p.grounded;tick++){app.frame(time+=16);air++;assert(Math.abs(p.heading-heading)<Math.PI+.1,'no queued full turn after the grind');}assert(air>2);assert.equal(app.errors.length,0);pad.buttons[3].pressed=false;}
+});
+
+
+test('720 keeps held forward aligned with a deliberate right-stick camera orbit without repointing',async()=>{
+ const app=await boot('hawk','720','original'),g=app.game,p=g.physics,pad={connected:true,axes:[0,-1,0,0],buttons:Array.from({length:16},()=>({pressed:false}))};app.elements.get('start-button').onclick();p.position.set(29.3458333333,3.3975,6.6916666667);p.grounded=true;p.normal.set(0,1,0);p.speed=0;p.velocity.set(0,0,0);g.step({},.5);app.pad(pad);let time=0;for(let i=0;i<30;i++)app.frame(time+=1000/60);const initial=p.heading;pad.axes[2]=.55;
+ for(let i=0;i<100;i++)app.frame(time+=1000/60);pad.axes[2]=0;for(let i=0;i<50;i++)app.frame(time+=1000/60);
+ const forward=new THREE.Vector3(0,0,-1).applyQuaternion(g.camera.quaternion),heading=Math.atan2(forward.x,forward.z);assert(Math.abs(Math.atan2(Math.sin(p.heading-heading),Math.cos(p.heading-heading)))<.04);assert(Math.abs(p.heading-initial)>1);assert.equal(app.errors.length,0);
+});
+
+
+test('graphics controls persist across parks, stay separate from quality, pause safely and turn all effects off',async()=>{
+ const app=await boot('hawk','720','original'),g=app.game;assert.deepEqual(JSON.parse(JSON.stringify(g.performance().effects)),{motion:'off',bloom:'off',colour:'original',vignette:'off',flare:'off'});app.elements.get('effects-button').onclick();assert(!app.elements.get('effects-screen').hidden);app.key('keydown',{code:'Enter',target:{},preventDefault(){}});assert(!g.state().running);
+ for(const [name,value] of [['motion','subtle'],['bloom','subtle'],['colour','film'],['vignette','subtle'],['flare','subtle']]){const el=app.elements.get(name+'-select');el.value=value;el.onchange();}app.elements.get('close-effects').onclick();app.elements.get('start-button').onclick();app.frame(16);app.frame(32);assert.equal(g.renderer.draws.slice(-4).filter(d=>d.scene===g.scene).length,1);assert.equal(g.renderer.draws.at(-1).target,null);app.elements.get('pause-effects').onclick();assert(g.state().paused);assert(!app.elements.get('effects-screen').hidden);
+ app.elements.get('pause-render-select').value='performance';app.elements.get('pause-render-select').onchange();assert.equal(g.performance().effects.colour,'film');const stored=app.storage.get('thps2-render-settings-qa'),restored=await boot('hawk',undefined,'original',{map:'hangar',savedEntries:[['thps2-render-settings-qa',stored]]});assert.equal(restored.elements.get('motion-select').value,'subtle');assert.equal(restored.elements.get('colour-select').value,'film');assert.equal(restored.game.performance().rendering,'performance');
+ app.elements.get('effects-reset').onclick();assert.equal(g.performance().effects.motion,'off');assert.equal(g.performance().effects.colour,'original');const count=g.renderer.draws.length;app.frame(48);assert.equal(g.renderer.draws.length,count+1);assert(g.state().paused);assert.equal(app.errors.length+restored.errors.length,0);
+});
+
+test('the six-second riding sway publishes its slower rate for remote skaters',async()=>{
+ const app=await boot('hawk','720','original'),g=app.game,p=g.physics;app.elements.get('start-button').onclick();p.position.set(29.3458333333,3.3975,6.6916666667);p.grounded=true;p.normal.set(0,1,0);p.speed=0;p.velocity.set(0,0,0);for(let tick=0;tick<=180;tick++)app.frame(tick*1000/60);assert.equal(g.multiplayer.latest.clip,'ride');assert(Math.abs(g.multiplayer.latest.rate-1/15)<1e-12);assert(Math.abs(g.multiplayer.latest.phase-.2)<1e-8);assert.equal(app.errors.length,0);
+});
+
+
+test('outdoor maps render the sun disc while indoor maps omit it, with no required post-processing',async()=>{
+ const outdoor=await boot('hawk',undefined,'original',{map:'philadelphia'});outdoor.frame(16);const sun=outdoor.game.scene.getObjectByName('outdoor-sun-disc');assert(sun&&sun.visible);assert(sun.material.depthTest&&!sun.material.depthWrite);assert.equal(outdoor.game.renderer.draws.length,1);const indoor=await boot('hawk',undefined,'original',{map:'hangar'});indoor.frame(16);assert(!indoor.game.scene.getObjectByName('outdoor-sun-disc'));assert.equal(indoor.game.renderer.draws.length,1);assert.equal(outdoor.errors.length+indoor.errors.length,0);
 });

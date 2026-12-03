@@ -1,4 +1,10 @@
 import {Vector3} from './vendor/three.module.js';
+// Requested coping policy: stalls/plants use a near-perpendicular surface
+// approach. A diagonal or along-edge approach keeps the ordinary grind path.
+export function headOnCoping(velocity,rail){
+ const direction=rail.b.clone().sub(rail.a),length=direction.length()*velocity.length();if(length<1e-6)return false;
+ return Math.abs(velocity.dot(direction)/length)<=.5+1e-10;
+}
 // Retail HandleStickToRail80012cb4..12d38; fixed-point vectors are4096=1.
 export function nativeLipEligible({velocityY,upY,frontY,normalY,rightY}){
  return velocityY<0&&Math.abs(upY)<3000&&frontY>2048&&Math.abs(normalY)<1500&&Math.abs(rightY)<2048;

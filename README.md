@@ -14,7 +14,28 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.116
+## Current build — 0.2.117
+
+Both control profiles use **LT grab, RT flip, X kick and B brake**. Traditional
+also keeps Up/Down push/brake. Trigger actions accept partial analogue travel.
+In720, held steering follows deliberate right-stick camera orbit without
+repointing; automatic zoom and cinematic framing keep the stable compass.
+The ordinary riding hip sway now takes six seconds per cycle, locally and online.
+
+Open **Graphics effects** at startup or from Pause for camera motion blur,
+light bloom, outdoor lens flare, Natural/Warm film colour, and a subtle vignette.
+Outdoor maps also have a sun disc; Marseille follows its existing solar/weather state.
+The post-processing effects are optional,
+off by default and remembered across parks. See [implementation and validation
+limits](tools/GRAPHICS-EFFECTS.md).
+
+Roll-in/out now recognises partially subdivided ramp/deck joins. A pending
+lip trick no longer blocks angled grinds, and an ollie jump lock no longer
+blocks a rail catch. This restores tested routes; it does not establish grind
+coverage on every park corner. The requested rounded bowl circumference is
+still pending;0.2.116 only rounded the transition panels.
+
+Previous build (0.2.116):
 
 Marseille ramp panels have matching curved render/contact geometry, adding
 about25% to the park's source render triangle count. Requested axle stalls
@@ -347,7 +368,7 @@ The grind table and VM research also advance:208 source table slots,362 executed
 
 ### Earlier build notes (0.2.52)
 
-The original manual scripts now run for Manual, Nose Manual, Muska Nose Manual, One Foot Nose Manual, One Foot 5-0 Manual, Casper and Casper to 360 Flip. Up → Down starts a manual; Down → Up starts a nose manual. I / R3 remains a hold-to-manual shortcut. Use the startup/pause **Trick list** to equip a manual special across characters in Free Skate; specials still require the Special meter. Brake with Shift / LT or release an ollie to exit. In Traditional controls, the direction stick remains available for balance without immediately braking out of the manual.
+The original manual scripts now run for Manual, Nose Manual, Muska Nose Manual, One Foot Nose Manual, One Foot 5-0 Manual, Casper and Casper to 360 Flip. Up → Down starts a manual; Down → Up starts a nose manual. I / R3 remains a hold-to-manual shortcut. Use the startup/pause **Trick list** to equip a manual special across characters in Free Skate; specials still require the Special meter. Brake with Shift / B or release an ollie to exit. In Traditional controls, the direction stick remains available for balance without immediately braking out of the manual.
 
 Each move uses its original entry, held pose, points, sound requests and available jump/off callbacks. One Foot 5-0 Manual is a complete authored script without a retail key-table assignment; equip it to use I / R3, with Special required. That button assignment is a browser addition. Ground starts and landing starts take their distinct source branches. The interpreter continues held animation after a script finishes, and optional peer state includes its held range. Native DoManualPhysics uses the script's held-score rate; pushing is suppressed throughout a manual.
 

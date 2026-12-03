@@ -33,6 +33,18 @@ test('a late coping release uses the active ramp Up vector, while a rail jump us
 });
 
 import {ControlProfile} from '../dist/control-profiles.js';
+import {headOnCoping} from '../dist/lip-tricks.js';
+test('a pending lip trick cannot block an angled grind, while a head-on entry waits for a valid stall',()=>{
+ const rail={a:new Vector3(-10,2,0),b:new Vector3(10,2,0),chain:1};
+ for(const absolute of [false,true])for(const along of [0,12,-12]){
+  const p=new SkaterPhysics(new World([]),[rail]);p.position.set(0,2.2,0);p.velocity.set(along,2,2);p.normal.set(0,1,0);p.tryGrind({absolute,lipOnly:true});
+  if(along){assert(p.grind,'diagonal approach remains a grind');assert.equal(p.grind.entry.lipHeadOn,false);}else assert.equal(p.grind,null,'flat head-on entry is not yet an eligible stall');
+ }
+ assert(headOnCoping(new Vector3(0,12,1),rail),'vertical speed counts as across-coping travel');assert(!headOnCoping(new Vector3(12,2,1),rail));
+});
+test('the ollie jump lock does not suppress an airborne grind catch',()=>{
+ const rail={a:new Vector3(0,2,0),b:new Vector3(0,2,4),chain:1},p=new SkaterPhysics(new World([]),[rail]);p.position.set(0,2.7,1);p.grounded=false;p.airtime=.2;p.jumpLock=.3;p.velocity.set(0,0,12);p.step(1/120,{grind:true});assert(p.grind);assert(p.events.includes('grind'));assert(p.jumpLock>0);
+});
 test('720 held aim does not unwind old complete turns after rolling or jumping off a rail',()=>{
  for(const hz of [30,60,120])for(const winding of [-4*Math.PI,4*Math.PI])for(const exit of ['roll','jump']){
   const rail={a:new Vector3(0,2,0),b:new Vector3(0,2,4),chain:1},p=new SkaterPhysics(new World([]),[rail]),controls=new ControlProfile('720'),pad={axes:[0,-1,0,0],buttons:[]};p.respawn(new Vector3(0,2.1,.5),winding);p.velocity.set(0,0,20);p.speed=20;p.jumpLock=0;controls.read({pad,heading:p.heading});p.tryGrind({absolute:true});assert(p.grind);const heading=p.heading;

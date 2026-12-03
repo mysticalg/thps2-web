@@ -15,7 +15,21 @@ test('an explicit ollie clears already-latched ride-out intent before guide entr
 });
 
 import {skatingSnapshot,verifySkatingFrame} from '../dist/skating-replay.js';
+import {roundRampGeometry} from '../dist/curved-ramps.js';
 import fs from 'node:fs';import {ControlProfile} from '../dist/control-profiles.js';import {OllieInput} from '../dist/ollie-input.js';
+
+test('the rendered rounded Marseille mesh retains continuous roll-in and roll-out at every input cadence',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(roundRampGeometry(data).collision);
+ for(const absolute of [false,true])for(const hz of [30,60,120])for(const action of ['in','out'])for(const speed of action==='in'?[10,30]:[30]){
+  const p=new SkaterPhysics(world),heading=action==='in'?Math.PI:0;p.respawn(action==='in'?new Vector3(13.7625,3.3975,79.225):new Vector3(-49.12,1,50),heading);p.speed=speed;p.velocity.set(0,0,action==='in'?-speed:speed);p.jumpLock=0;let complete=false;
+  // The browser samples input at display cadence but advances contact at120Hz.
+  for(let packet=0;packet<Math.ceil(hz*(action==='in'?.45:2))&&!complete;packet++){
+   const input={absolute,aimHeading:absolute?heading:undefined,roll:true,push:!absolute};
+   for(let step=0;step<120/hz;step++){const before=p.position.clone(),v=p.velocity.length();p.step(1/120,input);assert(p.grounded,[absolute,hz,action,speed].join('/'));assert(!p.vertGuide);assert(p.position.distanceTo(before)<v/120+.08,'no contact snap');if(action==='out'&&p.position.z>62.06&&p.normal.y>.95){complete=true;break;}}
+  }
+  assert(action==='in'?p.position.y<3:complete,'finish '+action+' '+absolute+' '+hz);
+ }
+});
 test('a fast grounded step catches the steep Marseille bank at body height instead of passing underneath it',()=>{
  const w=new World(JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))).collision),p=new SkaterPhysics(w),position=new Vector3(-49.10725827271913,.7839778985189474,44.55768195440326),floor=w.ground(position.x,position.z,.8,.6);assert(floor);
  p.position.copy(position);p.normal.copy(floor.normal);p.groundFace=floor.face;p.grounded=true;p.heading=Math.PI;p.speed=29.28616851971896;p.velocity.set(.08145036368534855,-.01136516702586254,-29.28616851971896);

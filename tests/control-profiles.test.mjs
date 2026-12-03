@@ -6,11 +6,15 @@ const face=(a,b,c)=>({a:a.map(v=>v*80),b:b.map(v=>v*80),c:c.map(v=>v*80)}),flat=
 test('720 requires X to kick and uses RT for flips; pointing alone never kicks or requests the explicit transfer override',()=>{
  const c=new ControlProfile('720'),p=pad();p.axes[1]=-1;let input=c.read({pad:p});assert(!input.push&&!input.flip&&!input.transfer);assert(input.roll);assert.equal(input.direction,1);
  p.buttons[2].pressed=true;input=c.read({pad:p});assert(input.push&&!input.flip);p.buttons[2].pressed=false;p.buttons[7].pressed=true;input=c.read({pad:p});assert(!input.push&&input.flip);
- p.buttons[6].pressed=true;input=c.read({pad:p});assert(input.transfer&&!input.flip&&!input.brake);
+ p.buttons[6].pressed=true;input=c.read({pad:p});assert(!input.transfer&&input.flip&&input.grab&&!input.brake);
 });
-test('Traditional retains Up/RT kicking, X flips, Down braking and left/right air spin',()=>{
- const c=new ControlProfile('traditional'),p=pad();p.axes=[1,-1,0,0];p.buttons[2].pressed=true;let input=c.read({pad:p});assert(input.push&&input.flip&&input.transfer);assert.equal(input.spinRate,undefined);assert(input.nativeAir);assert.equal(input.turn,1);assert.equal(input.aimHeading,undefined);
- p.axes=[0,1,0,0];input=c.read({pad:p});assert(input.brake&&!input.push);
+test('Traditional uses Up/X kicks, RT flips, LT grabs, Down/B braking and left/right air spin',()=>{
+ const c=new ControlProfile('traditional'),p=pad();p.axes=[1,-1,0,0];p.buttons[2].pressed=true;let input=c.read({pad:p});assert(input.push&&!input.flip&&input.transfer);assert.equal(input.spinRate,undefined);assert(input.nativeAir);assert.equal(input.turn,1);assert.equal(input.aimHeading,undefined);
+ p.buttons[2].pressed=false;p.axes=[0,1,0,0];input=c.read({pad:p});assert(input.brake&&!input.push);p.axes=[0,0,0,0];p.buttons[7].pressed=true;assert(c.read({pad:p}).flip&&!c.read({pad:p}).push);p.buttons[6].pressed=true;assert(c.read({pad:p}).grab&&!c.read({pad:p}).brake);
+});
+
+test('LT and RT support partial analogue travel and never transfer, brake or kick in either profile',()=>{
+ for(const mode of ['traditional','720']){const c=new ControlProfile(mode),p=pad();p.buttons[6]={pressed:false,value:.3};let input=c.read({pad:p});assert(input.grab&&!input.flip&&!input.brake&&!input.manualExit&&!input.push&&!input.transfer);p.buttons[7]={pressed:false,value:.3};input=c.read({pad:p});assert(input.grab&&input.flip&&!input.brake&&!input.push&&!input.transfer);p.buttons[6].value=.1;p.buttons[7].value=.1;input=c.read({pad:p});assert(!input.grab&&!input.flip);p.buttons[1].pressed=true;assert(c.read({pad:p}).brake&&c.read({pad:p}).manualExit&&!c.read({pad:p}).grab);}
 });
 
 test('Traditional preserves raw signed analogue steering separately from digital left/right',()=>{
@@ -79,3 +83,11 @@ test('720 stick directions preserve their angle in the supported plane through s
 
 test('720 held pointing stays in its initial world frame when a chase camera turns, then centres into the new view',()=>{const s=new PointSteering(),first=s.update(1,0,0,.2);for(const reference of [.4,1,2,-2])assert.equal(s.update(1,0,first,reference),first);assert.equal(s.update(0,0,first,2),undefined);const next=s.update(0,-1,first,2);assert(Math.abs(Math.atan2(Math.sin(next-2),Math.cos(next-2)))<1e-8);});
 test('right-stick click is reserved for the camera instead of requesting a manual in either profile',()=>{for(const mode of ['traditional','720']){const p=pad();p.buttons[11].pressed=true;const input=new ControlProfile(mode).read({pad:p});assert(!input.manual&&!input.flip&&!input.grab&&!input.grind);p.buttons[10].pressed=true;const chord=new ControlProfile(mode).read({pad:p});assert(chord.manual&&!chord.nollie);p.buttons[11].pressed=false;assert(new ControlProfile(mode).read({pad:p}).nollie);assert(new ControlProfile(mode).read({pressed:key=>key==='manual'}).manual);}});
+
+
+test('720 held pointing tracks deliberate camera orbit through wraparound without extra stick turns',()=>{
+ for(const hz of [30,60,120]){const c=new ControlProfile('720'),controller=pad();controller.axes[1]=-1;let previous=0;
+  for(let tick=0;tick<=hz*4;tick++){const angle=tick/hz*2.4,wrapped=Math.atan2(Math.sin(angle),Math.cos(angle)),input=c.read({pad:controller,reference:wrapped,cameraOffset:wrapped,heading:previous,attached:true});assert(Math.abs(input.aimHeading-angle)<1e-8);assert(Math.abs(input.aimHeading-previous)<=2.4/hz+1e-8);previous=input.aimHeading;}
+  const held=c.read({pad:controller,reference:-2,cameraOffset:Math.atan2(Math.sin(9.6),Math.cos(9.6)),heading:previous,attached:true});assert(Math.abs(held.aimHeading-previous)<1e-8,'automatic framing cannot steer a held gesture');
+ }
+});
