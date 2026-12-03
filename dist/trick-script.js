@@ -2,8 +2,8 @@
 // tricks.bin image; no PlayStation emulation runs in the browser.
 const signed=n=>(n<<16)>>16,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export class AirTrickScript {
- constructor(bank,clips,{random=Math.random}={}){this.bank=bank;this.clips=new Map(clips.map(c=>[c.index,c]));this.random=random;this.reset();}
- reset(){this.railBail=0;this.lipBail=0;this.lip=false;this.lipLimit=0;this.tweakTicks=0;this.waitingRail=false;this.railTicks=0;this.railFlip=1;this.sparks=false;this.manual=0;this.kind='air';this.offCursor=this.jumpCursor=null;this.holdRate=1;this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
+ constructor(bank,clips,{random=Math.random,randomInt=null}={}){this.bank=bank;this.clips=new Map(clips.map(c=>[c.index,c]));this.random=random;this.randomInt=randomInt;this.reset();}
+ reset(){this.frozen=0;this.heavyFriction=0;this.gravityMultiplier=100;this.recovered=false;this.boardVisible=true;this.railBail=0;this.lipBail=0;this.lip=false;this.lipLimit=0;this.tweakTicks=0;this.waitingRail=false;this.railTicks=0;this.railFlip=1;this.sparks=false;this.manual=0;this.kind='air';this.offCursor=this.jumpCursor=null;this.holdRate=1;this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
  start(request,context={}){this.reset();this.kind=request.kind??'air';this.manual=0;this.offCursor=this.jumpCursor=null;this.holdRate=context.holdRate??(this.kind==='grind'?0:1);this.active=this.doingTrick=true;this.cursor=request.script;this.action=request.action;this.released=!!request.released;this.context={state:2,mirrored:false,naturalMirrored:false,backwards:false,nollie:false,...context};this.railTicks=context.railTicks??0;this.animation=context.initialClip??14;this.beginClip();this.frame=clamp(context.initialFrame??0,0,this.target);this.run();}
  get playing(){return this.active||!!this.manual;}
  leaveGrind(jump=false){
@@ -39,6 +39,8 @@ export class AirTrickScript {
     case 11:this.name=r.text.replace(/[{}]/g,'');break;
     case 12:this.events.push({type:'award',name:(this.usedNollie?'Nollie ':'')+this.name,points:this.points,lock:this.context.state===4||this.manual?1:0});break;
     case 13:if(this.frame*this.dir+1e-8<this.scriptFrame(a[0])*this.dir){this.cursor=r.at;return;}break;
+    case 14:this.frozen=a[0];this.events.push({type:'freeze',value:a[0]});break;
+    case 15:this.context.velocity=a.map(n=>signed(n)*4096);this.events.push({type:'velocity',raw:this.context.velocity.slice()});break;
     case 16:if(!this.released&&this.frame*this.dir+1e-8<this.scriptFrame(a[0])*this.dir){this.cursor=r.at;return;}break;
     case 17:if(!this.released){this.hold(signed(a[0]));this.cursor=r.at;return;}break;
     case 18:branch(!this.released);break;
@@ -52,7 +54,7 @@ export class AirTrickScript {
     case 26:if(this.context.onRail){this.waitingRail=true;this.cursor=r.at;return;}this.waitingRail=false;break;
     case 27:this.railFlip=signed(a[0]);break;
     case 28:this.mode=4;this.pingStart=this.startFrame;this.pingEnd=this.target;this.pingDirection=this.dir;break;
-    case 29:this.rate=signed(a[0])/30;break;
+    case 29:this.rate=Math.trunc(signed(a[0])*65536/30)/65536;break;
     case 32:this.doingTrick=false;break;
     case 33:this.events.push({type:'heading',angle:signed(a[0])*Math.PI/2048});break;
     case 34:this.context.mirrored=!this.context.mirrored;this.events.push({type:'mirror'});break;
@@ -67,13 +69,18 @@ export class AirTrickScript {
     case 43:{const axis=a[0];if(axis>2)throw Error('Invalid rotation axis');this.rotations[axis]={remaining:a[1],speed:signed(a[2])};this.rotation[axis]=0;break;}
     case 44:if(this.rotations.some(r=>r.remaining)){this.cursor=r.at;return;}break;
     case 45:case 81:case 88:break; // slack, bail selection and unused retail point fields
+    case 46:this.heavyFriction=signed(a[0]);this.events.push({type:'friction',value:this.heavyFriction});break;
     case 47:branch(this.context.state===1||this.context.state===2);break;
+    case 48:this.events.push({type:'blood'});break;
+    case 49:this.recovered=true;this.context.bailing=false;this.heavyFriction=0;this.context.velocity=[0,0,0];this.boardVisible=true;this.animation=this.context.crouched&&this.context.push?8:0;this.beginClip();this.events.push({type:'recover',crouched:!!(this.context.crouched&&this.context.push)},{type:'board',visible:true});break;
+    case 50:this.boardVisible=true;this.events.push({type:'board',visible:true});break;
+    case 51:this.boardVisible=false;this.events.push({type:'board',visible:false});break;
     case 52:branch(!!this.context.badLedge);this.context.badLedge=false;break;
     case 53:this.flipAfter=true;break;
     case 54:this.sound(a[0]);break;
     case 55:this.sound(a[0],a[1]);break;
     case 56:this.sound(a[0],a[1],a[2]);break;
-    case 57:{const n=a[0];this.random();this.cursor=a[1+Math.min(n-1,Math.floor(this.random()*n))];break;}
+    case 57:{const n=a[0];if(this.randomInt)this.cursor=a[1+this.randomInt(n)];else{this.random();this.cursor=a[1+Math.min(n-1,Math.floor(this.random()*n))];}break;}
     case 58:branch(this.context.mirrored!==this.context.naturalMirrored);break;
     case 59:this.noSpin=true;break;
     case 60:this.noSpin=false;break;
@@ -82,8 +89,11 @@ export class AirTrickScript {
     case 63:this.railBail=signed(a[0]);break;
     case 64:this.lipBail=signed(a[0]);break;
     case 65:branch(!!this.context.ledge);break;
+    case 66:{const side=signed(a[0]);if(this.context.position&&this.context.right){const right=this.context.right,length=Math.hypot(right[0],right[2]);if(length)for(let i=0;i<3;i++)this.context.position[i]+=Math.trunc((i===1?0:right[i])/length*4096)*side;}this.events.push({type:'side-step',value:side});break;}
     case 67:branch(this.context.mirrored);break;
-    case 68:this.bailLimit=signed(a[0]);break;
+    case 68:this.bailLimit=this.gravityMultiplier=signed(a[0]);this.events.push({type:'gravity',value:this.gravityMultiplier});break;
+    case 69:this.events.push({type:'vibration',args:[Math.abs(signed(a[0])),signed(a[1]),signed(a[2])]});break;
+    case 70:this.events.push({type:'dust'});break;
     case 71:if((this.context.speedUnits??0)>signed(a[0]))this.cursor=a[1];break;
     case 72:if(this.frame*this.dir>=this.scriptFrame(a[0])*this.dir||this.mode===0&&this.frame*this.dir>=this.target*this.dir)this.cursor=a[1];break;
     case 73:this.lip=true;this.lipLimit=signed(a[0]);this.tweakTicks=0;this.context.onRail=false;this.context.state=8;this.events.push({type:'lip-start'});this.doingTrick=false;break;

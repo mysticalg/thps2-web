@@ -6,7 +6,7 @@ execute from the supplied retail executable.
 """
 from probe_retail_air_scripts import *
 
-def capture_manual(root,from_ground=False,exit='jump',speed=0,crouched=False):
+def capture_manual(root,from_ground=False,exit='jump',speed=0,crouched=False,push=False):
  u=Uc(UC_ARCH_MIPS,UC_MODE_MIPS32|UC_MODE_LITTLE_ENDIAN);u.mem_map(0,0x200000);u.mem_write(load&0x1fffffff,d[2048:]);u.mem_write(BASE&0x1fffffff,script)
  w=lambda a,v:u.mem_write(a&0x1fffffff,struct.pack('<I',v&0xffffffff))
  r=lambda a:struct.unpack('<I',u.mem_read(a&0x1fffffff,4))[0]
@@ -31,6 +31,7 @@ def capture_manual(root,from_ground=False,exit='jump',speed=0,crouched=False):
   if 0x800211ec<=reg('RA')<0x8002204c and not 0x80021110<=a<0x8002204c:
    calls.append(dict(type='output',address=hex(a),args=[reg('A'+str(i)) for i in range(4)]));ret()
  u.hook_add(UC_HOOK_CODE,hook);w(0x800d6268,BASE);w(ACTOR+0x1270,BASE+root);w(ACTOR+0x195c,0);w(ACTOR+0x150c,1);w(ACTOR+0x126c,1);w(ACTOR+0x128c,int(from_ground));w(ACTOR+0x167c,int(crouched));anim(0)
+ w(ACTOR+0x1570,0x80150000);byte(0x80150010,int(push))
  rows=[]
  def step(frame,stage):
   calls.clear();h(ACTOR+0xf4,frame)
@@ -50,10 +51,10 @@ def capture_manual(root,from_ground=False,exit='jump',speed=0,crouched=False):
    step(frame,exit)
    if not r(ACTOR+0x126c):break
   assert not r(ACTOR+0x126c),(root,'callback failed to end')
- return dict(root=root,fromGround=from_ground,exit=exit,speed=speed,crouched=crouched,steps=rows)
+ return dict(root=root,fromGround=from_ground,exit=exit,speed=speed,crouched=crouched,push=push,steps=rows)
 
 if __name__=='__main__':
  roots=[29917,30021,30138,30276,30426,30550,30695]
- cases=[capture_manual(root,quick,exit,speed,crouched) for root in roots for quick in [False,True] for exit in ['off','jump'] for speed in ([0,21] if root==30695 else [0]) for crouched in [False,True]]
+ cases=[capture_manual(root,quick,exit,speed,crouched,push) for root in roots for quick in [False,True] for exit in ['off','jump'] for speed in ([0,21] if root==30695 else [0]) for crouched in [False,True] for push in [False,True]]
  out=dict(retailExeSha256=hashlib.sha256(d).hexdigest(),tricksSha256=hashlib.sha256(script).hexdigest(),routine='0x800211ec',method=__doc__,cases=cases)
  (REPO/'tests/retail-manual-script-evidence.json').write_text(json.dumps(out,indent=2)+'\n');print('Captured',len(cases),'manual entry/exit cases')

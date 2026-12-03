@@ -31,6 +31,23 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
  return {elements,modeButtons,storage,errors,loadedTextures,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
+test('authored bail scripts recover in place, change pose and board mask, share the mask online and restore kicking',async()=>{
+ const app=await boot('hawk',undefined,'original',{map:'marseille'}),g=app.game,p=g.physics,origin=p.position.clone(),clips=new Set(),sounds=new Set();
+ app.elements.get('start-button').onclick();
+ for(const selector of [0,1,2,3,6,7,8,9,12,14,15,16,18,19,20,21]){
+  g.respawn();p.position.copy(origin);p.velocity.set(0,0,selector===0?20:4);p.speed=p.velocity.length();const resets=g.state().resetCount;
+  g.bail('BAIL',selector);assert(g.state().bailing);let hidden=false;
+  for(let n=0;n<1800&&g.state().bailing;n++){
+   g.step({},1/120);clips.add(g.multiplayer.latest.clip);const state=g.state();hidden||=state.boardHidden;
+   assert.equal(g.multiplayer.latest.boardHidden,state.boardHidden);
+   const avatar=g.scene.children[1];for(const index of [16,17,18])assert.equal(avatar.getObjectByName('body-'+index).visible,!state.boardHidden);
+  }
+  assert(!g.state().bailing,'selector '+selector+' must recover');assert.equal(g.state().resetCount,resets,'recovery must not teleport');assert(!g.state().boardHidden);assert(!p.nativeBail);assert(p.grounded);assert.equal(p.kick.lockout,4);g.step({push:true},.5);assert([1,3].includes(p.kick.clip),'kicking resumes for selector '+selector);
+  if(selector===1)assert(hidden,'slow bail removes the board during recovery');
+ }
+ for(const call of app.audio().calls)sounds.add(call[0]);assert(clips.size>=9);assert([...sounds].some(s=>/^trick-19/.test(s)));assert.equal(app.errors.length,0);
+});
+
 test('every startup character selection applies its own native charge and launch to actual held-release input, including Special',async()=>{
  const app=await boot('hawk',undefined,'original',{map:'marseille'}),select=app.elements.get('character-select'),p=app.game.physics,spawn=p.position.clone();
  for(const option of select.options){
@@ -68,11 +85,12 @@ test('a failed character texture keeps the previous skater usable and can be ret
 test('remote skaters load their selected rig, mirror the body without the nameplate, and dispose replaced meshes',async()=>{
  const app=await boot('hawk'),previousDocument=globalThis.document;globalThis.document={createElement:()=>new Element()};
  try{
-  const shared=app.game.multiplayer,packet={v:1,seq:1,p:[1,2,3],r:[0,0,0],clip:'push',phase:.2,loop:true,character:'mullen',mirrored:true};
+  const shared=app.game.multiplayer,packet={v:1,seq:1,p:[1,2,3],r:[0,0,0],clip:'clip-137',phase:.2,loop:false,character:'mullen',mirrored:true,boardHidden:true};
   shared.receive('remote-test',packet);await app.flush(()=>shared.peers.get('remote-test')?.body);const peer=shared.peers.get('remote-test');
   shared.render();assert.equal(peer.rig.source,'mullen2b.psx');assert.equal(peer.body.scale.x,-1);assert.equal(peer.group.scale.x,1);assert.equal(peer.label.parent,peer.group);
+  for(const index of [16,17,18])assert(!peer.body.getObjectByName('body-'+index).visible);
   let disposed=0;const oldCount=peer.meshes.length;for(const m of peer.meshes)m.geometry.addEventListener('dispose',()=>disposed++);
-  shared.receive('remote-test',{...packet,seq:2,character:'steamer',mirrored:false});await app.flush(()=>peer.rig.source==='steam2b.psx');shared.render();
+  shared.receive('remote-test',{...packet,seq:2,character:'steamer',mirrored:false,boardHidden:false});await app.flush(()=>peer.rig.source==='steam2b.psx');shared.render();for(const index of [16,17,18])assert(peer.body.getObjectByName('body-'+index).visible);
   assert.equal(disposed,oldCount);assert.equal(peer.body.scale.x,1);assert.equal(peer.meshes.length,28);for(const m of peer.meshes)assert([...m.geometry.attributes.position.array].every(Number.isFinite));
   assert.equal(peer.shadow.name,'skater-posed-shadow');let shadowDisposed=false;peer.shadow.geometry.addEventListener('dispose',()=>shadowDisposed=true);shared.remove('remote-test');assert.equal(shared.peers.size,0);assert(shadowDisposed);
  }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
@@ -116,7 +134,7 @@ test('native manual balance traces drive actual meter, selected stats, safe step
    for(const row of trace.rows){
     app.game.step({balanceY:row.input.axis/127,manualExit:false},1/30);frames++;
     const terminal=row.events.find(e=>e.type==='bail'||e.type==='end-manual');
-    if(terminal){assert.equal(app.game.state().manual,0);assert(app.elements.get('balance').hidden);if(terminal.type==='bail'){bailed++;assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.audio().calls.some(c=>c[0]==='bail'));}else{safe++;assert(p.grounded);assert(app.game.state().combo>0||app.game.state().total>0);assert.doesNotMatch(app.elements.get('notice').textContent,/LOST BALANCE/);}break;}
+    if(terminal){assert.equal(app.game.state().manual,0);assert(app.elements.get('balance').hidden);if(terminal.type==='bail'){bailed++;assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.audio().calls.some(c=>/^trick-(16|28|29|30|18[1-7]|19[1-7]|229|230|231|381)$/.test(c[0])));}else{safe++;assert(p.grounded);assert(app.game.state().combo>0||app.game.state().total>0);assert.doesNotMatch(app.elements.get('notice').textContent,/LOST BALANCE/);}break;}
     assert.equal(app.game.state().manual,trace.mode);assert.equal(JSON.stringify(b.manual),JSON.stringify(row.state),JSON.stringify([character,trace.special,trace.switched,frames]));assert.deepEqual(b.random.words,row.rng);assert(!app.elements.get('balance').hidden);assert.equal(app.elements.get('balance-marker').style.left,`${Math.max(5,Math.min(95,50+row.state.lean/4000*40))}%`);
    }
   }
@@ -299,7 +317,7 @@ test('repeat counts persist after banking, roll back on bail, separate stance an
  const award=()=>{p.position.copy(spawn);p.position.y=1000;p.velocity.set(0,0,0);p.grounded=false;p.grind=null;p.vertGuide=null;p.jumpLock=0;app.game.step({direction:3,flip:true},1/120);app.game.step({},.7);return app.game.state().combo;};
  const land=()=>{p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);};
  const first=award();assert(first>0);land();assert.equal(app.game.state().total,first);const second=award();assert.equal(second,Math.trunc(first*.75));land();
- assert.equal(award(),Math.trunc(first*.5));p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.heading=0;p.velocity.set(20,-2,0);app.game.step({},2);assert.equal(app.game.state().combo,0,'sideways landing bails');assert.equal(award(),Math.trunc(first*.5),'bailed attempt was rolled back');land();p.stanceMirrored=!p.stanceMirrored;assert.equal(award(),first,'other stance has a fresh count');land();
+ assert.equal(award(),Math.trunc(first*.5));p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.heading=0;p.velocity.set(20,-2,0);app.game.step({},2);assert.equal(app.game.state().combo,0,'sideways landing bails');for(let n=0;n<1200&&app.game.state().bailing;n++)app.game.step({},1/120);assert(!app.game.state().bailing,'authored recovery completes before the next attempt');p.stanceMirrored=false;assert.equal(award(),Math.trunc(first*.5),'bailed attempt was rolled back');land();p.stanceMirrored=!p.stanceMirrored;assert.equal(award(),first,'other stance has a fresh count');land();
  app.elements.get('restart-button').onclick();assert.equal(award(),first,'new run clears history');assert.equal(app.errors.length,0);
 });
 

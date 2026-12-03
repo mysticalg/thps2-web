@@ -1,14 +1,15 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.83';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.83';
-import {advanceFreeAir} from './free-air.js?v=0.2.83';
-import {CharacterStats} from './character-stats.js?v=0.2.83';
-import {SpecialMeter} from './special-meter.js?v=0.2.83';
-import {KickController} from './retail-kick.js?v=0.2.83';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.83';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.83';
-import {landingQuality} from './landing-quality.js?v=0.2.83';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.83';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.84';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.84';
+import {retailBailVelocity} from './bail-script.js?v=0.2.84';
+import {advanceFreeAir} from './free-air.js?v=0.2.84';
+import {CharacterStats} from './character-stats.js?v=0.2.84';
+import {SpecialMeter} from './special-meter.js?v=0.2.84';
+import {KickController} from './retail-kick.js?v=0.2.84';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.84';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.84';
+import {landingQuality} from './landing-quality.js?v=0.2.84';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.84';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -191,12 +192,14 @@ export class SkaterPhysics {
   constructor(world,rails=[]) {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.characterStats=new CharacterStats();this.jumpUprightY=0;this.jumpGroundY=0;
+    this.resetBailPhysics();
     this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
     this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
   }
   respawn(position,heading=Math.PI) {
+    this.resetBailPhysics();
     this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
     this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.lastFakie=false;
@@ -243,7 +246,9 @@ export class SkaterPhysics {
       this.grind=null;this.grounded=false;this.airtime=0;this.jumpLock=.2;
     }
   }
+  resetBailPhysics(){this.nativeBail=false;this.bailFrozen=false;this.bailFriction=0;this.bailGravity=100;this.bailClock=0;}
   beginBail(){
+    this.resetBailPhysics();
     if(this.wallride)this.endWallRide(false);
     this.lip=null;
     this.special.reset();
@@ -254,18 +259,20 @@ export class SkaterPhysics {
   }
   stepBail(dt){
     const old=this.position.clone();this.events.length=0;
+    if(this.nativeBail&&this.bailFrozen)return;
     if(this.grounded){
-      this.velocity.projectOnPlane(this.normal).multiplyScalar(Math.exp(-4*dt));
+      this.velocity.projectOnPlane(this.normal);if(!this.nativeBail)this.velocity.multiplyScalar(Math.exp(-4*dt));
       this.position.addScaledVector(this.velocity,dt);
       const floor=this.world.ground(this.position.x,this.position.z,old.y+.6,old.y-1.5);
       if(floor){this.position.y=floor.y+.06;this.normal.copy(floor.normal);this.groundFace=floor.face;}
       else this.grounded=false;
     }else{
-      this.airtime+=dt;this.velocity.y-=AIR_GRAVITY*dt;this.position.addScaledVector(this.velocity,dt);
+      this.airtime+=dt;if(this.nativeBail)advanceFreeAir(this.position,this.velocity,dt,retailAirGravity(this.bailGravity)/4096*30*30/80);else{this.velocity.y-=AIR_GRAVITY*dt;this.position.addScaledVector(this.velocity,dt);}
       const floor=this.world.landing(old,this.position);
       if(floor){this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);}
     }
     this.world.walls(this.position);this.speed=0;
+    if(this.nativeBail){this.bailClock+=dt;while(this.bailClock+1e-10>=1/30){this.bailClock=Math.max(0,this.bailClock-1/30);const unit=4096*80/30,raw=[Math.round(this.velocity.x*unit),Math.round(-this.velocity.y*unit),Math.round(this.velocity.z*unit)],v=retailBailVelocity(raw,{friction:this.bailFriction});this.velocity.set(v[0]/unit,-v[1]/unit,v[2]/unit);}}
   }
   alignGroundNormal(normal,carving=false){
     if(!carving||this.normal.y>.95&&normal.y>.95){this.normal.copy(normal);return;}

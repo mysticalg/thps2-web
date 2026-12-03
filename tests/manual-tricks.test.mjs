@@ -2,13 +2,13 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {AirTrickScript} from '../dist/trick-script.js';
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url))),bank=read('../dist/assets/trick-table.json'),clips=read('../dist/assets/animations.json').clips;
 
-test('manual entry and exit bytecodes agree with64 executed retail cases, including crouched and speed branches',()=>{
- const fixture=read('./retail-manual-script-evidence.json');assert.equal(fixture.tricksSha256,bank.sha256);assert.equal(fixture.cases.length,64);
+test('manual entry and exit bytecodes agree with128 executed retail cases, including controlled crouch/forward and speed branches',()=>{
+ const fixture=read('./retail-manual-script-evidence.json');assert.equal(fixture.tricksSha256,bank.sha256);assert.equal(fixture.cases.length,128);
  for(const row of fixture.cases){
   const vm=new AirTrickScript(bank,clips,{random:()=>0});let stage='entry';
   for(let i=0;i<row.steps.length;i++){
    const step=row.steps[i];
-   if(!i)vm.start({script:row.root,action:'manual',kind:'manual'},{state:0,initialClip:0,fromGround:row.fromGround,speedUnits:row.speed,crouched:row.crouched});
+   if(!i)vm.start({script:row.root,action:'manual',kind:'manual'},{state:0,initialClip:0,fromGround:row.fromGround,speedUnits:row.speed,crouched:row.crouched,push:row.push});
    else if(step.stage!==stage){vm.frame=step.frame;vm.exitManual(step.stage==='jump');stage=step.stage;}
    else{vm.frame=step.frame;vm.run();}
    assert.equal(vm.cursor,step.cursor,'cursor '+row.root+'/'+i+'/'+row.exit);assert.equal(vm.clip.index,step.clip,'clip '+row.root+'/'+i);assert.equal(vm.active,step.active);assert.equal(vm.doingTrick,step.doing);

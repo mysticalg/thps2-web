@@ -16,3 +16,7 @@ test('shadows project the changing skinned silhouette and board onto flat and sl
 test('Marseille shadow follows an elevated skater and the selected light direction without an oval texture',()=>{
  const a=actor(),s=new PosedSkaterShadow(),w=new World(load('marseille.json').collision);a.group.position.set(48.4,10,-4.6);skinSkater(a.meshes,rig,samplePose(clips.find(c=>c.name==='ollie'),.1,false));s.update(w,a.meshes,{direction:new T.Vector3(.3,-1,.1)},1);assert(s.visible);const first=positions(s);s.update(w,a.meshes,{direction:new T.Vector3(-.3,-1,-.1)},1);assert(s.visible);assert.notDeepEqual(positions(s),first);assert(s.material.every(m=>m.map===a.mask));s.update(w,[],null,1);assert(!s.visible);s.dispose();
 });
+
+test('invisible bail parts do not leave ghost triangles in the projected shadow',()=>{
+ const a=actor(),s=new PosedSkaterShadow(),w=receiver();a.group.position.set(0,2,0);skinSkater(a.meshes,rig,samplePose(clips.find(c=>c.name==='ride'),0));s.update(w,a.meshes,null,1);const initial=positions(s);assert(initial.length>0);for(const mesh of a.meshes)mesh.visible=false;s.update(w,a.meshes,null,1);assert.equal(s.geometry.drawRange.count,0);assert(!s.visible);for(const mesh of a.meshes)mesh.visible=true;s.update(w,a.meshes,null,1);assert.deepEqual(positions(s),initial);s.dispose();
+});

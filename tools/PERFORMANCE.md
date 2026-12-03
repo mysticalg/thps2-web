@@ -336,3 +336,13 @@ World physics, VM/score callbacks, renderer/camera/animation/audio/network/GPU
 and native scene RNG scheduling. It is not FPS or peak latency evidence.
 The source-hashed balance-cpu-0.2.83.json records all24 contexts/hardware.
 No new graphics assets or passes. Full limits are in NATIVE-BALANCE.md.
+
+## Bail scripts,0.2.84
+
+The bounded CPU benchmark runs134400 Marseille bail steps,16 selectors and
+266 recoveries. Largest context median0.03535ms/step; worst batch-average
+0.03893ms. Includes bail collision, VM and pose sampling; excludes skinning,
+rendering/shadows, audio, network and GPU. It is not FPS evidence.
+No new texture, geometry, light or render pass. Added graph/poses880715 bytes;
+new unique WAV references265720 bytes transfer /530208 bytes decoded float
+PCM per map. See NATIVE-BAILS.md and bail-cpu-0.2.84.json for exact scope.

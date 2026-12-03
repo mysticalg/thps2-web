@@ -1,0 +1,96 @@
+{
+  "method": "CPU-only Marseille World bail collision,30Hz authored VM and full pose sampling at120Hz.16 selectors,14 batches of600 calls,first four warm batches omitted. Recovery resets the bounded workload. Includes pose interpolation but excludes skinning, camera, shadows, draw submission, audio decoding/playback, networking and GPU. Batch averages are not FPS or peak latency. No new textures, geometry, lights or render passes.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "powerState": "uncontrolled",
+  "calls": 134400,
+  "recoveries": 266,
+  "sourceSha256": {
+    "physics.js": "7f74b64d8d4d5dd25aaffeea59e77bc8ec2117fdba359844251490bb2722a155",
+    "bail-script.js": "d46482f73b0671896f69a34f963a22e3fb63932446292cff3abdff57b9946366",
+    "trick-script.js": "38a221c1a13a3247dec2c25ab4a50236a8273237f31aca6afcf2ddf0793b2b58",
+    "assets/bail-scripts.json": "b9ecb8d9576100e4e3f2a103020953d9ff87ca633263862cb86a2f07b392dabf"
+  },
+  "rows": [
+    {
+      "selector": 0,
+      "medianMsPer120HzStep": 0.02634800000000003,
+      "maxBatchAverageMs": 0.0283975
+    },
+    {
+      "selector": 1,
+      "medianMsPer120HzStep": 0.030811166666666737,
+      "maxBatchAverageMs": 0.0357968333333334
+    },
+    {
+      "selector": 2,
+      "medianMsPer120HzStep": 0.03160566666666644,
+      "maxBatchAverageMs": 0.03749833333333337
+    },
+    {
+      "selector": 3,
+      "medianMsPer120HzStep": 0.031138000000000072,
+      "maxBatchAverageMs": 0.03321466666666652
+    },
+    {
+      "selector": 6,
+      "medianMsPer120HzStep": 0.030433000000000068,
+      "maxBatchAverageMs": 0.03542366666666642
+    },
+    {
+      "selector": 7,
+      "medianMsPer120HzStep": 0.03188416666666664,
+      "maxBatchAverageMs": 0.03892816666666666
+    },
+    {
+      "selector": 8,
+      "medianMsPer120HzStep": 0.015934333333333748,
+      "maxBatchAverageMs": 0.02219633333333301
+    },
+    {
+      "selector": 9,
+      "medianMsPer120HzStep": 0.01640066666666674,
+      "maxBatchAverageMs": 0.01913216666666661
+    },
+    {
+      "selector": 12,
+      "medianMsPer120HzStep": 0.029232000000000275,
+      "maxBatchAverageMs": 0.030470833333333
+    },
+    {
+      "selector": 14,
+      "medianMsPer120HzStep": 0.03024850000000015,
+      "maxBatchAverageMs": 0.03205616666666629
+    },
+    {
+      "selector": 15,
+      "medianMsPer120HzStep": 0.0299419999999994,
+      "maxBatchAverageMs": 0.03461783333333339
+    },
+    {
+      "selector": 16,
+      "medianMsPer120HzStep": 0.030692333333333106,
+      "maxBatchAverageMs": 0.03336083333333363
+    },
+    {
+      "selector": 18,
+      "medianMsPer120HzStep": 0.03534833333333305,
+      "maxBatchAverageMs": 0.03830566666666679
+    },
+    {
+      "selector": 19,
+      "medianMsPer120HzStep": 0.029463500000000142,
+      "maxBatchAverageMs": 0.03163433333333311
+    },
+    {
+      "selector": 20,
+      "medianMsPer120HzStep": 0.030831166666666833,
+      "maxBatchAverageMs": 0.037808500000000245
+    },
+    {
+      "selector": 21,
+      "medianMsPer120HzStep": 0.029041333333334477,
+      "maxBatchAverageMs": 0.03414950000000014
+    }
+  ]
+}

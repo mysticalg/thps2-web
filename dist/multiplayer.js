@@ -1,9 +1,10 @@
-import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.83';
-import {parkId,parkRoom} from './parks.js?v=0.2.83';
+import {setSkaterBoard} from './skater-board.js?v=0.2.84';
+import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.84';
+import {parkId,parkRoom} from './parks.js?v=0.2.84';
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.83';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.83';
-import {characterId} from './characters.js?v=0.2.83';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.84';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.84';
+import {characterId} from './characters.js?v=0.2.84';
 
 function releaseBody(data){if(data?.dispose)data.dispose();else for(const mesh of data?.meshes||[])mesh.geometry.dispose();}
 
@@ -65,7 +66,7 @@ export class SharedFreeSkate {
     }catch(error){console.error('Could not load remote skater:',error);if(peer.requestedCharacter===character)peer.requestedCharacter=null;}
   }
   update(state){
-    this.latest={v:NETWORK_PROTOCOL,map:this.map,mode:state.mode==='session'?'session':'free',seq:this.seq,p:state.p,r:state.r,clip:state.clip,phase:state.phase,...(state.feet?{feet:[...state.feet]}:{}),loop:state.loop,paused:state.paused,rate:state.rate??1,character:characterId(state.character),mirrored:!!state.mirrored,...(state.holdTime===undefined?{}:{holdTime:state.holdTime}),...(state.range===undefined?{}:{range:state.range})};
+    this.latest={v:NETWORK_PROTOCOL,map:this.map,mode:state.mode==='session'?'session':'free',seq:this.seq,p:state.p,r:state.r,clip:state.clip,phase:state.phase,...(state.feet?{feet:[...state.feet]}:{}),loop:state.loop,paused:state.paused,rate:state.rate??1,character:characterId(state.character),mirrored:!!state.mirrored,boardHidden:!!state.boardHidden,...(state.holdTime===undefined?{}:{holdTime:state.holdTime}),...(state.range===undefined?{}:{range:state.range})};
     if(this.room&&performance.now()-this.lastSent>66)this.send();
   }
   send(target){
@@ -83,7 +84,7 @@ export class SharedFreeSkate {
       peer.group.position.set(...a.p.map((v,i)=>v+(b.p[i]-v)*t));
       peer.group.rotation.set(...a.r.map((v,i)=>interpolateAngle(v,b.r[i],t)));
       const clip=this.animations.clips.find(c=>c.name===b.clip);
-      if(peer.body){peer.body.scale.x=b.mirrored?-1:1;skinSkater(peer.meshes,peer.rig,samplePose(clip,remoteAnimationTime(b,clip,(at-b.at)/1000),b.loop));if(peer.shadow){const distance=peer.group.position.distanceTo(this.avatar.position);peer.shadow.interval=distance<15?.1:distance<35?.2:.5;if(distance<65&&this.shadows!=='off')peer.shadow.update(this.world,peer.meshes,this.shadowLight(peer.group.position),dt);else peer.shadow.visible=false;}}
+      if(peer.body){if(setSkaterBoard(peer.body,!b.boardHidden)&&peer.shadow)peer.shadow.elapsed=peer.shadow.interval;peer.body.scale.x=b.mirrored?-1:1;skinSkater(peer.meshes,peer.rig,samplePose(clip,remoteAnimationTime(b,clip,(at-b.at)/1000),b.loop));if(peer.shadow){const distance=peer.group.position.distanceTo(this.avatar.position);peer.shadow.interval=distance<15?.1:distance<35?.2:.5;if(distance<65&&this.shadows!=='off')peer.shadow.update(this.world,peer.meshes,this.shadowLight(peer.group.position),dt);else peer.shadow.visible=false;}}
     }
   }
   remove(id){const peer=this.peers.get(id);if(!peer)return;this.scene.remove(peer.group);if(peer.shadow){this.scene.remove(peer.shadow);peer.shadow.dispose();}releaseBody(peer.bodyResource);if(peer.label){peer.label.material.map.dispose();peer.label.material.dispose();}this.peers.delete(id);this.profiles.delete(id);this.roster();this.connectionStatus();}

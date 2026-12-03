@@ -1,0 +1,273 @@
+{
+  "baselineCommit": "63a9385ec85862e5999ae742ca4f790c5ac844d1",
+  "scripts": 22,
+  "records": 701,
+  "additionalClips": 9,
+  "assetBytes": 880715,
+  "aliases": [
+    16,
+    28,
+    29,
+    30,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    229,
+    230,
+    231,
+    381
+  ],
+  "added": {
+    "hangar": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "marseille": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "school-ii": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "ny-city": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "venice-beach": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "skatestreet": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "philadelphia": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "bullring": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "chopper-drop": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "skate-heaven": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "warehouse": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    },
+    "roswell": {
+      "paths": [
+        "assets/audio/skate2-0b5-raw.wav",
+        "assets/audio/skate2-0b6-raw.wav",
+        "assets/audio/skate2-0b7-raw.wav",
+        "assets/audio/skate2-0b8-raw.wav",
+        "assets/audio/skate2-0bf-raw.wav",
+        "assets/audio/skate2-0c0-raw.wav",
+        "assets/audio/skate2-0c1-raw.wav",
+        "assets/audio/skate2-0c2-raw.wav",
+        "assets/audio/skate2-0c3-raw.wav",
+        "assets/audio/skate2-0c4-raw.wav",
+        "assets/audio/skate2-0c5-raw.wav",
+        "assets/audio/skate2-0e5-raw.wav",
+        "assets/audio/skate2-0e6-raw.wav",
+        "assets/audio/skate2-17d-raw.wav"
+      ],
+      "transferBytes": 265720,
+      "decodedFloatBytes": 530208
+    }
+  }
+}

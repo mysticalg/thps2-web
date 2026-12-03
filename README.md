@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.83
+## Current build — 0.2.84
+
+Original bail scripts now choose the fall, slide, get-up, board visibility
+and timed sounds. Recovery happens where the skater falls. Multiplayer
+peers receive the matching poses and board mask; hidden parts leave no
+ghost shadow. Nine original clips add no textures or rendering passes.
+All414 automated tests pass.
+See [bail evidence, resource costs and remaining work](tools/NATIVE-BAILS.md).
+Actual browser FPS and physical-controller acceptance remain unverified.
+
+Previous build (0.2.83):
 
 Rail/manual balance now uses recovered stat-driven lean, drift, input latch,
 time penalties and seeded integer RNG. Manual overbalance can put the board
