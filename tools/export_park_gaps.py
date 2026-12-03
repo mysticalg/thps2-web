@@ -32,5 +32,5 @@ for name,base,level in MAPS:
  print(name,len(gaps),'gap commands;',len(used),'definitions;',sum(bool(g['objects']) for g in gaps),'physical commands; unknown IDs',unknown)
 reports=[]
 for name,data in maps.items():
- path=OUT/(name+'-gaps.json');path.write_text(json.dumps(data,separators=(',',':'))+'\n',encoding='utf-8');reports.append(dict(map=name,path='assets/'+path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),source=data['source'],sourceSha256=data['sourceSha256'],commands=len(data['gaps']),definitions=len(data['definitions']),physical=sum(bool(g['objects']) for g in data['gaps']),unknownGapIds=data['unknownGapIds']))
+ path=OUT/(name+'-gaps.json');path.write_text(json.dumps(data,separators=(',',':'))+'\n',encoding='utf-8',newline='\n');reports.append(dict(map=name,path='assets/'+path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),source=data['source'],sourceSha256=data['sourceSha256'],commands=len(data['gaps']),definitions=len(data['definitions']),physical=sum(bool(g['objects']) for g in data['gaps']),unknownGapIds=data['unknownGapIds']))
 (REPO/'tools/park-gap-evidence.json').write_text(json.dumps(dict(method=__doc__,retailExeSha256=hashlib.sha256(exe).hexdigest(),maps=reports),indent=2)+'\n',encoding='utf-8')

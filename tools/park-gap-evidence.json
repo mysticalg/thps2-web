@@ -5,7 +5,7 @@
     {
       "map": "marseille",
       "path": "assets/marseille-gaps.json",
-      "sha256": "21d9dd0be4e7760bb6231e8512d69122db5f6f57e0a96973b113b8c2aadf3d8f",
+      "sha256": "f848b40806c8993234fbd9f98125c6edcf0c0a263a1650f55fdb804cc4e155d5",
       "source": "skmar_t.trg",
       "sourceSha256": "110e852503952bf9f33b14a8718ed976ffed9221e88dfab18df23c8e29664f4b",
       "commands": 129,
@@ -16,7 +16,7 @@
     {
       "map": "ny-city",
       "path": "assets/ny-city-gaps.json",
-      "sha256": "61569167dee1db6f970a2525ea92c672e61eddc1977047eb66e54f6c230cdeaa",
+      "sha256": "dc65f934dc6f268b854c8da3d4e1ec7e6af15fc03414f4484818cc72213f81f4",
       "source": "skny_t.trg",
       "sourceSha256": "7e96a5918b49dea1a2fb476eacfd50bb74052226fc756c630f8753a7290b6980",
       "commands": 102,
@@ -27,7 +27,7 @@
     {
       "map": "venice-beach",
       "path": "assets/venice-beach-gaps.json",
-      "sha256": "a96b9ac22fa0ec2e067f417c24f30bbf067498d26d24cd0c0dbd42c87b281ab7",
+      "sha256": "61501f2cdb893cc1b9f42ceba7706676220aff78e40e291c91ac0aea48f73049",
       "source": "skven_t.trg",
       "sourceSha256": "a74c8f7885c1613084b0488faffdb83fb0ef13305822b9622f1e98295079a912",
       "commands": 164,
@@ -38,7 +38,7 @@
     {
       "map": "skatestreet",
       "path": "assets/skatestreet-gaps.json",
-      "sha256": "ec16c9b59f99877e7b3cb23b58afece7b1bf6cd05f67a424752529319773e939",
+      "sha256": "0eb0d67e4f27482ed917a48223764bfc9865fbf581783099ed8623d2fe57b4f5",
       "source": "skss_t.trg",
       "sourceSha256": "ede24c91056e951712e933b652c279351bca42774ff69eb0b52a2f0bedbb3270",
       "commands": 79,
@@ -49,7 +49,7 @@
     {
       "map": "philadelphia",
       "path": "assets/philadelphia-gaps.json",
-      "sha256": "a0b8c1eed55e0281eddace403700cddd2eb427d0fe6c36e5a8e4b8f6daaa5642",
+      "sha256": "be7ac63773726b9ee131a541ca6fec5c61b5ff5d02ae2aaa2886904d75dea96e",
       "source": "skph_t.trg",
       "sourceSha256": "f12cefcc07f72028600cbc1b66b1056d08cf366d4066e0dc43c03882dc337e79",
       "commands": 145,
@@ -60,7 +60,7 @@
     {
       "map": "bullring",
       "path": "assets/bullring-gaps.json",
-      "sha256": "eb5909cb0b5d89d76a1972cbcb1144a5ce4641707048c9a6a3faf945ffe343ad",
+      "sha256": "11f1aff31f3b8a288b3fb1828478ab40c2e2955686280581317b2b4946e0b923",
       "source": "skbul_t.trg",
       "sourceSha256": "fc22a922aeee1772b13019851d6c1757b963865bc4989c9eabf0cb74c2e4a1cc",
       "commands": 174,
@@ -71,7 +71,7 @@
     {
       "map": "chopper-drop",
       "path": "assets/chopper-drop-gaps.json",
-      "sha256": "a8721e4c12bfc3632b4aa310e3f9ad6fbb3eb4028f1912ede3822d3018c657b8",
+      "sha256": "ee0a42c223f0ff56f20411586395c6e5985051d2659e7e5e447d682cd2b71530",
       "source": "skb1_t.trg",
       "sourceSha256": "8e24f02d7f345bb7ea84e459eb6abecab50ada1c41a23e8ae70c647ba98411c0",
       "commands": 17,
@@ -82,7 +82,7 @@
     {
       "map": "skate-heaven",
       "path": "assets/skate-heaven-gaps.json",
-      "sha256": "5df0cdfa424385133473347c9f0a66e9d56ad7ac27ca6a6403997e3e7721a180",
+      "sha256": "87f3ec0617cf42fa3f05947987b9e491a5bf53298362a776f7e4d66e61361add",
       "source": "skhvn_t.trg",
       "sourceSha256": "c381bfd76226cd46def14a0e6731733c85bb14cb2428d730de0611220b8ab961",
       "commands": 153,
@@ -95,7 +95,7 @@
     {
       "map": "warehouse",
       "path": "assets/warehouse-gaps.json",
-      "sha256": "8aa0f344b1e74ad2aba2992a5e77a612c1d96c238b7dfc2376678d1420b54ab8",
+      "sha256": "06e1132378f8d37d3f86e223a28d8726d49e1a4499e0f0af7c159e6685532778",
       "source": "skware_t.trg",
       "sourceSha256": "335a13d5041c473f0a2578ec97f16db78d6ea506646534e6cecfc6212b0a581d",
       "commands": 37,
@@ -123,7 +123,7 @@
     {
       "map": "roswell",
       "path": "assets/roswell-gaps.json",
-      "sha256": "59b2c376113c70dacd7a32078c96428c8512a0bbc03decc7f8d00c45e9bdd6d8",
+      "sha256": "d3824c30211c1e9058cda9ee3e7022232cfa8abe10e60531751a98d5a8581f36",
       "source": "skros_t.trg",
       "sourceSha256": "ff8b5a7c53a09e8a577abf7257cbae7354d5bfffda65ce16eabd140c44e9ca2e",
       "commands": 46,
