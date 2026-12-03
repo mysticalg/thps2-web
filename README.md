@@ -14,7 +14,18 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.80
+## Current build — 0.2.81
+
+Skater selection now applies recovered character-specific jump charge, flat
+and steep launch strength, supported high-ramp boost and kick-speed caps.
+Special and switch use the original stat adjustments. Respawn and replay
+preserve character identity. All395 tests pass, including startup held-release
+jumps for all12 modeled skaters. No new graphics resources or passes.
+See [native character-stat evidence and limits](tools/CHARACTER-STATS.md).
+Purchased upgrades, other stat-driven systems, full native physics/campaign,
+remaining HD and live browser FPS/controller acceptance remain open.
+
+Previous build (0.2.80):
 
 Four imagegen atlases add detailed New York masonry, windows, paving and
 surface materials across67 registrations, including3 object aliases.

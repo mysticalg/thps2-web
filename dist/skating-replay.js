@@ -4,6 +4,7 @@ const stateKeys=['heading','grounded','speed','airtime','jumpLock','jumpBuffer',
 const copyEntry=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Array.isArray(v)?v.slice():v]));
 export function skatingSnapshot(p){
  const state={};
+ state.character=p.characterStats.character;
  for(const key of stateKeys)state[key]=p[key]??0;
  state.disabled=[...p.world.disabled];
  state.special={points:p.special.points,time:p.special.time,accumulator:p.special.accumulator};
@@ -16,6 +17,7 @@ export function skatingSnapshot(p){
  return state;
 }
 export function restoreSkatingSnapshot(p,state){
+ p.setCharacter(state.character??'hawk');
  for(const key of stateKeys)p[key]=state[key]??(key==='grindReleaseTime'?1e6:0);
  p.special.reset();if(state.special)Object.assign(p.special,state.special);
  p.kick.reset();if(state.kick)Object.assign(p.kick,state.kick);

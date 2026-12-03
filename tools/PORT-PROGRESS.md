@@ -203,3 +203,16 @@ masks/functional colours retained.53 compressed albedos total;1086 planned
 paths/73 sheets remain. NY-HD.md records provenance, decoder/game-loop checks,
 static batching reduction and increased memory cost. Real GPU FPS, broader
 HD/native behavior and the overall goal remain open.
+
+##0.2.81 Character launch and kick stats
+
+Retail13-profile data now drives Air/Ollie/Speed for the12 modeled skaters.
+GetStat's original Special/cap/switch arithmetic, character charge limits,
+flat/steep launches, high-ramp boosts and both kick caps match executed native
+captures. Selection, natural respawn and replay identity are connected; all395
+tests pass. Four cached stat contexts avoid per-step allocations. A paired
+Marseille Tony replay retains all11520 sampled states, with about0.02ms median
+CPU physics per120Hz step. This excludes graphics and is not FPS evidence.
+See CHARACTER-STATS.md. Purchased upgrades, other stat-driven systems,
+full native physics/scheduler/actors/campaign, remaining HD and actual GPU/
+controller acceptance remain open; the broad goal remains active.

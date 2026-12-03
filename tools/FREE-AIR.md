@@ -83,3 +83,10 @@ node --test tests/physics.test.mjs tests/ollie-input.test.mjs tests/school-rules
 node --test --test-name-pattern="NY hydrants respond|School II source gap contacts" tests/start-screen.test.mjs
 node tools/benchmark_free_air.mjs
 ```
+
+## Character-specific extension,0.2.81
+
+CHARACTER-STATS.md supersedes the earlier Tony-only launch/charge/kick stats
+limitation: selected base character stats now apply, including Special and
+switch. Purchased upgrades, other stat-dependent systems and full native
+physics/frame/collision/guided-air fidelity remain unfinished.

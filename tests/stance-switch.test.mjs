@@ -56,7 +56,8 @@ test('switch completion mirrors the stance and pushing keeps the original travel
  for(let i=0;i<130;i++){a.step(1/120,{fakie:i===0});b.step(1/120,{});assert(a.position.distanceTo(b.position)<1e-9);}
  assert(a.stanceMirrored);assert(!a.stancePending);assert.equal(a.heading,0);assert(a.speed>0);
  a.kick.reset();b.kick.reset();
- for(let i=0;i<100;i++){a.step(1/120,{push:true});b.step(1/120,{push:true});assert(a.position.distanceTo(b.position)<1e-9);}
+ for(let i=0;i<100;i++){a.step(1/120,{push:true});b.step(1/120,{push:true});assert.equal(a.heading,b.heading);assert(Math.abs(a.position.x)<1e-9);assert(a.velocity.z>0&&b.velocity.z>0);assert(a.position.z<=b.position.z+1e-9);}
+ assert(a.kick.maxSpeed<b.kick.maxSpeed,'native switch stat reduces the kick cap while preserving forward travel');
  for(let i=0;i<130;i++)a.step(1/120,{fakie:i===0});assert(!a.stanceMirrored);
 });
 test('interrupting before and after the source frame16 gate commits exactly once',()=>{

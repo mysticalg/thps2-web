@@ -300,3 +300,16 @@ See NY-HD.md and ny-hd-batching-280.json: current visibility-aware static
 world batches242→193, unchanged8508 triangles. World BC7-or-PNG mip estimate
 6.42→13.62MiB (updated RGBA8 49.55MiB). This is a budget and decoder check,
 not measured browser FPS; more detailed art increases memory and transfer.
+
+## Character stats,0.2.81
+
+`node tools/benchmark_character_stats.mjs` compares0.2.80 with the candidate
+in24 alternating pairs,4 warm pairs omitted. Source Marseille Tony route,
+11520 identical position/velocity/grounded samples;3840 airborne,0 guided.
+Median CPU physics/trace cost per120Hz step:
+baseline0.01970ms, candidate0.01908ms.
+Worst measured batch averages:baseline0.02380ms,
+candidate0.02891ms. Power state is uncontrolled;
+this does not establish an FPS improvement or peak frame latency. Excludes
+rules, rendering/camera/animation/audio/network/GPU. No new graphics resources.
+Hashes, method and hardware are in character-stats-cpu-0.2.81.json.

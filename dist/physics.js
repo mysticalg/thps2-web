@@ -1,13 +1,14 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.80';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.80';
-import {advanceFreeAir} from './free-air.js?v=0.2.80';
-import {SpecialMeter} from './special-meter.js?v=0.2.80';
-import {KickController} from './retail-kick.js?v=0.2.80';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.80';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.80';
-import {landingQuality} from './landing-quality.js?v=0.2.80';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.80';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.81';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.81';
+import {advanceFreeAir} from './free-air.js?v=0.2.81';
+import {CharacterStats} from './character-stats.js?v=0.2.81';
+import {SpecialMeter} from './special-meter.js?v=0.2.81';
+import {KickController} from './retail-kick.js?v=0.2.81';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.81';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.81';
+import {landingQuality} from './landing-quality.js?v=0.2.81';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.81';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -189,7 +190,7 @@ export class World {
 export class SkaterPhysics {
   constructor(world,rails=[]) {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
-    this.special=new SpecialMeter();this.jumpUprightY=0;this.jumpGroundY=0;
+    this.special=new SpecialMeter();this.characterStats=new CharacterStats();this.jumpUprightY=0;this.jumpGroundY=0;
     this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
@@ -206,10 +207,12 @@ export class SkaterPhysics {
     const floor=this.world.ground(position.x,position.z,position.y+.8,position.y-5);
     if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
     this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;this.guideEligible=!!(this.groundFace?.surface&32);
-    this.kick.reset();this.lastGroundPosition.copy(this.position);
-    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;
+    this.kick.reset(this.characterStats.get().speed);this.lastGroundPosition.copy(this.position);
+    this.fakieCooldown=0;this.stanceMirrored=this.characterStats.profile.naturalMirrored;this.stancePending=false;this.inputSpinDelta=0;
   }
-  get jumpChargeSeconds(){return jumpChargeFrames(this.special.active)/30;}
+  setCharacter(id){if(this.characterStats.character!==id){this.characterStats=new CharacterStats(id);this.kick.reset(this.characterStats.get().speed);}}
+  get jumpStats(){return this.characterStats.get(this.special.active,this.stanceMirrored);}
+  get jumpChargeSeconds(){return jumpChargeFrames(this.special.active,this.jumpStats)/30;}
   updateJumpHeightReferences(){
     if(this.stancePending&&(!this.grounded||this.grind))this.finishStanceSwitch();
     // Retail800207a8..207ec. Up is Y-down there, so its <-3800 test flips.
@@ -217,11 +220,11 @@ export class SkaterPhysics {
     if(this.grounded)this.jumpGroundY=this.position.y;
   }
   jump(strength=1){
-    if(this.wallride&&this.jumpLock<=0){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,8);this.velocity.y=Math.max(this.velocity.y,retailJumpVelocity(jumpChargeFrames(this.special.active)*strength,1,{special:this.special.active}));this.jumpLock=.24;this.events.push('ollie');return;}
+    if(this.wallride&&this.jumpLock<=0){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,8);this.velocity.y=Math.max(this.velocity.y,retailJumpVelocity(jumpChargeFrames(this.special.active,this.jumpStats)*strength,1,{special:this.special.active,stats:this.jumpStats}));this.jumpLock=.24;this.events.push('ollie');return;}
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       this.takeoffGrace=0;
       this.finishStanceSwitch();
-      this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
+      this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active,this.jumpStats)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,stats:this.jumpStats,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
     }
   }
   toggleFakie({manual=false}={}){
@@ -323,7 +326,7 @@ export class SkaterPhysics {
       const rawSpeed=Math.abs(this.speed)*4096*80/30;
       // Below FlipToVelocity's speed gate, a native kick brakes the slow
       // reverse roll and accelerates forward. Only transition locks suppress it.
-      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0&&(!!input.flipAfter||!!input.rotateAfter||input.animationClip===34),special:this.special.active,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
+      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0&&(!!input.flipAfter||!!input.rotateAfter||input.animationClip===34),special:this.special.active,speedStat:this.jumpStats.speed,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
       if(input.brake)this.speed=Math.sign(this.speed)*Math.max(0,Math.abs(this.speed)-26*dt);
       else this.speed+=kick.acceleration*dt;
       for(let i=0;i<kick.footsteps;i++)this.events.push('push');

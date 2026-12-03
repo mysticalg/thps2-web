@@ -4,6 +4,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {setImmediate,setTimeout as pause} from 'node:timers/promises';
 import {installCpuKtxWorkers} from './helpers/cpu-ktx-worker.mjs';
 import * as THREE from '../dist/vendor/three.module.js';
+import {CHARACTER_STAT_DATA} from '../dist/character-stat-data.js';
+import {retailJumpVelocity,AIR_GRAVITY} from '../dist/skating-constants.js';
+import {kickSpeedLimit} from '../dist/retail-kick.js';
 const dist=new URL('../dist/',import.meta.url),source=fs.readFileSync(new URL('game.js',dist),'utf8'),html=fs.readFileSync(new URL('index.html',dist),'utf8');
 class Element {
  constructor(){this.hidden=false;this.value='';this.textContent='';this.disabled=false;this.checked=false;this.style={};this.dataset={};this.children=[];this.classList={add(){},remove(){},toggle(){}};}
@@ -27,6 +30,20 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
  return {elements,modeButtons,storage,errors,loadedTextures,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
+test('every startup character selection applies its own native charge and launch to actual held-release input, including Special',async()=>{
+ const app=await boot('hawk',undefined,'original',{map:'marseille'}),select=app.elements.get('character-select'),p=app.game.physics,spawn=p.position.clone();
+ for(const option of select.options){
+  select.value=option.value;await select.onchange();assert.equal(p.characterStats.character,option.value);assert.equal(p.stanceMirrored,CHARACTER_STAT_DATA.skaters[option.value].naturalMirrored);
+  for(const special of [false,true]){
+   p.respawn(spawn);if(special)p.special.land(3000);app.game.step({crouch:true},.6);assert(p.grounded,option.value+' remains supported while preparing');
+   const stats=p.jumpStats,frames=15-Math.trunc((stats.air+stats.ollie)/20);assert.equal(p.jumpChargeSeconds,frames/30);
+   assert.equal(p.kick.maxSpeed,kickSpeedLimit(special,220,stats.speed),'crouched kick cap also uses selected character/Special/stance stats');
+   assert.equal(p.normal.y,1,'test uses the flat authored spawn');const expected=retailJumpVelocity(frames,1,{stats});
+   app.game.step({crouch:false},1/120);assert(!p.grounded);assert(Math.abs(p.velocity.y-(expected-AIR_GRAVITY/120))<1e-8,option.value+' release uses selected native stats');
+  }
+ }
+ app.elements.get('start-button').onclick();assert.equal(p.characterStats.character,app.game.state().character);assert.equal(app.errors.length,0);
+});
 test('start screen remembers a skater, waits for a changed model and starts with the matching rig and network identity',async()=>{
  const app=await boot(),select=app.elements.get('character-select'),start=app.elements.get('start-button');
  assert.equal(select.options.length,12);assert.equal(select.value,'mullen');assert.equal(app.game.state().character,'mullen');assert.equal(app.elements.get('start-screen').hidden,false);

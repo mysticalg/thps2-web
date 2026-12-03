@@ -1,0 +1,292 @@
+{
+  "source": "SLUS_010.66",
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "tableAddress": "0x800b6834",
+  "recordStride": 340,
+  "abilityOffset": 296,
+  "switchWeights": [
+    50,
+    50,
+    100,
+    20,
+    50,
+    100,
+    100,
+    80,
+    100,
+    100
+  ],
+  "specialBonus": [
+    30,
+    10,
+    100,
+    50,
+    20,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "caps": [
+    100,
+    100,
+    130,
+    110,
+    100,
+    130,
+    100,
+    130,
+    130,
+    130
+  ],
+  "skaters": {
+    "hawk": {
+      "index": 0,
+      "name": "Tony Hawk",
+      "abilities": [
+        7,
+        5,
+        2,
+        6,
+        8,
+        5,
+        3,
+        3,
+        6,
+        5,
+        0,
+        1
+      ],
+      "naturalMirrored": false
+    },
+    "burnquist": {
+      "index": 1,
+      "name": "Bob Burnquist",
+      "abilities": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        3,
+        8,
+        2,
+        7,
+        4,
+        2,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "caballero": {
+      "index": 2,
+      "name": "Steve Caballero",
+      "abilities": [
+        6,
+        5,
+        5,
+        6,
+        3,
+        5,
+        5,
+        6,
+        5,
+        4,
+        2,
+        1
+      ],
+      "naturalMirrored": false
+    },
+    "campbell": {
+      "index": 3,
+      "name": "Kareem Campbell",
+      "abilities": [
+        7,
+        2,
+        6,
+        5,
+        8,
+        4,
+        5,
+        6,
+        2,
+        5,
+        1,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "glifberg": {
+      "index": 4,
+      "name": "Rune Glifberg",
+      "abilities": [
+        7,
+        7,
+        5,
+        6,
+        5,
+        3,
+        4,
+        4,
+        6,
+        3,
+        0,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "koston": {
+      "index": 5,
+      "name": "Eric Koston",
+      "abilities": [
+        4,
+        3,
+        7,
+        5,
+        4,
+        4,
+        7,
+        7,
+        3,
+        6,
+        1,
+        1
+      ],
+      "naturalMirrored": false
+    },
+    "lasek": {
+      "index": 6,
+      "name": "Bucky Lasek",
+      "abilities": [
+        7,
+        7,
+        3,
+        6,
+        7,
+        3,
+        5,
+        3,
+        7,
+        2,
+        0,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "mullen": {
+      "index": 7,
+      "name": "Rodney Mullen",
+      "abilities": [
+        2,
+        2,
+        6,
+        5,
+        8,
+        2,
+        8,
+        7,
+        2,
+        8,
+        1,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "muska": {
+      "index": 8,
+      "name": "Chad Muska",
+      "abilities": [
+        4,
+        3,
+        8,
+        6,
+        4,
+        7,
+        5,
+        8,
+        3,
+        2,
+        1,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "reynolds": {
+      "index": 9,
+      "name": "Andrew Reynolds",
+      "abilities": [
+        4,
+        2,
+        8,
+        4,
+        5,
+        7,
+        5,
+        8,
+        4,
+        3,
+        1,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "rowley": {
+      "index": 10,
+      "name": "Geoff Rowley",
+      "abilities": [
+        6,
+        2,
+        6,
+        4,
+        5,
+        5,
+        4,
+        8,
+        7,
+        3,
+        1,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "steamer": {
+      "index": 11,
+      "name": "Elissa Steamer",
+      "abilities": [
+        6,
+        4,
+        5,
+        5,
+        5,
+        4,
+        5,
+        6,
+        5,
+        5,
+        1,
+        0
+      ],
+      "naturalMirrored": true
+    },
+    "thomas": {
+      "index": 12,
+      "name": "Jamie Thomas",
+      "abilities": [
+        4,
+        3,
+        7,
+        6,
+        4,
+        8,
+        4,
+        7,
+        4,
+        3,
+        1,
+        0
+      ],
+      "naturalMirrored": true
+    }
+  }
+}

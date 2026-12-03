@@ -1,6 +1,6 @@
 // Retail HandleKick8001caac. Inputs/outputs use original fixed-point units.
 export const KICK_RATE=0x14000/65536;
-export const kickSpeedLimit=(special=false,base=170)=>Math.trunc(((special?75:60)+base)*4096*45/280);
+export const kickSpeedLimit=(special=false,base=170,speedStat=special?75:60)=>Math.trunc((speedStat+base)*4096*45/280);
 export function retailSquareRoot(value){
  const n=value>>>0;if(!n)return 0;
  const shift=n&0x80000000?0:Math.clz32(n)&~1,mantissa=(n<<shift)>>>20;
@@ -9,7 +9,7 @@ export function retailSquareRoot(value){
 }
 export const retailSpeed=speed=>retailSquareRoot(Math.floor(speed*speed/4096))*64;
 export function retailKick(input){
- const {push=true,auto=false,state=0,manual=false,brakeMode=0,crouched=false,special=false,speed=0,fallDot=0,sharpTurn=false,turning=false,front=[0,0,-4096]}=input;
+ const {push=true,auto=false,state=0,manual=false,brakeMode=0,crouched=false,special=false,speedStat=special?75:60,speed=0,fallDot=0,sharpTurn=false,turning=false,front=[0,0,-4096]}=input;
  let {clip=0,frame=0,finished=false,lockout=0,maxSpeed=200000,rate=0,footSound=1}=input;
  const acceleration=[0,0,0],calls=[],sounds=[],allowed=()=>clip===0||clip>=5&&clip<8;
  const run=(index,start=0)=>{clip=index;frame=start;finished=false;rate=65536;calls.push({clip:index,frame:start});};
@@ -25,7 +25,7 @@ export function retailKick(input){
   if(!sharpTurn||!turning){
    if(lockout===0){
     if(fallDot>=-0x4cc&&magnitude>Math.trunc(maxSpeed/2)||crouched||clip===94)lockout=20;
-    else if(allowed()){maxSpeed=kickSpeedLimit(special);lockout=20;footSound=1;run(1);rate=81920;}
+    else if(allowed()){maxSpeed=kickSpeedLimit(special,170,speedStat);lockout=20;footSound=1;run(1);rate=81920;}
    }
    if(animated()){
     if(frame>10&&footSound){sounds.push({alias:0x22,volume:0x2000});footSound=0;}
@@ -36,7 +36,7 @@ export function retailKick(input){
   if(auto)return result();
  }
  if(push&&fallDot>=-0x4cc&&!crouched&&allowed()){
-  maxSpeed=kickSpeedLimit(special,220);lockout=20;run(1);rate=81920;footSound=1;
+  maxSpeed=kickSpeedLimit(special,220,speedStat);lockout=20;run(1);rate=81920;footSound=1;
  }
  if(animated())pulse();
  return result();
@@ -44,7 +44,7 @@ export function retailKick(input){
 const TICK=1/30,FRAMES={1:10,3:31},NAMES={1:'push',3:'push-recover'};
 export class KickController {
  constructor(){this.reset();}
- reset(){this.clip=0;this.frame=0;this.finished=false;this.rate=65536;this.lockout=0;this.maxSpeed=kickSpeedLimit();this.footSound=0;this.force=0;this.accumulator=0;this.initialized=false;}
+ reset(speedStat=60){this.clip=0;this.frame=0;this.finished=false;this.rate=65536;this.lockout=0;this.maxSpeed=kickSpeedLimit(false,170,speedStat);this.footSound=0;this.force=0;this.accumulator=0;this.initialized=false;}
  interrupt(){this.clip=0;this.frame=0;this.finished=false;this.force=0;this.initialized=false;this.accumulator=0;}
  get playback(){return NAMES[this.clip]?{name:NAMES[this.clip],time:Math.min(FRAMES[this.clip]-1,this.frame+this.accumulator*30*this.rate/65536)/30,rate:this.rate/65536}:null;}
  tick(input,advance=true){
@@ -61,8 +61,8 @@ export class KickController {
   for(const key of ['clip','lockout','maxSpeed','rate','footSound'])this[key]=result[key];
   this.force=Math.hypot(...result.acceleration)/4096;
   // The caller's later DoPhysics cap update is separate from HandleKick.
-  if(input.crouched)this.maxSpeed=kickSpeedLimit(input.special,220);
-  else if(this.maxSpeed>kickSpeedLimit(input.special))this.maxSpeed--;
+  if(input.crouched)this.maxSpeed=kickSpeedLimit(input.special,220,input.speedStat);
+  else if(this.maxSpeed>kickSpeedLimit(input.special,170,input.speedStat))this.maxSpeed--;
   return result.sounds.length;
  }
  step(dt,input){

@@ -3,13 +3,13 @@
 const SCALE=1/80,FIXED=4096,HZ=30;
 export const TONY_STATS={air:70,ollie:20};
 export const TONY_SPECIAL_STATS={air:79,ollie:50};
-export const jumpChargeFrames=(special=false)=>{const stats=special?TONY_SPECIAL_STATS:TONY_STATS;return 15-Math.trunc((stats.air+stats.ollie)/20);};
+export const jumpChargeFrames=(special=false,stats=special?TONY_SPECIAL_STATS:TONY_STATS)=>15-Math.trunc((stats.air+stats.ollie)/20);
 export const JUMP_CHARGE_FRAMES=jumpChargeFrames();
 export const JUMP_CHARGE_SECONDS=JUMP_CHARGE_FRAMES/HZ;
 export const GROUND_GRAVITY=6500/FIXED*HZ*HZ*SCALE;
 export const AIR_GRAVITY=13000/FIXED*HZ*HZ*SCALE;
-export function retailJumpVelocity(chargeFrames,upY=1,{special=false,speed=0,rampHeight=0}={}){
- const stats=special?TONY_SPECIAL_STATS:TONY_STATS,limit=jumpChargeFrames(special);
+export function retailJumpVelocity(chargeFrames,upY=1,{special=false,speed=0,rampHeight=0,stats=special?TONY_SPECIAL_STATS:TONY_STATS}={}){
+ const limit=jumpChargeFrames(special,stats);
  const frames=Math.max(0,Math.min(limit,Math.trunc(chargeFrames+1e-8)));
  const steep=Math.abs(upY)<2500/4096,stat=steep?stats.air:stats.ollie;
  const max=steep?Math.trunc((27000+30*stat)/100):Math.trunc((540+stat)/2),min=Math.trunc((14700+33*stat)/100);

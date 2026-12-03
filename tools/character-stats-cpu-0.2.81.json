@@ -1,0 +1,25 @@
+{
+  "method": "CPU-only paired original Marseille physics:24 alternating pairs of480 fixed120Hz steps;4 warm pairs omitted. Same Tony baseline route, pushes and semantic full ollies at1/3seconds; every position/velocity/grounded sample matches. Timing includes equal trace collection. Excludes rule system, rendering, camera, animation, audio, network, replay encoding, GPU and FPS.",
+  "baselineCommit": "9eef9ec2f46017e08706c5a49a8be67313f0e0ba",
+  "candidateSha256": {
+    "skating-constants.js": "ba4119f3a64c8f7743085d7792aec7a78c9ad35c1673aa09a5f48a972d766619",
+    "retail-kick.js": "190bda18aa2345ad68274653e8aa5f284807064328265d87f99cdee2571dad9c",
+    "physics.js": "b46ebcf97bd2db0171e86b8921bfc34443fc3bd06660ade5757a8ca659ad0739",
+    "character-stats.js": "eac6838ed6610fa0cb5aef63234a78b4c3ce3e9c417b57dacff9b42c7e3781e7",
+    "character-stat-data.js": "2b4fabc409ac583c2d3a1a052ca08bcb288fb472bcc0d7252eb5242464a11681"
+  },
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "powerState": "not controlled",
+  "verifiedSteps": 11520,
+  "airborneSteps": 3840,
+  "guidedSteps": 0,
+  "baseline": {
+    "medianMsPerStep": 0.01969770833333371,
+    "p95BatchAverageMs": 0.023799166666666594
+  },
+  "candidate": {
+    "medianMsPerStep": 0.019081249999999748,
+    "p95BatchAverageMs": 0.028908749999999848
+  }
+}
