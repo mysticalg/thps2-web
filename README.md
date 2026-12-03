@@ -14,7 +14,16 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.67
+## Current build — 0.2.68
+
+Spin landings now use recovered perfect/sloppy thresholds, score modifiers,
+labels and sound requests. Landing alignment compares board and travel in the
+surface plane, including the guided-air board frame. Slow reverse landings
+remain controllable; the artificial sloppy-landing speed reduction is removed.
+All 336 automated tests pass. Source execution evidence and limits are in
+[SCORING.md](tools/SCORING.md).
+
+Previous build (0.2.67):
 
 All 39 current HD park/skater images have automatic GPU-compressed versions,
 with two workers and PNG fallback. Use `?compression=png` for comparison.

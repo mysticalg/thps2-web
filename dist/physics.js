@@ -1,10 +1,12 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.67';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.67';
-import {SpecialMeter} from './special-meter.js?v=0.2.67';
-import {KickController} from './retail-kick.js?v=0.2.67';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.67';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.67';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.68';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.68';
+import {SpecialMeter} from './special-meter.js?v=0.2.68';
+import {KickController} from './retail-kick.js?v=0.2.68';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.68';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.68';
+import {landingQuality} from './landing-quality.js?v=0.2.68';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.68';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -188,8 +190,10 @@ export class SkaterPhysics {
     this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
+    this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
   }
   respawn(position,heading=Math.PI) {
+    this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
     this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.lastFakie=false;
     this.takeoffGrace=0;
@@ -351,17 +355,16 @@ export class SkaterPhysics {
       }
       const floor=this.world.landing(old,this.position);
       if(floor){
+        const landingFront=this.vertGuide?new Vector3(0,0,-1).applyQuaternion(skaterOrientation(this.vertGuide.normal,this.heading,this.vertGuide.heading)):new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
         this.vertGuide=null;
+        this.lastLandingQuality=landingQuality(this.velocity,landingFront,floor.normal);
         this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.grounded=true;this.groundFace=floor.face;
         const tangentVelocity=this.velocity.clone().projectOnPlane(this.normal);
         this.speed=Math.min(34,tangentVelocity.length());
-        const landingAngle=Math.hypot(tangentVelocity.x,tangentVelocity.z)>.01?Math.atan2(tangentVelocity.x,tangentVelocity.z):this.heading;
-        const diff=Math.atan2(Math.sin(this.heading-landingAngle),Math.cos(this.heading-landingAngle));
-        const alignment=Math.abs(Math.cos(diff));
-        if(this.speed>12&&alignment<.35){this.speed*=.15;this.events.push('bail');}
-        else if(this.speed>8&&alignment<.65){this.speed*=.65;this.events.push('sketchy');}
+        if(this.lastLandingQuality.bail){this.speed*=.15;this.events.push('bail');}
+        else if(this.lastLandingQuality.sloppy)this.events.push('sketchy');
         else this.events.push('land');
-        if(Math.cos(diff)<0)this.speed=-this.speed;
+        if(this.lastLandingQuality.signedAlignment<0)this.speed=-this.speed;
         this.airtime=0;
       }
     }
@@ -408,7 +411,7 @@ export class SkaterPhysics {
   stepWallRide(dt){
     const ride=this.wallride,old=this.position.clone();ride.time+=dt;this.airtime+=dt;this.velocity.addScaledVector(new Vector3(0,-9000/4096*900/80,0).projectOnPlane(this.normal),dt);this.position.addScaledVector(this.velocity,dt);
     const floor=this.world.landing(old.clone().addScaledVector(UP,-34.32/80),this.position.clone().addScaledVector(UP,-34.32/80));
-    if(floor&&this.velocity.y<=0){this.endWallRide();this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length();this.events.push('land');return;}
+    if(floor&&this.velocity.y<=0){this.endWallRide();this.lastLandingQuality=landingQuality(this.velocity,new Vector3(Math.sin(this.heading),0,Math.cos(this.heading)),floor.normal);this.position.copy(floor.point).addScaledVector(UP,.06);this.normal.copy(floor.normal);this.groundFace=floor.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length()*(this.lastLandingQuality.signedAlignment<0?-1:1);this.events.push(this.lastLandingQuality.bail?'bail':this.lastLandingQuality.sloppy?'sketchy':'land');return;}
     const support=this.world.transitionSupport(this.position,this.normal,{wallride:true});
     if(!support||(support.face.surface&128)||Math.abs(support.normal.y)>=.8){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,1);return;}
     ride.face=support.face;this.normal.copy(support.normal);this.position.copy(support.point).addScaledVector(this.normal,30/80);this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length();if(Math.hypot(this.velocity.x,this.velocity.z)>.1)this.heading=Math.atan2(this.velocity.x,this.velocity.z);

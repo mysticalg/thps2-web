@@ -1,0 +1,5199 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "method": "Execute retail landing-quality and Trick_Land score/sound gates.\n\nProjection/normalization, square root and vector dot outputs are controlled\nboundaries. All speed, dot, suppression, queue-spin and sound branches execute.\nStops before lateral bail animation and after quality sound dispatch; this is\nnot evidence for full native movement, bail poses or the banking scheduler.\n",
+  "routines": [
+    "0x80012e54..0x80013010",
+    "0x80010c74..0x80010d00",
+    "0x80064780"
+  ],
+  "classification": [
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 0,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1919,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1920,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 1921,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": -1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 0,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 0,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 1637,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": true
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 1637,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 1638,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 1638,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 2895,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": true,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 2895,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 2896,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 2896,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4033,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4033,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4034,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4034,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 0
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4096,
+        "suppress": 0,
+        "debug": 1
+      },
+      "perfect": true,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 0
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    },
+    {
+      "input": {
+        "speedRoot": 2200,
+        "dot": 4096,
+        "suppress": 1,
+        "debug": 1
+      },
+      "perfect": false,
+      "sloppy": false,
+      "bail": false
+    }
+  ],
+  "finish": [
+    {
+      "input": {
+        "spins": [],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          0,
+          1
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          1,
+          1
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 0,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 0,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 1,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 1,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 2,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 2,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": false
+      },
+      "perfect": false,
+      "sloppy": false,
+      "sounds": []
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": false
+      },
+      "perfect": true,
+      "sloppy": false,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 4,
+        "perfect": false,
+        "sloppy": true
+      },
+      "perfect": false,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    },
+    {
+      "input": {
+        "spins": [
+          2,
+          1
+        ],
+        "oldState": 4,
+        "perfect": true,
+        "sloppy": true
+      },
+      "perfect": true,
+      "sloppy": true,
+      "sounds": [
+        {
+          "alias": 188,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "alias": 189,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ]
+    }
+  ]
+}

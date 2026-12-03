@@ -147,3 +147,45 @@ scheduler/32-bit overflow parity still remain open.
 
 Reproduce: python tools/probe_retail_stance_bonus.py
 Then: node --test tests/stance-score.test.mjs tests/start-screen.test.mjs
+
+## Landing classification and feedback, 0.2.68
+
+probe_retail_landing.py executes retail HandleBailPerpendicular at80012e54
+through the quality/bail decision, with projection/normalization, square-root
+and dot-product outputs controlled.300 cases exercise speed roots1919/1920/1921,
+positive/negative dot thresholds, actor1918 suppression and the debug no-bail
+flag. The routine resets both quality flags before classification. Only speed
+(root<<6)>0x1e000 permits quality/bails. Absolute normalized dot>=4034 is perfect;
+<2896 is sloppy; <1638 chooses a sideways bail unless debugging disables it.
+Suppression prevents quality flags, independently of the bail decision.
+
+The browser now projects travel and board front onto the actual landing plane.
+It uses the existing guided board orientation during guided airs, rather than
+world-horizontal yaw. Ordinary air uses its upright heading, and wallride uses
+its travel heading. Speed conversion uses80 source units/metre and30 frames/sec;
+normalization/projection remain floating-point adaptations, not full native
+fixed-point/GTE parity. Existing native landing/bail animation code is not
+replaced by the threshold evidence. The previous artificial35% sloppy-speed
+reduction is removed; slow landings do not use high-speed classification.
+
+Another112 executed cases run retail Trick_Land80010c74..10d00 and real
+TQ_TotalSpins80064780. After spin-slot refresh, a zero queue-spin total or a lone
+vert180 clears both flags. Other scored spin totals retain quality. This uses
+all queue slots, including earlier locked runs. Empty spinning ollies therefore
+have no quality bonus before their automatic Ollie entry is inserted. Native
+quality requests are aliases188/189, volume8192, pitch0. Existing decoded map
+bindings supply those samples. JavaScript retains the flags through the short
+landing link window until banking or the next takeoff. PERFECT/SLOPPY prefixes
+follow the recovered panel's first-entry format. Existing retail arithmetic
+applies150%/75% to the queue base before the chain multiplier.
+
+Tests compare all412 executed cases and actual Marseille Kickflip360 landings
+for300 perfect /150 sloppy points, labels, exact sound request parameters and
+banking. Physics cases cover reverse/slow landings and both bail-dot boundaries.
+The original Marseille guided seam/high-air routes still return into the bowl.
+Actual browser appearance, controller feel, native bail transforms, full GTE
+quantization, exact landing-link scheduling, campaign/bonus identities and
+32-bit overflow remain unverified or unfinished.
+
+Reproduce: python tools/probe_retail_landing.py
+Then: node --test tests/landing-quality.test.mjs tests/air-guide-seams.test.mjs tests/start-screen.test.mjs

@@ -273,6 +273,20 @@ test('actual air inputs multiply every trick in a spin run and a plain spinning 
  air();app.game.step({spinRate:Math.PI*2},1);assert.equal(app.game.state().combo,0);land();assert.equal(app.game.state().total,1000,'a360 ollie awards100 raw points with a2x spin factor');assert.equal(app.errors.length,0);
 });
 
+test('Marseille spin landings apply perfect/sloppy score labels and recovered sound requests before banking',async()=>{
+ for(const [alignment,word,amount,alias] of [[1,'PERFECT',300,188],[.6,'SLOPPY',150,189]]){
+  const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone();
+  p.position.y=1000;p.velocity.set(0,0,0);p.heading=0;p.grounded=false;p.vertGuide=null;p.jumpLock=0;
+  app.game.step({direction:3,flip:true,spinRate:0},1/120);app.game.step({spinRate:0},.7);app.game.step({spinRate:Math.PI*2},1);
+  const floor=app.game.world.ground(spawn.x,spawn.z,spawn.y+1,spawn.y-2),front=new THREE.Vector3(0,0,1).projectOnPlane(floor.normal).normalize(),side=new THREE.Vector3().crossVectors(front,floor.normal).normalize();
+  p.heading=0;p.position.copy(spawn);p.position.y=floor.y+.08;p.velocity.copy(front).multiplyScalar(alignment*14).addScaledVector(side,Math.sqrt(1-alignment*alignment)*14).addScaledVector(floor.normal,-5);
+  for(let i=0;i<10&&!p.grounded;i++)app.game.step({spinRate:0},1/120);
+  assert(p.grounded);assert(p.lastLandingQuality[word.toLowerCase()]);assert.equal(app.game.state().combo,amount);assert.match(app.elements.get('combo-name').textContent,new RegExp('^'+word+' 360° Kickflip'));
+  const cue=app.audio().calls.find(call=>call[0]==='trick-'+alias);assert(cue);assert.equal(cue[1],8192/16383);assert.equal(cue[2],0);
+  assert(Math.abs(p.speed)>13,'sloppy quality does not apply the former artificial35% speed reduction');app.game.step({},.3);assert.equal(app.game.state().total,amount);assert.equal(app.errors.length,0);
+ }
+});
+
 
 test('natural goofy stance starts regular; switch bonus latches through air and clears16 ticks after landing',async()=>{
  const goofy=await boot('mullen');goofy.elements.get('start-button').onclick();goofy.game.step({},.6);assert(goofy.game.physics.stanceMirrored);assert.equal(goofy.game.state().stanceBonus,0);assert.equal(goofy.elements.get('stance-label').hidden,true);assert.equal(goofy.elements.get('state-label').textContent,'SKATING');

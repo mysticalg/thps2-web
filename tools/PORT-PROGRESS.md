@@ -80,3 +80,11 @@ paths (72 main-park paths registered including prior exact reuse). Static level
 groups246→192, estimated level RGBA8 mips58.7→89.8MiB. Compression tool/probe
 results are recorded separately in GPU-TEXTURE-COMPRESSION.md; no compressed
 runtime or actual GPU FPS acceptance is claimed.
+
+Release0.2.68 integrates recovered perfect/sloppy spin-landing thresholds,
+queue eligibility, score modifiers, labels and sound requests.300 classification
+and112 quality gate executions support the rules. Contact-plane alignment uses
+the guided board frame; slow/reverse landing cases and Marseille seam routes
+pass. Floating-point projection, native bail transforms, full fixed-point
+parity, exact linking scheduler, campaign/gap identities and ordinary controller
+acceptance remain open. See SCORING.md.

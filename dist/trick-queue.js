@@ -1,5 +1,6 @@
-import {TrickHistory} from './trick-history.js?v=0.2.67';
-import {queuedTrickScore,chainScore} from './combo-score.js?v=0.2.67';
+import {TrickHistory} from './trick-history.js?v=0.2.68';
+import {queuedTrickScore,chainScore} from './combo-score.js?v=0.2.68';
+import {landingScoreQuality} from './landing-quality.js?v=0.2.68';
 
 // Retail PANEL TQ_SpinMultiplier: every entry through the next lock=1 shares
 // a spin run, including that locked endpoint. Lock=2 hides its spin label.
@@ -14,6 +15,7 @@ export class RetailTrickQueue {
  constructor(){this.history=new TrickHistory();this.clear();}
  clear(){this.entries=[];this.spinCounter=0;this.tally=0;this.manual=false;this.noSpin=false;this.state=0;this.oldState=0;this.perfect=false;this.sloppy=false;this.scoreBoost=false;}
  takeoff(){this.spinCounter=0;this.tally=0;this.perfect=this.sloppy=false;}
+ land(quality){this.spinCounter=this.get180s();this.refresh();Object.assign(this,landingScoreQuality(this.entries,this.oldState,quality));}
  rotate(radians){
   if(!this.manual)this.tally+=radians*2048/Math.PI;
   while(this.tally>=2048-1e-8){this.tally-=2048;if(!this.noSpin)this.spinCounter++;}
@@ -36,6 +38,6 @@ export class RetailTrickQueue {
  hold(points){if(this.entries.length)this.entries.at(-1).points+=points;}
  baseScore(){const groups=spinRuns(this.entries);return queuedTrickScore(this.entries.map((entry,i)=>({...entry,spins:groups[i]})),this);}
  totalScore(){return chainScore(this.baseScore(),this.entries.length);}
- labels(){const display=spinDisplay(this.entries);return this.entries.map((entry,i)=>(display[i]?display[i]*180+'° ':'')+entry.name);}
+ labels(){const display=spinDisplay(this.entries);return this.entries.map((entry,i)=>(i===0?(this.perfect?'PERFECT ':this.sloppy?'SLOPPY ':''):'')+(display[i]?display[i]*180+'° ':'')+entry.name);}
  bail(){for(const entry of this.entries)this.history.remove(entry.name,entry.spins*2+entry.switched);this.clear();}
 }
