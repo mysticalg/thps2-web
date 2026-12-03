@@ -1,0 +1,336 @@
+{
+  "version": "0.2.111",
+  "baselineCommit": "20110f23fa7eecfae9cb224937b27deeb6fc6fe1",
+  "method": "Paired CPU-process time,2 warm/3 measured alternating pairs,8 repetitions of8 actual Marseille surface-route pose sequences,240 frames each at60Hz. Same candidate-generated rendered-root sequences feed both camera versions. Physics comparison separately gives both versions identical contour-following input policy on4 authored faces in both directions,480 ticks at120Hz; routes can leave vert or become airborne. Camera validation separately checks final line-of-sight. CPU omits GPU,render passes,texture uploads,skinning,shadows,audio,network/replay work and geometry construction. Not device FPS or physical-controller proof; background/power state uncontrolled.",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "node": "v24.20.0",
+  "sceneSha256": "469688562ab3b4444784b739e8bd532476381adb2b92de611b63ad0fc8d01837",
+  "candidateSha256": {
+    "arcade-camera.js": "b549d1234dfb24017456af70eea0d07e82d33fc265da56633db4746dcb46882c",
+    "physics.js": "f879815af5ea1dc14e96444e0515ce15609a7e8aafc0cf12d95497276599063b",
+    "skating-constants.js": "69f0722a55fb4f61e87c2acc3e86f118be0df4345678d49b7f7de1a62d103068",
+    "skating-replay.js": "f51e827db0958202a257e7f007cac65a7dce306113d57ca51f64f5ab3607b95d"
+  },
+  "baseline": {
+    "cpuMsPerFrame": 0.0328125,
+    "frames": 1920,
+    "castsPerFrame": 1.5,
+    "minZoom": 0.012846957698059252,
+    "zoomTravelPerRoute": 3.975026487011566,
+    "hardRetractions": 115,
+    "maxStep": 6.0204571173336845,
+    "maxAngle": 0.014464391928168887,
+    "occluded": 0,
+    "worstStep": {
+      "routeIndex": 6,
+      "frame": 2,
+      "bodyStep": 0.31428901929815667,
+      "previousZoom": 1,
+      "zoom": 0.552072233479966,
+      "position": [
+        -43.60307456272063,
+        3.004711486326442,
+        38.01924101441605
+      ],
+      "before": [
+        -51.36266327970723,
+        10.799360106035977,
+        29.927373074939112
+      ],
+      "after": [
+        -47.897188782703985,
+        7.666716318698102,
+        33.7251267944327
+      ]
+    },
+    "samples": [
+      0.017252604166666668,
+      0.020377604166666667,
+      0.018359375
+    ],
+    "median": 0.018359375
+  },
+  "candidate": {
+    "cpuMsPerFrame": 0.09739583333333333,
+    "frames": 1920,
+    "castsPerFrame": 4.68125,
+    "minZoom": 0.9999999999999996,
+    "zoomTravelPerRoute": 2.478572902475662e-14,
+    "hardRetractions": 0,
+    "maxStep": 1.8994029448949052,
+    "maxAngle": 0.15116939863707077,
+    "occluded": 0,
+    "worstStep": {
+      "routeIndex": 5,
+      "frame": 38,
+      "bodyStep": 0.32114677761093324,
+      "previousZoom": 1,
+      "zoom": 1,
+      "position": [
+        -45.886403936519464,
+        2.5933356168202457,
+        42.47288726357655
+      ],
+      "before": [
+        -53.91361865070553,
+        10.412709652784894,
+        34.897472282897944
+      ],
+      "after": [
+        -52.88236299259706,
+        11.898803238713953,
+        35.47692820749896
+      ],
+      "avoidance": 0.14229635883378428,
+      "avoidTarget": 0.785
+    },
+    "samples": [
+      0.0478515625,
+      0.04778645833333333,
+      0.06510416666666667
+    ],
+    "median": 0.0478515625
+  },
+  "motion": [
+    {
+      "baseline": {
+        "index": 3847,
+        "sign": -1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 12.065760828641203,
+        "endSpeed": 12.065760828641203,
+        "endPosition": [
+          -9.007866973588003,
+          2.408493535439324,
+          54.59503040151394
+        ]
+      },
+      "candidate": {
+        "index": 3847,
+        "sign": -1,
+        "steepTicks": 414,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 17.289195750949915,
+        "endSpeed": 17.289195750949915,
+        "endPosition": [
+          -15.484963263570066,
+          2.2826624439612457,
+          50.68495502970875
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "index": 3847,
+        "sign": 1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 3.266856138607576,
+        "endSpeed": 3.266856138607576,
+        "endPosition": [
+          -30.29532192023468,
+          2.926614218006463,
+          77.32500422681636
+        ]
+      },
+      "candidate": {
+        "index": 3847,
+        "sign": 1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 3.35413438962643,
+        "endSpeed": 3.35413438962643,
+        "endPosition": [
+          -30.276790361097696,
+          2.8136040233426285,
+          77.29269705970577
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "index": 4339,
+        "sign": -1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 9.015199788039986,
+        "endSpeed": 9.015199788039986,
+        "endPosition": [
+          -81.13901111577208,
+          1.8189966388145367,
+          37.34840977703968
+        ]
+      },
+      "candidate": {
+        "index": 4339,
+        "sign": -1,
+        "steepTicks": 474,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 17.21227528720597,
+        "endSpeed": 17.21227528720597,
+        "endPosition": [
+          -93.52082010005896,
+          1.9208725902451027,
+          34.05838775527647
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "index": 4339,
+        "sign": 1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 11.022280620976263,
+        "endSpeed": 11.022280620976263,
+        "endPosition": [
+          -24.774064009348486,
+          2.199218383073892,
+          0.13348764507269584
+        ]
+      },
+      "candidate": {
+        "index": 4339,
+        "sign": 1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 17.859737318300677,
+        "endSpeed": 17.859737318300677,
+        "endPosition": [
+          -10.123425234694249,
+          2.213353593691022,
+          0.05046102197302702
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "index": 3616,
+        "sign": -1,
+        "steepTicks": 469,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 9.67228296630078,
+        "endSpeed": 9.67228296630078,
+        "endPosition": [
+          -84.0243555873038,
+          1.6792412529494625,
+          41.203194529421125
+        ]
+      },
+      "candidate": {
+        "index": 3616,
+        "sign": -1,
+        "steepTicks": 474,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 17.219348394123465,
+        "endSpeed": 17.219348394123465,
+        "endPosition": [
+          -98.89352865004415,
+          1.869342853947878,
+          31.112485983133777
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "index": 3616,
+        "sign": 1,
+        "steepTicks": 377,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 12.065760828641203,
+        "endSpeed": 12.065760828641203,
+        "endPosition": [
+          -28.82377701656955,
+          1.7935905330792958,
+          1.3475157602881467
+        ]
+      },
+      "candidate": {
+        "index": 3616,
+        "sign": 1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 18,
+        "endSpeed": 18,
+        "endPosition": [
+          -16.301309630604536,
+          1.9322357336696063,
+          0.14416697531349884
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "index": 4448,
+        "sign": -1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 10.0690434538665,
+        "endSpeed": 10.0690434538665,
+        "endPosition": [
+          -79.80424174807806,
+          1.8898309485248026,
+          32.435715068794075
+        ]
+      },
+      "candidate": {
+        "index": 4448,
+        "sign": -1,
+        "steepTicks": 474,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 17.435585847228094,
+        "endSpeed": 17.435585847228094,
+        "endPosition": [
+          -85.83130941128464,
+          1.8338439309634835,
+          39.089042845890994
+        ]
+      }
+    },
+    {
+      "baseline": {
+        "index": 4448,
+        "sign": 1,
+        "steepTicks": 480,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 10.912057814766486,
+        "endSpeed": 10.912057814766486,
+        "endPosition": [
+          -15.672487860137101,
+          2.132918059465794,
+          0.0772728667147696
+        ]
+      },
+      "candidate": {
+        "index": 4448,
+        "sign": 1,
+        "steepTicks": 466,
+        "airTicks": 0,
+        "bails": 0,
+        "minSpeed": 17.653369804873975,
+        "endSpeed": 17.653369804873975,
+        "endPosition": [
+          0.07801060664644832,
+          2.1933910005801573,
+          0.37673931985575865
+        ]
+      }
+    }
+  ]
+}

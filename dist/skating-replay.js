@@ -1,4 +1,4 @@
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.110';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.111';
 import {Vector3,Triangle} from './vendor/three.module.js';
 const inputKeys=['nativeAir','spinRun','steerVertical','steerAxis','steerLeft','steerRight','turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','balanceY','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','animationFrame','flipAfter','rotateAfter'];
 const stateKeys=['nativeBail','bailFrozen','bailFriction','bailGravity','bailClock','heading','grounded','speed','airtime','jumpLock','ollieIntentTime','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible','airSnapTotal','wallrideCooldown','grindReleaseTime'];
@@ -12,7 +12,7 @@ export function skatingSnapshot(p){
  state.disabled=[...p.world.disabled];
  state.special={points:p.special.points,time:p.special.time,accumulator:p.special.accumulator};
  state.kick={};for(const key of ['clip','frame','finished','rate','lockout','maxSpeed','footSound','force','accumulator','initialized'])state.kick[key]=p.kick[key];
- for(const key of ['position','velocity','normal','lastGroundPosition'])state[key]=p[key].toArray();
+ for(const key of ['position','velocity','normal','lastGroundPosition','vertSlip'])state[key]=p[key].toArray();
  state.wallride=p.wallride?{time:p.wallride.time,clip:p.wallride.clip,faceIndex:p.world.faces.indexOf(p.wallride.face)}:null;
  state.lip=p.lip?{entry:copyEntry(p.lip.entry)}:null;
  state.grind=p.grind?{a:p.grind.rail.a.toArray(),b:p.grind.rail.b.toArray(),t:p.grind.t,sign:p.grind.sign,speed:p.grind.speed,facing:p.grind.facing??1,...(p.grind.entry?{entry:copyEntry(p.grind.entry)}:{})}:null;
@@ -27,7 +27,7 @@ export function restoreSkatingSnapshot(p,state){
  p.special.reset();if(state.special)Object.assign(p.special,state.special);
  p.kick.reset();if(state.kick)Object.assign(p.kick,state.kick);
  for(const key of ['position','velocity','normal'])p[key].fromArray(state[key]);
- p.lastGroundPosition.fromArray(state.lastGroundPosition??state.position);
+ p.lastGroundPosition.fromArray(state.lastGroundPosition??state.position);p.vertSlip.fromArray(state.vertSlip??[0,0,0]);
  p.wallride=state.wallride?{time:state.wallride.time,clip:state.wallride.clip,face:p.world.faces[state.wallride.faceIndex]}:null;
  p.lip=state.lip?{entry:copyEntry(state.lip.entry)}:null;
  p.groundFace=null;if(state.groundFace){const g=state.groundFace,match=f=>f&&f.a.toArray().every((x,i)=>x===g.a[i])&&f.b.toArray().every((x,i)=>x===g.b[i])&&f.c.toArray().every((x,i)=>x===g.c[i]);p.groundFace=match(p.world.faces[g.index])?p.world.faces[g.index]:p.world.faces.find(match)||null;}else if(state.grounded)p.groundFace=p.world.ground(p.position.x,p.position.z,p.position.y+.1,p.position.y-1)?.face||null;

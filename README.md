@@ -14,7 +14,16 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.88
+## Current build — 0.2.111
+
+Fast sideways vert carving retains momentum; slow sideways movement descends
+under gravity instead of clinging to the wall. The downhill pump remains,
+and the arcade speed ceiling rises from 34 to 38 m/s. The 720 camera clears
+nearby obstacles by adjusting elevation at a steady viewing distance before
+resorting to zoom. See [tests, measurements and limits](tools/VERT-CARVING-CAMERA.md).
+Physical-controller feel and browser GPU FPS remain unverified.
+
+Previous build (0.2.88):
 
 Original regular/mirrored and crouched lean poses now follow Traditional
 steering, with the recovered truck-squeak cue and speed/latch guards.
