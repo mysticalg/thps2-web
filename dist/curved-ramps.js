@@ -1,6 +1,6 @@
-import {World} from './physics.js?v=0.2.117';
+import {World} from './physics.js?v=0.2.118';
 import {Vector3} from './vendor/three.module.js';
-import {movementCollisionFace,airGuideFace} from './collision-face.js?v=0.2.117';
+import {movementCollisionFace,airGuideFace} from './collision-face.js?v=0.2.118';
 
 const pointKey=p=>p.map(n=>Math.round(n*1e5)).join(','),faceKey=p=>p.map(pointKey).sort().join('|'),edgeKey=(a,b)=>[pointKey(a),pointKey(b)].sort().join('|');
 const children=[[0,3,5],[3,1,4],[5,4,2],[3,4,5]],pairs=[[0,1],[1,2],[2,0]];
@@ -18,6 +18,11 @@ export function roundRampGeometry(data,{maxOffset=.12}={}){
   // stays exact. Hard ramp creases also retain their source edge.
   if(entries.length===2&&entries[0].face.normal.dot(entries[1].face.normal)>.85){
    const na=first.face.cornerNormals[first.a],nb=first.face.cornerNormals[first.b],offset=nb.clone().multiplyScalar(d.dot(nb)).addScaledVector(na,-d.dot(na)).multiplyScalar(.125),limit=Math.min(Math.max(0,maxOffset),d.length()*.08,...entries.map(e=>e.face.triangle.getArea()*.16/d.length()));
+   // With the old rim pinned, bulging a vertical panel makes its upper half
+   // overhang and reverses the support frame. Keep near-vert source planes
+   // exact until the circumference can be curved together with that rim.
+   const vertical=entries.filter(e=>Math.abs(e.face.normal.y)<.13).map(e=>e.face.normal);
+   if(vertical.length===2&&Math.abs(vertical[0].dot(vertical[1]))<.99999){const axis=new Vector3().crossVectors(vertical[0],vertical[1]).normalize();offset.copy(axis.multiplyScalar(offset.dot(axis)));}else if(vertical.length)offset.projectOnPlane(vertical[0]);
    if(offset.length()>limit)offset.setLength(limit);
    if(offset.lengthSq()>1e-12){middle.add(offset);movedEdges++;largestOffset=Math.max(largestOffset,offset.length());}
   }

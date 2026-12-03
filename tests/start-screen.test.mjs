@@ -1,3 +1,4 @@
+import {marseilleRollStarts} from './helpers/marseille-roll-starts.mjs';
 // Exercise actual game.js initialization and event handlers with real assets,
 // physics and skinning. DOM, WebGL and audio boundaries are stubs; this is not
 // a browser screenshot or a physical gamepad/rendering test.
@@ -240,7 +241,7 @@ test('720 X and Traditional forward inputs use the recovered fakie travel frame 
   for(const mirrored of [false,true]){
    app.game.respawn();p.stanceMirrored=mirrored;p.speed=-9;p.velocity.set(Math.sin(p.heading)*-9,0,Math.cos(p.heading)*-9);const incoming=p.velocity.clone(),heading=p.heading;app.audio().calls.length=0;
    for(let i=0;i<26;i++){app.frame(time);time+=1000/120;}
-   assert(p.speed>0,mode);assert.equal(p.stanceMirrored,!mirrored);assert(Math.abs(p.heading-heading-Math.PI)<1e-9);assert(p.velocity.dot(incoming)>0,'kicks must follow the original incoming travel');assert(p.kick.playback);assert.equal(app.errors.length,0);
+   assert(p.speed>0,mode);assert.equal(p.stanceMirrored,!mirrored);assert(Math.abs(p.heading-heading-Math.PI)<1e-9,JSON.stringify({mode,heading,actual:p.heading,speed:p.speed,position:p.position.toArray(),normal:p.normal.toArray()}));assert(p.velocity.dot(incoming)>0,'kicks must follow the original incoming travel');assert(p.kick.playback);assert.equal(app.errors.length,0);
   }
  }
 });
@@ -765,4 +766,21 @@ test('the six-second riding sway publishes its slower rate for remote skaters',a
 
 test('outdoor maps render the sun disc while indoor maps omit it, with no required post-processing',async()=>{
  const outdoor=await boot('hawk',undefined,'original',{map:'philadelphia'});outdoor.frame(16);const sun=outdoor.game.scene.getObjectByName('outdoor-sun-disc');assert(sun&&sun.visible);assert(sun.material.depthTest&&!sun.material.depthWrite);assert.equal(outdoor.game.renderer.draws.length,1);const indoor=await boot('hawk',undefined,'original',{map:'hangar'});indoor.frame(16);assert(!indoor.game.scene.getObjectByName('outdoor-sun-disc'));assert.equal(indoor.game.renderer.draws.length,1);assert.equal(outdoor.errors.length+indoor.errors.length,0);
+});
+
+
+test('actual720 controller roll-ins retain wheel contact at shallow, curved and raised Marseille lips at30/60/120Hz',async()=>{
+ const app=await boot('hawk','720','original',{map:'marseille'}),g=app.game,p=g.physics,rows=marseilleRollStarts(JSON.parse(fs.readFileSync(new URL('assets/marseille.json',dist)))),starts=[rows.find(r=>r.object===688),rows.find(r=>r.object===706&&Math.abs(r.mid.x-3.1375)<.1&&r.mid.y>4),rows.find(r=>r.object===252)],pad={connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))};app.elements.get('start-button').onclick();app.pad(pad);let time=0;
+ for(const start of starts)for(const hz of [30,60,120])for(const speed of [6,24])for(const angle of [0,.35]){
+  g.respawn();const heading=Math.atan2(start.inward.x,start.inward.z)+angle;p.respawn(start.start,heading);p.speed=0;p.velocity.set(0,0,0);g.step({},0);const forward=new THREE.Vector3(0,0,-1).applyQuaternion(g.camera.quaternion),reference=Math.atan2(forward.x,forward.z),relative=heading-reference;pad.axes[0]=-Math.sin(relative);pad.axes[1]=-Math.cos(relative);p.speed=speed;p.velocity.set(Math.sin(heading)*speed,0,Math.cos(heading)*speed);p.jumpLock=0;let drop=0;
+  for(let tick=0;tick<hz&&drop<.6;tick++){app.frame(time+=1000/hz);assert(p.grounded,[start.object,hz,speed,angle,tick].join('/'));assert(!p.vertGuide);assert.equal(p.kick.playback,null);drop=Math.max(drop,start.mid.y-p.position.y);}assert(drop>.1);
+ }assert.equal(app.errors.length,0);
+});
+
+
+test('holding720 point toward Marseille coping still allows axle stalls and rock n rolls with Grind',async()=>{
+ const app=await boot('hawk','720','original'),g=app.game,p=g.physics,bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist)));app.elements.get('start-button').onclick();
+ for(const name of ['BS Axle Stall','Rock n Roll']){g.respawn();app.elements.get('tricks-button').onclick();app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · '+name).children[2].onclick();app.elements.get('close-tricks').onclick();const row=bank.catalog.find(r=>r.name===name),floor=g.world.ground(-49.12,60.2,6,-5);p.position.set(-49.12,floor.y+.06,60.2);p.normal.copy(floor.normal);p.groundFace=floor.face;p.grounded=true;p.heading=0;p.speed=18;const forward=new THREE.Vector3(0,-p.normal.z/p.normal.y,1).normalize();p.velocity.copy(forward).multiplyScalar(18);p.jumpLock=0;p.lastGroundPosition.copy(p.position);
+  for(let tick=0;tick<120&&!p.lip;tick++)g.step({absolute:true,aimHeading:0,roll:true,direction:row.buttons.at(-2),grind:true},1/120);assert(p.lip,name);assert.equal(g.state().trick,name);
+ }assert.equal(app.errors.length,0);
 });

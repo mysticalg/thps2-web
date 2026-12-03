@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.117
+## Current build — 0.2.118
+
+Held720 pointing now rolls into Marseille transitions through connected wheel
+contacts, including near-vertical and subdivided coping joins. The probe no
+longer drops the skater because a vertical ray selected a lower face too early.
+Near-vertical panel refinement also preserves the original support plane instead
+of creating an overhang. Jump/crouch commitment,45-degree roll-out policy and
+real gaps retain their existing behavior. See [coverage and limits](tools/ROLL-IN-CONTACT.md).
+The separate circumference prototype is still unfinished and is not enabled.
+
+Previous build (0.2.117):
 
 Both control profiles use **LT grab, RT flip, X kick and B brake**. Traditional
 also keeps Up/Down push/brake. Trigger actions accept partial analogue travel.

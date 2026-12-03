@@ -1,28 +1,29 @@
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.117';
-import {sharedContactEdge} from './contact-edges.js?v=0.2.117';
-import {lipEntryEligible,headOnCoping} from './lip-tricks.js?v=0.2.117';
-import {grindDropInContact} from './grind-drop-in.js?v=0.2.117';
-import {guideAirSnap} from './air-snap.js?v=0.2.117';
-import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.117';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.118';
+import {sharedContactEdge} from './contact-edges.js?v=0.2.118';
+import {rollContactPath} from './roll-contact.js?v=0.2.118';
+import {lipEntryEligible,headOnCoping} from './lip-tricks.js?v=0.2.118';
+import {grindDropInContact} from './grind-drop-in.js?v=0.2.118';
+import {guideAirSnap} from './air-snap.js?v=0.2.118';
+import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.118';
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.117';
-import {AIR_GRAVITY,GROUND_GRAVITY,MAX_SKATE_SPEED,OLLIE_SPEED_GAIN,DOWNHILL_PUMP_GAIN,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.117';
-import {retailBailVelocity} from './bail-script.js?v=0.2.117';
-import {advanceWallride} from './wallride-motion.js?v=0.2.117';
-import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.117';
-import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.117';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.117';
-import {AirSteering} from './air-steering.js?v=0.2.117';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.117';
-import {advanceFreeAir} from './free-air.js?v=0.2.117';
-import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.117';
-import {SpecialMeter} from './special-meter.js?v=0.2.117';
-import {KickController} from './retail-kick.js?v=0.2.117';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.117';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.117';
-import {landingQuality} from './landing-quality.js?v=0.2.117';
-import {guideFacingHeading,skaterOrientation} from './skater-orientation.js?v=0.2.117';
-import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.117';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.118';
+import {AIR_GRAVITY,GROUND_GRAVITY,MAX_SKATE_SPEED,OLLIE_SPEED_GAIN,DOWNHILL_PUMP_GAIN,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.118';
+import {retailBailVelocity} from './bail-script.js?v=0.2.118';
+import {advanceWallride} from './wallride-motion.js?v=0.2.118';
+import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.118';
+import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.118';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.118';
+import {AirSteering} from './air-steering.js?v=0.2.118';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.118';
+import {advanceFreeAir} from './free-air.js?v=0.2.118';
+import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.118';
+import {SpecialMeter} from './special-meter.js?v=0.2.118';
+import {KickController} from './retail-kick.js?v=0.2.118';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.118';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.118';
+import {landingQuality} from './landing-quality.js?v=0.2.118';
+import {guideFacingHeading,skaterOrientation} from './skater-orientation.js?v=0.2.118';
+import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.118';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 const wallrideCollisionFace=face=>wallrideSolidFace(face.surface);
@@ -50,12 +51,15 @@ export class World {
     this.rayIndex=new CollisionRayIndex(this.queryFaces);
     const corners=new Map(),vertexKey=v=>v.toArray().map(x=>Math.round(x*10000)).join(',');
     for(const f of this.faces)if(movementCollisionFace(f)&&!(f.flags&64)&&!(f.surface&256)){
-      const normal=f.normal.y<0?f.normal.clone().negate():f.normal.clone();f.supportNormal=normal;const vertices=[f.a,f.b,f.c];
+      const normal=f.normal.clone();if(f.rampNativeNormal){const reference=new Vector3(...f.rampNativeNormal);if(reference.y<0)reference.negate();if(normal.dot(reference)<0)normal.negate();}else if(normal.y<0)normal.negate();f.supportNormal=normal;const vertices=[f.a,f.b,f.c];
       f.cornerNormals=[];for(let i=0;i<3;i++){const p=vertices[i],a=vertices[(i+1)%3].clone().sub(p).normalize(),b=vertices[(i+2)%3].clone().sub(p).normalize(),angle=Math.acos(Math.max(-1,Math.min(1,a.dot(b)))),key=vertexKey(p);if(!corners.has(key))corners.set(key,[]);corners.get(key).push({normal,angle,face:f,index:i});}
     }
     for(const entries of corners.values()){
       const remaining=new Set(entries);while(remaining.size){const group=[remaining.values().next().value];remaining.delete(group[0]);for(let i=0;i<group.length;i++)for(const candidate of remaining)if(candidate.normal.dot(group[i].normal)>.85){group.push(candidate);remaining.delete(candidate);}const normal=new Vector3();for(const n of group)normal.addScaledVector(n.normal,n.angle);normal.normalize();for(const n of group)n.face.cornerNormals[n.index]=normal;}
     }
+    this.contactNeighbors=new Map();const contactEdges=new Map();
+    for(const f of this.faces)if(f.supportNormal){this.contactNeighbors.set(f,[]);for(const [a,b] of [[f.a,f.b],[f.b,f.c],[f.c,f.a]]){const k=[vertexKey(a),vertexKey(b)].sort().join('|');if(!contactEdges.has(k))contactEdges.set(k,[]);contactEdges.get(k).push({face:f,edge:[a,b]});}}
+    for(const rows of contactEdges.values())for(const a of rows)for(const b of rows)if(a.face!==b.face)this.contactNeighbors.get(a.face).push(b);
     // Invisible ramp quads are exported as two triangles. Their shared edge
     // is a support seam, not an exit from the original on-invisible state.
     this.guideNeighbors=new Map();const edges=new Map(),key=v=>v.toArray().map(n=>Math.round(n*1e6)).join(',');
@@ -449,40 +453,45 @@ export class SkaterPhysics {
       this.position.addScaledVector(this.velocity,dt);
       const allowance=Math.max(.9,Math.abs(this.velocity.y*dt)+.45);
       const sourceNormal=this.groundFace?.normal?.clone()||this.normal.clone();if(sourceNormal.dot(this.normal)<0)sourceNormal.negate();
-      const support=sourceNormal.y<.75?this.world.transitionSupport(this.position,sourceNormal):null;
       const rollIntent=!!(input.roll??input.push)&&!input.crouch&&!input.jump&&this.jumpBuffer<=0&&this.ollieIntentTime<=0;
-      const reach=rollIntent?Math.max(allowance+1,this.velocity.length()*dt*8+.2):allowance+1;
-      let floor=this.world.ground(this.position.x,this.position.z,old.y+allowance,old.y-reach),rollFloor=floor;
-      if(rollIntent&&this.groundFace){const foot=this.position.clone().addScaledVector(this.normal,-.06);if(!this.groundFace.triangle.containsPoint(foot))rollFloor=this.world.ground(foot.x,foot.z,old.y+allowance,old.y-reach)||floor;}
-      const entering=rollFloor&&rollFloor.normal.y>=.13&&rollFloor.normal.y<sourceNormal.y&&rollFloor.y<=old.y+.001;
-      const exiting=rollFloor&&rollFloor.normal.y>sourceNormal.y+.12&&rideOutApproach(this.velocity,sourceNormal);
-      const rollContact=rollIntent&&(entering||exiting)?this.world.rollContact(this.groundFace,rollFloor.face,old,this.position,this.normal):null;
-      if(!floor){
-        const body=old.clone().addScaledVector(this.normal,30/80-.06),move=this.position.clone().sub(old),length=move.length();
-        const swept=length>1e-8?this.world.castRay(body,move.divideScalar(length),length,f=>this.world.enabled(f)&&movementCollisionFace(f)&&!(f.surface&256)&&Math.abs(f.normal.y)>=.13&&Math.abs(f.normal.dot(sourceNormal))<.9999):null;
-        if(swept&&swept.point.y>=old.y-.1){const n=swept.face.normal.clone();if(n.y<0)n.negate();if(n.y<sourceNormal.y&&this.velocity.dot(n)<0){floor={...swept,normal:n,y:swept.point.y,seated:true};this.position.copy(swept.point).addScaledVector(n,.06);}}
-      }
-      if(rollContact)floor=rollFloor;
-      if(support&&support.normal.y<.5&&!rollContact){
-        this.position.copy(support.point).addScaledVector(support.normal,.06);this.alignGroundNormal(support.normal,Math.abs(steer)>1e-10);this.groundFace=support.face;
-      }else if(floor&&(floor.y>this.position.y-1.35||rollContact)){
-        const dn=floor.normal;
-        // Carry momentum off abrupt lips instead of gluing the board to a falling surface.
-        const leavingLip=copingRelease(dir,this.velocity,sourceNormal,dn)||(this.velocity.y>4&&this.velocity.dot(dn)>2&&dn.y>sourceNormal.y+.12);
-        const rollOver=rollIntent&&sourceNormal.y>.5&&dn.y>.5||!!rollContact;
-        if(!rollOver&&(leavingLip||this.velocity.y>4&&floor.y<this.position.y-.22)){this.grounded=false;this.airtime=0;}
-        else {
-          if(rollContact){
-            // Carry tangent momentum around a connected edge; a vertical-only
-            // seat leaves wheels inside a steep face and jolts the next probe.
-            this.velocity.applyQuaternion(rollContact.rotation);this.vertSlip.applyQuaternion(rollContact.rotation);
-            this.position.copy(rollContact.point).addScaledVector(dn,.06);
-            this.normal.copy(dn);
-            if(!input.absolute&&Math.hypot(this.velocity.x,this.velocity.z)>1e-6){const heading=Math.atan2(this.velocity.x*Math.sign(this.speed),this.velocity.z*Math.sign(this.speed));this.heading+=Math.atan2(Math.sin(heading-this.heading),Math.cos(heading-this.heading));}
-          }else{if(!floor.seated)this.position.y=floor.y+.06;this.alignGroundNormal(dn,Math.abs(steer)>1e-10);}
-          this.groundFace=floor.face;
+      const rollPath=rollIntent?rollContactPath(this.world,this.groundFace,old,this.position,this.normal):null;
+      if(rollPath){
+        this.position.copy(rollPath.point).addScaledVector(rollPath.normal,.06);this.velocity.applyQuaternion(rollPath.rotation);this.vertSlip.applyQuaternion(rollPath.rotation);this.normal.copy(rollPath.normal);this.groundFace=rollPath.face;
+      }else{
+        const support=sourceNormal.y<.75?this.world.transitionSupport(this.position,sourceNormal):null;
+        const reach=rollIntent?Math.max(allowance+1,this.velocity.length()*dt*8+.2):allowance+1;
+        let floor=this.world.ground(this.position.x,this.position.z,old.y+allowance,old.y-reach),rollFloor=floor;
+        if(rollIntent&&this.groundFace){const foot=this.position.clone().addScaledVector(this.normal,-.06);if(!this.groundFace.triangle.containsPoint(foot))rollFloor=this.world.ground(foot.x,foot.z,old.y+allowance,old.y-reach)||floor;}
+        const entering=rollFloor&&rollFloor.normal.y>=.13&&rollFloor.normal.y<sourceNormal.y&&rollFloor.y<=old.y+.001;
+        const exiting=rollFloor&&rollFloor.normal.y>sourceNormal.y+.12&&rideOutApproach(this.velocity,sourceNormal);
+        const rollContact=rollIntent&&(entering||exiting)?this.world.rollContact(this.groundFace,rollFloor.face,old,this.position,this.normal):null;
+        if(!floor){
+          const body=old.clone().addScaledVector(this.normal,30/80-.06),move=this.position.clone().sub(old),length=move.length();
+          const swept=length>1e-8?this.world.castRay(body,move.divideScalar(length),length,f=>this.world.enabled(f)&&movementCollisionFace(f)&&!(f.surface&256)&&Math.abs(f.normal.y)>=.13&&Math.abs(f.normal.dot(sourceNormal))<.9999):null;
+          if(swept&&swept.point.y>=old.y-.1){const n=swept.face.normal.clone();if(n.y<0)n.negate();if(n.y<sourceNormal.y&&this.velocity.dot(n)<0){floor={...swept,normal:n,y:swept.point.y,seated:true};this.position.copy(swept.point).addScaledVector(n,.06);}}
         }
-      }else {this.grounded=false;this.airtime=0;}
+        if(rollContact)floor=rollFloor;
+        if(support&&support.normal.y<.5&&!rollContact){
+          this.position.copy(support.point).addScaledVector(support.normal,.06);this.alignGroundNormal(support.normal,Math.abs(steer)>1e-10);this.groundFace=support.face;
+        }else if(floor&&(floor.y>this.position.y-1.35||rollContact)){
+          const dn=floor.normal;
+          // Carry momentum off abrupt lips instead of gluing the board to a falling surface.
+          const leavingLip=copingRelease(dir,this.velocity,sourceNormal,dn)||(this.velocity.y>4&&this.velocity.dot(dn)>2&&dn.y>sourceNormal.y+.12);
+          const rollOver=rollIntent&&sourceNormal.y>.5&&dn.y>.5||!!rollContact;
+          if(!rollOver&&(leavingLip||this.velocity.y>4&&floor.y<this.position.y-.22)){this.grounded=false;this.airtime=0;}
+          else {
+            if(rollContact){
+              // Carry tangent momentum around a connected edge; a vertical-only
+              // seat leaves wheels inside a steep face and jolts the next probe.
+              this.velocity.applyQuaternion(rollContact.rotation);this.vertSlip.applyQuaternion(rollContact.rotation);
+              this.position.copy(rollContact.point).addScaledVector(dn,.06);
+              this.normal.copy(dn);
+              if(!input.absolute&&Math.hypot(this.velocity.x,this.velocity.z)>1e-6){const heading=Math.atan2(this.velocity.x*Math.sign(this.speed),this.velocity.z*Math.sign(this.speed));this.heading+=Math.atan2(Math.sin(heading-this.heading),Math.cos(heading-this.heading));}
+            }else{if(!floor.seated)this.position.y=floor.y+.06;this.alignGroundNormal(dn,Math.abs(steer)>1e-10);}
+            this.groundFace=floor.face;
+          }
+        }else {this.grounded=false;this.airtime=0;}
+      }
     }else{
       this.kick.interrupt();
       const spinRate=Number.isFinite(input.spinRate)?Math.max(-24,Math.min(24,input.spinRate)):turn*5.2,headingBefore=this.heading;

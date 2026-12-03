@@ -28,6 +28,8 @@ jobs:
           node --check dist/outdoor-sun.js
           node --check dist/graphics-effects.js
           node --check dist/contact-edges.js
+          node --check dist/roll-contact.js
+          node --check dist/curved-ramps.js
           node --check dist/game.js
           node --check dist/physics.js
           node --check dist/free-air.js
