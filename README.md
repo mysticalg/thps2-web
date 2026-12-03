@@ -14,7 +14,18 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.85
+## Current build — 0.2.86
+
+New York now has all186 tracked level/object texture paths registered across
+twelve imagegen sheets. Original masks, blend-only colour data and Original
+graphics remain available. Static world batches fall159→150 with8508 source
+triangles unchanged; BC7/PNG world mip estimates rise21.34→29.25MiB versus
+113.07MiB as RGBA8. See [NY coverage and performance limits](tools/NY-HD.md)
+and [saved artwork paths and prompts](tools/hd-ny-286-prompts.json).
+These measurements do not establish actual browser FPS.
+All414 automated tests pass.
+
+Previous build (0.2.85):
 
 Four more imagegen texture sheets sharpen New York masonry, graffiti,
 windows, shutters and signs. New York now has132 of186 tracked texture paths

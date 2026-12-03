@@ -1,4 +1,51 @@
-# New York HD extension,0.2.85
+# New York HD coverage,0.2.86
+
+The last four built-in imagegen sheets09–12 add54 NY paths:50 world and four
+object paths. All186 tracked New York level/object paths now resolve across
+twelve registered sheets. Thirty-eight new source-alpha masks and six
+blend-only colour mappings remain original data. Generated detail is a
+restoration; it does not recover information absent from the low-res source.
+Original graphics stay selectable. Other parks still have964 paths /65
+sheets awaiting artwork; New York coverage does not mean the broad goal is
+complete. The additional-park plan now has585 registrations /34 sheets.
+
+All four generated PNGs were inspected against their references and copied
+unchanged. A discarded11 attempt invented plaque wording; the admitted retry
+uses indistinct relief marks instead. Prompts, selected original output names,
+workspace paths and SHA256s are in hd-ny-286-prompts.json. The final sheet has
+only six occupied cells; its unused cells remain gray and are never mapped.
+
+Derived1256-square UASTC KTX2s have11 mips and40.78–50.25dB RGB PSNR against
+the aligned source. Every BC7 mip and the full-resolution RGBA hashes agree
+between the encoder and shipped Three r170 decoder for all four files
+(ny-hd-gpu-decoder-286.json). The real async loader tests all61 compressed
+albedos; the game initialization test loads all twelve NY sheets, with no
+PNG fallback and source masks/colour maps preserved.
+All414 automated tests pass.
+
+Current subway/hydrant visibility cohorts give159→150 world batches,
+initially visible147→138 and hydrants-open156→147, with all8508 source
+triangles unchanged. The unpartitioned all-park audit gives149→139 groups.
+The new mappings add no shader, lighting or shadow pass. Static NY world
+texture estimates rise21.34→29.25MiB BC7-or-original-PNG mips; RGBA8 would be
+113.07MiB. GPU-or-PNG transfer rises18.83→25.99MiB. These exclude skaters,
+dynamic object prototypes, separate sky resources, shadows, framebuffers
+and driver overhead. Source-world sky cells may remain included. Reproduce
+with audit_ny_hd_286.mjs and audit_park_render_assets.mjs, recorded in
+ny-hd-batching-286.json and render-asset-budget-0.2.86.json.
+
+The complete61-image HD albedo distribution is106.02MiB KTX2 transfer and
+122.51MiB BC7 mips versus489.42MiB RGBA8. This is the distribution total,
+not a claim that every park/skater texture is simultaneously resident.
+Existing two-download/two-worker limits, source ownership/disposal, timeout
+and PNG fallback remain. Texture detail still costs memory; batching and
+compression are not FPS proof. Local browser access was unavailable in the
+previous verified inventory check, so GPU uploads/filtering/appearance,
+air/wide-view frame times and physical-controller acceptance remain unverified.
+Native physics, SFX, actors/career and the remaining HD work continue under
+PORT-PROGRESS.md.
+
+## Previous extension,0.2.85
 
 Four more built-in imagegen edits, sheets05–08, add68 registered paths:
 64 NY world paths, one NY object alias and three Skatestreet aliases. Thirty

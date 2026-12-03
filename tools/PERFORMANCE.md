@@ -360,3 +360,18 @@ exclude skaters, dynamic props, separate skies, shadows and framebuffers;
 source-world sky cells may remain included. They do not establish FPS.
 See NY-HD.md, ny-hd-batching-285.json, ny-hd-gpu-decoder-285.json and
 render-asset-budget-0.2.85.json. Browser access was rechecked and unavailable.
+
+
+## Complete NY sheet coverage,0.2.86
+
+The last four imagegen sheets reduce visibility-partitioned NY batches159→150
+(initial147→138, hydrants-open156→147), unchanged8508 source triangles.
+Estimated static-world BC7/PNG mip storage21.34→29.25MiB; RGBA8 would be
+113.07MiB. GPU-or-PNG transfer18.83→25.99MiB. The complete61-image distribution
+totals122.51MiB BC7 /489.42MiB RGBA8 mips and106.02MiB KTX2 transfer, not all
+simultaneously resident. No new render pass. Existing concurrency, timeout,
+fallback and disposal policies apply. Estimates exclude skaters, dynamic
+props, separate skies, shadows, framebuffers and driver overhead; source-world
+sky cells may remain included. Actual GPU/FPS remains unverified. Reproduce
+using audit_ny_hd_286.mjs; see NY-HD.md, ny-hd-gpu-decoder-286.json and
+render-asset-budget-0.2.86.json for resource and decoder evidence.

@@ -4798,5 +4798,497 @@ export const ADDITIONAL_HD_REGIONS={
   "rows": 4,
   "sourceAlpha": true,
   "atlasWidth": 1254
+ },
+ "assets/ny-city-1a2da957.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-fccc3004.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-601c4b01.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-object-8a321362.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-3d1c2078.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-16431620.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-4365f7b2.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-b3c68b3d.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-b9f2e217.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-56abf1f7.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-30e7e8d9.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-7fcc822e.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-44368fa5.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-3877e2c1.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-a3413f56.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-1d47b178.png": {
+  "path": "assets/hd/ny-city-hd-09.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-f6a2a225.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-7774449a.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-35942062.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-df491858.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-9a9d28a9.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/ny-city-4898d9cf.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/ny-city-89d3240f.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-808f40af.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-1998d74a.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-db6942a5.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-b1222099.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-e7542d00.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-81bbc386.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-be467195.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/ny-city-5d00dbf3.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-986c8da1.png": {
+  "path": "assets/hd/ny-city-hd-10.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-b6dfa078.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-f3d5b492.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-object-d01b4615.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-81e18969.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-03bbb808.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-38b7af37.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-5f1ee4d2.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-137c222a.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-f462b2c4.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-object-9af1e236.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-22093cc4.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/ny-city-ea9a911b.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-f9656ebd.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/ny-city-91bc9cf6.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-f1413a62.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-7ef28072.png": {
+  "path": "assets/hd/ny-city-hd-11.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-2ca8bffd.png": {
+  "path": "assets/hd/ny-city-hd-12.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-a0a16f7f.png": {
+  "path": "assets/hd/ny-city-hd-12.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-object-15c3c599.png": {
+  "path": "assets/hd/ny-city-hd-12.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-a6ca4a1b.png": {
+  "path": "assets/hd/ny-city-hd-12.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-babababa.png": {
+  "path": "assets/hd/ny-city-hd-12.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/ny-city-748d10d9.png": {
+  "path": "assets/hd/ny-city-hd-12.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254,
+  "sourceColor": true
  }
 };

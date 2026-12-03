@@ -13,12 +13,12 @@ individual evidence documents and tests; live acceptance is not inferred.
 
 HD: Marseille153 source slots and128 skater paths were registered previously.
 The additional-park audit covers1549 source paths, including19 exact matches
-to existing restored images. Its99-sheet plan now admits30 sheets and531
-source paths. Hangar128 and School II221 tracked level/object paths resolve;
-New York132 of186 resolve, leaving four NY sheets. Across all additional
-parks1018 paths /69 sheets still await artwork. Generated PNGs are copied
+to existing restored images. Its99-sheet plan now admits34 sheets and585
+source paths. Hangar128, School II221 and all186 New York tracked level/object
+paths now resolve. Across all additional
+parks964 paths /65 sheets still await artwork. Generated PNGs are copied
 unchanged; functional blend colours and transparency remain source data.
-All57 HD albedos have compressed variants. See NY-HD.md for current memory
+All61 HD albedos have compressed variants. See NY-HD.md for current memory
 costs, batching evidence and the unavailable live browser/FPS checks.
 
 Performance: camera and projection hot paths have paired CPU measurements,
@@ -26,7 +26,7 @@ source-geometry parity fixtures, opaque atlas batching and independent
 render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
 controller acceptance remain unverified. Unused character GPU resources now release after the last local/remote body
 leaves; lifecycle regressions cover roster cycling and shared resources.
-All57 current HD park/skater albedos now use KTX2 with hardware detection,
+All61 current HD park/skater albedos now use KTX2 with hardware detection,
 two workers and PNG fallback. Source masks and atlas insets are preserved.
 The pinned decoder and traced upload/disposal lifecycle pass automated checks;
 decoded samples were inspected. Real GPU appearance, memory and FPS remain
@@ -273,3 +273,17 @@ and full RGBA. Current NY candidate batches193→159, unchanged8508 triangles.
 Static NY BC7/PNG world residency13.62→21.34MiB versus81.21MiB RGBA8. These are
 asset measurements, not FPS. NY-HD.md and hd-ny-285-prompts.json record the
 selected images, generation prompts, resource costs and remaining scope.
+
+
+##0.2.86 New York sheet coverage complete
+
+The final four registered sheets add54 NY world/object paths. All186 tracked
+NY paths resolve;38 cutout masks and six blend-only colour mappings remain
+source data. The complete61-image compressed pack has source/output hash and
+quality checks. Both decoders agree on every BC7 mip and RGBA output for the
+four new files. Current NY batches159→150, unchanged8508 triangles; static
+world BC7/PNG residency21.34→29.25MiB versus113.07MiB RGBA8. This does not prove
+actual browser FPS or source-art identity in newly generated fine detail.
+Other parks still have964 paths /65 sheets awaiting artwork. Native gameplay,
+actors/career, audio, full collision/animation/scheduler parity and live GPU/
+controller acceptance remain open. See NY-HD.md and hd-ny-286-prompts.json.

@@ -207,6 +207,42 @@ export const GPU_TEXTURES={
   "bytes": 1882676,
   "bc7MipBytes": 2105968
  },
+ "assets/hd/ny-city-hd-09.png": {
+  "path": "assets/gpu/ny-city-hd-09.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "6d1652d2ca7583ba347fb8e0dcf9166b22998d5400f8449b4f644f89f8578ef9",
+  "bytes": 2086818,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/ny-city-hd-10.png": {
+  "path": "assets/gpu/ny-city-hd-10.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "8d923d1cdfb061a9b9d8b7eef824e83525cc45e92b38bb422712d084aa3e6a75",
+  "bytes": 1980399,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/ny-city-hd-11.png": {
+  "path": "assets/gpu/ny-city-hd-11.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "4af37296d3bbbffe5144e50e523b757995454b902cda8e807f4c3576aa542c06",
+  "bytes": 1935674,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/ny-city-hd-12.png": {
+  "path": "assets/gpu/ny-city-hd-12.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "aba27a28b9e04b713878688b3c11dbdfef19ba8065e023bd9b82d6cc2bca8dd6",
+  "bytes": 1515745,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/park-1.png": {
   "path": "assets/gpu/park-1.ktx2",
   "width": 1256,

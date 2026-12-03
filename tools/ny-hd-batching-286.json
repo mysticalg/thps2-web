@@ -1,0 +1,19 @@
+{
+  "method": "Static original NY world geometry with current subway/hydrant visibility cohorts. Excludes dynamic objects, skaters, other passes and driver/GPU. Candidate batches, not FPS.",
+  "rows": [
+    {
+      "label": "before",
+      "groups": 159,
+      "initialVisible": 147,
+      "hydrantsOpenVisible": 156,
+      "triangles": 8508
+    },
+    {
+      "label": "after",
+      "groups": 150,
+      "initialVisible": 138,
+      "hydrantsOpenVisible": 147,
+      "triangles": 8508
+    }
+  ]
+}
