@@ -1,0 +1,1746 @@
+{
+  "method": "Recover original type5 TRG pickups and retail level career table metadata.\n\nPreserves existing rail/restart exports. Type5 links precede an aligned XYZ;\nlinks are retained for future trigger execution, not silently treated as XYZ.\n",
+  "maps": [
+    {
+      "map": "hangar",
+      "source": "skhan_t.trg",
+      "sha256": "08135cf2eb384a8084e1234de65d7a1a6650ce985212e374fddc9890123fa8b0",
+      "pickups": [
+        {
+          "node": 149,
+          "type": "TapePickup",
+          "nativeType": 16,
+          "links": [],
+          "position": [
+            11009,
+            1004,
+            -3182
+          ]
+        },
+        {
+          "node": 311,
+          "type": "SPickup",
+          "nativeType": 5,
+          "links": [],
+          "position": [
+            -1001,
+            758,
+            -3503
+          ]
+        },
+        {
+          "node": 312,
+          "type": "KPickup",
+          "nativeType": 4,
+          "links": [],
+          "position": [
+            397,
+            989,
+            -6996
+          ]
+        },
+        {
+          "node": 313,
+          "type": "APickup",
+          "nativeType": 6,
+          "links": [],
+          "position": [
+            1383,
+            649,
+            -3503
+          ]
+        },
+        {
+          "node": 314,
+          "type": "TPickup",
+          "nativeType": 15,
+          "links": [],
+          "position": [
+            2796,
+            1113,
+            246
+          ]
+        },
+        {
+          "node": 315,
+          "type": "EPickup",
+          "nativeType": 10,
+          "links": [],
+          "position": [
+            6711,
+            1173,
+            -3506
+          ]
+        },
+        {
+          "node": 319,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            -1001,
+            1514,
+            254
+          ]
+        },
+        {
+          "node": 320,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            -4474,
+            572,
+            -3451
+          ]
+        },
+        {
+          "node": 321,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            2796,
+            1113,
+            -7000
+          ]
+        },
+        {
+          "node": 322,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            3032,
+            638,
+            -3503
+          ]
+        },
+        {
+          "node": 323,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            2131,
+            354,
+            -3409
+          ]
+        },
+        {
+          "node": 328,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            1085,
+            1602,
+            -7022
+          ]
+        },
+        {
+          "node": 329,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -6677,
+            1104,
+            -2037
+          ]
+        },
+        {
+          "node": 330,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            6749,
+            1182,
+            -3497
+          ]
+        },
+        {
+          "node": 331,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -4876,
+            998,
+            -3501
+          ]
+        },
+        {
+          "node": 332,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -6665,
+            1104,
+            -5012
+          ]
+        },
+        {
+          "node": 333,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            3853,
+            417,
+            -3583
+          ]
+        },
+        {
+          "node": 334,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -6654,
+            1104,
+            -3501
+          ]
+        },
+        {
+          "node": 335,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -1120,
+            1637,
+            -3505
+          ]
+        }
+      ]
+    },
+    {
+      "map": "school-ii",
+      "source": "sksl2_t.trg",
+      "sha256": "291e4b5abe18c50b6d658da87cff07c6bb31a664c8b7da2ce56d965ef9460e1a",
+      "pickups": [
+        {
+          "node": 205,
+          "type": "SPickup",
+          "nativeType": 5,
+          "links": [],
+          "position": [
+            6201,
+            61,
+            9046
+          ]
+        },
+        {
+          "node": 206,
+          "type": "EPickup",
+          "nativeType": 10,
+          "links": [],
+          "position": [
+            -938,
+            -602,
+            32098
+          ]
+        },
+        {
+          "node": 207,
+          "type": "KPickup",
+          "nativeType": 4,
+          "links": [],
+          "position": [
+            13001,
+            530,
+            10960
+          ]
+        },
+        {
+          "node": 208,
+          "type": "APickup",
+          "nativeType": 6,
+          "links": [],
+          "position": [
+            9124,
+            -386,
+            24822
+          ]
+        },
+        {
+          "node": 209,
+          "type": "TPickup",
+          "nativeType": 15,
+          "links": [],
+          "position": [
+            4501,
+            -602,
+            36706
+          ]
+        },
+        {
+          "node": 218,
+          "type": "TapePickup",
+          "nativeType": 16,
+          "links": [],
+          "position": [
+            13681,
+            1054,
+            23326
+          ]
+        },
+        {
+          "node": 219,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            5181,
+            285,
+            22438
+          ]
+        },
+        {
+          "node": 220,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -1449,
+            680,
+            15846
+          ]
+        },
+        {
+          "node": 221,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            15721,
+            -251,
+            6731
+          ]
+        },
+        {
+          "node": 235,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -939,
+            935,
+            10066
+          ]
+        },
+        {
+          "node": 295,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            11385,
+            -132,
+            31570
+          ]
+        },
+        {
+          "node": 296,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            13208,
+            700,
+            19849
+          ]
+        },
+        {
+          "node": 393,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            3821,
+            177,
+            11143
+          ]
+        },
+        {
+          "node": 394,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            -3659,
+            -602,
+            32098
+          ]
+        },
+        {
+          "node": 395,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            10553,
+            292,
+            15506
+          ]
+        },
+        {
+          "node": 396,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            590,
+            -494,
+            26386
+          ]
+        },
+        {
+          "node": 411,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            2325,
+            -682,
+            20412
+          ]
+        },
+        {
+          "node": 412,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            636,
+            -840,
+            37645
+          ]
+        },
+        {
+          "node": 436,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            15721,
+            496,
+            18226
+          ]
+        },
+        {
+          "node": 652,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            2840,
+            -285,
+            33129
+          ]
+        },
+        {
+          "node": 653,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            6710,
+            -391,
+            16186
+          ]
+        },
+        {
+          "node": 654,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            18271,
+            -138,
+            31858
+          ]
+        },
+        {
+          "node": 655,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            3736,
+            938,
+            10576
+          ]
+        }
+      ]
+    },
+    {
+      "map": "marseille",
+      "source": "skmar_t.trg",
+      "sha256": "110e852503952bf9f33b14a8718ed976ffed9221e88dfab18df23c8e29664f4b",
+      "pickups": [
+        {
+          "node": 498,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -672,
+            -18499,
+            15852
+          ]
+        },
+        {
+          "node": 644,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -599,
+            1457,
+            -1391
+          ]
+        },
+        {
+          "node": 645,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -672,
+            -18176,
+            18611
+          ]
+        },
+        {
+          "node": 646,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -670,
+            -18683,
+            11256
+          ]
+        },
+        {
+          "node": 647,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -670,
+            -18443,
+            8669
+          ]
+        },
+        {
+          "node": 648,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -3861,
+            1058,
+            4199
+          ]
+        },
+        {
+          "node": 649,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            2123,
+            -18705,
+            15851
+          ]
+        },
+        {
+          "node": 650,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -3468,
+            -18705,
+            15851
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ny-city",
+      "source": "skny_t.trg",
+      "sha256": "7e96a5918b49dea1a2fb476eacfd50bb74052226fc756c630f8753a7290b6980",
+      "pickups": [
+        {
+          "node": 329,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -61164,
+            1087,
+            14637
+          ]
+        },
+        {
+          "node": 334,
+          "type": "EPickup",
+          "nativeType": 10,
+          "links": [],
+          "position": [
+            -58071,
+            607,
+            31280
+          ]
+        },
+        {
+          "node": 607,
+          "type": "KPickup",
+          "nativeType": 4,
+          "links": [],
+          "position": [
+            -57221,
+            637,
+            17456
+          ]
+        },
+        {
+          "node": 608,
+          "type": "APickup",
+          "nativeType": 6,
+          "links": [],
+          "position": [
+            -56045,
+            -104,
+            20847
+          ]
+        },
+        {
+          "node": 609,
+          "type": "SPickup",
+          "nativeType": 5,
+          "links": [],
+          "position": [
+            -60221,
+            472,
+            24697
+          ]
+        },
+        {
+          "node": 610,
+          "type": "TPickup",
+          "nativeType": 15,
+          "links": [],
+          "position": [
+            -54571,
+            -138,
+            27847
+          ]
+        },
+        {
+          "node": 611,
+          "type": "TapePickup",
+          "nativeType": 16,
+          "links": [],
+          "position": [
+            -57756,
+            1029,
+            606
+          ]
+        },
+        {
+          "node": 612,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [
+            331
+          ],
+          "position": [
+            -52110,
+            179,
+            18597
+          ]
+        },
+        {
+          "node": 613,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [
+            331
+          ],
+          "position": [
+            -53940,
+            737,
+            18709
+          ]
+        },
+        {
+          "node": 614,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [
+            331
+          ],
+          "position": [
+            -53221,
+            970,
+            15304
+          ]
+        },
+        {
+          "node": 615,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [
+            331
+          ],
+          "position": [
+            -58219,
+            546,
+            28143
+          ]
+        },
+        {
+          "node": 616,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [
+            331
+          ],
+          "position": [
+            -55603,
+            264,
+            23046
+          ]
+        },
+        {
+          "node": 671,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -70223,
+            648,
+            23680
+          ]
+        },
+        {
+          "node": 672,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -70686,
+            1061,
+            27683
+          ]
+        },
+        {
+          "node": 673,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -56212,
+            854,
+            -7200
+          ]
+        },
+        {
+          "node": 674,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -57071,
+            375,
+            20848
+          ]
+        },
+        {
+          "node": 675,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -63208,
+            1121,
+            11157
+          ]
+        },
+        {
+          "node": 676,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -62729,
+            540,
+            22682
+          ]
+        },
+        {
+          "node": 677,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -66221,
+            862,
+            32197
+          ]
+        },
+        {
+          "node": 678,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -61882,
+            2202,
+            26637
+          ]
+        },
+        {
+          "node": 679,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -59945,
+            928,
+            3290
+          ]
+        },
+        {
+          "node": 680,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -52752,
+            -42,
+            24287
+          ]
+        },
+        {
+          "node": 681,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -54115,
+            974,
+            3813
+          ]
+        }
+      ]
+    },
+    {
+      "map": "venice-beach",
+      "source": "skven_t.trg",
+      "sha256": "a74c8f7885c1613084b0488faffdb83fb0ef13305822b9622f1e98295079a912",
+      "pickups": [
+        {
+          "node": 256,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            36763,
+            595,
+            6245
+          ]
+        },
+        {
+          "node": 266,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            27812,
+            340,
+            4817
+          ]
+        },
+        {
+          "node": 267,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            18696,
+            1062,
+            -6742
+          ]
+        },
+        {
+          "node": 268,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            15551,
+            1020,
+            7167
+          ]
+        },
+        {
+          "node": 269,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            39554,
+            212,
+            -3527
+          ]
+        },
+        {
+          "node": 316,
+          "type": "TapePickup",
+          "nativeType": 16,
+          "links": [],
+          "position": [
+            28239,
+            1214,
+            -1183
+          ]
+        },
+        {
+          "node": 317,
+          "type": "SPickup",
+          "nativeType": 5,
+          "links": [],
+          "position": [
+            22096,
+            680,
+            4715
+          ]
+        },
+        {
+          "node": 318,
+          "type": "KPickup",
+          "nativeType": 4,
+          "links": [],
+          "position": [
+            22436,
+            850,
+            -4787
+          ]
+        },
+        {
+          "node": 319,
+          "type": "APickup",
+          "nativeType": 6,
+          "links": [],
+          "position": [
+            36025,
+            714,
+            -4531
+          ]
+        },
+        {
+          "node": 320,
+          "type": "TPickup",
+          "nativeType": 15,
+          "links": [],
+          "position": [
+            31182,
+            1760,
+            2934
+          ]
+        },
+        {
+          "node": 321,
+          "type": "EPickup",
+          "nativeType": 10,
+          "links": [],
+          "position": [
+            40030,
+            1329,
+            400
+          ]
+        },
+        {
+          "node": 490,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            30192,
+            680,
+            7970
+          ]
+        },
+        {
+          "node": 491,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            22032,
+            680,
+            7970
+          ]
+        },
+        {
+          "node": 492,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            16809,
+            510,
+            -2459
+          ]
+        },
+        {
+          "node": 493,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            35735,
+            -50,
+            -2020
+          ]
+        },
+        {
+          "node": 498,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            20183,
+            732,
+            210
+          ]
+        },
+        {
+          "node": 499,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            20821,
+            1020,
+            -3682
+          ]
+        },
+        {
+          "node": 500,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            22344,
+            816,
+            -8501
+          ]
+        },
+        {
+          "node": 501,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            31427,
+            952,
+            -10083
+          ]
+        },
+        {
+          "node": 502,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            41698,
+            -11,
+            -4891
+          ]
+        },
+        {
+          "node": 503,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            37805,
+            1615,
+            400
+          ]
+        },
+        {
+          "node": 516,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            25386,
+            1020,
+            3847
+          ]
+        },
+        {
+          "node": 517,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            28911,
+            1130,
+            -8267
+          ]
+        }
+      ]
+    },
+    {
+      "map": "skatestreet",
+      "source": "skss_t.trg",
+      "sha256": "ede24c91056e951712e933b652c279351bca42774ff69eb0b52a2f0bedbb3270",
+      "pickups": [
+        {
+          "node": 681,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -55265,
+            3524,
+            18437
+          ]
+        },
+        {
+          "node": 682,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -56920,
+            3676,
+            16059
+          ]
+        },
+        {
+          "node": 683,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -50412,
+            3209,
+            33541
+          ]
+        },
+        {
+          "node": 684,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -51689,
+            3849,
+            15747
+          ]
+        },
+        {
+          "node": 685,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -61210,
+            3919,
+            28849
+          ]
+        },
+        {
+          "node": 686,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -62078,
+            4027,
+            22508
+          ]
+        },
+        {
+          "node": 687,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -50413,
+            3919,
+            27388
+          ]
+        },
+        {
+          "node": 688,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -67542,
+            4355,
+            23398
+          ]
+        }
+      ]
+    },
+    {
+      "map": "philadelphia",
+      "source": "skph_t.trg",
+      "sha256": "f12cefcc07f72028600cbc1b66b1056d08cf366d4066e0dc43c03882dc337e79",
+      "pickups": [
+        {
+          "node": 359,
+          "type": "TapePickup",
+          "nativeType": 16,
+          "links": [],
+          "position": [
+            -3328,
+            1468,
+            -107
+          ]
+        },
+        {
+          "node": 553,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            -135,
+            1201,
+            5799
+          ]
+        },
+        {
+          "node": 554,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            -5682,
+            557,
+            30
+          ]
+        },
+        {
+          "node": 555,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            -2038,
+            904,
+            -5982
+          ]
+        },
+        {
+          "node": 556,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            3840,
+            710,
+            -5226
+          ]
+        },
+        {
+          "node": 676,
+          "type": "SPickup",
+          "nativeType": 5,
+          "links": [],
+          "position": [
+            -5136,
+            1063,
+            -848
+          ]
+        },
+        {
+          "node": 677,
+          "type": "KPickup",
+          "nativeType": 4,
+          "links": [],
+          "position": [
+            -1285,
+            957,
+            -6702
+          ]
+        },
+        {
+          "node": 678,
+          "type": "APickup",
+          "nativeType": 6,
+          "links": [],
+          "position": [
+            1963,
+            198,
+            -7225
+          ]
+        },
+        {
+          "node": 679,
+          "type": "TPickup",
+          "nativeType": 15,
+          "links": [],
+          "position": [
+            7881,
+            1150,
+            -8543
+          ]
+        },
+        {
+          "node": 680,
+          "type": "EPickup",
+          "nativeType": 10,
+          "links": [],
+          "position": [
+            11408,
+            897,
+            -7219
+          ]
+        },
+        {
+          "node": 685,
+          "type": "LevelPickup",
+          "nativeType": 33,
+          "links": [],
+          "position": [
+            7951,
+            739,
+            -5231
+          ]
+        },
+        {
+          "node": 751,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            23420,
+            1960,
+            -7989
+          ]
+        },
+        {
+          "node": 752,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            22977,
+            1274,
+            -5802
+          ]
+        },
+        {
+          "node": 753,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            5347,
+            778,
+            -8660
+          ]
+        },
+        {
+          "node": 754,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            10107,
+            1283,
+            -8006
+          ]
+        },
+        {
+          "node": 755,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -4117,
+            1541,
+            539
+          ]
+        },
+        {
+          "node": 756,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -4825,
+            1467,
+            9299
+          ]
+        },
+        {
+          "node": 757,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            18400,
+            1679,
+            -6450
+          ]
+        },
+        {
+          "node": 758,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -5562,
+            1331,
+            5784
+          ]
+        },
+        {
+          "node": 759,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            24653,
+            1612,
+            -198
+          ]
+        },
+        {
+          "node": 760,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            -6039,
+            1417,
+            3294
+          ]
+        },
+        {
+          "node": 761,
+          "type": "MoneyPickup100",
+          "nativeType": 26,
+          "links": [],
+          "position": [
+            117,
+            984,
+            -3757
+          ]
+        },
+        {
+          "node": 1088,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -43,
+            161,
+            -772
+          ]
+        },
+        {
+          "node": 1089,
+          "type": "MoneyPickup50",
+          "nativeType": 25,
+          "links": [],
+          "position": [
+            -40,
+            161,
+            -3681
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bullring",
+      "source": "skbul_t.trg",
+      "sha256": "fc22a922aeee1772b13019851d6c1757b963865bc4989c9eabf0cb74c2e4a1cc",
+      "pickups": [
+        {
+          "node": 847,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -4281,
+            2380,
+            4281
+          ]
+        },
+        {
+          "node": 848,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            4281,
+            2380,
+            -4281
+          ]
+        },
+        {
+          "node": 849,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            2720,
+            2039,
+            -3
+          ]
+        },
+        {
+          "node": 850,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -2720,
+            2039,
+            -3
+          ]
+        },
+        {
+          "node": 851,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            0,
+            2032,
+            -2720
+          ]
+        },
+        {
+          "node": 852,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            0,
+            2032,
+            2720
+          ]
+        },
+        {
+          "node": 944,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            1995,
+            340,
+            6017
+          ]
+        },
+        {
+          "node": 945,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            2725,
+            340,
+            -5845
+          ]
+        },
+        {
+          "node": 946,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -3601,
+            340,
+            -5128
+          ]
+        },
+        {
+          "node": 947,
+          "type": "MoneyPickup250",
+          "nativeType": 24,
+          "links": [],
+          "position": [
+            -6551,
+            340,
+            -286
+          ]
+        }
+      ]
+    },
+    {
+      "map": "chopper-drop",
+      "source": "skb1_t.trg",
+      "sha256": "8e24f02d7f345bb7ea84e459eb6abecab50ada1c41a23e8ae70c647ba98411c0",
+      "pickups": []
+    },
+    {
+      "map": "skate-heaven",
+      "source": "skhvn_t.trg",
+      "sha256": "c381bfd76226cd46def14a0e6731733c85bb14cb2428d730de0611220b8ab961",
+      "pickups": []
+    },
+    {
+      "map": "warehouse",
+      "source": "skware_t.trg",
+      "sha256": "335a13d5041c473f0a2578ec97f16db78d6ea506646534e6cecfc6212b0a581d",
+      "pickups": [
+        {
+          "node": 12,
+          "type": "EPickup",
+          "nativeType": 10,
+          "links": [],
+          "position": [
+            4184,
+            621,
+            5665
+          ]
+        },
+        {
+          "node": 13,
+          "type": "TPickup",
+          "nativeType": 15,
+          "links": [],
+          "position": [
+            7754,
+            952,
+            9408
+          ]
+        },
+        {
+          "node": 15,
+          "type": "BonusPickup100",
+          "nativeType": 21,
+          "links": [],
+          "position": [
+            7755,
+            1046,
+            6685
+          ]
+        },
+        {
+          "node": 16,
+          "type": "TapePickup",
+          "nativeType": 16,
+          "links": [],
+          "position": [
+            9166,
+            1027,
+            9408
+          ]
+        },
+        {
+          "node": 17,
+          "type": "APickup",
+          "nativeType": 6,
+          "links": [],
+          "position": [
+            7673,
+            427,
+            12132
+          ]
+        },
+        {
+          "node": 28,
+          "type": "SPickup",
+          "nativeType": 5,
+          "links": [],
+          "position": [
+            3395,
+            425,
+            10902
+          ]
+        },
+        {
+          "node": 29,
+          "type": "KPickup",
+          "nativeType": 4,
+          "links": [],
+          "position": [
+            6635,
+            1046,
+            14257
+          ]
+        },
+        {
+          "node": 30,
+          "type": "BonusPickup100",
+          "nativeType": 21,
+          "links": [],
+          "position": [
+            5714,
+            1046,
+            6685
+          ]
+        },
+        {
+          "node": 31,
+          "type": "BonusPickup100",
+          "nativeType": 21,
+          "links": [],
+          "position": [
+            3774,
+            1046,
+            13246
+          ]
+        },
+        {
+          "node": 148,
+          "type": "BonusPickup100",
+          "nativeType": 21,
+          "links": [],
+          "position": [
+            5918,
+            1581,
+            3751
+          ]
+        },
+        {
+          "node": 149,
+          "type": "BonusPickup200",
+          "nativeType": 22,
+          "links": [],
+          "position": [
+            6224,
+            1581,
+            3751
+          ]
+        },
+        {
+          "node": 150,
+          "type": "BonusPickup500",
+          "nativeType": 23,
+          "links": [],
+          "position": [
+            6530,
+            1581,
+            3751
+          ]
+        }
+      ]
+    },
+    {
+      "map": "roswell",
+      "source": "skros_t.trg",
+      "sha256": "ff8b5a7c53a09e8a577abf7257cbae7354d5bfffda65ce16eabd140c44e9ca2e",
+      "pickups": []
+    }
+  ]
+}

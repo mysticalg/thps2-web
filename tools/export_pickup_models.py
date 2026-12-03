@@ -7,6 +7,8 @@ MAPPING={
  'APickup':('2ebf22ca',100),'TPickup':('34524351',100),
  'EPickup':('29b68a16',100),'TapePickup':('7c1b2c4a',150),
  'MoneyPickup50':('260f4f80',200),'MoneyPickup100':('cc4e141f',200),
+ 'MoneyPickup250':('694ed947',200),'BonusPickup100':('6f0f6b9f',200),
+ 'BonusPickup200':('f6063a25',200),'BonusPickup500':('81010ab3',200),
 }
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--source',type=pathlib.Path,default=converter.SRC);parser.add_argument('--output',type=pathlib.Path,default=converter.OUT);args=parser.parse_args()

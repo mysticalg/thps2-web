@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {cashValue,bonusValue,careerGoals,pickupContact} from '../dist/collectibles.js';
+const read=path=>JSON.parse(fs.readFileSync(new URL('../'+path,import.meta.url))),career=read('dist/assets/level-career.json'),evidence=read('tools/level-pickup-evidence.json'),models=read('dist/assets/pickup-models.json');
+test('all150 recovered pickup nodes retain links/positions, resolve original meshes and have unique persistent IDs',()=>{
+ let count=0;for(const row of evidence.maps){const pickups=read('dist/assets/'+(row.map==='hangar'?'triggers':row.map+'-triggers')+'.json').pickups;assert.deepEqual(pickups,row.pickups);count+=pickups.length;const ids=new Set();for(const p of pickups){assert(p.position.every(Number.isFinite));assert(Array.isArray(p.links));ids.add(p.type+':'+p.position.join(','));assert(p.type==='LevelPickup'?career.maps[row.map].itemPrototype:models.pickupTypes[p.type]);}assert.equal(ids.size,pickups.length,row.map);assert.equal(pickups.reduce((sum,p)=>sum+cashValue(p.type),0),career.maps[row.map].cashTotal);}
+ assert.equal(count,150);const linked=evidence.maps.find(m=>m.map==='ny-city').pickups.find(p=>p.nativeType===33&&p.links.length);assert.deepEqual(linked.links,[331]);assert.deepEqual(linked.position,[-52110,179,18597],'NY node612 matches the independent TRG disassembly rather than treating its331 link as an XYZ component');
+});
+test('retail career thresholds, labels and original local item prototypes are map specific',()=>{
+ for(const [map,thresholds,label] of [['hangar',[10000,25000,75000],'PILOT WINGS'],['school-ii',[15000,40000,100000],'Hall Passes'],['ny-city',[20000,50000,150000],'SUBWAY TOKENS'],['venice-beach',[40000,100000,200000],'Spray Cans'],['philadelphia',[50000,125000,250000],'LIBERTY BELLS']]){
+  const profile=career.maps[map];assert(profile.career);assert.deepEqual(profile.goals.filter(g=>g.kind===0).map(g=>g.value),thresholds);assert.equal(profile.itemLabel,label);assert.equal(careerGoals(profile,map==='hangar').length,10);const obj=read('dist/assets/'+map+'-objects.json').objects[profile.itemPrototype.object];assert.equal(obj.modelHash,profile.itemPrototype.modelHash);assert.deepEqual(obj.position,profile.itemPrototype.offset);
+ }
+ for(const [map,total] of [['marseille',500],['school-ii',750],['ny-city',1000],['venice-beach',1500],['philadelphia',2000],['skatestreet',1000],['bullring',2500]])assert.equal(career.maps[map].cashTotal,total);for(const map of ['marseille','skatestreet','bullring','chopper-drop','skate-heaven','warehouse','roswell'])assert.deepEqual(careerGoals(career.maps[map]),[],'unused retail goal placeholders must not become invented objectives');
+});
+test('swept pickup contact catches high-speed passages, excludes height/distance misses and separates cash from bonuses',()=>{
+ assert(pickupContact([-10,0,0],[10,0,0],{x:0,y:1.4,z:0}));assert(!pickupContact([-10,0,0],[10,0,0],{x:0,y:8,z:0}));assert(!pickupContact([-10,0,0],[10,0,0],{x:20,y:1.4,z:0}));assert(pickupContact([0,0,0],[0,0,0],{x:0,y:1.4,z:0}));assert.equal(cashValue('MoneyPickup250'),250);assert.equal(bonusValue('BonusPickup500'),500);assert.equal(cashValue('BonusPickup500'),0);assert.equal(bonusValue('MoneyPickup100'),0);
+});

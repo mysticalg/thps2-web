@@ -34,8 +34,10 @@ unverified. See `PERFORMANCE.md`.
 Gameplay/items: Hangar has pickups, ten goal conditions, barrel clusters,
 Hangtime and pipe routes and reconstructed secret switches. An ordinary
 complete player playthrough and remaining dynamic motion still need checking.
-The ten newly added parks and Marseille do not yet implement their complete
-career objectives, pickups, gaps, dynamic actors and secret-area scripts.
+All150 static TRG pickups now render and collect across the available parks.
+The five career parks use original score/SKATE/local-item/tape goals.
+Non-Hangar object/trick/gap goals, dynamic actors and linked secret-area scripts
+remain unfinished; showing their recovered goal labels does not implement them.
 The TRG data and object prototypes are preserved for continued reconstruction.
 
 Physics: automated routes cover many airs, transitions, rails, lips, fakie,
@@ -95,3 +97,9 @@ Static School II groups192→142; calculated BC7-plus-remaining-PNG mips
 23.98→31.18MiB, compared with120.99MiB RGBA8 for the new art. These are asset
 budgets, not live GPU measurements. HD production, campaign/scripts and actual
 browser/controller/FPS verification remain incomplete.
+
+Release0.2.70 recovers150 static pickups, original local item prototypes and the
+five career goal tables. Cash persists per map; source letters/tapes/local
+items no longer award invented500 points. Warehouse point bonuses use the
+queue and absolute source pitches. Repeated item geometry/materials are shared.
+See PICKUPS.md for source evidence, tests and remaining script/campaign limits.

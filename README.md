@@ -14,7 +14,16 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.69
+## Current build — 0.2.70
+
+Recovered150 original collectibles across the parks: cash, S-K-A-T-E, tapes,
+local items and Warehouse point bonuses. Five career parks now use their
+original goal labels and score thresholds. Cash persists per map; letters,
+tapes and local items reset each run. Repeated pickups share model resources.
+Other parks' object/trick/gap goals and linked secret-area scripts remain
+unfinished. All343 automated tests pass. See [pickup evidence and limits](tools/PICKUPS.md).
+
+Previous build (0.2.69):
 
 Four more imagegen sheets restore64 School II texture paths: walls, glazing,
 murals, signs, gates and other details. School II coverage is136 of221 main

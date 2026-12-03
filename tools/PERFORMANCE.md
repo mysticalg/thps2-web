@@ -151,3 +151,13 @@ RGBA8 mips. The four new images have RGB PSNR43.31–45.00dB against aligned
 sources; decoded emblem/mural/gate samples were inspected. Originals are
 unchanged. These figures do not establish actual GPU FPS, driver uploads,
 whole-game resident memory or live visual acceptance.
+
+## Collectible resource sharing (0.2.70)
+
+Recovered pickups share geometry/materials by original model type instead of
+building fresh buffers/materials per placed copy. Halos share one geometry and
+two materials. Swept collection reuses the existing frame endpoints and performs
+scalar math, avoiding per-item temporary vectors. Game-loop tests assert actual
+geometry/material identity across repeated pickups. No new shadow passes or HD
+albedo files are introduced. Actual browser draw/frame costs remain unverified;
+this resource sharing is not a measured FPS claim.

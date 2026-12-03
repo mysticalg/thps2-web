@@ -1,0 +1,602 @@
+{
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "table": "0x800b8440, stride0x174, ten24-byte goals at+0x84",
+  "maps": {
+    "hangar": {
+      "career": true,
+      "retailIndex": 0,
+      "goals": [
+        {
+          "slot": 0,
+          "kind": 0,
+          "value": 10000,
+          "parameter": "",
+          "reward": 100,
+          "label": "High Score - 10,000",
+          "address": "0x800b84c4"
+        },
+        {
+          "slot": 1,
+          "kind": 0,
+          "value": 25000,
+          "parameter": "",
+          "reward": 200,
+          "label": "Pro Score - 25,000",
+          "address": "0x800b84dc"
+        },
+        {
+          "slot": 2,
+          "kind": 0,
+          "value": 75000,
+          "parameter": "",
+          "reward": 500,
+          "label": "SICK Score! - 75,000",
+          "address": "0x800b84f4"
+        },
+        {
+          "slot": 3,
+          "kind": 1,
+          "value": 0,
+          "parameter": "",
+          "reward": 150,
+          "label": "Collect S-K-A-T-E",
+          "address": "0x800b850c"
+        },
+        {
+          "slot": 4,
+          "kind": 4,
+          "value": 5,
+          "parameter": "BARRELS",
+          "reward": 150,
+          "label": "Barrel Hunt",
+          "address": "0x800b8524"
+        },
+        {
+          "slot": 5,
+          "kind": 3,
+          "value": 3502568154,
+          "parameter": "PILOT WINGS",
+          "reward": 250,
+          "label": "Collect 5 Pilot Wings",
+          "address": "0x800b853c"
+        },
+        {
+          "slot": 6,
+          "kind": 5,
+          "value": 0,
+          "parameter": "NOSEGRIND",
+          "reward": 150,
+          "label": "Nosegrind Over The Pipe",
+          "address": "0x800b8554"
+        },
+        {
+          "slot": 7,
+          "kind": 2,
+          "value": 0,
+          "parameter": "Hangtime Gaps",
+          "reward": 150,
+          "label": "Hit 3 Hangtime Gaps",
+          "address": "0x800b856c"
+        },
+        {
+          "slot": 8,
+          "kind": 6,
+          "value": 0,
+          "parameter": "",
+          "reward": 150,
+          "label": "Find The Secret Tape",
+          "address": "0x800b8584"
+        },
+        {
+          "slot": 9,
+          "kind": 7,
+          "value": 0,
+          "parameter": "",
+          "reward": 200,
+          "label": "100% Goals and Cash",
+          "address": "0x800b859c"
+        }
+      ],
+      "itemPrototype": {
+        "object": 8,
+        "offset": [
+          -10379.0,
+          -94.0,
+          -2071.0
+        ],
+        "modelHash": "d0c4f2da",
+        "spinPerFrame": 100
+      },
+      "itemLabel": "PILOT WINGS",
+      "cashTotal": 500
+    },
+    "school-ii": {
+      "career": true,
+      "retailIndex": 1,
+      "goals": [
+        {
+          "slot": 0,
+          "kind": 0,
+          "value": 15000,
+          "parameter": "",
+          "reward": 200,
+          "label": "High Score - 15,000",
+          "address": "0x800b8638"
+        },
+        {
+          "slot": 1,
+          "kind": 0,
+          "value": 40000,
+          "parameter": "",
+          "reward": 350,
+          "label": "Pro Score - 40,000",
+          "address": "0x800b8650"
+        },
+        {
+          "slot": 2,
+          "kind": 0,
+          "value": 100000,
+          "parameter": "",
+          "reward": 500,
+          "label": "SICK Score! - 100,000",
+          "address": "0x800b8668"
+        },
+        {
+          "slot": 3,
+          "kind": 1,
+          "value": 0,
+          "parameter": "",
+          "reward": 400,
+          "label": "Collect S-K-A-T-E",
+          "address": "0x800b8680"
+        },
+        {
+          "slot": 4,
+          "kind": 4,
+          "value": 5,
+          "parameter": "School Bells",
+          "reward": 500,
+          "label": "Wallride 5 Bells",
+          "address": "0x800b8698"
+        },
+        {
+          "slot": 5,
+          "kind": 3,
+          "value": 318113343,
+          "parameter": "Hall Passes",
+          "reward": 400,
+          "label": "Collect 5 Hall Passes",
+          "address": "0x800b86b0"
+        },
+        {
+          "slot": 6,
+          "kind": 5,
+          "value": 0,
+          "parameter": "Kickflip",
+          "reward": 400,
+          "label": "Kickflip TC's Roof Gap",
+          "address": "0x800b86c8"
+        },
+        {
+          "slot": 7,
+          "kind": 2,
+          "value": 0,
+          "parameter": "Roll Call Rails",
+          "reward": 500,
+          "label": "Grind 3 Roll Call Rails",
+          "address": "0x800b86e0"
+        },
+        {
+          "slot": 8,
+          "kind": 6,
+          "value": 0,
+          "parameter": "",
+          "reward": 500,
+          "label": "Find the Secret Tape",
+          "address": "0x800b86f8"
+        },
+        {
+          "slot": 9,
+          "kind": 7,
+          "value": 0,
+          "parameter": "",
+          "reward": 500,
+          "label": "100% Goals and Cash",
+          "address": "0x800b8710"
+        }
+      ],
+      "itemPrototype": {
+        "object": 4,
+        "offset": [
+          3831.0,
+          532.0,
+          741.0
+        ],
+        "modelHash": "12f6063f",
+        "spinPerFrame": 100
+      },
+      "itemLabel": "Hall Passes",
+      "cashTotal": 750
+    },
+    "marseille": {
+      "career": false,
+      "retailIndex": 2,
+      "goals": [],
+      "itemPrototype": null,
+      "itemLabel": "",
+      "cashTotal": 500
+    },
+    "ny-city": {
+      "career": true,
+      "retailIndex": 3,
+      "goals": [
+        {
+          "slot": 0,
+          "kind": 0,
+          "value": 20000,
+          "parameter": "",
+          "reward": 750,
+          "label": "High Score - 20,000",
+          "address": "0x800b8920"
+        },
+        {
+          "slot": 1,
+          "kind": 0,
+          "value": 50000,
+          "parameter": "",
+          "reward": 1000,
+          "label": "Pro Score - 50,000",
+          "address": "0x800b8938"
+        },
+        {
+          "slot": 2,
+          "kind": 0,
+          "value": 150000,
+          "parameter": "",
+          "reward": 1250,
+          "label": "SICK Score! - 150,000",
+          "address": "0x800b8950"
+        },
+        {
+          "slot": 3,
+          "kind": 1,
+          "value": 0,
+          "parameter": "",
+          "reward": 800,
+          "label": "Collect S-K-A-T-E",
+          "address": "0x800b8968"
+        },
+        {
+          "slot": 4,
+          "kind": 4,
+          "value": 3,
+          "parameter": "HYDRANTS",
+          "reward": 700,
+          "label": "Ollie the Hydrants",
+          "address": "0x800b8980"
+        },
+        {
+          "slot": 5,
+          "kind": 3,
+          "value": 1096973442,
+          "parameter": "SUBWAY TOKENS",
+          "reward": 800,
+          "label": "5 Subway Tokens",
+          "address": "0x800b8998"
+        },
+        {
+          "slot": 6,
+          "kind": 5,
+          "value": 0,
+          "parameter": "50-50",
+          "reward": 900,
+          "label": "50-50 Joey's Sculpture",
+          "address": "0x800b89b0"
+        },
+        {
+          "slot": 7,
+          "kind": 2,
+          "value": 0,
+          "parameter": "",
+          "reward": 1100,
+          "label": "Grind the Subway Rails",
+          "address": "0x800b89c8"
+        },
+        {
+          "slot": 8,
+          "kind": 6,
+          "value": 0,
+          "parameter": "",
+          "reward": 1200,
+          "label": "Find The Secret Tape",
+          "address": "0x800b89e0"
+        },
+        {
+          "slot": 9,
+          "kind": 7,
+          "value": 0,
+          "parameter": "",
+          "reward": 500,
+          "label": "100% Goals and Cash",
+          "address": "0x800b89f8"
+        }
+      ],
+      "itemPrototype": {
+        "object": 2,
+        "offset": [
+          -48214.0,
+          -38.0,
+          9040.0
+        ],
+        "modelHash": "41627c82",
+        "spinPerFrame": 100
+      },
+      "itemLabel": "SUBWAY TOKENS",
+      "cashTotal": 1000
+    },
+    "venice-beach": {
+      "career": true,
+      "retailIndex": 4,
+      "goals": [
+        {
+          "slot": 0,
+          "kind": 0,
+          "value": 40000,
+          "parameter": "",
+          "reward": 1500,
+          "label": "High Score - 40,000",
+          "address": "0x800b8a94"
+        },
+        {
+          "slot": 1,
+          "kind": 0,
+          "value": 100000,
+          "parameter": "",
+          "reward": 1750,
+          "label": "Pro Score - 100,000",
+          "address": "0x800b8aac"
+        },
+        {
+          "slot": 2,
+          "kind": 0,
+          "value": 200000,
+          "parameter": "",
+          "reward": 2000,
+          "label": "SICK Score! - 200,000",
+          "address": "0x800b8ac4"
+        },
+        {
+          "slot": 3,
+          "kind": 1,
+          "value": 0,
+          "parameter": "",
+          "reward": 1250,
+          "label": "Collect S-K-A-T-E",
+          "address": "0x800b8adc"
+        },
+        {
+          "slot": 4,
+          "kind": 4,
+          "value": 5,
+          "parameter": "Bums",
+          "reward": 1500,
+          "label": "Ollie the Magic Bum 5x",
+          "address": "0x800b8af4"
+        },
+        {
+          "slot": 5,
+          "kind": 3,
+          "value": 2694729332,
+          "parameter": "Spray Cans",
+          "reward": 1250,
+          "label": "Collect 5 Spray Cans",
+          "address": "0x800b8b0c"
+        },
+        {
+          "slot": 6,
+          "kind": 5,
+          "value": 0,
+          "parameter": "Tailslide",
+          "reward": 1000,
+          "label": "Tailslide Venice Ledge",
+          "address": "0x800b8b24"
+        },
+        {
+          "slot": 7,
+          "kind": 2,
+          "value": 0,
+          "parameter": "VB Transfers",
+          "reward": 1500,
+          "label": "Hit 4 VB Transfers",
+          "address": "0x800b8b3c"
+        },
+        {
+          "slot": 8,
+          "kind": 6,
+          "value": 0,
+          "parameter": "",
+          "reward": 1250,
+          "label": "Find the Secret Tape",
+          "address": "0x800b8b54"
+        },
+        {
+          "slot": 9,
+          "kind": 7,
+          "value": 0,
+          "parameter": "",
+          "reward": 500,
+          "label": "100% Goals and Cash",
+          "address": "0x800b8b6c"
+        }
+      ],
+      "itemPrototype": {
+        "object": 4,
+        "offset": [
+          10961.0,
+          110.0,
+          16950.0
+        ],
+        "modelHash": "a09e4e74",
+        "spinPerFrame": 100
+      },
+      "itemLabel": "Spray Cans",
+      "cashTotal": 1500
+    },
+    "skatestreet": {
+      "career": false,
+      "retailIndex": 5,
+      "goals": [],
+      "itemPrototype": null,
+      "itemLabel": "",
+      "cashTotal": 1000
+    },
+    "philadelphia": {
+      "career": true,
+      "retailIndex": 6,
+      "goals": [
+        {
+          "slot": 0,
+          "kind": 0,
+          "value": 50000,
+          "parameter": "",
+          "reward": 2500,
+          "label": "High Score - 50,000",
+          "address": "0x800b8d7c"
+        },
+        {
+          "slot": 1,
+          "kind": 0,
+          "value": 125000,
+          "parameter": "",
+          "reward": 3000,
+          "label": "Pro Score - 125,000",
+          "address": "0x800b8d94"
+        },
+        {
+          "slot": 2,
+          "kind": 0,
+          "value": 250000,
+          "parameter": "",
+          "reward": 4000,
+          "label": "SICK Score! - 250,000",
+          "address": "0x800b8dac"
+        },
+        {
+          "slot": 3,
+          "kind": 1,
+          "value": 0,
+          "parameter": "",
+          "reward": 2000,
+          "label": "Collect S-K-A-T-E",
+          "address": "0x800b8dc4"
+        },
+        {
+          "slot": 4,
+          "kind": 4,
+          "value": 1,
+          "parameter": "FOUNTAIN",
+          "reward": 2500,
+          "label": "Drain the Fountain",
+          "address": "0x800b8ddc"
+        },
+        {
+          "slot": 5,
+          "kind": 3,
+          "value": 4152002053,
+          "parameter": "LIBERTY BELLS",
+          "reward": 2000,
+          "label": "Collect 5 Bells",
+          "address": "0x800b8df4"
+        },
+        {
+          "slot": 6,
+          "kind": 5,
+          "value": 0,
+          "parameter": "Blunt",
+          "reward": 2000,
+          "label": "Bluntslide the Awning",
+          "address": "0x800b8e0c"
+        },
+        {
+          "slot": 7,
+          "kind": 2,
+          "value": 0,
+          "parameter": "Phillyside Lips",
+          "reward": 2500,
+          "label": "Liptrick 4 Skatepark Lips",
+          "address": "0x800b8e24"
+        },
+        {
+          "slot": 8,
+          "kind": 6,
+          "value": 0,
+          "parameter": "",
+          "reward": 2000,
+          "label": "Find The Secret Tape",
+          "address": "0x800b8e3c"
+        },
+        {
+          "slot": 9,
+          "kind": 7,
+          "value": 0,
+          "parameter": "",
+          "reward": 500,
+          "label": "100% Goals and Cash",
+          "address": "0x800b8e54"
+        }
+      ],
+      "itemPrototype": {
+        "object": 5,
+        "offset": [
+          -159.0,
+          558.0,
+          0.0
+        ],
+        "modelHash": "f77a8605",
+        "spinPerFrame": 100
+      },
+      "itemLabel": "LIBERTY BELLS",
+      "cashTotal": 2000
+    },
+    "bullring": {
+      "career": false,
+      "retailIndex": 7,
+      "goals": [],
+      "itemPrototype": null,
+      "itemLabel": "",
+      "cashTotal": 2500
+    },
+    "chopper-drop": {
+      "career": false,
+      "retailIndex": 8,
+      "goals": [],
+      "itemPrototype": null,
+      "itemLabel": "",
+      "cashTotal": 0
+    },
+    "skate-heaven": {
+      "career": false,
+      "retailIndex": 9,
+      "goals": [],
+      "itemPrototype": null,
+      "itemLabel": "",
+      "cashTotal": 0
+    },
+    "warehouse": {
+      "career": false,
+      "retailIndex": null,
+      "goals": [],
+      "itemPrototype": null,
+      "itemLabel": "",
+      "cashTotal": 0
+    },
+    "roswell": {
+      "career": false,
+      "retailIndex": null,
+      "goals": [],
+      "itemPrototype": null,
+      "itemLabel": "",
+      "cashTotal": 0
+    }
+  }
+}

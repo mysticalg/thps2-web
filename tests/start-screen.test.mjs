@@ -11,7 +11,7 @@ class Element {
  getContext(){return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){},fillText(){}};}
 }
 async function boot(saved='mullen',savedControls,graphics='hd',options={}){
- const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved],['thps2-controls-qa',savedControls]]),errors=[];
+ const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved],['thps2-controls-qa',savedControls],...(options.savedEntries||[])]),errors=[];
  const modeButtons=['free','session'].map(mode=>{const el=new Element();el.dataset.mode=mode;return el;});
  const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:selector=>selector==='[data-mode]'?modeButtons:[],addEventListener(){}};
  let frame,pad,blocked,release,failTexture,audio;const loadedTextures=[];
@@ -318,4 +318,25 @@ test('actual game initialization and character replacement use the real compress
 
 test('the PNG comparison query preserves HD artwork while bypassing compressed loads',async()=>{
  const app=await boot('hawk',undefined,'hd',{gpu:true,compression:'png'});assert.equal(app.game.performance().compression.residentCompressed,0);assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.compressed,0);const maps=[];app.game.scene.children[1].traverse(o=>{if(o.isMesh)maps.push(o.material.map);});assert(maps.every(t=>!t.isCompressedTexture&&t.userData.assetPath.includes('assets/hd/')));assert.equal(app.errors.length,0);
+});
+
+test('five career parks instantiate original collectibles and complete letter, local item and tape goals without invented score',async()=>{
+ for(const map of ['hangar','school-ii','ny-city','venice-beach','philadelphia']){
+  const app=await boot('hawk',undefined,'hd',{map});app.elements.get('start-button').onclick();const p=app.game.physics;
+  const repeated=app.game.pickups.filter(p=>p.type==='MoneyPickup50');let first,second;repeated[0].mesh.traverse(m=>{if(m.isMesh&&!first)first=m;});repeated[1].mesh.traverse(m=>{if(m.isMesh&&!second)second=m;});assert.equal(first.geometry,second.geometry);assert.equal(first.material,second.material);assert.equal(repeated[0].halo.geometry,repeated[1].halo.geometry);assert.equal(repeated[0].halo.material,repeated[1].halo.material);
+  const collect=item=>{app.game.respawn();p.position.copy(item.base).add(new THREE.Vector3(0,-1.4,0));p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;app.game.step({},1/120);assert(item.collected,map+' '+item.type);assert(!item.mesh.visible&&!item.halo.visible);};
+  assert.equal(app.elements.get('goals-button').hidden,false);for(const item of app.game.pickups.filter(p=>/^[SKATE]Pickup$/.test(p.type)))collect(item);assert(app.game.state().goals.includes('skate'),map);
+  for(const item of app.game.pickups.filter(p=>p.type==='LevelPickup'))collect(item);assert(app.game.state().goals.includes(map==='hangar'?'wings':'items'),map);
+  collect(app.game.pickups.find(p=>p.type==='TapePickup'));assert(app.game.state().goals.includes('tape'),map);assert.equal(app.game.state().total,0,'letters, local items and tape do not give the former arbitrary500 points');
+  app.elements.get('restart-button').onclick();assert(app.game.pickups.filter(p=>p.type==='LevelPickup').every(p=>!p.collected));assert.equal(app.errors.length,0);
+ }
+});
+
+test('Marseille recovered cash persists across runs and reloads without exposing placeholder career goals',async()=>{
+ const app=await boot('hawk'),p=app.game.physics;assert.equal(app.game.pickups.length,8);assert(app.elements.get('goals-button').hidden);app.elements.get('start-button').onclick();const cash=app.game.pickups.find(p=>p.type==='MoneyPickup100');p.position.copy(cash.base).add(new THREE.Vector3(0,-1.4,0));p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;app.game.step({},1/120);assert(cash.collected);assert.match(app.elements.get('notice').textContent,/CASH.*100.*500/);assert.equal(app.game.state().total,0);
+ const saved=app.storage.get('thps2-marseille-qa');assert(JSON.parse(saved).cash.includes(cash.id));app.elements.get('restart-button').onclick();assert(cash.collected);const reloaded=await boot('hawk',undefined,'hd',{savedEntries:[['thps2-marseille-qa',saved]]});assert(reloaded.game.pickups.find(p=>p.id===cash.id).collected);assert(!reloaded.game.pickups.find(p=>p.id===cash.id).mesh.visible);assert.equal(app.errors.length+reloaded.errors.length,0);
+});
+
+test('Warehouse original bonus pickups enter the trick queue with the recovered one-shot pitch',async()=>{
+ const app=await boot('hawk',undefined,'hd',{map:'warehouse'});app.elements.get('start-button').onclick();const p=app.game.physics,spawn=p.position.clone(),bonus=app.game.pickups.find(p=>p.type==='BonusPickup500');p.position.copy(bonus.base).add(new THREE.Vector3(0,-1.4,0));p.velocity.set(0,0,0);p.grounded=false;p.vertGuide=null;app.game.step({},1/120);assert(bonus.collected);assert.equal(app.game.state().combo,500);assert.equal(app.game.state().total,0);assert.match(app.elements.get('combo-name').textContent,/Bonus 500/);assert(app.audio().calls.some(c=>c[0]==='pickup'&&c[3]?.spuPitch===1500));p.position.copy(spawn);p.velocity.set(0,-5,0);app.game.step({},.6);assert.equal(app.game.state().total,500);assert.equal(app.errors.length,0);
 });

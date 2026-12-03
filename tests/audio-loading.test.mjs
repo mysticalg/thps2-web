@@ -7,6 +7,10 @@ function mockAudio(t,fetcher){
  t.after(()=>{globalThis.fetch=oldFetch;globalThis.AudioContext=oldContext;});return ()=>contexts;
 }
 const manifest={bindings:{ollie:{path:'pop.wav'},release:{path:'pop.wav'},rolling:{path:'rolling.wav'}}};
+test('bonus one-shot overrides use absolute SPU pitches instead of note offsets',()=>{
+ const sources=[],audio=new OriginalAudio({bindings:{pickup:{path:'bonus.wav',sampleRate:44100,note:60,center:84,rate:11025}}});audio.ready=true;audio.master={};audio.buffers.set('bonus.wav',{});audio.context={createGain:()=>({gain:{},connect(){}}),createBufferSource:()=>{const source={playbackRate:{},connect(node){return node;},start(){}};sources.push(source);return source;}};
+ for(const pitch of [900,1114,1500,20000])audio.play('pickup',.5,0,{spuPitch:pitch});assert.deepEqual(sources.map(s=>s.playbackRate.value),[900,1114,1500,16383].map(p=>p/4096));
+});
 test('a failed sound request can retry without reloading successful WAVs or recreating the context',async t=>{
  const calls={},contexts=mockAudio(t,async path=>{calls[path]=(calls[path]||0)+1;return {ok:path!=='rolling.wav'||calls[path]>1,arrayBuffer:async()=>new ArrayBuffer(4)};});
  const audio=new OriginalAudio(manifest);await assert.rejects(audio.start(),/Sound asset missing/);assert(!audio.ready);assert(audio.buffers.has('pop.wav'));
