@@ -7,6 +7,7 @@ import * as THREE from '../dist/vendor/three.module.js';
 import {CHARACTER_STAT_DATA} from '../dist/character-stat-data.js';
 import {retailJumpVelocity,AIR_GRAVITY} from '../dist/skating-constants.js';
 import {kickSpeedLimit} from '../dist/retail-kick.js';
+import {RetailRandom} from '../dist/retail-balance.js';
 const dist=new URL('../dist/',import.meta.url),source=fs.readFileSync(new URL('game.js',dist),'utf8'),html=fs.readFileSync(new URL('index.html',dist),'utf8');
 class Element {
  constructor(){this.hidden=false;this.value='';this.textContent='';this.disabled=false;this.checked=false;this.style={};this.dataset={};this.children=[];this.classList={add(){},remove(){},toggle(){}};}
@@ -104,6 +105,30 @@ test('original manual inputs animate and score on the real park, suppress kicks 
  app.game.step({crouch:true},.12);app.game.step({crouch:false},1/120);assert.equal(app.game.state().manual,0);assert(!p.grounded);assert.equal(app.errors.length,0);
 });
 
+test('native manual balance traces drive actual meter, selected stats, safe step-off and combo-losing bail',async()=>{
+ const evidence=JSON.parse(fs.readFileSync(new URL('retail-balance-evidence.json',import.meta.url)));let frames=0,safe=0,bailed=0;
+ for(const character of ['hawk','mullen','rowley']){
+  const app=await boot(character,undefined,'original');app.elements.get('start-button').onclick();const p=app.game.physics,b=app.game.balance;
+  for(const trace of evidence.traces.filter(t=>t.character===character&&t.kind==='manual')){
+   app.game.respawn();p.speed=9;p.stanceMirrored=p.characterStats.profile.naturalMirrored!==trace.switched;if(trace.special)p.special.land(3000);
+   app.game.step({direction:trace.mode===1?1:2},1/120);app.game.step({direction:trace.mode===1?2:1},1/120);assert.equal(app.game.state().manual,trace.mode);
+   Object.assign(b.manual,trace.initial);b.random=new RetailRandom(trace.seed);b.accumulator=0;b.mode='manual';b.manualMode=trace.mode;
+   for(const row of trace.rows){
+    app.game.step({balanceY:row.input.axis/127,manualExit:false},1/30);frames++;
+    const terminal=row.events.find(e=>e.type==='bail'||e.type==='end-manual');
+    if(terminal){assert.equal(app.game.state().manual,0);assert(app.elements.get('balance').hidden);if(terminal.type==='bail'){bailed++;assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.audio().calls.some(c=>c[0]==='bail'));}else{safe++;assert(p.grounded);assert(app.game.state().combo>0||app.game.state().total>0);assert.doesNotMatch(app.elements.get('notice').textContent,/LOST BALANCE/);}break;}
+    assert.equal(app.game.state().manual,trace.mode);assert.equal(JSON.stringify(b.manual),JSON.stringify(row.state),JSON.stringify([character,trace.special,trace.switched,frames]));assert.deepEqual(b.random.words,row.rng);assert(!app.elements.get('balance').hidden);assert.equal(app.elements.get('balance-marker').style.left,`${Math.max(5,Math.min(95,50+row.state.lean/4000*40))}%`);
+   }
+  }
+  assert.equal(app.errors.length,0);
+ }
+ assert(frames>300);assert(safe>0);assert(bailed>0);
+});
+test('actual rail overbalance loses the combo and restart clears native balance state',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();approachRail(app);app.game.step({grind:true,direction:1},.2);assert(app.game.physics.grind);assert(app.game.state().combo>0);
+ const b=app.game.balance;b.rail.lean=5000;b.rail.direction=0;b.accumulator=0;app.game.step({grind:true},1/30);assert(!app.game.physics.grind);assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.elements.get('balance').hidden);
+ app.elements.get('restart-button').onclick();assert.equal(b.mode,null);assert.equal(b.manual.lean,0);assert.equal(b.rail.lean,0);assert.equal(b.lastRail,null);assert.equal(app.errors.length,0);
+});
 test('Free Skate manual specials equip across characters, require Special and play original cues',async()=>{
  const app=await boot('hawk');app.elements.get('tricks-button').onclick();const casper=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL · Casper ·'));assert(casper);casper.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.speed=9;
  const input=()=>{app.game.step({direction:3},1/120);app.game.step({direction:0},1/120);app.game.step({direction:2,grab:true},1/120);app.game.step({},1/120);};

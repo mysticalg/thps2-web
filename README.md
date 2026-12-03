@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.82
+## Current build — 0.2.83
+
+Rail/manual balance now uses recovered stat-driven lean, drift, input latch,
+time penalties and seeded integer RNG. Manual overbalance can put the board
+down safely or bail, depending on direction. Both control profiles use the
+original balance axes. All406 tests pass. No new graphics resources/passes.
+See [native balance evidence and limits](tools/NATIVE-BALANCE.md).
+Native rail ledge recovery, full bail scripts/poses, turning, broader
+gameplay/HD and actual browser FPS/controller acceptance remain open.
+
+Previous build (0.2.82):
 
 Guided airs now apply the recovered character-specific Hangtime gravity.
 Lip holds use actual character, Special and switch balance stats, including

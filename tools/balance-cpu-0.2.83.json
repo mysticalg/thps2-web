@@ -1,0 +1,203 @@
+{
+  "method": "CPU-only BalanceController at120Hz, four modes, three characters, normal/Special.24 batches of600 calls per context;four warm batches omitted. Native balance updates at30Hz. Terminal actions reset the controller to keep the workload bounded; all output stays finite. Excludes World physics, VM, score callbacks, camera, renderer, animation, audio, network, scene RNG scheduling and GPU. Batch averages are not peak latency or FPS.",
+  "sourceSha256": "8a347be8c340e14a2f5c8a3f82973abf24cd811d517aff28f5d3446af041db9d",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "node": "v24.20.0",
+  "powerState": "uncontrolled",
+  "ticks": 345600,
+  "exits": 1296,
+  "rows": [
+    {
+      "character": "hawk",
+      "special": false,
+      "kind": "idle",
+      "stat": 50,
+      "medianMsPer120HzCall": 0.0009569999999999841,
+      "p95BatchAverageMs": 0.0015311666666666687
+    },
+    {
+      "character": "hawk",
+      "special": false,
+      "kind": "rail",
+      "stat": 30,
+      "medianMsPer120HzCall": 0.0014815000000000112,
+      "p95BatchAverageMs": 0.002191833333333335
+    },
+    {
+      "character": "hawk",
+      "special": false,
+      "kind": "manual",
+      "stat": 50,
+      "medianMsPer120HzCall": 0.0014928333333333417,
+      "p95BatchAverageMs": 0.0025100000000000005
+    },
+    {
+      "character": "hawk",
+      "special": false,
+      "kind": "nose-manual",
+      "stat": 50,
+      "medianMsPer120HzCall": 0.0012063333333333522,
+      "p95BatchAverageMs": 0.002227666666666674
+    },
+    {
+      "character": "hawk",
+      "special": true,
+      "kind": "idle",
+      "stat": 80,
+      "medianMsPer120HzCall": 0.0005686666666666914,
+      "p95BatchAverageMs": 0.0010913333333333714
+    },
+    {
+      "character": "hawk",
+      "special": true,
+      "kind": "rail",
+      "stat": 60,
+      "medianMsPer120HzCall": 0.0007450000000000046,
+      "p95BatchAverageMs": 0.0010536666666666388
+    },
+    {
+      "character": "hawk",
+      "special": true,
+      "kind": "manual",
+      "stat": 80,
+      "medianMsPer120HzCall": 0.000661166666666683,
+      "p95BatchAverageMs": 0.002262666666666699
+    },
+    {
+      "character": "hawk",
+      "special": true,
+      "kind": "nose-manual",
+      "stat": 80,
+      "medianMsPer120HzCall": 0.0007498333333333089,
+      "p95BatchAverageMs": 0.0016694999999999993
+    },
+    {
+      "character": "mullen",
+      "special": false,
+      "kind": "idle",
+      "stat": 80,
+      "medianMsPer120HzCall": 0.0006248333333333278,
+      "p95BatchAverageMs": 0.0018711666666666816
+    },
+    {
+      "character": "mullen",
+      "special": false,
+      "kind": "rail",
+      "stat": 70,
+      "medianMsPer120HzCall": 0.0006996666666666821,
+      "p95BatchAverageMs": 0.0010791666666666799
+    },
+    {
+      "character": "mullen",
+      "special": false,
+      "kind": "manual",
+      "stat": 80,
+      "medianMsPer120HzCall": 0.0005731666666666513,
+      "p95BatchAverageMs": 0.0010669999999999883
+    },
+    {
+      "character": "mullen",
+      "special": false,
+      "kind": "nose-manual",
+      "stat": 80,
+      "medianMsPer120HzCall": 0.0007538333333333469,
+      "p95BatchAverageMs": 0.00100466666666667
+    },
+    {
+      "character": "mullen",
+      "special": true,
+      "kind": "idle",
+      "stat": 110,
+      "medianMsPer120HzCall": 0.0005426666666665862,
+      "p95BatchAverageMs": 0.0007991666666666693
+    },
+    {
+      "character": "mullen",
+      "special": true,
+      "kind": "rail",
+      "stat": 100,
+      "medianMsPer120HzCall": 0.0005221666666666162,
+      "p95BatchAverageMs": 0.0008201666666666559
+    },
+    {
+      "character": "mullen",
+      "special": true,
+      "kind": "manual",
+      "stat": 110,
+      "medianMsPer120HzCall": 0.0005528333333333535,
+      "p95BatchAverageMs": 0.0008584999999999354
+    },
+    {
+      "character": "mullen",
+      "special": true,
+      "kind": "nose-manual",
+      "stat": 110,
+      "medianMsPer120HzCall": 0.0005719999999999459,
+      "p95BatchAverageMs": 0.0010566666666665962
+    },
+    {
+      "character": "rowley",
+      "special": false,
+      "kind": "idle",
+      "stat": 30,
+      "medianMsPer120HzCall": 0.0005776666666666111,
+      "p95BatchAverageMs": 0.000991833333333337
+    },
+    {
+      "character": "rowley",
+      "special": false,
+      "kind": "rail",
+      "stat": 80,
+      "medianMsPer120HzCall": 0.0006755000000000185,
+      "p95BatchAverageMs": 0.0010546666666667193
+    },
+    {
+      "character": "rowley",
+      "special": false,
+      "kind": "manual",
+      "stat": 30,
+      "medianMsPer120HzCall": 0.0007118333333333264,
+      "p95BatchAverageMs": 0.0013453333333333717
+    },
+    {
+      "character": "rowley",
+      "special": false,
+      "kind": "nose-manual",
+      "stat": 30,
+      "medianMsPer120HzCall": 0.0005919999999999466,
+      "p95BatchAverageMs": 0.001195000000000069
+    },
+    {
+      "character": "rowley",
+      "special": true,
+      "kind": "idle",
+      "stat": 60,
+      "medianMsPer120HzCall": 0.0004588333333333594,
+      "p95BatchAverageMs": 0.0007211666666666853
+    },
+    {
+      "character": "rowley",
+      "special": true,
+      "kind": "rail",
+      "stat": 110,
+      "medianMsPer120HzCall": 0.000547833333333377,
+      "p95BatchAverageMs": 0.0013885000000000028
+    },
+    {
+      "character": "rowley",
+      "special": true,
+      "kind": "manual",
+      "stat": 60,
+      "medianMsPer120HzCall": 0.0005255000000000602,
+      "p95BatchAverageMs": 0.0011768333333333203
+    },
+    {
+      "character": "rowley",
+      "special": true,
+      "kind": "nose-manual",
+      "stat": 60,
+      "medianMsPer120HzCall": 0.0005563333333333275,
+      "p95BatchAverageMs": 0.0010916666666666212
+    }
+  ]
+}

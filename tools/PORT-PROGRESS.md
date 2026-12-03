@@ -236,3 +236,18 @@ GetStat(4) at80017800 and a spin-count lookup/fallback before rotating at
 Candidate stat7 callers include800160bc/800163a4; stat9 callers include
 8001943c/8001948c. These call-site observations are research pointers, not
 proof that their full balance implementations are ported.
+
+##0.2.83 Native balance arithmetic and input
+
+Sine-wave rail/manual drift is replaced by source stat-dependent lean, drift,
+time growth, regrind initialization, neutral latch and actual retail RNG.
+Manual overbalance has source safe-exit versus combo-losing bail outcomes.
+120 RNG calls,260 initializers,1872 isolated ticks and1656 consecutive ticks
+match actual retail kernels. Actual game-loop manual traces also match states,
+RNG and UI, with safe exit/score retention and bail/cue checks. All406 tests
+pass.345600 bounded component calls measure up to0.00149ms context median,
+0.00251ms worst batch average (CPU only, not FPS). No new graphics resources.
+NATIVE-BALANCE.md records exact boundaries and remaining native ledge recovery,
+bail bytecode/selection, lean pose transforms, shared global RNG and full
+gameplay replay/scheduler limits. Turning, purchased stats, actors/career,
+remaining HD and live GPU/controller acceptance remain open.

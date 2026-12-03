@@ -324,3 +324,15 @@ Median route-average CPU step:0.04281→0.04583ms; p95 route averages
 renderer/camera/animation/audio/rules/network/GPU are excluded. No FPS claim
 or added graphics assets/passes. See HANGTIME-LIP.md and the source-hashed
 hangtime-cpu-0.2.82.json report for scope and limits.
+
+## Balance component,0.2.83
+
+`node tools/benchmark_balance.mjs` runs345600 controller calls:idle, rail,
+manual and nose-manual across three characters and normal/Special.24 batches
+per context, four warm batches omitted; input at120Hz and balance at30Hz.
+Maximum context median0.00149ms/call; worst batch-average0.00251ms/call.
+Terminal actions reset the controller to bound the workload. This excludes
+World physics, VM/score callbacks, renderer/camera/animation/audio/network/GPU
+and native scene RNG scheduling. It is not FPS or peak latency evidence.
+The source-hashed balance-cpu-0.2.83.json records all24 contexts/hardware.
+No new graphics assets or passes. Full limits are in NATIVE-BALANCE.md.
