@@ -702,3 +702,10 @@ the SDK zero-vector fallback. Ten ground/air reference tests pass. See
 AIR-FRAME.md for exact scope and the remaining live coordinate/caller/pivot
 calibration. No playable behavior, asset allocation or render work changes
 in this research increment; 0.2.108 remains the playable build.
+
+The next increment recovers both ground contact-history callers and exact
+SDK vector normalization:84 caller cases,320 consecutive steps and521
+normalizer cases. A JavaScript reference reproduces all fields exactly and
+also passes the earlier914 ground-owner captures. Fourteen combined ground
+and air reference tests pass. This advances the runtime integration evidence;
+the native/world/mesh and pivot calibration remains unfinished.

@@ -127,3 +127,32 @@ implementation. This resolves the ground owner's arithmetic but does not yet
 calibrate live scene/mesh handedness, caller contact history or body pivot
 conversion. Runtime integration still needs those checks. No rendered frames,
 GPU measurements or physical controller tests were performed by this probe.
+
+## Contact history and exact reference kernel
+
+probe_retail_ground_contact.py additionally executes the two ground callers
+80018454..800184b4 and80018be0..80018c40, including their calls into the full
+orientation owner. The packed X/Y pair and signed Z contact components must
+match exactly to increment the same-normal counter. Any component change,
+even one fixed-point unit, resets the counter and stores the incoming normal.
+The caller increments before invoking orientation: old counter23 becomes24
+and takes the direct-normal path; old24 becomes25 and skips orientation.
+
+The new fixture contains84 cases across both callers,320 consecutive contact
+steps and521 executions of the vector normalizer8008f1c4. Trace state carries
+matrix, previous normal, contact normal, counter and cached FRU across each
+step; the skipped owner therefore retains real previous FRU, not fresh seeds.
+
+reference/ground-frame-kernel.mjs matches every field in those captures and
+the preceding722 ground cases plus192 frames exactly. Normalization repeatedly
+arithmetic-shifts vectors until components lie within[-26754,26754], computes
+the retail table square root of their squared magnitude, and truncates signed
+(component<<12)/length. Zero length gives(4096,0,0). The reference reuses the
+already verified retailSquareRoot implementation. This replaces the earlier
+invariant-only coverage with a reproducible exact reference over the captured
+domain. It does not prove arbitrary malformed input or live scene trajectories.
+
+The remaining integration work is to calibrate native/world/mesh frames and
+body pivots using actual source owners, then keep those frames consistent in
+contact, ordinary air, landing, replay, camera and multiplayer consumers. The
+reference remains outside dist and adds no playable per-frame work.

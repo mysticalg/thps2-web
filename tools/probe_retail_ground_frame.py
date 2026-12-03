@@ -9,14 +9,16 @@ from probe_retail_air_frame import *
 import math
 
 class GroundFrameProbe(AirFrameProbe):
- def capture(self,matrix,normal,previous,counter=0,cached=None):
+ def seed(self,matrix,normal,previous,counter=0,cached=None):
   self.terminals=[];self.put_matrix(ACTOR+0x16fc,matrix)
   self.u.mem_write((ACTOR+0x80)&0x1fffffff,struct.pack('<3h',*normal))
   self.w(ACTOR+0x19d4,counter)
   for off,values in [(0x19d8,previous),(0x1998,(cached or {}).get('front',[123,456,789])),(0x19a4,(cached or {}).get('right',[987,654,321])),(0x19b0,(cached or {}).get('up',[-123,-456,-789]))]:
    for i,v in enumerate(values):self.w(ACTOR+off+4*i,v)
-  self.run(0x8001e27c,A0=ACTOR)
+ def state(self):
   return dict(matrix=self.matrix(ACTOR+0x16fc),**{key:[self.r(ACTOR+off+4*i) for i in range(3)] for key,off in [('front',0x1998),('right',0x19a4),('up',0x19b0),('previous',0x19d8)]},counter=self.r(ACTOR+0x19d4))
+ def capture(self,**c):
+  self.seed(**c);self.run(0x8001e27c,A0=ACTOR);return self.state()
 
 def main():
  p=GroundFrameProbe();cases=[];traces=[]
