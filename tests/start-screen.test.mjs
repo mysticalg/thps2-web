@@ -11,6 +11,7 @@ import {retailJumpVelocity,AIR_GRAVITY} from '../dist/skating-constants.js';
 import {kickSpeedLimit} from '../dist/retail-kick.js';
 import {RetailRandom} from '../dist/retail-balance.js';
 import {AirSteering} from '../dist/air-steering.js';
+import {guideFacingHeading} from '../dist/skater-orientation.js';
 const dist=new URL('../dist/',import.meta.url),source=fs.readFileSync(new URL('game.js',dist),'utf8'),html=fs.readFileSync(new URL('index.html',dist),'utf8');
 class Element {
  constructor(){this.hidden=false;this.value='';this.textContent='';this.disabled=false;this.checked=false;this.style={};this.dataset={};this.children=[];this.listeners=new Map();this.paused=true;this.classList={add(){},remove(){},toggle(){}};}
@@ -604,4 +605,10 @@ test('lip entry discards an unfinished airborne fakie visual turn instead of rot
  // frame to its original facing, while their visual turn is still unfinished.
  app.game.step({fakie:true},1/120);app.game.step({fakie:false},1/120);app.game.step({fakie:true},1/120);app.game.step({fakie:false},1/120);app.game.step({direction:row.buttons.at(-2),grind:true},1/120);assert(p.lip);
  const {skaterOrientation}=await import('../dist/skater-orientation.js');for(let tick=0;tick<40;tick++){app.game.step({grind:true},1/120);assert(p.lip);const avatar=app.game.scene.children[1],expected=skaterOrientation(p.normal,p.heading,p.lip.entry.guideHeading??null);assert(avatar.quaternion.angleTo(expected)<1e-6,'the source lip frame must not inherit the old fakie render turn');const bounds=new THREE.Box3().setFromObject(avatar,true);assert(bounds.max.y>p.lip.entry.position[1]+.4,'held body stays above coping');}
+});
+
+test('the actual Marseille game releases the curved-guide air, lands and keeps the camera aimed at the skater in both controls',async()=>{
+ for(const controls of ['traditional','720']){const app=await boot('hawk',controls,'original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();const f=g.world.faces[34],center=f.triangle.getMidpoint(new THREE.Vector3()),n=f.normal.clone(),across=new THREE.Vector3(-n.z,0,n.x);assert.equal(f.object,3);center.y=f.minY+.25;p.position.copy(center).addScaledVector(n,.04);p.velocity.copy(across).multiplyScalar(24);p.velocity.y=3;p.speed=p.velocity.length();p.normal.copy(n);p.heading=Math.atan2(across.x,across.z);p.grounded=false;p.vertGuide={face:f,point:center.clone(),normal:n,heading:guideFacingHeading(n,p.heading,p.velocity.clone().normalize())};p.guideEligible=true;p.airSnapTotal=0;p.airtime=.15;let released=false,landed=false;
+  for(let tick=0;tick<180;tick++){const guided=!!p.vertGuide;g.step({absolute:controls==='720',aimHeading:p.heading},1/120);if(guided&&!p.vertGuide&&p.airSnapTotal< -1024)released=true;assert([...g.camera.position.toArray(),...g.camera.quaternion.toArray()].every(Number.isFinite));if(p.grounded){landed=true;break;}}assert(released&&landed);assert(!g.state().bailing);g.step({},.25);const toSkater=p.position.clone().add(new THREE.Vector3(0,1,0)).sub(g.camera.position).normalize(),look=g.camera.getWorldDirection(new THREE.Vector3());assert(look.dot(toSkater)>.6);assert.equal(app.errors.length,0);
+ }
 });

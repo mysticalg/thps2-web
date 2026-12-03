@@ -144,3 +144,58 @@ seams. The real Marseille boundary fixture seeds a just-airborne approach, not
 a complete controller approach. A separate ramp/deck fixture tests low wide
 flight and landing in both profiles. Large curved guide bends and full retail
 AirSnap ownership still require further investigation.
+
+## 0.2.102 Native air-guide snap limit
+
+The actual retail guide owner computes ArcCos(dot(normalized velocity,
+normalized new normal))-0x3ff. Angles of magnitude>=3 replace the accumulator
+when their sign changes; otherwise they add. A total strictly below-0x400
+switches from guided state2 to ordinary air1 before rotating velocity onto
+the new plane. Ground state0 resets the accumulator; first guide entry
+branches around this test. The browser now applies that missing release and
+serializes the accumulator in replays. Horizontal velocity is retained on
+release; existing continuous integration/gravity is otherwise unchanged.
+
+probe_retail_air_snap.py executes8193 ArcCos inputs,187 dot/total cases,
+132 direct-angle boundaries,262 normalized-vector cases (including162 with
+actual Marseille authored normals) and27 reset gates. The checksum-verified
+retail executable, vector helpers, integer table square root and binary-search
+lookup execute. Capture stops before StateTransition/remaining contact owner,
+so it is not a native scene or whole-frame trajectory.
+
+The PSX file stores normals separately from vertices. M3dInit converts a face
+plane index to an8-byte offset; M3dColij returns that authored normal.
+export_air_guide_normals.py attaches246 original short normals from123
+Marseille guide polygons as nativeGuideNormal fields. Direction agrees with
+geometric normals, but rounding differs enough to affect lookup ties.
+Collision seating/projection and rendered geometry still use their existing
+normals. Source PSX SHA and mapping are in marseille-guide-normals-302.json;
+--check revalidates source fields. Parsed scene/collision values other than
+this added metadata were compared unchanged against b2d0a0e. Other maps
+currently retain the derived-normal fallback for this gate.
+
+A convex multi-plane fixture reaches the original limit and releases at the
+same panel at30/60/120Hz, retaining outgoing horizontal momentum. A seeded
+Marseille pass just above the coping of original guide object3 releases
+after12 fixed120Hz steps, then lands on solid support. Two further authored
+curtain starts release after107 and73 steps. The paired benchmark verifies
+that the previous build remains guided at those same probe frames. These
+are already-airborne fixtures, not complete approaches from the start point
+or reproductions of the user's exact controller path. The original straight
+air, high-guide extension/return and Hangar route checks remain regressions.
+The game-loop fixture uses both controls, checks landing and finite/aimed
+camera state; DOM/WebGL/audio boundaries are stubbed.
+
+benchmark_air_snap.mjs compares72 actual Marseille transition workloads
+(17280 steps/version) plus6 seeded guide contexts,3 warm/12 recorded pairs
+each. Broad route averages: median0.05073->0.04867ms/step, p950.07719->0.07089,
+worst0.08424->0.07587. Individual seeded guide costs vary and some increase
+while changing trajectory, so this is not an FPS speedup claim. The report
+is bowl-collision-cpu-0.2.102.json. No new textures, lights or render passes.
+
+Remaining fidelity: the browser's120Hz continuous guide contact/integration
+adapter is not the complete native30Hz owner. Native StateTransition retains
+its FRU frame and ordinary air can apply mPitchAngle; the browser still uses
+its existing guide-to-upright render blend. Full native basis/pitch continuity,
+source-body probe distances, all carving routes and real browser/controller
+acceptance remain unproven.

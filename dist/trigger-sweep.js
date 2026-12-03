@@ -1,4 +1,4 @@
-import {retailSquareRoot} from './retail-kick.js?v=0.2.101';
+import {retailSquareRoot} from './retail-kick.js?v=0.2.102';
 // Retail CheckForTriggers8001e9f4. CalcUnit squares the signed16 integer
 // source components in GTE, then divides the original fixed-point vector by
 // the retail integer square root. Extending by a normalized float changes

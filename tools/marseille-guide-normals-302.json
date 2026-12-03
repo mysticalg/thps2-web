@@ -1,0 +1,2227 @@
+{
+  "method": "Attach original PSX guide normals without changing browser geometry or materials.\n\nM3dInit shifts each file face plane index by3; M3dColij addresses the normal\nusing that byte offset. Air-snap normalizes this authored short vector, not\na recomputed triangle cross product. This exporter does not regenerate art.\n",
+  "source": "skmar.psx",
+  "sourceSha256": "4094452c42eb6631ab3f6c38a95cea568d312cf540488b5980b57ca84c7b8400",
+  "polygons": 123,
+  "triangles": 246,
+  "unchangedSceneSha256": "3d02c63a23a2b1a29b1ac6468d8b45b091ca5b0daae3a88cd728a829ba1e0f90",
+  "unchangedCollisionGeometrySha256": "5fea1435eca97d8fbd161af40bcb253d9cd4fd2a682babf467409feb2b60d66f",
+  "minDerivedNormalDot": 0.9996062081331891,
+  "maxDerivedNormalDot": 1.0003138489373495,
+  "faces": [
+    {
+      "collisionIndex": 0,
+      "object": 0,
+      "normal": [
+        1,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 1,
+      "object": 0,
+      "normal": [
+        1,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 2,
+      "object": 0,
+      "normal": [
+        -2186,
+        0,
+        -3462
+      ]
+    },
+    {
+      "collisionIndex": 3,
+      "object": 0,
+      "normal": [
+        -2186,
+        0,
+        -3462
+      ]
+    },
+    {
+      "collisionIndex": 4,
+      "object": 0,
+      "normal": [
+        -1644,
+        0,
+        -3750
+      ]
+    },
+    {
+      "collisionIndex": 5,
+      "object": 0,
+      "normal": [
+        -1644,
+        0,
+        -3750
+      ]
+    },
+    {
+      "collisionIndex": 6,
+      "object": 0,
+      "normal": [
+        -1644,
+        0,
+        -3750
+      ]
+    },
+    {
+      "collisionIndex": 7,
+      "object": 0,
+      "normal": [
+        -1644,
+        0,
+        -3750
+      ]
+    },
+    {
+      "collisionIndex": 8,
+      "object": 1,
+      "normal": [
+        -2199,
+        0,
+        -3455
+      ]
+    },
+    {
+      "collisionIndex": 9,
+      "object": 1,
+      "normal": [
+        -2199,
+        0,
+        -3455
+      ]
+    },
+    {
+      "collisionIndex": 10,
+      "object": 1,
+      "normal": [
+        -2849,
+        0,
+        -2942
+      ]
+    },
+    {
+      "collisionIndex": 11,
+      "object": 1,
+      "normal": [
+        -2849,
+        0,
+        -2942
+      ]
+    },
+    {
+      "collisionIndex": 12,
+      "object": 1,
+      "normal": [
+        -3717,
+        0,
+        -1718
+      ]
+    },
+    {
+      "collisionIndex": 13,
+      "object": 1,
+      "normal": [
+        -3717,
+        0,
+        -1718
+      ]
+    },
+    {
+      "collisionIndex": 14,
+      "object": 1,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 15,
+      "object": 1,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 16,
+      "object": 1,
+      "normal": [
+        -3848,
+        0,
+        -1401
+      ]
+    },
+    {
+      "collisionIndex": 17,
+      "object": 1,
+      "normal": [
+        -3848,
+        0,
+        -1401
+      ]
+    },
+    {
+      "collisionIndex": 18,
+      "object": 1,
+      "normal": [
+        -3137,
+        0,
+        -2633
+      ]
+    },
+    {
+      "collisionIndex": 19,
+      "object": 1,
+      "normal": [
+        -3137,
+        0,
+        -2633
+      ]
+    },
+    {
+      "collisionIndex": 20,
+      "object": 2,
+      "normal": [
+        -2047,
+        0,
+        -3548
+      ]
+    },
+    {
+      "collisionIndex": 21,
+      "object": 2,
+      "normal": [
+        -2047,
+        0,
+        -3548
+      ]
+    },
+    {
+      "collisionIndex": 22,
+      "object": 2,
+      "normal": [
+        -711,
+        0,
+        -4034
+      ]
+    },
+    {
+      "collisionIndex": 23,
+      "object": 2,
+      "normal": [
+        -711,
+        0,
+        -4034
+      ]
+    },
+    {
+      "collisionIndex": 24,
+      "object": 2,
+      "normal": [
+        712,
+        0,
+        -4034
+      ]
+    },
+    {
+      "collisionIndex": 25,
+      "object": 2,
+      "normal": [
+        712,
+        0,
+        -4034
+      ]
+    },
+    {
+      "collisionIndex": 26,
+      "object": 2,
+      "normal": [
+        2049,
+        0,
+        -3548
+      ]
+    },
+    {
+      "collisionIndex": 27,
+      "object": 2,
+      "normal": [
+        2049,
+        0,
+        -3548
+      ]
+    },
+    {
+      "collisionIndex": 28,
+      "object": 2,
+      "normal": [
+        3138,
+        0,
+        -2633
+      ]
+    },
+    {
+      "collisionIndex": 29,
+      "object": 2,
+      "normal": [
+        3138,
+        0,
+        -2633
+      ]
+    },
+    {
+      "collisionIndex": 30,
+      "object": 2,
+      "normal": [
+        3850,
+        0,
+        -1401
+      ]
+    },
+    {
+      "collisionIndex": 31,
+      "object": 2,
+      "normal": [
+        3850,
+        0,
+        -1401
+      ]
+    },
+    {
+      "collisionIndex": 32,
+      "object": 2,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 33,
+      "object": 2,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 34,
+      "object": 3,
+      "normal": [
+        1595,
+        0,
+        -3773
+      ]
+    },
+    {
+      "collisionIndex": 35,
+      "object": 3,
+      "normal": [
+        1595,
+        0,
+        -3773
+      ]
+    },
+    {
+      "collisionIndex": 36,
+      "object": 3,
+      "normal": [
+        3850,
+        0,
+        1401
+      ]
+    },
+    {
+      "collisionIndex": 37,
+      "object": 3,
+      "normal": [
+        3850,
+        0,
+        1401
+      ]
+    },
+    {
+      "collisionIndex": 38,
+      "object": 3,
+      "normal": [
+        3139,
+        0,
+        2633
+      ]
+    },
+    {
+      "collisionIndex": 39,
+      "object": 3,
+      "normal": [
+        3139,
+        0,
+        2633
+      ]
+    },
+    {
+      "collisionIndex": 40,
+      "object": 3,
+      "normal": [
+        4054,
+        0,
+        594
+      ]
+    },
+    {
+      "collisionIndex": 41,
+      "object": 3,
+      "normal": [
+        4054,
+        0,
+        594
+      ]
+    },
+    {
+      "collisionIndex": 42,
+      "object": 3,
+      "normal": [
+        3569,
+        0,
+        -2012
+      ]
+    },
+    {
+      "collisionIndex": 43,
+      "object": 3,
+      "normal": [
+        3569,
+        0,
+        -2012
+      ]
+    },
+    {
+      "collisionIndex": 44,
+      "object": 4,
+      "normal": [
+        3139,
+        0,
+        -2633
+      ]
+    },
+    {
+      "collisionIndex": 45,
+      "object": 4,
+      "normal": [
+        3139,
+        0,
+        -2633
+      ]
+    },
+    {
+      "collisionIndex": 46,
+      "object": 4,
+      "normal": [
+        3850,
+        0,
+        -1401
+      ]
+    },
+    {
+      "collisionIndex": 47,
+      "object": 4,
+      "normal": [
+        3850,
+        0,
+        -1401
+      ]
+    },
+    {
+      "collisionIndex": 48,
+      "object": 4,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 49,
+      "object": 4,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 50,
+      "object": 4,
+      "normal": [
+        3850,
+        0,
+        1400
+      ]
+    },
+    {
+      "collisionIndex": 51,
+      "object": 4,
+      "normal": [
+        3850,
+        0,
+        1400
+      ]
+    },
+    {
+      "collisionIndex": 52,
+      "object": 4,
+      "normal": [
+        3139,
+        0,
+        2632
+      ]
+    },
+    {
+      "collisionIndex": 53,
+      "object": 4,
+      "normal": [
+        3139,
+        0,
+        2632
+      ]
+    },
+    {
+      "collisionIndex": 54,
+      "object": 4,
+      "normal": [
+        2049,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 55,
+      "object": 4,
+      "normal": [
+        2049,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 56,
+      "object": 4,
+      "normal": [
+        712,
+        0,
+        4033
+      ]
+    },
+    {
+      "collisionIndex": 57,
+      "object": 4,
+      "normal": [
+        712,
+        0,
+        4033
+      ]
+    },
+    {
+      "collisionIndex": 58,
+      "object": 5,
+      "normal": [
+        -710,
+        0,
+        4033
+      ]
+    },
+    {
+      "collisionIndex": 59,
+      "object": 5,
+      "normal": [
+        -710,
+        0,
+        4033
+      ]
+    },
+    {
+      "collisionIndex": 60,
+      "object": 5,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 61,
+      "object": 5,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 62,
+      "object": 5,
+      "normal": [
+        -2047,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 63,
+      "object": 5,
+      "normal": [
+        -2047,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 64,
+      "object": 5,
+      "normal": [
+        -2047,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 65,
+      "object": 5,
+      "normal": [
+        -2047,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 66,
+      "object": 5,
+      "normal": [
+        -3137,
+        0,
+        2632
+      ]
+    },
+    {
+      "collisionIndex": 67,
+      "object": 5,
+      "normal": [
+        -3137,
+        0,
+        2632
+      ]
+    },
+    {
+      "collisionIndex": 68,
+      "object": 5,
+      "normal": [
+        -1454,
+        0,
+        3828
+      ]
+    },
+    {
+      "collisionIndex": 69,
+      "object": 5,
+      "normal": [
+        -1454,
+        0,
+        3828
+      ]
+    },
+    {
+      "collisionIndex": 70,
+      "object": 5,
+      "normal": [
+        1709,
+        0,
+        3722
+      ]
+    },
+    {
+      "collisionIndex": 71,
+      "object": 5,
+      "normal": [
+        1709,
+        0,
+        3722
+      ]
+    },
+    {
+      "collisionIndex": 72,
+      "object": 5,
+      "normal": [
+        3436,
+        0,
+        2231
+      ]
+    },
+    {
+      "collisionIndex": 73,
+      "object": 5,
+      "normal": [
+        3436,
+        0,
+        2231
+      ]
+    },
+    {
+      "collisionIndex": 74,
+      "object": 6,
+      "normal": [
+        3850,
+        0,
+        1401
+      ]
+    },
+    {
+      "collisionIndex": 75,
+      "object": 6,
+      "normal": [
+        3850,
+        0,
+        1401
+      ]
+    },
+    {
+      "collisionIndex": 76,
+      "object": 6,
+      "normal": [
+        3139,
+        0,
+        2633
+      ]
+    },
+    {
+      "collisionIndex": 77,
+      "object": 6,
+      "normal": [
+        3139,
+        0,
+        2633
+      ]
+    },
+    {
+      "collisionIndex": 78,
+      "object": 6,
+      "normal": [
+        2049,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 79,
+      "object": 6,
+      "normal": [
+        2049,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 80,
+      "object": 6,
+      "normal": [
+        -710,
+        0,
+        4034
+      ]
+    },
+    {
+      "collisionIndex": 81,
+      "object": 6,
+      "normal": [
+        -710,
+        0,
+        4034
+      ]
+    },
+    {
+      "collisionIndex": 82,
+      "object": 6,
+      "normal": [
+        -2047,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 83,
+      "object": 6,
+      "normal": [
+        -2047,
+        0,
+        3547
+      ]
+    },
+    {
+      "collisionIndex": 84,
+      "object": 6,
+      "normal": [
+        713,
+        0,
+        4034
+      ]
+    },
+    {
+      "collisionIndex": 85,
+      "object": 6,
+      "normal": [
+        713,
+        0,
+        4034
+      ]
+    },
+    {
+      "collisionIndex": 86,
+      "object": 7,
+      "normal": [
+        -3137,
+        0,
+        2633
+      ]
+    },
+    {
+      "collisionIndex": 87,
+      "object": 7,
+      "normal": [
+        -3137,
+        0,
+        2633
+      ]
+    },
+    {
+      "collisionIndex": 88,
+      "object": 7,
+      "normal": [
+        -3848,
+        0,
+        1401
+      ]
+    },
+    {
+      "collisionIndex": 89,
+      "object": 7,
+      "normal": [
+        -3848,
+        0,
+        1401
+      ]
+    },
+    {
+      "collisionIndex": 90,
+      "object": 7,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 91,
+      "object": 7,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 92,
+      "object": 7,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 93,
+      "object": 7,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 94,
+      "object": 8,
+      "normal": [
+        4091,
+        0,
+        205
+      ]
+    },
+    {
+      "collisionIndex": 95,
+      "object": 8,
+      "normal": [
+        4091,
+        0,
+        205
+      ]
+    },
+    {
+      "collisionIndex": 96,
+      "object": 8,
+      "normal": [
+        2634,
+        0,
+        3138
+      ]
+    },
+    {
+      "collisionIndex": 97,
+      "object": 8,
+      "normal": [
+        2634,
+        0,
+        3138
+      ]
+    },
+    {
+      "collisionIndex": 98,
+      "object": 8,
+      "normal": [
+        4091,
+        0,
+        -204
+      ]
+    },
+    {
+      "collisionIndex": 99,
+      "object": 8,
+      "normal": [
+        4091,
+        0,
+        -204
+      ]
+    },
+    {
+      "collisionIndex": 100,
+      "object": 8,
+      "normal": [
+        3957,
+        0,
+        1060
+      ]
+    },
+    {
+      "collisionIndex": 101,
+      "object": 8,
+      "normal": [
+        3957,
+        0,
+        1060
+      ]
+    },
+    {
+      "collisionIndex": 102,
+      "object": 9,
+      "normal": [
+        2897,
+        0,
+        -2896
+      ]
+    },
+    {
+      "collisionIndex": 103,
+      "object": 9,
+      "normal": [
+        2897,
+        0,
+        -2896
+      ]
+    },
+    {
+      "collisionIndex": 104,
+      "object": 9,
+      "normal": [
+        3547,
+        0,
+        -2048
+      ]
+    },
+    {
+      "collisionIndex": 105,
+      "object": 9,
+      "normal": [
+        3547,
+        0,
+        -2048
+      ]
+    },
+    {
+      "collisionIndex": 106,
+      "object": 9,
+      "normal": [
+        2634,
+        0,
+        -3138
+      ]
+    },
+    {
+      "collisionIndex": 107,
+      "object": 9,
+      "normal": [
+        2634,
+        0,
+        -3138
+      ]
+    },
+    {
+      "collisionIndex": 108,
+      "object": 9,
+      "normal": [
+        1402,
+        0,
+        -3849
+      ]
+    },
+    {
+      "collisionIndex": 109,
+      "object": 9,
+      "normal": [
+        1402,
+        0,
+        -3849
+      ]
+    },
+    {
+      "collisionIndex": 110,
+      "object": 10,
+      "normal": [
+        2049,
+        0,
+        -3547
+      ]
+    },
+    {
+      "collisionIndex": 111,
+      "object": 10,
+      "normal": [
+        2049,
+        0,
+        -3547
+      ]
+    },
+    {
+      "collisionIndex": 112,
+      "object": 10,
+      "normal": [
+        1,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 113,
+      "object": 10,
+      "normal": [
+        1,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 114,
+      "object": 10,
+      "normal": [
+        1061,
+        0,
+        -3956
+      ]
+    },
+    {
+      "collisionIndex": 115,
+      "object": 10,
+      "normal": [
+        1061,
+        0,
+        -3956
+      ]
+    },
+    {
+      "collisionIndex": 116,
+      "object": 11,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 117,
+      "object": 11,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 118,
+      "object": 11,
+      "normal": [
+        -3783,
+        0,
+        -1567
+      ]
+    },
+    {
+      "collisionIndex": 119,
+      "object": 11,
+      "normal": [
+        -3783,
+        0,
+        -1567
+      ]
+    },
+    {
+      "collisionIndex": 120,
+      "object": 11,
+      "normal": [
+        -1567,
+        0,
+        -3784
+      ]
+    },
+    {
+      "collisionIndex": 121,
+      "object": 11,
+      "normal": [
+        -1567,
+        0,
+        -3784
+      ]
+    },
+    {
+      "collisionIndex": 122,
+      "object": 12,
+      "normal": [
+        -3783,
+        0,
+        1568
+      ]
+    },
+    {
+      "collisionIndex": 123,
+      "object": 12,
+      "normal": [
+        -3783,
+        0,
+        1568
+      ]
+    },
+    {
+      "collisionIndex": 124,
+      "object": 12,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 125,
+      "object": 12,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 126,
+      "object": 12,
+      "normal": [
+        -1567,
+        0,
+        3785
+      ]
+    },
+    {
+      "collisionIndex": 127,
+      "object": 12,
+      "normal": [
+        -1567,
+        0,
+        3785
+      ]
+    },
+    {
+      "collisionIndex": 128,
+      "object": 13,
+      "normal": [
+        1693,
+        0,
+        3729
+      ]
+    },
+    {
+      "collisionIndex": 129,
+      "object": 13,
+      "normal": [
+        1693,
+        0,
+        3729
+      ]
+    },
+    {
+      "collisionIndex": 130,
+      "object": 13,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 131,
+      "object": 13,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 132,
+      "object": 13,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 133,
+      "object": 13,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 134,
+      "object": 13,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 135,
+      "object": 13,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 136,
+      "object": 14,
+      "normal": [
+        394,
+        0,
+        4078
+      ]
+    },
+    {
+      "collisionIndex": 137,
+      "object": 14,
+      "normal": [
+        394,
+        0,
+        4078
+      ]
+    },
+    {
+      "collisionIndex": 138,
+      "object": 14,
+      "normal": [
+        -2121,
+        0,
+        -3503
+      ]
+    },
+    {
+      "collisionIndex": 139,
+      "object": 14,
+      "normal": [
+        -2121,
+        0,
+        -3503
+      ]
+    },
+    {
+      "collisionIndex": 140,
+      "object": 14,
+      "normal": [
+        -3220,
+        0,
+        -2530
+      ]
+    },
+    {
+      "collisionIndex": 141,
+      "object": 14,
+      "normal": [
+        -3220,
+        0,
+        -2530
+      ]
+    },
+    {
+      "collisionIndex": 142,
+      "object": 14,
+      "normal": [
+        -3990,
+        0,
+        -919
+      ]
+    },
+    {
+      "collisionIndex": 143,
+      "object": 14,
+      "normal": [
+        -3990,
+        0,
+        -919
+      ]
+    },
+    {
+      "collisionIndex": 144,
+      "object": 14,
+      "normal": [
+        -3990,
+        0,
+        920
+      ]
+    },
+    {
+      "collisionIndex": 145,
+      "object": 14,
+      "normal": [
+        -3990,
+        0,
+        920
+      ]
+    },
+    {
+      "collisionIndex": 146,
+      "object": 14,
+      "normal": [
+        -3220,
+        0,
+        2531
+      ]
+    },
+    {
+      "collisionIndex": 147,
+      "object": 14,
+      "normal": [
+        -3220,
+        0,
+        2531
+      ]
+    },
+    {
+      "collisionIndex": 148,
+      "object": 14,
+      "normal": [
+        -2121,
+        0,
+        3504
+      ]
+    },
+    {
+      "collisionIndex": 149,
+      "object": 14,
+      "normal": [
+        -2121,
+        0,
+        3504
+      ]
+    },
+    {
+      "collisionIndex": 150,
+      "object": 14,
+      "normal": [
+        -784,
+        0,
+        4020
+      ]
+    },
+    {
+      "collisionIndex": 151,
+      "object": 14,
+      "normal": [
+        -784,
+        0,
+        4020
+      ]
+    },
+    {
+      "collisionIndex": 152,
+      "object": 14,
+      "normal": [
+        394,
+        0,
+        -4077
+      ]
+    },
+    {
+      "collisionIndex": 153,
+      "object": 14,
+      "normal": [
+        394,
+        0,
+        -4077
+      ]
+    },
+    {
+      "collisionIndex": 154,
+      "object": 14,
+      "normal": [
+        -784,
+        0,
+        -4020
+      ]
+    },
+    {
+      "collisionIndex": 155,
+      "object": 14,
+      "normal": [
+        -784,
+        0,
+        -4020
+      ]
+    },
+    {
+      "collisionIndex": 156,
+      "object": 15,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 157,
+      "object": 15,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 158,
+      "object": 15,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 159,
+      "object": 15,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 160,
+      "object": 15,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 161,
+      "object": 15,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 162,
+      "object": 15,
+      "normal": [
+        1693,
+        0,
+        -3730
+      ]
+    },
+    {
+      "collisionIndex": 163,
+      "object": 15,
+      "normal": [
+        1693,
+        0,
+        -3730
+      ]
+    },
+    {
+      "collisionIndex": 164,
+      "object": 16,
+      "normal": [
+        -1567,
+        0,
+        -3783
+      ]
+    },
+    {
+      "collisionIndex": 165,
+      "object": 16,
+      "normal": [
+        -1567,
+        0,
+        -3783
+      ]
+    },
+    {
+      "collisionIndex": 166,
+      "object": 16,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 167,
+      "object": 16,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 168,
+      "object": 16,
+      "normal": [
+        -3783,
+        0,
+        -1567
+      ]
+    },
+    {
+      "collisionIndex": 169,
+      "object": 16,
+      "normal": [
+        -3783,
+        0,
+        -1567
+      ]
+    },
+    {
+      "collisionIndex": 170,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        -4095
+      ]
+    },
+    {
+      "collisionIndex": 171,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        -4095
+      ]
+    },
+    {
+      "collisionIndex": 172,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        -4095
+      ]
+    },
+    {
+      "collisionIndex": 173,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        -4095
+      ]
+    },
+    {
+      "collisionIndex": 174,
+      "object": 17,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 175,
+      "object": 17,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 176,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 177,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 178,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 179,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 180,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        -4095
+      ]
+    },
+    {
+      "collisionIndex": 181,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        -4095
+      ]
+    },
+    {
+      "collisionIndex": 182,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 183,
+      "object": 17,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 184,
+      "object": 18,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 185,
+      "object": 18,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 186,
+      "object": 18,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 187,
+      "object": 18,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 188,
+      "object": 18,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 189,
+      "object": 18,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 190,
+      "object": 18,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 191,
+      "object": 18,
+      "normal": [
+        1,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 192,
+      "object": 19,
+      "normal": [
+        1020,
+        0,
+        3968
+      ]
+    },
+    {
+      "collisionIndex": 193,
+      "object": 19,
+      "normal": [
+        1020,
+        0,
+        3968
+      ]
+    },
+    {
+      "collisionIndex": 194,
+      "object": 19,
+      "normal": [
+        2896,
+        0,
+        2897
+      ]
+    },
+    {
+      "collisionIndex": 195,
+      "object": 19,
+      "normal": [
+        2896,
+        0,
+        2897
+      ]
+    },
+    {
+      "collisionIndex": 196,
+      "object": 19,
+      "normal": [
+        3547,
+        0,
+        2049
+      ]
+    },
+    {
+      "collisionIndex": 197,
+      "object": 19,
+      "normal": [
+        3547,
+        0,
+        2049
+      ]
+    },
+    {
+      "collisionIndex": 198,
+      "object": 19,
+      "normal": [
+        3957,
+        0,
+        1060
+      ]
+    },
+    {
+      "collisionIndex": 199,
+      "object": 19,
+      "normal": [
+        3957,
+        0,
+        1060
+      ]
+    },
+    {
+      "collisionIndex": 200,
+      "object": 19,
+      "normal": [
+        3548,
+        0,
+        2048
+      ]
+    },
+    {
+      "collisionIndex": 201,
+      "object": 19,
+      "normal": [
+        3548,
+        0,
+        2048
+      ]
+    },
+    {
+      "collisionIndex": 306,
+      "object": 28,
+      "normal": [
+        -1433,
+        0,
+        3837
+      ]
+    },
+    {
+      "collisionIndex": 307,
+      "object": 28,
+      "normal": [
+        -1433,
+        0,
+        3837
+      ]
+    },
+    {
+      "collisionIndex": 308,
+      "object": 28,
+      "normal": [
+        -1433,
+        0,
+        3837
+      ]
+    },
+    {
+      "collisionIndex": 309,
+      "object": 28,
+      "normal": [
+        -1433,
+        0,
+        3837
+      ]
+    },
+    {
+      "collisionIndex": 3044,
+      "object": 340,
+      "normal": [
+        3548,
+        0,
+        2047
+      ]
+    },
+    {
+      "collisionIndex": 3045,
+      "object": 340,
+      "normal": [
+        3548,
+        0,
+        2047
+      ]
+    },
+    {
+      "collisionIndex": 3046,
+      "object": 340,
+      "normal": [
+        3956,
+        0,
+        1060
+      ]
+    },
+    {
+      "collisionIndex": 3047,
+      "object": 340,
+      "normal": [
+        3956,
+        0,
+        1060
+      ]
+    },
+    {
+      "collisionIndex": 3349,
+      "object": 383,
+      "normal": [
+        1,
+        -1,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 3350,
+      "object": 383,
+      "normal": [
+        1,
+        -1,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 3351,
+      "object": 383,
+      "normal": [
+        1164,
+        -1,
+        -3928
+      ]
+    },
+    {
+      "collisionIndex": 3352,
+      "object": 383,
+      "normal": [
+        1164,
+        -1,
+        -3928
+      ]
+    },
+    {
+      "collisionIndex": 3353,
+      "object": 383,
+      "normal": [
+        2207,
+        -1,
+        -3451
+      ]
+    },
+    {
+      "collisionIndex": 3354,
+      "object": 383,
+      "normal": [
+        2207,
+        -1,
+        -3451
+      ]
+    },
+    {
+      "collisionIndex": 3355,
+      "object": 384,
+      "normal": [
+        -1163,
+        -1,
+        -3928
+      ]
+    },
+    {
+      "collisionIndex": 3356,
+      "object": 384,
+      "normal": [
+        -1163,
+        -1,
+        -3928
+      ]
+    },
+    {
+      "collisionIndex": 3357,
+      "object": 384,
+      "normal": [
+        -2206,
+        -1,
+        -3451
+      ]
+    },
+    {
+      "collisionIndex": 3358,
+      "object": 384,
+      "normal": [
+        -2206,
+        -1,
+        -3451
+      ]
+    },
+    {
+      "collisionIndex": 3541,
+      "object": 405,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 3542,
+      "object": 405,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 3543,
+      "object": 405,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 3544,
+      "object": 405,
+      "normal": [
+        4096,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 4101,
+      "object": 504,
+      "normal": [
+        888,
+        0,
+        -3999
+      ]
+    },
+    {
+      "collisionIndex": 4102,
+      "object": 504,
+      "normal": [
+        888,
+        0,
+        -3999
+      ]
+    },
+    {
+      "collisionIndex": 4103,
+      "object": 504,
+      "normal": [
+        2049,
+        0,
+        -3547
+      ]
+    },
+    {
+      "collisionIndex": 4104,
+      "object": 504,
+      "normal": [
+        2049,
+        0,
+        -3547
+      ]
+    },
+    {
+      "collisionIndex": 4105,
+      "object": 504,
+      "normal": [
+        2049,
+        0,
+        -3547
+      ]
+    },
+    {
+      "collisionIndex": 4106,
+      "object": 504,
+      "normal": [
+        2049,
+        0,
+        -3547
+      ]
+    },
+    {
+      "collisionIndex": 5337,
+      "object": 646,
+      "normal": [
+        -1566,
+        0,
+        3785
+      ]
+    },
+    {
+      "collisionIndex": 5338,
+      "object": 646,
+      "normal": [
+        -1566,
+        0,
+        3785
+      ]
+    },
+    {
+      "collisionIndex": 5339,
+      "object": 646,
+      "normal": [
+        -3783,
+        0,
+        1568
+      ]
+    },
+    {
+      "collisionIndex": 5340,
+      "object": 646,
+      "normal": [
+        -3783,
+        0,
+        1568
+      ]
+    },
+    {
+      "collisionIndex": 5341,
+      "object": 646,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 5342,
+      "object": 646,
+      "normal": [
+        -4095,
+        0,
+        0
+      ]
+    },
+    {
+      "collisionIndex": 5343,
+      "object": 646,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 5344,
+      "object": 646,
+      "normal": [
+        0,
+        0,
+        4096
+      ]
+    },
+    {
+      "collisionIndex": 5345,
+      "object": 647,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 5346,
+      "object": 647,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 5347,
+      "object": 647,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 5348,
+      "object": 647,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 5349,
+      "object": 647,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 5350,
+      "object": 647,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 5351,
+      "object": 647,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    },
+    {
+      "collisionIndex": 5352,
+      "object": 647,
+      "normal": [
+        0,
+        0,
+        -4096
+      ]
+    }
+  ]
+}

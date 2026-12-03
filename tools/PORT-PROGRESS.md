@@ -594,3 +594,25 @@ asset/shadow rerun and actual14-image Philadelphia initialization pass after
 that fix. Full CI is the release gate. Broader native physics, SFX, actors,
 gameplay/career, remaining maps/assets and real browser performance remain
 unfinished; this milestone does not complete the goal.
+
+## 0.2.102 Release over-bending guided airs
+
+The recovered native air-snap owner now releases guided flight past its
+original signed turn limit, retaining horizontal velocity instead of forcing
+it around the next guide plane. The exact lookup ties, sign-change rule,
+strict threshold and grounded reset come from executed retail instructions.
+Replay snapshots retain this accumulated state. Marseille supplies the
+authored PSX guide normals for the lookup; the scene, physical positions and
+render materials remain unchanged. Other maps use the geometric fallback.
+
+BOWL-COLLISION.md and retail-air-snap-evidence.json describe the bounded
+native captures, source-normal export, synthetic cadence checks, original
+Marseille already-airborne fixtures and paired CPU evidence. Actual game-loop
+checks cover both controls, landing and camera aim. No GPU FPS or complete
+controller approach/native scene equivalence is claimed. Full basis/pitch
+continuity, other-map authored normals and wider physics/SFX/gameplay/assets/
+career work remain unfinished; this release does not complete the goal.
+
+Validation: all517 tests pass on the final stamped local tree. Source-normal
+export --check passes, and parsed original scene/collision fields other than
+the added nativeGuideNormal metadata match the published0.2.101 baseline.
