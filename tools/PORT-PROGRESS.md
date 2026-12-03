@@ -692,3 +692,13 @@ The user's B kick choice has 0.1 ms output-time fades at both ends.
 BOWL-CONTROLS-108.md records behavior, validation and remaining limits.
 The full goal remains active. Native air body-frame research is not yet
 integrated; CPU camera measurements do not establish GPU frame rate.
+
+## Native ground-frame owner after 0.2.108
+
+Recovered the full OrientToNormal owner through 722 controlled retail calls
+and 192 consecutive calls. Captures establish quarter-normal smoothing,
+same-normal gates, reflected basis reconstruction, stale FRU handling and
+the SDK zero-vector fallback. Ten ground/air reference tests pass. See
+AIR-FRAME.md for exact scope and the remaining live coordinate/caller/pivot
+calibration. No playable behavior, asset allocation or render work changes
+in this research increment; 0.2.108 remains the playable build.

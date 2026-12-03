@@ -94,3 +94,36 @@ inference from source arithmetic and controlled captures, not a live native
 basis measurement. Recover the retail ground-frame owner and verify the
 native/mesh/world calibration before applying these kernels to gameplay.
 No correction direction should be inferred from the routine name alone.
+
+## Full ground owner captured after 0.2.108
+
+probe_retail_ground_frame.py now executes the full retail OrientToNormal
+8001e27c..8001e4a8, including normalization, both GTE OP cross products and
+all matrix/FRU stores. tests/retail-ground-frame-evidence.json contains 722
+controlled calls and 192 consecutive calls across a changing contact normal.
+The executable checksum matches the existing air-frame evidence.
+
+The same-normal counter belongs to the caller: this routine does not advance
+it. At counters below 24, each component uses previous + ((contact-previous)
+arithmetic-shift-right 2), then normalizes. Exactly 24 uses the contact normal
+directly, then normalizes. At 25 and above the whole routine is skipped,
+including refresh of cached FRU and previous normal. Captured counters cover
+0, 23, 24, 25 and 100; trace counters are controlled inputs, not live contact
+history or evidence for the caller's increment/reset rules.
+
+The owner reads Front from the matrix, ignoring stale cached Front. Right is
+the normalized fixed-point Front cross Up. Front is then Up cross Right with
+the GTE arithmetic shift, without a second normalization. The completed matrix
+has negative determinant in these captures. For the flat controlled Front
+(0,0,4096), it produces diag(4096,-4096,4096). If Front is parallel to Up,
+the SDK normalizer's zero-vector fallback yields Right(4096,0,0); inventing a
+floating-vector fallback would not reproduce this case.
+
+ground-frame.test.mjs checks gates, unchanged skipped fields, normalized
+directions, fixed-point cross arithmetic, negative determinant, refreshed
+matrix/FRU/previous stores and consecutive state continuity. It is an invariant
+check of captured execution, not an independent bit-exact SDK-normalization
+implementation. This resolves the ground owner's arithmetic but does not yet
+calibrate live scene/mesh handedness, caller contact history or body pivot
+conversion. Runtime integration still needs those checks. No rendered frames,
+GPU measurements or physical controller tests were performed by this probe.
