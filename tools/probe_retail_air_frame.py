@@ -9,7 +9,14 @@ from probe_retail_wallride import *
 class AirFrameProbe(WallProbe):
  def hook(self,u,a,size,unused):
   word=struct.unpack('<I',u.mem_read(a&0x1fffffff,4))[0]
-  if word>>26==18 and (word>>21&31)>=16 and word&63==0x12 and (word>>17&3)==0 and (word>>13&3)==3:
+  if a==0x8001da8c:self.uprightDot=s32(u.reg_read(UC_MIPS_REG_V0))
+  if word==0x4b78000c:
+   d=[s16(self.control[i]) for i in [0,2,4]];v=[s16(x) for x in self.gte[9:12]]
+   values=[d[1]*v[2]-d[2]*v[1],d[2]*v[0]-d[0]*v[2],d[0]*v[1]-d[1]*v[0]]
+   for i,value in enumerate(values):
+    value>>=12;self.gte[25+i]=s32(value);self.gte[9+i]=max(-32768,min(32767,value))
+   u.reg_write(UC_MIPS_REG_PC,a+4)
+  elif word>>26==18 and (word>>21&31)>=16 and word&63==0x12 and (word>>17&3)==0 and (word>>13&3)==3:
    select=word>>15&3
    if select==0:v=[s16(self.gte[0]),s16(self.gte[0]>>16),s16(self.gte[1])]
    elif select==3:v=[s16(x) for x in self.gte[9:12]]
@@ -30,6 +37,13 @@ class AirFrameProbe(WallProbe):
   for i,v in enumerate(velocity):self.w(ACTOR+0x4c+4*i,v)
   self.run(0x80019c28,0x80019da4,S4=ACTOR,S5=sp+0x108,S6=sp+0x128,S7=sp+0x138)
   return dict(matrix=self.matrix(ACTOR+0x16fc),position=[self.r(ACTOR+4+4*i) for i in range(3)],velocity=[self.r(ACTOR+0x4c+4*i) for i in range(3)])
+ def upright(self,matrix,front=None,up=None):
+  self.terminals=[];self.put_matrix(ACTOR+0x16fc,matrix);self.uprightDot=None
+  for offset,values in [(0x1998,front or [matrix[i] for i in [2,5,8]]),(0x19b0,up or [matrix[i] for i in [1,4,7]])]:
+   for row,value in enumerate(values):self.w(ACTOR+offset+row*4,value)
+  for i,v in enumerate([0,-4096,0]):self.w(GP+12+i*4,v)
+  self.run(0x8001da08,A0=ACTOR)
+  return dict(matrix=self.matrix(ACTOR+0x16fc),front=[self.r(ACTOR+0x1998+4*i) for i in range(3)],up=[self.r(ACTOR+0x19b0+4*i) for i in range(3)],dot=self.uprightDot)
  def transition(self,matrix,old_state=2,new_state=1):
   self.terminals=[];self.w(ACTOR+0x195c,old_state);self.w(ACTOR+0x18e8,10);self.put_matrix(ACTOR+0x16fc,[0]*9)
   for offset,col in [(0x19a4,0),(0x19b0,1),(0x1998,2)]:

@@ -663,3 +663,9 @@ and captures are testable outside the runtime. Current playable body-frame
 behavior is unchanged; AIR-FRAME.md identifies integration constraints and
 remaining source owners to inspect. This is evidence toward the broader
 physics goal, not a completion or performance claim.
+
+The next reference adds416 executed sideways-owner cases and1920 consecutive
+local-roll adjustments, including reflected bases and stale-vector timing.
+The native ground basis must be calibrated from its actual owner before
+runtime integration; exploratory initialization matrices alone are insufficient.
+Both reference suites pass. Playable0.2.106 behavior remains unchanged.

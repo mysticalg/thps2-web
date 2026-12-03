@@ -22,3 +22,10 @@ export function retailAirPitch({matrix,angle,position}){
  if(next[4]>0)return {matrix:matrix.slice(),position:position.slice()};
  return {matrix:next,position:position.map((v,i)=>(v+70*(matrix[i*3+1]-next[i*3+1]))|0)};
 }
+
+export function retailRotationZ(angle){const s=sine(angle),c=sine(angle+1024);return [c,-s||0,0,s,c,0,0,0,4096];}
+export function retailAirUpright({matrix,front=[matrix[2],matrix[5],matrix[8]],up=[matrix[1],matrix[4],matrix[7]]}){
+ const dot=Math.floor((up[0]*short(front[2])-up[2]*short(front[0]))/4096)|0,angle=dot>=42?11:dot< -41?-11:0;
+ const next=angle?retailMatrixMultiply(matrix,retailRotationZ(angle)):matrix.slice();
+ return {matrix:next,front:[next[2],next[5],next[8]],up:[next[1],next[4],next[7]],dot};
+}

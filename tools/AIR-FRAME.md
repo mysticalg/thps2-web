@@ -3,7 +3,8 @@
 This is a verified reference for runtime integration, not a claim that native
 pitch or retained body orientation is enabled in the playable build0.2.106.
 The current renderer still blends unsupported Up toward world Up and rebuilds
-a quaternion from heading. This conflicts with the recovered retained frame.
+a quaternion from heading. Native transition-frame retention and the later
+local-roll owner must both be represented when comparing these behaviors.
 
 ## Executed source evidence
 
@@ -64,3 +65,32 @@ merely changing the visual quaternion would leave these consumers inconsistent.
 
 Browser/GPU FPS and physical controller behavior are unverified. No runtime
 render pass, texture allocation or per-frame work is added by this research.
+
+
+## Sideways owner recovered next
+
+probe_retail_air_upright.py executes retail UprightSideways8001da08, with
+source-initialized WorldUp(0,-4096,0). Original dot, SDK rotation/multiplication
+and FRU extraction execute; the harness additionally models the GTE OP cross
+product, following the documented operation in
+https://github.com/psx-spx/psx-spx.github.io/blob/stable/docs/geometrytransformationenginegte.md .
+The controlled seed is not a recorded live frame or full airborne trace.
+
+416 native calls and1920 consecutive calls match the reference, including
+both right-column reflections, roll/pitch/yaw tilts, dot thresholds-42/-41
+and41/42, and explicitly stale Front/Up input. The owner reads the Front/Up
+fields, tests a fixed-point dot, applies local-Z+11 at dot>=42 or-11 at
+dot<-41, then refreshes Front/Up from the matrix. Ordinary free flight calls
+this owner after its matrix operations; guided state2 excludes it. Pitch is
+not flattened by this local-Z operation. Cached vectors must not be silently
+replaced by freshly calculated post-pitch vectors when reproducing its order.
+
+Important basis constraint: the source OrientToNormal reconstructs Right as
+Front cross Normal, then Front as Normal cross Right. For orthogonal unit
+vectors this produces a reflected native basis. The original exploratory
+proper-matrix examples therefore do not establish the runtime coordinate
+mapping; their reflected counterparts are now captured too. This is an
+inference from source arithmetic and controlled captures, not a live native
+basis measurement. Recover the retail ground-frame owner and verify the
+native/mesh/world calibration before applying these kernels to gameplay.
+No correction direction should be inferred from the routine name alone.
