@@ -346,3 +346,17 @@ rendering/shadows, audio, network and GPU. It is not FPS evidence.
 No new texture, geometry, light or render pass. Added graph/poses880715 bytes;
 new unique WAV references265720 bytes transfer /530208 bytes decoded float
 PCM per map. See NATIVE-BAILS.md and bail-cpu-0.2.84.json for exact scope.
+
+
+## New York artwork,0.2.85
+
+Four more compressed imagegen sheets reduce NY visibility-partitioned world
+batches193→159 (initial181→147, hydrants-open190→156), preserving8508 source
+triangles. Estimated static-world BC7/PNG mip storage13.62→21.34MiB; RGBA8
+would be81.21MiB. GPU-or-PNG transfer11.15→18.83MiB. The complete57-image pack
+totals114.48MiB BC7 versus457.32MiB RGBA8,98.85MiB KTX2 transfer. No new render
+pass; existing concurrency/disposal/fallback limits apply. These estimates
+exclude skaters, dynamic props, separate skies, shadows and framebuffers;
+source-world sky cells may remain included. They do not establish FPS.
+See NY-HD.md, ny-hd-batching-285.json, ny-hd-gpu-decoder-285.json and
+render-asset-budget-0.2.85.json. Browser access was rechecked and unavailable.

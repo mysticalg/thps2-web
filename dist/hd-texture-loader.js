@@ -1,4 +1,4 @@
-import {GPU_TEXTURES} from './gpu-textures.js?v=0.2.84';
+import {GPU_TEXTURES} from './gpu-textures.js?v=0.2.85';
 
 export function gpuTextureSupport(renderer){
  const has=name=>{try{return !!renderer.extensions?.has(name);}catch{return false;}};

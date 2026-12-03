@@ -1,0 +1,274 @@
+[
+  {
+    "path": "assets/gpu/ny-city-hd-05.ktx2",
+    "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+    "ktx2Sha256": "4389988a6258812a664e219b44e8c429b5e50c0d9ab99c484b085234b8c2bbec",
+    "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+    "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+    "matches": true,
+    "width": 1256,
+    "height": 1256,
+    "rows": [
+      {
+        "level": 0,
+        "bytes": 1577536,
+        "sha256": "c18e26444298a28ca75b814fe7b7dc995c9fea7e4f3818133bff7ed460bcc617"
+      },
+      {
+        "level": 1,
+        "bytes": 394384,
+        "sha256": "df2d586ff973f2f2c2fa655d275c8d70dccab3e16601f9c7c204f3e9ee580dc7"
+      },
+      {
+        "level": 2,
+        "bytes": 99856,
+        "sha256": "96c437a832d7b60a7308e1101cc33af368d45006bcbaeb38092de5b2bd88bcb1"
+      },
+      {
+        "level": 3,
+        "bytes": 25600,
+        "sha256": "5e697e3269ac5e310d367df1ab5a38642259cd03ccb96ab1cf32532d15e1c39e"
+      },
+      {
+        "level": 4,
+        "bytes": 6400,
+        "sha256": "7c56a211b989ab2acdb0b4da82f73aa4f8f54eaaea8dcb8781e7eaf38d119164"
+      },
+      {
+        "level": 5,
+        "bytes": 1600,
+        "sha256": "cd3c38266c9c5ef835b1c96bb62ba09e5f7022b02c60455feb42d32c23d7a7e6"
+      },
+      {
+        "level": 6,
+        "bytes": 400,
+        "sha256": "33b5969c1b8cf486efc2616e57e8469b87a0ecc220f6a08b7bd522b767c3b7fd"
+      },
+      {
+        "level": 7,
+        "bytes": 144,
+        "sha256": "547acdba9a635a1c380c5f3d9bca39eecb1697e67aba87bc306ee43e408cb0aa"
+      },
+      {
+        "level": 8,
+        "bytes": 16,
+        "sha256": "f6d7056f509db9a27f59469e1b44f789c0d16316b5e51edb444a8bcf87d0a864"
+      },
+      {
+        "level": 9,
+        "bytes": 16,
+        "sha256": "81541cd73fc2071d79c7536546d5244051734555d2d18e24da9b4f0ccc9d2c2e"
+      },
+      {
+        "level": 10,
+        "bytes": 16,
+        "sha256": "08403b4c7e9ee6335517a650cde89683ac092ddc3fbb5356c917dbb066ed6238"
+      }
+    ],
+    "rgbaSha256": "747c4610869947b2dd02c200d56829ae09a79da31ef95e342a98761fa4a04b39"
+  },
+  {
+    "path": "assets/gpu/ny-city-hd-06.ktx2",
+    "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+    "ktx2Sha256": "523eb439e60166aaa1aa017a60ff6c91eb1620f68b8a2f18c9ca0c70ca524200",
+    "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+    "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+    "matches": true,
+    "width": 1256,
+    "height": 1256,
+    "rows": [
+      {
+        "level": 0,
+        "bytes": 1577536,
+        "sha256": "21834708d90e0f4c00bb3179dcc4bdad28097ac8d965ceb0f8531bafca519345"
+      },
+      {
+        "level": 1,
+        "bytes": 394384,
+        "sha256": "53607365afcc02a20459ffeefa8ef7d44ec024260db0ab3351992296aa8dfa68"
+      },
+      {
+        "level": 2,
+        "bytes": 99856,
+        "sha256": "5bf1989c0b2458cda7096fc7b33085386db46359fb4de1663282149466f15eb1"
+      },
+      {
+        "level": 3,
+        "bytes": 25600,
+        "sha256": "471a79249bc656bee5904505da6b01ccf26e7ef945cb7b7a1416f6a0be5c2789"
+      },
+      {
+        "level": 4,
+        "bytes": 6400,
+        "sha256": "200903b66058cd2a86edd109791a15df4887de6eaaa7d08d8b39737798696f4b"
+      },
+      {
+        "level": 5,
+        "bytes": 1600,
+        "sha256": "e40a9722f717d9475e2704593fa648f5d01af57073d93a20eba7de7238fc0a8d"
+      },
+      {
+        "level": 6,
+        "bytes": 400,
+        "sha256": "4ec915953b29358703e94ee5a134a96b630802669b2e522fcda6dacc73da4115"
+      },
+      {
+        "level": 7,
+        "bytes": 144,
+        "sha256": "cc37ed33d2e596af2c25534f8d2df4f607095c72b398eed904823536efae3fd3"
+      },
+      {
+        "level": 8,
+        "bytes": 16,
+        "sha256": "1942176392c32b3cb14d3b42e9e26614ad5d8e00b9a7b35bacfa94f467000e1c"
+      },
+      {
+        "level": 9,
+        "bytes": 16,
+        "sha256": "a127815f2044b13da7041d20043c61dedde735c8807a7ee0f06f4e97cbd8475f"
+      },
+      {
+        "level": 10,
+        "bytes": 16,
+        "sha256": "7c9785f87817dd965f53d6664bcb31c0e5b66663b4d79c96357742cda6d81b9d"
+      }
+    ],
+    "rgbaSha256": "8e082836534271226e8a533b2d5be4c8fe1e8da14c43011e79d4463807fda941"
+  },
+  {
+    "path": "assets/gpu/ny-city-hd-07.ktx2",
+    "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+    "ktx2Sha256": "1eb4d847a166a4d172501be61093da57e6ee385e631f17feb9b9f36a151c706e",
+    "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+    "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+    "matches": true,
+    "width": 1256,
+    "height": 1256,
+    "rows": [
+      {
+        "level": 0,
+        "bytes": 1577536,
+        "sha256": "bbacbc3e114f984e88bc27a1848aa20ab66abbcc71e4b5325647a738bae35bfd"
+      },
+      {
+        "level": 1,
+        "bytes": 394384,
+        "sha256": "c9666797427e87f64cb2992688a1e338618e4424ef41e494d0289361677e69f8"
+      },
+      {
+        "level": 2,
+        "bytes": 99856,
+        "sha256": "d34240e310dc47dd214effb89d40eaae82afe29ac0de90c9f6fb7ede9291aa1b"
+      },
+      {
+        "level": 3,
+        "bytes": 25600,
+        "sha256": "62a1ac1efd74402d71d14626f00347082d14cf5ad2f411f994e2bd86a8d1c6b0"
+      },
+      {
+        "level": 4,
+        "bytes": 6400,
+        "sha256": "ff871b9eea579f05b09f32463844e50cdc33d42e5cca300a6bd6ac26a94c0613"
+      },
+      {
+        "level": 5,
+        "bytes": 1600,
+        "sha256": "05a412a639cc83efdab2faa1426bd52be3c88151b6a280a76a917ad7c7c2df02"
+      },
+      {
+        "level": 6,
+        "bytes": 400,
+        "sha256": "c3a48c5adadf99eba431efec329e441e2641b3868f6453f17592b85d90c696f2"
+      },
+      {
+        "level": 7,
+        "bytes": 144,
+        "sha256": "9c675e679771607bada989f8cbfafeb8d5138876fcd7942487e6731de0b5961e"
+      },
+      {
+        "level": 8,
+        "bytes": 16,
+        "sha256": "3b6f7ccf1e991ad8dbfd204838a2d0110ce7c4e1b5a8afe68db968371723a669"
+      },
+      {
+        "level": 9,
+        "bytes": 16,
+        "sha256": "91275683a3f6ef49a7b83bcf94598dc752566ce27fc2795da5f98ef8b08d6b65"
+      },
+      {
+        "level": 10,
+        "bytes": 16,
+        "sha256": "418fbb0fc81aec5b9f1eb8752f8603d5da0fc4bc61b385b8c34c4915597efdd8"
+      }
+    ],
+    "rgbaSha256": "476523154172c4e6d0bfdaabc4ba51c0e2635a5f7e361a7c060693ae7a2f849b"
+  },
+  {
+    "path": "assets/gpu/ny-city-hd-08.ktx2",
+    "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+    "ktx2Sha256": "0f4896ee67040d3c0848084bf59863c80bc9193a294acade382ee888d9cc1fed",
+    "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+    "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+    "matches": true,
+    "width": 1256,
+    "height": 1256,
+    "rows": [
+      {
+        "level": 0,
+        "bytes": 1577536,
+        "sha256": "ddad02d9759d0ab0689de9ecdf6e2251720bb8c02a8f5e6dd94e6a596febcc48"
+      },
+      {
+        "level": 1,
+        "bytes": 394384,
+        "sha256": "4bb320ef81697e622db1d6ea27e0b865df7c45d0d416e169be3930d58435ea00"
+      },
+      {
+        "level": 2,
+        "bytes": 99856,
+        "sha256": "eb0a18ca550fd50af86605a178ed4ed96f00d5c31fd71cc69be825c3eb65d4a3"
+      },
+      {
+        "level": 3,
+        "bytes": 25600,
+        "sha256": "afd629402cdb0e76265210e7a5a0412bc71e8c48b25c34add0d896712706d9fa"
+      },
+      {
+        "level": 4,
+        "bytes": 6400,
+        "sha256": "72222a9b27363474caa925eeb4e935a6d37c8ad0b9ddb3ca1bfa6d869050282c"
+      },
+      {
+        "level": 5,
+        "bytes": 1600,
+        "sha256": "52047271dc06be12c0e9eb581d34c4316b22f075457206fb45960f65b81069f7"
+      },
+      {
+        "level": 6,
+        "bytes": 400,
+        "sha256": "6abd59cd0c8041c4e2fa392304fc85f96a99642bb815e80d3fef90c0654f8b0a"
+      },
+      {
+        "level": 7,
+        "bytes": 144,
+        "sha256": "5c513184db28146e9a0b8162f088b38f8797ee31dfea70af7e459ff3e9466b0d"
+      },
+      {
+        "level": 8,
+        "bytes": 16,
+        "sha256": "6551140b0c21605d1026c66f53baca4a9ffa54a29500461cbc3f09172f8d23de"
+      },
+      {
+        "level": 9,
+        "bytes": 16,
+        "sha256": "abd9a3765dfaaeda1ed9b4a5ff6bced94c2cd2e3195e207b96154e2c13a21f9b"
+      },
+      {
+        "level": 10,
+        "bytes": 16,
+        "sha256": "dc1b48dd1ac3a0a6ba27608824551a5c37c689f97cc03e38e99920c59ddc4b95"
+      }
+    ],
+    "rgbaSha256": "7824a31d98b92f6fdff1f6c320a608462c6cb5ce2185449d62b75fdc9fd1feba"
+  }
+]

@@ -14,7 +14,18 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.84
+## Current build — 0.2.85
+
+Four more imagegen texture sheets sharpen New York masonry, graffiti,
+windows, shutters and signs. New York now has132 of186 tracked texture paths
+registered, with original masks and the Original graphics option preserved.
+All57 HD albedos have GPU-compressed variants. Static world batches fall
+193→159; compressed world residency rises13.62→21.34MiB. These are asset
+and batching measurements, not browser FPS. See [NY HD evidence](tools/NY-HD.md)
+and [saved generation prompts and assets](tools/hd-ny-285-prompts.json).
+All414 automated tests pass.
+
+Previous build (0.2.84):
 
 Original bail scripts now choose the fall, slide, get-up, board visibility
 and timed sounds. Recovery happens where the skater falls. Multiplayer

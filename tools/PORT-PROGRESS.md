@@ -12,20 +12,21 @@ weather, lamps and animated silhouettes. Detailed limits remain in the
 individual evidence documents and tests; live acceptance is not inferred.
 
 HD: Marseille153 source slots and128 skater paths were registered previously.
-The additional-park audit covers1549 source paths. Nineteen exactly match an
-existing restored image. The persistent plan has99 registered4×4 sheets;
-eight Hangar and fourteen School II sheets are admitted, covering377 source paths
-including aliases. Total new registrations are396;1153 additional paths and77
-planned sheets remain. All128 tracked Hangar and221 School II level/object paths now resolve to HD artwork. Final generated PNGs are copied unchanged. Functional blend colours
-and original transparency remain source data. See the generation briefs and
-`hd-additional-parks-layout.json`. Do not claim complete HD park coverage.
+The additional-park audit covers1549 source paths, including19 exact matches
+to existing restored images. Its99-sheet plan now admits30 sheets and531
+source paths. Hangar128 and School II221 tracked level/object paths resolve;
+New York132 of186 resolve, leaving four NY sheets. Across all additional
+parks1018 paths /69 sheets still await artwork. Generated PNGs are copied
+unchanged; functional blend colours and transparency remain source data.
+All57 HD albedos have compressed variants. See NY-HD.md for current memory
+costs, batching evidence and the unavailable live browser/FPS checks.
 
 Performance: camera and projection hot paths have paired CPU measurements,
 source-geometry parity fixtures, opaque atlas batching and independent
 render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
 controller acceptance remain unverified. Unused character GPU resources now release after the last local/remote body
 leaves; lifecycle regressions cover roster cycling and shared resources.
-All 49 current HD park/skater albedos now use KTX2 with hardware detection,
+All57 current HD park/skater albedos now use KTX2 with hardware detection,
 two workers and PNG fallback. Source masks and atlas insets are preserved.
 The pinned decoder and traced upload/disposal lifecycle pass automated checks;
 decoded samples were inspected. Real GPU appearance, memory and FPS remain
@@ -251,3 +252,24 @@ NATIVE-BALANCE.md records exact boundaries and remaining native ledge recovery,
 bail bytecode/selection, lean pose transforms, shared global RNG and full
 gameplay replay/scheduler limits. Turning, purchased stats, actors/career,
 remaining HD and live GPU/controller acceptance remain open.
+
+
+##0.2.84 Original bail graph and recovery
+
+Recovered22 roots /701 records, native selector boundary, nine missing poses,
+board masks, timed SFX and friction/gravity flags. Recovery now happens in
+place.198 selectors,6570 VM updates,144 friction cases and four recovery-input
+combinations match executed retail kernels. Manual captures explicitly
+control forward/crouch across128 cases.414 tests passed; CPU-only bounded bail
+costs are in NATIVE-BAILS.md. Full native collision/animation clocks, button
+mashing, dust/blood rendering, haptics and scene RNG scheduling remain open.
+
+##0.2.85 New York HD sheets05–08
+
+Four inspected built-in imagegen sheets add68 source mappings, with original
+alpha/functional data retained. All57 compressed files have source/encoded
+hash checks; all four new files match both decoder outputs at every BC7 mip
+and full RGBA. Current NY candidate batches193→159, unchanged8508 triangles.
+Static NY BC7/PNG world residency13.62→21.34MiB versus81.21MiB RGBA8. These are
+asset measurements, not FPS. NY-HD.md and hd-ny-285-prompts.json record the
+selected images, generation prompts, resource costs and remaining scope.
