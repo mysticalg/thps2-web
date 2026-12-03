@@ -121,9 +121,9 @@ broader decompile, remaining HD assets, gameplay, actors, SFX, career and
 other missing behavior remain active work.
 
 Recorded paired72-route CPU medians were0.05068ms/step before and0.05671ms
-with this change; p95 route averages0.09487→0.09186ms, worst0.15053→0.11699ms.
-Both versions had zero bails. Grounded steps16203→16655 and airborne
-steps1077→625. These bounded starts do not establish correctness for every
+with this change; p95 route averages0.09487â†’0.09186ms, worst0.15053â†’0.11699ms.
+Both versions had zero bails. Grounded steps16203â†’16655 and airborne
+steps1077â†’625. These bounded starts do not establish correctness for every
 carve or faster rendering. Dedicated720 normal/fakie approaches, both neutral
 and held point input, also reach the original guide and return to class0
 support. No new HD textures, shadow passes or render resources are introduced.
@@ -199,3 +199,28 @@ its FRU frame and ordinary air can apply mPitchAngle; the browser still uses
 its existing guide-to-upright render blend. Full native basis/pitch continuity,
 source-body probe distances, all carving routes and real browser/controller
 acceptance remain unproven.
+
+
+## Release0.2.104: deliberate uphill ride-outs
+
+Held forward in Traditional, or a held point direction in720, now requests a
+ride-out after five60Hz frames on the ground. At an ascending invisible guide
+crossing the velocity must be within45 degrees of the uphill direction in the
+last supported surface plane. Shallow along-coping approaches retain the guide
+and their travel component. The45-degree policy implements the user's requested
+angle restriction; it is not claimed as a recovered native threshold.
+
+PHYSICS.cpp DoOnGroundPhysics branch0x1646 uses held-Up age>=5 on an invisible
+air face, enters ordinary flight, subtracts quarter-speed normal.X/Z from
+velocity and halves vertical velocity. The port now applies that exit impulse
+once and disables guide recapture until ground contact. Existing guide flight
+cannot be cancelled by subsequent forward/trick input. Traditional Up can also
+be held while steering;720 still requires X to kick.
+
+69 focused physics/control/guide tests pass. New cases exercise original
+Marseille geometry, both modes, both along-coping directions, approach angles
+0/20/40/55/80 degrees and30/60/120Hz. A grounded approach uses ControlProfile
+inputs, including720 pointing without kick. Airborne-only input retains the
+guide. Earlier diagonal low-wide-air and native snap regression cases pass.
+This is CPU simulation evidence; physical controller feel and browser rendering
+remain unverified. The separate native body-frame/pitch research is unchanged.

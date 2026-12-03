@@ -624,3 +624,13 @@ playlist after extracting the supplied local MP4 audio. All eight MP3s pass
 full decoding; playlist and actual-game music control tests pass. No physics
 or rendering behavior changes in this release. Native air-frame research
 is preserved separately and the broader implementation goal remains active.
+
+## Release0.2.104: angle-gated bowl exits
+
+Held ground approach intent can select ordinary flight across the coping in
+both profiles. A45-degree uphill gate preserves shallow wide airs. The native
+held-Up exit impulse is applied once, while airborne trick inputs retain
+existing guided airs. See BOWL-COLLISION.md for evidence and limits. This
+release also includes the Full Throttle recording from0.2.103, whose Pages
+attempts failed on artifact discovery despite517 passing CI tests. Broader
+physics, HD, SFX, gameplay and native air-frame work remain active.

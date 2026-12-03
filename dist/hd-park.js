@@ -1,5 +1,5 @@
-import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.103';
-import {SHARED_HD_TEXTURES,ADDITIONAL_HD_REGIONS} from './hd-additional-parks.js?v=0.2.103';
+import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.104';
+import {SHARED_HD_TEXTURES,ADDITIONAL_HD_REGIONS} from './hd-additional-parks.js?v=0.2.104';
 export const HD_TEXTURES={
  'assets/marseille-df84dd24.png':'assets/hd/grass.png',
  'assets/marseille-517d83e8.png':'assets/hd/concrete.png',

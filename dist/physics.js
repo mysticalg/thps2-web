@@ -1,24 +1,24 @@
-import {guideAirSnap} from './air-snap.js?v=0.2.103';
-import {copingRelease} from './coping-air.js?v=0.2.103';
+import {guideAirSnap} from './air-snap.js?v=0.2.104';
+import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.104';
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.103';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.103';
-import {retailBailVelocity} from './bail-script.js?v=0.2.103';
-import {advanceWallride} from './wallride-motion.js?v=0.2.103';
-import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.103';
-import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.103';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.103';
-import {AirSteering} from './air-steering.js?v=0.2.103';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.103';
-import {advanceFreeAir} from './free-air.js?v=0.2.103';
-import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.103';
-import {SpecialMeter} from './special-meter.js?v=0.2.103';
-import {KickController} from './retail-kick.js?v=0.2.103';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.103';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.103';
-import {landingQuality} from './landing-quality.js?v=0.2.103';
-import {guideFacingHeading,skaterOrientation} from './skater-orientation.js?v=0.2.103';
-import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.103';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.104';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.104';
+import {retailBailVelocity} from './bail-script.js?v=0.2.104';
+import {advanceWallride} from './wallride-motion.js?v=0.2.104';
+import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.104';
+import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.104';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.104';
+import {AirSteering} from './air-steering.js?v=0.2.104';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.104';
+import {advanceFreeAir} from './free-air.js?v=0.2.104';
+import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.104';
+import {SpecialMeter} from './special-meter.js?v=0.2.104';
+import {KickController} from './retail-kick.js?v=0.2.104';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.104';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.104';
+import {landingQuality} from './landing-quality.js?v=0.2.104';
+import {guideFacingHeading,skaterOrientation} from './skater-orientation.js?v=0.2.104';
+import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.104';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 const wallrideCollisionFace=face=>wallrideSolidFace(face.surface);
@@ -341,7 +341,7 @@ export class SkaterPhysics {
     if(input.fakie&&!this.lastFakie&&!this.wallride)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2});this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
     if(this.grounded||this.grind){
-      this.straightPushTime=(input.transfer??(input.push&&Math.abs(input.turn||0)<.1))?(this.straightPushTime||0)+dt:0;
+      this.straightPushTime=(input.absolute?(input.transfer||(input.roll&&Number.isFinite(input.aimHeading))):(input.transfer??input.push))?(this.straightPushTime||0)+dt:0;
       this.airTransfer=this.straightPushTime>=5/60;
     }
     const transfer=!!this.airTransfer;
@@ -440,13 +440,22 @@ export class SkaterPhysics {
     }
     if(!this.grounded){
       const guide=this.world.airGuide(old,this.position);let enteredGuide=false;
-      if(guide&&this.guideEligible&&this.velocity.y>0&&!transfer&&!this.vertGuide){
+      if(guide&&this.guideEligible&&this.velocity.y>0&&!this.vertGuide){
+       if(transfer&&rideOutApproach(this.velocity,this.normal)){
+        // DoOnGroundPhysics source0x1646: held Up selects ordinary flight,
+        // subtracts a quarter speed along the curtain normal and halves rise.
+        // Intent is latched on the ground; airborne trick input cannot cancel an air.
+        const shove=this.velocity.length()/4;
+        this.velocity.x-=guide.normal.x*shove;this.velocity.z-=guide.normal.z*shove;this.velocity.y*=.5;
+        this.guideEligible=false;
+       }else{
         const front=new Vector3(0,0,-1).applyQuaternion(skaterOrientation(this.normal,this.heading,null,!!input.absolute));
         guide.heading=guideFacingHeading(guide.normal,this.heading,front);
         const entrySpeed=this.velocity.length(),entering=!this.vertGuide;
         this.vertGuide=guide;enteredGuide=true;this.position.copy(guide.point).addScaledVector(guide.normal,.04);this.velocity.projectOnPlane(guide.normal);
         // Rotate travel onto the vert guide without discarding the approach energy.
         if(entering&&this.velocity.lengthSq()>1e-8)this.velocity.normalize().multiplyScalar(entrySpeed);
+       }
       }
       if(this.vertGuide){
         const g=this.vertGuide,support=this.world.airGuideSupport(this.position,g);
