@@ -76,3 +76,9 @@ unchanged. music-import-303.json records provenance; music-validation-2103.json
 records probes and full decodes of all eight tracks. Playlist and actual-game
 control tests pass with the new selection. Shuffle includes the new track
 automatically. Audible browser/device playback remains unverified.
+
+Release0.2.105 adds fIREHOSE - Brave Captain as track nine from the supplied
+Downloads MP4. The stereo MP3 preserves its195.953197-second duration.
+music-import-305.json records provenance; music-validation-2105.json records
+full decoding of all nine files. Playlist and actual-game selection controls
+pass automated tests, including explicit Brave Captain playback requests.

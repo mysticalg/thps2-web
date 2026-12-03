@@ -48,6 +48,12 @@
       "title": "The Prodigy - Full Throttle (Remastered)",
       "path": "assets/music/full-throttle.mp3",
       "duration": 302.519728
+    },
+    {
+      "id": "brave-captain",
+      "title": "fIREHOSE - Brave Captain",
+      "path": "assets/music/brave-captain.mp3",
+      "duration": 195.953197
     }
   ]
 }

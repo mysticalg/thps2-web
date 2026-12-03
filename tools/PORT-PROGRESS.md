@@ -634,3 +634,10 @@ existing guided airs. See BOWL-COLLISION.md for evidence and limits. This
 release also includes the Full Throttle recording from0.2.103, whose Pages
 attempts failed on artifact discovery despite517 passing CI tests. Broader
 physics, HD, SFX, gameplay and native air-frame work remain active.
+
+## Release0.2.105: Brave Captain
+
+Added the supplied fIREHOSE recording to the shuffled streaming playlist.
+All nine MP3s decode fully and playlist control tests pass.0.2.104 deployed
+with519 passing CI tests and35 hosted changed files matching committed hashes.
+Animal Chin soundtrack source research is separate from this local import.

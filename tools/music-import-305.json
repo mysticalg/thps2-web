@@ -1,0 +1,22 @@
+{
+  "method": "Supplied Downloads MP4; ffmpeg libmp3lame VBR quality2, first audio, no video, stripped metadata and explicit artist/title; source unchanged.",
+  "tracks": [
+    {
+      "id": "brave-captain",
+      "sourceName": "fIREHOSE _Brave Captain_ (1986) Lyric Video.mp4",
+      "sourceSha256": "4f338e021468758c37fceac1944702829b5001f179a6fa79fa08b427084cad8e",
+      "sourceBytes": 53679507,
+      "sourceDuration": 195.953197,
+      "path": "assets/music/brave-captain.mp3",
+      "sha256": "6136c25a12a2546ad77c91a4c7973880ed1e7effe2abd0fdd06a2371ccd007ef",
+      "bytes": 4112816,
+      "duration": 195.953197,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    }
+  ]
+}
