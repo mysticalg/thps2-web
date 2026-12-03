@@ -21,7 +21,7 @@ export class ControlProfile {
   let x=(pressed('right')?1:0)-(pressed('left')?1:0)+(b(15)?1:0)-(b(14)?1:0),y=(pressed('brake')?1:0)-(pressed('push')?1:0)+(b(13)?1:0)-(b(12)?1:0);
   if(Math.abs(axis(0))>.18)x+=axis(0);if(Math.abs(axis(1))>.18)y+=axis(1);x=clamp(x,-1,1);y=clamp(y,-1,1);
   const arcade=this.mode==='720',transfer=arcade&&(pressed('transfer')||b(6)&&b(7));
-  const input={turn:arcade?0:x,push:arcade?pressed('kick')||b(2):y<-.25||b(7)||pressed('kick'),brake:arcade?(pressed('hardBrake')||b(6))&&!transfer:y>.4||b(6)||pressed('hardBrake'),
+  const input={steerVertical:clamp(Math.round(axis(1)*128),-128,127),steerAxis:clamp(Math.round(axis(0)*128),-128,127),steerLeft:!!(pressed('left')||b(14)),steerRight:!!(pressed('right')||b(15)),turn:arcade?0:x,push:arcade?pressed('kick')||b(2):y<-.25||b(7)||pressed('kick'),brake:arcade?(pressed('hardBrake')||b(6))&&!transfer:y>.4||b(6)||pressed('hardBrake'),
    manualExit:pressed('hardBrake')||b(6),crouch:pressed('jump')||b(0),flip:pressed('flip')||(arcade?b(7)&&!transfer:b(2)),grab:pressed('grab')||b(1),grind:pressed('grind')||b(3),manual:pressed('manual')||b(11),fakie:b(4)||b(5),nollie:pressed('nollie')||b(10),
    spinRate:arcade?0:x*5.2,absolute:arcade,balance:x,balanceY:y,roll:arcade?Math.hypot(x,y)>.22:y<-.25,transfer:arcade?transfer:y<-.25&&Math.abs(x)<.1};
   const bits=(y<-.25?1:0)|(y>.25?2:0)|(x<-.3?4:0)|(x>.3?8:0);input.direction=[0,1,2,2,3,5,7,7,4,6,8,8,4,6,8,8][bits];

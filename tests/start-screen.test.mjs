@@ -31,6 +31,14 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
  return {elements,modeButtons,storage,errors,loadedTextures,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
+test('native ground traces drive the actual game heading, input accumulator and neutral recovery',async()=>{
+ const app=await boot('hawk',undefined,'original',{map:'marseille'}),g=app.game,p=g.physics,e=JSON.parse(fs.readFileSync(new URL('retail-ground-steering-evidence.json',import.meta.url)));app.elements.get('start-button').onclick();
+ const face=p.world.faces.find(f=>f.normal.y>.999&&f.triangle.getArea()>10&&!(f.flags&(64|128))&&!(f.surface&256)),spot=face.triangle.getMidpoint(new THREE.Vector3()).add(new THREE.Vector3(0,.06,0));
+ for(const trace of e.traces){g.respawn();p.position.copy(spot);p.normal.set(0,1,0);p.heading=0;p.speed=0;p.velocity.set(0,0,0);p.grounded=true;p.groundFace=face;p.steering.setting=trace.setting;let heading=0;
+  for(const row of trace.rows){const i=row.input;g.step({turn:i.left?-1:i.right?1:i.axis/128,steerAxis:i.axis,steerLeft:i.left,steerRight:i.right,brake:i.brake},1/30);heading-=(row.after.lean>>12)*Math.PI*2/4096;assert.equal(p.steering.lean,row.after.lean);assert.equal(p.steering.turning,row.after.turning);assert.equal(p.steering.sharp,row.after.sharp);assert(Math.abs(p.heading-heading)<1e-8);assert(p.grounded);}
+ }assert.equal(app.errors.length,0);
+});
+
 test('authored bail scripts recover in place, change pose and board mask, share the mask online and restore kicking',async()=>{
  const app=await boot('hawk',undefined,'original',{map:'marseille'}),g=app.game,p=g.physics,origin=p.position.clone(),clips=new Set(),sounds=new Set();
  app.elements.get('start-button').onclick();

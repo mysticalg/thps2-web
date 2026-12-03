@@ -14,7 +14,18 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.86
+## Current build — 0.2.87
+
+Traditional ground steering now uses the original analogue/digital turn-rate
+accumulator, neutral decay and sharp-turn range. Neutral coasting on a
+Marseille bank also keeps its travel direction through a fakie-frame flip.
+The requested720 controls retain their separate point-steering behavior.
+See [native steering evidence, bank regression and CPU costs](tools/GROUND-STEERING.md).
+All421 automated tests pass.
+Full native air/braking/animation behavior and live GPU/controller acceptance
+remain open.
+
+Previous build (0.2.86):
 
 New York now has all186 tracked level/object texture paths registered across
 twelve imagegen sheets. Original masks, blend-only colour data and Original

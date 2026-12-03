@@ -375,3 +375,17 @@ props, separate skies, shadows, framebuffers and driver overhead; source-world
 sky cells may remain included. Actual GPU/FPS remains unverified. Reproduce
 using audit_ny_hd_286.mjs; see NY-HD.md, ny-hd-gpu-decoder-286.json and
 render-asset-budget-0.2.86.json for resource and decoder evidence.
+
+
+## Ground steering and neutral bank coasting,0.2.87
+
+A paired48-context Marseille workload measures11520 fixed120Hz steps per
+version. Median route-average CPU0.04008→0.04382ms/step; p95 average
+0.06029→0.06145ms; worst average0.07101→0.09104ms. Instrumentation, movement
+and collision are included; scene construction, camera, rendering, skinning,
+shadows, audio, network and GPU are excluded. These are not FPS/peak latency.
+No new graphics resource or pass. The bounded routes record finite outputs,
+zero bail events, and a reduction in maximum grounded direction change from
+1.40943 to0.40943 radians. They do not prove every bowl/lip route is fixed.
+See GROUND-STEERING.md and ground-steering-cpu-0.2.87.json for hashes, machine,
+native/input boundaries, the captured neutral-fakie regression and all routes.

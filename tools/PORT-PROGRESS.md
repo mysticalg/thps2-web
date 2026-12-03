@@ -231,7 +231,7 @@ See HANGTIME-LIP.md. Native guided integration/frame ordering, turning and
 spin-count gates, rail/manual balance, purchased stats, other actors/career,
 remaining HD and actual browser/controller acceptance remain open.
 
-Next native turning entry:80017770. State2, or state1 with tagged1968, uses
+Remaining native air-turning entry:80017770. State2, or state1 with tagged1968, uses
 GetStat(4) at80017800 and a spin-count lookup/fallback before rotating at
 80017938. Preserve these guards when replacing the current input adaptation.
 Candidate stat7 callers include800160bc/800163a4; stat9 callers include
@@ -287,3 +287,29 @@ actual browser FPS or source-art identity in newly generated fine detail.
 Other parks still have964 paths /65 sheets awaiting artwork. Native gameplay,
 actors/career, audio, full collision/animation/scheduler parity and live GPU/
 controller acceptance remain open. See NY-HD.md and hd-ny-286-prompts.json.
+
+
+##0.2.87 Original ground input accumulation and bank travel
+
+Traditional ground turns now use actual retail analogue targets, digital ramp
+rates,26-unit entry cutoff, neutral decay and31-unit vertical sharp-turn
+threshold.1632 controlled input cases and1080 consecutive source ticks match
+executed80014eb0..80015464. The actual game harness matches1080 ground tick
+headings and flags.720 custom point steering is separate. Partial steering
+phase/rate/raw controls are replayed. The ground adapter uses preset0 from
+the image; saved turning/board settings and owner-state carryover remain open.
+
+The long Marseille workload exposed a stale-yaw bug after neutral input:
+a fakie frame flip could reverse bank coasting. The supported travel frame
+is now retained at zero turn rate; a captured object186 regression checks
+direction and tangent velocity. Paired48-context measurements retain finite
+motion and zero bail events; worst grounded velocity-direction change
+1.40943→0.40943 radians in those starts. No full original trajectory claim.
+GROUND-STEERING.md records CPU costs and exact source/test boundaries.
+
+Next related native work: CalcAnimLeanFrame800144f4 and its frame interpolation
+helper80014490, including mirrored/crouched lean clips and truck squeaks.
+Full air-spin/stat/count gating at80017770, matrix/GTE rotation at8001d180,
+braking acceleration, tap turns and global30Hz owner scheduling remain open.
+Other actors/career, SFX,964 remaining additional-park HD paths /65 sheets and
+live GPU/controller acceptance remain part of the unchanged broad goal.

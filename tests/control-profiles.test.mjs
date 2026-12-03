@@ -12,6 +12,10 @@ test('Traditional retains Up/RT kicking, X flips, Down braking and left/right ai
  const c=new ControlProfile('traditional'),p=pad();p.axes=[1,-1,0,0];p.buttons[2].pressed=true;let input=c.read({pad:p});assert(input.push&&input.flip);assert.equal(input.spinRate,5.2);assert.equal(input.turn,1);assert.equal(input.aimHeading,undefined);
  p.axes=[0,1,0,0];input=c.read({pad:p});assert(input.brake&&!input.push);
 });
+
+test('Traditional preserves raw signed analogue steering separately from digital left/right',()=>{
+ const c=new ControlProfile('traditional'),p=pad();p.axes[0]=.5;let input=c.read({pad:p});assert.equal(input.steerAxis,64);assert(!input.steerLeft&&!input.steerRight);p.buttons[14].pressed=true;input=c.read({pad:p});assert(input.steerLeft&&!input.steerRight);assert.equal(input.steerAxis,64);p.axes[0]=-1;assert.equal(c.read({pad:p}).steerAxis,-128);p.axes[0]=1;assert.equal(c.read({pad:p}).steerAxis,127);p.axes[1]=31/128;assert.equal(c.read({pad:p}).steerVertical,31);p.axes[1]=30/128;assert.equal(c.read({pad:p}).steerVertical,30);
+});
 test('720 points the body once, then a held direction stops turning on the ground or in the air',()=>{
  for(const air of [false,true]){const p=new SkaterPhysics(new World(air?[]:flat)),c=new ControlProfile('720'),controller=pad();p.respawn(new Vector3(0,air?100:0,0),0);p.grounded=!air;controller.axes[0]=1;
   for(let i=0;i<60;i++)p.step(1/120,c.read({pad:controller,heading:p.heading}));assert(Math.abs(p.heading+Math.PI/2)<1e-9);

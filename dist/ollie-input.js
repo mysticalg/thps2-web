@@ -1,6 +1,6 @@
 // Raw button state becomes a one-shot ollie action on release. Physics also
 // accepts semantic jump actions for deterministic replay of skating routes.
-import {JUMP_CHARGE_SECONDS} from './skating-constants.js?v=0.2.86';
+import {JUMP_CHARGE_SECONDS} from './skating-constants.js?v=0.2.87';
 export class OllieInput {
   constructor(){this.reset();}
   reset(){this.held=false;this.crouching=false;this.holdTime=0;this.releaseGrace=0;}
