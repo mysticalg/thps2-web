@@ -14,7 +14,15 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.70
+## Current build — 0.2.71
+
+School II now places the five original bells and handles their wallride
+trigger sequences, original gap scoring, sounds and one-shot goal counter.
+The recovered gap engine matches372 executed retail operations. Other School II
+career mechanisms and secret-area scripts remain unfinished. See
+[source evidence and limits](tools/SCHOOL-II.md).
+
+Previous build (0.2.70):
 
 Recovered150 original collectibles across the parks: cash, S-K-A-T-E, tapes,
 local items and Warehouse point bonuses. Five career parks now use their
@@ -26,7 +34,7 @@ unfinished. All343 automated tests pass. See [pickup evidence and limits](tools/
 Previous build (0.2.69):
 
 Four more imagegen sheets restore64 School II texture paths: walls, glazing,
-murals, signs, gates and other details. School II coverage is136 of221 main
+murals, signs, gates and other details. School II coverage is136 of221 level/object
 texture paths. All43 current HD park/skater images have GPU-compressed versions
 with PNG fallback. Static School II draw groups fall192→142; calculated texture
 mips are31.18MiB compressed plus remaining PNG versus120.99MiB RGBA8.

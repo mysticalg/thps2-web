@@ -247,4 +247,4 @@ files are in assets/gpu with encoding/source hashes in the compression evidence.
 Decoded06 and08 samples were also inspected. Sixteen of99 planned sheets are
 now admitted: eight Hangar and eight School II.306 additional paths are
 registered, including19 exact prior-image matches;1243 paths and83 sheets
-remain. School II now has136 of221 main-park paths restored.
+remain. School II now has136 of221 level/object paths restored.

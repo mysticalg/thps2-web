@@ -36,8 +36,8 @@ Hangtime and pipe routes and reconstructed secret switches. An ordinary
 complete player playthrough and remaining dynamic motion still need checking.
 All150 static TRG pickups now render and collect across the available parks.
 The five career parks use original score/SKATE/local-item/tape goals.
-Non-Hangar object/trick/gap goals, dynamic actors and linked secret-area scripts
-remain unfinished; showing their recovered goal labels does not implement them.
+School II bells and authored gap commands now work; remaining non-Hangar
+object/trick/gap goals, dynamic actors and linked secret-area scripts remain unfinished; showing their recovered goal labels does not implement them.
 The TRG data and object prototypes are preserved for continued reconstruction.
 
 Physics: automated routes cover many airs, transitions, rails, lips, fakie,
@@ -92,7 +92,7 @@ parity, exact linking scheduler, campaign/gap identities and ordinary controller
 acceptance remain open. See SCORING.md.
 
 Release0.2.69 adds School II sheets05–08 with64 further source paths, taking
-main-park coverage to136/221. All43 current HD albedos have GPU variants.
+level/object coverage to136/221. All43 current HD albedos have GPU variants.
 Static School II groups192→142; calculated BC7-plus-remaining-PNG mips
 23.98→31.18MiB, compared with120.99MiB RGBA8 for the new art. These are asset
 budgets, not live GPU measurements. HD production, campaign/scripts and actual
@@ -103,3 +103,15 @@ five career goal tables. Cash persists per map; source letters/tapes/local
 items no longer award invented500 points. Warehouse point bonuses use the
 queue and absolute source pitches. Repeated item geometry/materials are shared.
 See PICKUPS.md for source evidence, tests and remaining script/campaign limits.
+
+Release0.2.71 adds the retail20-slot gap command/state engine, matched against
+372 executed operations. School II loads121 gap commands/43 definitions and
+five original bell actors. Both approach pairs and one-shot pulses count the
+Wallride5Bells goal; short physical approaches pass at all five bells, plus an
+actual game-loop route checks scoring/audio/visual reset. Full School II career
+bookkeeping and remaining linked scripts stay open. See SCHOOL-II.md.
+
+Coverage wording correction: School II's221 paths are the level/object union,
+not main geometry alone. Current restoration is130/207 main paths and7/17
+object-library paths, with one shared path:136/221 unique combined paths.
+No coverage is added by the bell/gap implementation itself.

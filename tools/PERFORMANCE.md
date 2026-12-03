@@ -161,3 +161,14 @@ scalar math, avoiding per-item temporary vectors. Game-loop tests assert actual
 geometry/material identity across repeated pickups. No new shadow passes or HD
 albedo files are introduced. Actual browser draw/frame costs remain unverified;
 this resource sharing is not a measured FPS claim.
+
+## School II rules (0.2.71)
+
+The121-command gap adapter rejects distant bounds before allocating triangle
+query vectors. CPU-only sampling at a held spawn point and a bell contact on
+the recorded FX-8320 measured about0.009/0.011ms median per rule step, with
+0.010/0.014ms sampled p95. A regression process was running concurrently.
+This measures rule stepping only, not whole-game CPU/GPU FPS or driver behavior.
+See school-rules-cpu-0.2.71.json and benchmark_school_rules.mjs. Five original
+bell actors add60 source triangles. Particle shatter and full native contact
+ordering remain incomplete; actual rendering/performance acceptance is open.

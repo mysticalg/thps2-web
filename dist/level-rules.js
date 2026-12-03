@@ -1,4 +1,4 @@
-import {SCALE} from './physics.js?v=0.2.70';
+import {SCALE} from './physics.js?v=0.2.71';
 import {Vector3,Triangle,Ray} from './vendor/three.module.js';
 
 // Swept board/body contact with the original script object's bounds. Inputs are world units.
@@ -20,6 +20,7 @@ export class HangarRules {
     this.reset();
   }
   gapContact(objects,from,to){
+    if(!objects.some(object=>crossesBox(from,to,object.bounds,.2,.2)))return false;
     const start=new Vector3(...from),end=new Vector3(...to),direction=end.clone().sub(start),distance=direction.length();
     const ray=new Ray(start,direction.clone().normalize()),hit=new Vector3(),nearest=new Vector3();
     for(const object of objects){
@@ -65,7 +66,7 @@ export class HangarRules {
         this.activeGaps.delete(gap.gapId);this.cooldowns.set(gap.gapId,this.time+1);
         this.pendingGaps.add(gap.gapId);
         if(isGrind&&/^(?:(?:BS|FS) )?(?:Fakie )?Nosegrind$/i.test(grindName)&&/^(?:(?:BS|FS) )?(?:Fakie )?Nosegrind$/i.test(active.grindName))this.pendingGaps.add('nosegrind');
-        this.events.push({type:'gap',gap});
+        this.events.push({type:'gap',gap,lock:isGrind?2:0},{type:'sound',alias:161,volume:8192,pitch:0});
       }else if(!active||active.sourceHash!==gap.sourceHash){
         this.activeGaps.set(gap.gapId,{sourceHash:gap.sourceHash,time:this.time,grindName});
       }

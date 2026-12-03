@@ -1,0 +1,17 @@
+{
+  "method": "CPU rule step only, all121 School II gap commands, static point held at spawn or bell;4 warm batches omitted per case; a concurrent regression process may affect timing. Excludes physics, renderer, audio and GPU. Not a FPS measurement.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "rows": [
+    {
+      "name": "spawn",
+      "medianMs": 0.008636999999999943,
+      "p95Ms": 0.009632599999999911
+    },
+    {
+      "name": "bell contact",
+      "medianMs": 0.010780399999999985,
+      "p95Ms": 0.013559600000000047
+    }
+  ]
+}

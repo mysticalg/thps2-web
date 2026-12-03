@@ -32,6 +32,8 @@ jobs:
           node --check dist/trick-queue.js
           node --check dist/landing-quality.js
           node --check dist/collectibles.js
+          node --check dist/retail-gaps.js
+          node --check dist/school-rules.js
           node --check dist/rails.js
           node --check dist/level-rules.js
           node --check dist/level-animation.js
