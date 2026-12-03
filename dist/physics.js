@@ -436,7 +436,8 @@ export class SkaterPhysics {
       // Low-speed sideways vert cannot keep discarding its downhill velocity.
       // Carry that slip until the board turns down the fall line or regains grip.
       const unsupported=steep*Math.min(1,Math.max(0,(6-Math.abs(this.speed))/4));
-      this.vertSlip.addScaledVector(sideGravity,dt*unsupported).multiplyScalar(Math.exp(-(4*(1-steep)+8*fast*contour)*dt));
+      // Damp carried slip before adding this tick's full gravity projection.
+      this.vertSlip.multiplyScalar(Math.exp(-(4*(1-steep)+8*fast*contour)*dt)).addScaledVector(sideGravity,dt*unsupported);
       this.velocity.add(this.vertSlip).addScaledVector(sideGravity,dt*(1-unsupported));
       this.position.addScaledVector(this.velocity,dt);
       const allowance=Math.max(.9,Math.abs(this.velocity.y*dt)+.45);

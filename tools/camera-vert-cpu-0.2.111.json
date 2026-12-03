@@ -7,16 +7,16 @@
   "sceneSha256": "469688562ab3b4444784b739e8bd532476381adb2b92de611b63ad0fc8d01837",
   "candidateSha256": {
     "arcade-camera.js": "b549d1234dfb24017456af70eea0d07e82d33fc265da56633db4746dcb46882c",
-    "physics.js": "f879815af5ea1dc14e96444e0515ce15609a7e8aafc0cf12d95497276599063b",
+    "physics.js": "29676b454911b7042f6e80a4cc2e6a93300aa6960fb2d706af013782f4ff8a2c",
     "skating-constants.js": "69f0722a55fb4f61e87c2acc3e86f118be0df4345678d49b7f7de1a62d103068",
     "skating-replay.js": "f51e827db0958202a257e7f007cac65a7dce306113d57ca51f64f5ab3607b95d"
   },
   "baseline": {
-    "cpuMsPerFrame": 0.0328125,
+    "cpuMsPerFrame": 0.03229166666666667,
     "frames": 1920,
     "castsPerFrame": 1.5,
     "minZoom": 0.012846957698059252,
-    "zoomTravelPerRoute": 3.975026487011566,
+    "zoomTravelPerRoute": 3.9750238866196703,
     "hardRetractions": 115,
     "maxStep": 6.0204571173336845,
     "maxAngle": 0.014464391928168887,
@@ -44,18 +44,18 @@
       ]
     },
     "samples": [
-      0.017252604166666668,
-      0.020377604166666667,
-      0.018359375
+      0.018359375,
+      0.017317708333333334,
+      0.0203125
     ],
     "median": 0.018359375
   },
   "candidate": {
-    "cpuMsPerFrame": 0.09739583333333333,
+    "cpuMsPerFrame": 0.12239583333333333,
     "frames": 1920,
     "castsPerFrame": 4.68125,
     "minZoom": 0.9999999999999996,
-    "zoomTravelPerRoute": 2.478572902475662e-14,
+    "zoomTravelPerRoute": 2.4438784329561258e-14,
     "hardRetractions": 0,
     "maxStep": 1.8994029448949052,
     "maxAngle": 0.15116939863707077,
@@ -85,11 +85,11 @@
       "avoidTarget": 0.785
     },
     "samples": [
-      0.0478515625,
+      0.05084635416666667,
       0.04778645833333333,
-      0.06510416666666667
+      0.048828125
     ],
-    "median": 0.0478515625
+    "median": 0.048828125
   },
   "motion": [
     {
@@ -143,12 +143,12 @@
         "steepTicks": 480,
         "airTicks": 0,
         "bails": 0,
-        "minSpeed": 3.35413438962643,
-        "endSpeed": 3.35413438962643,
+        "minSpeed": 3.35439299295516,
+        "endSpeed": 3.35439299295516,
         "endPosition": [
-          -30.276790361097696,
-          2.8136040233426285,
-          77.29269705970577
+          -30.276701965017097,
+          2.813072079469007,
+          77.29254296896598
         ]
       }
     },

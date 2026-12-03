@@ -12,7 +12,9 @@ added only one tick of across-board gravity. The next tick discarded that
 side velocity. At low speed this permitted an almost stationary sideways
 pose on vert. `vertSlip` now carries the downhill component between ticks,
 rotates with connected support changes, and transfers into forward speed
-when the board turns down the fall line. Air/lip/grind/wallride transitions
+when the board turns down the fall line. Damping precedes the new gravity
+contribution, preserving the captured native first-tick acceleration.
+Air/lip/grind/wallride transitions
 clear that supported accumulator; flight keeps the existing total velocity.
 Respawn/bail clear it and replay snapshots preserve it.
 
@@ -59,7 +61,7 @@ frame. Neither version left a blocked final line of sight. The candidate
 changes elevation more actively: maximum angular movement is 0.151 rad/frame
 versus 0.0145. This is not proof of smooth behavior at every map location.
 
-Paired process CPU medians were 0.0184 ms/frame before and 0.0479 after on
+Paired process CPU medians were 0.0184 ms/frame before and 0.0488 after on
 this FX-8320 host; casts/frame rose from 1.5 to 4.68. These exclude GPU,
 rendering, shadows, texture work, audio and multiplayer. No graphics assets,
 meshes, textures or render passes were added. Browser access is unavailable
