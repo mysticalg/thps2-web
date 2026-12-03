@@ -465,3 +465,24 @@ quarter-normal orientation, whole collision/state scheduling and wallie/bail
 parity remain open; probe/runtime limits are in WALLRIDES.md.897 remaining
 additional-park HD paths /61 sheets and the broader SFX/gameplay/environment/
 career/live GPU/controller work remain in the unfinished goal.
+
+
+##0.2.96 Free Skate stat presets and six-track streaming playlist
+
+477 regression tests pass.
+
+Start/pause stat controls edit nine implemented abilities per skater, persist
+across parks, preserve native Special/switch/cap arithmetic and stay disabled
+in Arcade. Landing is clearly Fixed pending its native owner. Replay retains
+presets; reset restores original values. Special meter requirements remain.
+
+The six supplied WAV/MP4 recordings were converted to stereo VBR MP3; each
+passes full decode/duration/hash checks. A single streaming audio element
+supplies track selection, next/previous, auto-advance/wrap, volume, saved
+manual pause and explicit autoplay/error recovery, independently of SFX.
+No eager playlist decoding, new GPU resource or per-frame music loop.
+Details, source names, hashes, costs and testing limits are in
+FREE-STATS-MUSIC.md and music-*-296.json. The unfinished collision-face audit
+is preserved in a named stash, including the unresolved Marseille ramp-spawn
+experiment; it is not shipped. Broad native/HD/SFX/gameplay/environment/career
+and real browser/controller/GPU acceptance remain in the unfinished goal.

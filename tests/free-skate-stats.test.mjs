@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {CharacterStats,retailStat} from '../dist/character-stats.js';import {CHARACTER_STAT_DATA as data} from '../dist/character-stat-data.js';import {FreeSkateStats} from '../dist/free-skate-stats.js';import {World,SkaterPhysics} from '../dist/physics.js';import {skatingSnapshot,restoreSkatingSnapshot} from '../dist/skating-replay.js';
+test('custom abilities retain native Special/switch/cap arithmetic and cached contexts without changing the roster',()=>{
+ const before=JSON.stringify(data),abilities=[10,9,8,7,6,5,4,3,2,1];for(const character of Object.keys(data.skaters)){const model=new CharacterStats(character,{abilities});for(const special of [false,true])for(const switched of [false,true]){const mirrored=model.profile.naturalMirrored!==switched,stats=model.get(special,mirrored);assert.deepEqual(stats.values,abilities.map((_,i)=>retailStat(i,[...abilities,...model.profile.abilities.slice(10)],{special,switched})));assert.equal(model.get(special,mirrored),stats);}}
+ assert.equal(JSON.stringify(data),before);
+});
+test('per-skater settings persist independently, clamp malformed values and restore original values',()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)},a=new FreeSkateStats(storage);a.set('hawk',[20,-1,5.8,...Array(7).fill(9)]);assert.deepEqual(a.get('hawk').slice(0,3),[10,1,6]);assert.deepEqual(a.get('mullen'),data.skaters.mullen.abilities.slice(0,10));const b=new FreeSkateStats(storage);assert.deepEqual(b.get('hawk'),a.get('hawk'));b.reset('hawk');assert.deepEqual(b.get('hawk'),data.skaters.hawk.abilities.slice(0,10));a.set('__proto__',Array(10).fill(10));assert.equal(Object.getPrototypeOf(a.edits),Object.prototype);
+});
+test('custom physics stats survive respawn/replay while the Special meter retains its requirement',()=>{
+ const p=new SkaterPhysics(new World([]));p.setStatAbilities(Array(10).fill(10));const original=p.characterStats;p.setStatAbilities(Array(10).fill(10));assert.equal(p.characterStats,original);assert.equal(p.stats.speed,100);assert(!p.special.active);const snapshot=skatingSnapshot(p),copy=new SkaterPhysics(new World([]));restoreSkatingSnapshot(copy,snapshot);assert.deepEqual(copy.stats.values,p.stats.values);assert.deepEqual(copy.characterStats.abilities,p.characterStats.abilities);p.setStatAbilities(null);assert.equal(p.stats.speed,60);assert(!p.special.active);
+});

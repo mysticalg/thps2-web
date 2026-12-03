@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "down-2-tha-last-roach",
+      "title": "Down 2 Tha Last Roach",
+      "path": "assets/music/down-2-tha-last-roach.mp3",
+      "duration": 470.72
+    },
+    {
+      "id": "eazy-duz-it",
+      "title": "Eazy-Duz-It",
+      "path": "assets/music/eazy-duz-it.mp3",
+      "duration": 259.668753
+    },
+    {
+      "id": "real-muthaphuckkin-gs",
+      "title": "Eazy-E - Real Muthaphuckkin G's",
+      "path": "assets/music/real-muthaphuckkin-gs.mp3",
+      "duration": 286.394921
+    },
+    {
+      "id": "so-what-cha-want",
+      "title": "Beastie Boys - So What Cha Want",
+      "path": "assets/music/so-what-cha-want.mp3",
+      "duration": 219.219592
+    },
+    {
+      "id": "the-power-of-equality",
+      "title": "The Power of Equality",
+      "path": "assets/music/the-power-of-equality.mp3",
+      "duration": 243.541043
+    },
+    {
+      "id": "painkiller",
+      "title": "Judas Priest - Painkiller",
+      "path": "assets/music/painkiller.mp3",
+      "duration": 368.43102
+    }
+  ]
+}

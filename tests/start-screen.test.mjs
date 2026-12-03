@@ -13,12 +13,14 @@ import {RetailRandom} from '../dist/retail-balance.js';
 import {AirSteering} from '../dist/air-steering.js';
 const dist=new URL('../dist/',import.meta.url),source=fs.readFileSync(new URL('game.js',dist),'utf8'),html=fs.readFileSync(new URL('index.html',dist),'utf8');
 class Element {
- constructor(){this.hidden=false;this.value='';this.textContent='';this.disabled=false;this.checked=false;this.style={};this.dataset={};this.children=[];this.classList={add(){},remove(){},toggle(){}};}
- replaceChildren(...children){this.children=children;}get options(){return this.children;}setAttribute(){}addEventListener(){}focus(){}
+ constructor(){this.hidden=false;this.value='';this.textContent='';this.disabled=false;this.checked=false;this.style={};this.dataset={};this.children=[];this.listeners=new Map();this.paused=true;this.classList={add(){},remove(){},toggle(){}};}
+ replaceChildren(...children){this.children=children;}get options(){return this.children;}setAttribute(){}focus(){}
+ addEventListener(name,fn){this.listeners.set(name,fn);}removeEventListener(name){this.listeners.delete(name);}emit(name){this.listeners.get(name)?.();}
+ play(){this.paused=false;this.playCalls=(this.playCalls||0)+1;return Promise.resolve();}pause(){this.paused=true;}load(){this.loadCalls=(this.loadCalls||0)+1;}removeAttribute(name){delete this[name];}
  getContext(){return {createRadialGradient:()=>({addColorStop(){}}),fillRect(){},fillText(){}};}
 }
 async function boot(saved='mullen',savedControls,graphics='hd',options={}){
- const elements=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()])),events=new Map(),storage=new Map([['thps2-character-qa',saved],['thps2-controls-qa',savedControls],...(options.savedEntries||[])]),errors=[];
+ const elements=new Map([...html.matchAll(/<[^>]*\bid="([^"]+)"[^>]*>/g)].map(m=>{const el=new Element();el.hidden=/\bhidden\b/.test(m[0]);return [m[1],el];})),events=new Map(),storage=new Map([['thps2-character-qa',saved],['thps2-controls-qa',savedControls],...(options.savedEntries||[])]),errors=[];
  const modeButtons=['free','session'].map(mode=>{const el=new Element();el.dataset.mode=mode;return el;});
  const document={getElementById:id=>{assert(elements.has(id),id);return elements.get(id);},createElement:()=>new Element(),querySelectorAll:selector=>selector==='[data-mode]'?modeButtons:[],addEventListener(){}};
  let frame,pad,blocked,release,failTexture,audio;const loadedTextures=[];
@@ -32,12 +34,26 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  vm.runInNewContext(source.replace(/^import .+? from '.+?';\r?\n/gm,''),context,{filename:'game.js'});
  const flush=async predicate=>{for(let i=0;i<(options.gpu?5000:200)&&!predicate();i++)await(options.gpu?pause(2):setImmediate());assert(predicate(),'initialization or character change should settle');};
  await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
- return {elements,modeButtons,storage,errors,loadedTextures,game:context.window.game,audio:()=>audio,flush,frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
+ return {elements,modeButtons,storage,errors,loadedTextures,game:context.window.game,audio:()=>audio,flush,key:(name,event)=>events.get(name)?.(event),frame:ms=>frame(ms),pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
 test('all skaters display recovered crouched lean poses with held multiplayer frames and finite skinning',async()=>{
  const app=await boot('hawk',undefined,'original',{map:'marseille'}),g=app.game,p=g.physics,select=app.elements.get('character-select');app.elements.get('start-button').onclick();
  for(const option of select.options){select.value=option.value;await select.onchange();p.position.set(29.3458333333,3.3975,6.6916666667);p.normal.set(0,1,0);p.grounded=true;p.speed=0;p.velocity.set(0,0,0);g.step({turn:1,crouch:true},.6);assert(p.leanPose.active,option.value);assert([9,10].includes(p.leanPose.clip));assert.equal(g.multiplayer.latest.clip,'clip-'+p.leanPose.clip);assert.equal(g.multiplayer.latest.rate,0);assert.equal(g.multiplayer.latest.phase,p.leanPose.frame/30);const avatar=g.scene.children[1];avatar.traverse(m=>{if(m.isMesh)assert([...m.geometry.attributes.position.array].every(Number.isFinite));});}
  assert(!app.audio().calls.some(c=>c[0]==='trick-232'),'stationary trucks stay silent');assert.equal(app.errors.length,0);
+});
+
+test('Free Skate stats edit real physics, survive start and character changes, and restore the source profile',async()=>{
+ const app=await boot('hawk',undefined,'original'),p=app.game.physics;app.elements.get('stats-button').onclick();assert(!app.elements.get('stats-screen').hidden);assert(app.elements.get('stat-5').disabled,'landing rules are explicitly fixed in this build');
+ app.elements.get('stat-3').value='10';app.elements.get('stat-3').oninput();assert.equal(p.stats.speed,100);assert(!p.special.active);assert.equal(JSON.parse(app.storage.get('thps2-free-skate-stats-qa')).hawk[3],10);
+ app.elements.get('close-stats').onclick();app.elements.get('start-button').onclick();assert.equal(p.stats.speed,100);assert.equal(p.kick.maxSpeed,kickSpeedLimit(false,170,100));app.elements.get('pause-stats').onclick();assert(app.game.state().paused);
+ app.elements.get('stat-0').value='10';app.elements.get('stat-0').oninput();assert.equal(p.stats.air,100);const select=app.elements.get('character-select');select.value='muska';await select.onchange();assert.equal(p.characterStats.abilities[3],6);select.value='hawk';await select.onchange();assert.equal(p.stats.speed,100);assert.equal(p.stats.air,100);app.elements.get('reset-stats').onclick();assert.equal(p.stats.speed,60);assert.equal(p.stats.air,70);assert(!p.special.active);assert.equal(app.errors.length,0);
+});
+test('saved Free Skate stats load across parks while Arcade always uses original stats and blocks editing',async()=>{
+ const values=CHARACTER_STAT_DATA.skaters.hawk.abilities.slice(0,10);values[3]=10;const savedEntries=[['thps2-free-skate-stats-qa',JSON.stringify({hawk:values})]],app=await boot('hawk',undefined,'original',{map:'hangar',savedEntries}),p=app.game.physics;assert.equal(p.stats.speed,100);app.modeButtons.find(b=>b.dataset.mode==='session').onclick();assert.equal(p.stats.speed,60);assert(app.elements.get('stats-button').disabled);app.elements.get('stat-3').value='1';app.elements.get('stat-3').oninput();assert.equal(p.stats.speed,60);app.elements.get('start-button').onclick();assert.equal(p.stats.speed,60);assert.equal(JSON.parse(app.storage.get('thps2-free-skate-stats-qa')).hawk[3],10);
+});
+test('the actual start/pause playlist controls stream one song, advance, remember volume and keep music separate from sound effects',async()=>{
+ const keyboard=await boot('hawk',undefined,'original');keyboard.elements.get('music-button').onclick();keyboard.key('keydown',{code:'Enter',target:{},preventDefault(){}});assert(!keyboard.game.state().running,'settings buttons must not start the game behind the dialog');let prevented=false;keyboard.key('keyup',{code:'Space',preventDefault(){prevented=true;}});assert(!prevented,'Space must retain native keyboard button activation inside settings');
+ const app=await boot('hawk',undefined,'original'),media=app.elements.get('music-audio'),select=app.elements.get('music-track-select');assert.equal(select.options.length,6);assert.equal(media.src,undefined);assert.equal(media.loadCalls,undefined);app.elements.get('start-button').onclick();await app.flush(()=>media.playCalls===1);assert.match(media.src,/down-2-tha-last-roach\.mp3/);app.elements.get('pause-music').onclick();assert(app.game.state().paused);assert(!media.paused);await app.elements.get('music-next').onclick();assert.match(media.src,/eazy-duz-it\.mp3/);media.emit('ended');assert.match(media.src,/real-muthaphuckkin-gs\.mp3/);app.elements.get('music-volume').value='23';app.elements.get('music-volume').oninput();assert.equal(media.volume,.23);app.elements.get('sound-button').onclick();assert(!media.paused,'SFX toggle must not mute the playlist');app.elements.get('music-toggle').onclick();assert(media.paused);assert.equal(JSON.parse(app.storage.get('thps2-music-qa')).enabled,false);assert.equal(app.errors.length,0);
 });
 
 test('rolling digital crouch leans request one original squeak until release, while kicks keep priority',async()=>{

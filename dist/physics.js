@@ -1,21 +1,21 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.95';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.95';
-import {retailBailVelocity} from './bail-script.js?v=0.2.95';
-import {advanceWallride} from './wallride-motion.js?v=0.2.95';
-import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.95';
-import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.95';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.95';
-import {AirSteering} from './air-steering.js?v=0.2.95';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.95';
-import {advanceFreeAir} from './free-air.js?v=0.2.95';
-import {CharacterStats} from './character-stats.js?v=0.2.95';
-import {SpecialMeter} from './special-meter.js?v=0.2.95';
-import {KickController} from './retail-kick.js?v=0.2.95';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.95';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.95';
-import {landingQuality} from './landing-quality.js?v=0.2.95';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.95';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.96';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.96';
+import {retailBailVelocity} from './bail-script.js?v=0.2.96';
+import {advanceWallride} from './wallride-motion.js?v=0.2.96';
+import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.96';
+import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.96';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.96';
+import {AirSteering} from './air-steering.js?v=0.2.96';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.96';
+import {advanceFreeAir} from './free-air.js?v=0.2.96';
+import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.96';
+import {SpecialMeter} from './special-meter.js?v=0.2.96';
+import {KickController} from './retail-kick.js?v=0.2.96';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.96';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.96';
+import {landingQuality} from './landing-quality.js?v=0.2.96';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.96';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 const wallrideCollisionFace=face=>wallrideSolidFace(face.surface);
@@ -237,6 +237,11 @@ export class SkaterPhysics {
     this.fakieCooldown=0;this.stanceMirrored=this.characterStats.profile.naturalMirrored;this.stancePending=false;this.inputSpinDelta=0;
   }
   setCharacter(id){if(this.characterStats.character!==id){this.characterStats=new CharacterStats(id);this.kick.reset(this.characterStats.get().speed);}}
+  setStatAbilities(abilities){
+    const values=normalizeStatAbilities(this.characterStats.character,abilities);
+    if(values.every((v,i)=>v===this.characterStats.abilities[i]))return;
+    this.characterStats=new CharacterStats(this.characterStats.character,{abilities:values});this.kick.reset(this.stats.speed);
+  }
   get stats(){return this.characterStats.get(this.special.active,this.stanceMirrored);}
   get jumpChargeSeconds(){return jumpChargeFrames(this.special.active,this.stats)/30;}
   updateJumpHeightReferences(){
