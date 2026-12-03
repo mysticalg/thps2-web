@@ -1,12 +1,13 @@
 import {Vector3,Triangle} from './vendor/three.module.js';
 const inputKeys=['nativeAir','spinRun','steerVertical','steerAxis','steerLeft','steerRight','turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','balanceY','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','animationFrame','flipAfter','rotateAfter'];
-const stateKeys=['nativeBail','bailFrozen','bailFriction','bailGravity','bailClock','heading','grounded','speed','airtime','jumpLock','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible','airSnapTotal','wallrideCooldown','grindReleaseTime'];
+const stateKeys=['nativeBail','bailFrozen','bailFriction','bailGravity','bailClock','heading','grounded','speed','airtime','jumpLock','ollieIntentTime','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible','airSnapTotal','wallrideCooldown','grindReleaseTime'];
 const copyEntry=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Array.isArray(v)?v.slice():v]));
 export function skatingSnapshot(p){
  const state={};
  state.wallrideEntry={...p.wallrideEntry};state.airSteering={...p.airSteering};
  state.character=p.characterStats.character;state.statAbilities=p.characterStats.abilities.slice(0,10);state.leanPose={};for(const key of ['clock','clip','frame','squeaked','active','controlled'])state.leanPose[key]=p.leanPose[key];state.steering={};for(const key of ['lean','clock','turning','sharp','setting'])state.steering[key]=p.steering[key];
  for(const key of stateKeys)state[key]=p[key]??0;
+ state.groundFace=p.groundFace?{index:p.world.faces.indexOf(p.groundFace),a:p.groundFace.a.toArray(),b:p.groundFace.b.toArray(),c:p.groundFace.c.toArray()}:null;
  state.disabled=[...p.world.disabled];
  state.special={points:p.special.points,time:p.special.time,accumulator:p.special.accumulator};
  state.kick={};for(const key of ['clip','frame','finished','rate','lockout','maxSpeed','footSound','force','accumulator','initialized'])state.kick[key]=p.kick[key];
@@ -27,6 +28,7 @@ export function restoreSkatingSnapshot(p,state){
  p.lastGroundPosition.fromArray(state.lastGroundPosition??state.position);
  p.wallride=state.wallride?{time:state.wallride.time,clip:state.wallride.clip,face:p.world.faces[state.wallride.faceIndex]}:null;
  p.lip=state.lip?{entry:copyEntry(state.lip.entry)}:null;
+ p.groundFace=null;if(state.groundFace){const g=state.groundFace,match=f=>f&&f.a.toArray().every((x,i)=>x===g.a[i])&&f.b.toArray().every((x,i)=>x===g.b[i])&&f.c.toArray().every((x,i)=>x===g.c[i]);p.groundFace=match(p.world.faces[g.index])?p.world.faces[g.index]:p.world.faces.find(match)||null;}else if(state.grounded)p.groundFace=p.world.ground(p.position.x,p.position.z,p.position.y+.1,p.position.y-1)?.face||null;
  p.world.disabled=new Set(state.disabled||[]);p.events.length=0;p.grind=null;p.vertGuide=null;
  if(state.grind){
   const g=state.grind,a=new Vector3(...g.a),b=new Vector3(...g.b);

@@ -91,21 +91,25 @@ test('brief guide loss does not restore ground framing until the skater actually
  r.reset();assert.equal(r.airRecoveryPending,false);
 });
 
-test('above-guide Marseille airs return to ordinary chase framing after normal and fakie landings',()=>{
+test('above-guide Marseille airs return to ordinary chase framing after controlled stationary normal and fakie landings',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
  for(const fakie of [false,true]){
   const p=new SkaterPhysics(world),r=new SkatingCameraRig(),jump=new OllieInput(),dt=1/120;
   p.respawn(new Vector3(-49.12083333333334,1,50),0);p.stanceMirrored=fakie;
   let boosted=false,extended=false,landed=false,reference=null,recovery=0;
   for(let i=0;i<1600;i++){
-   p.step(dt,jump.update({push:!boosted&&p.position.z<58,crouch:!boosted&&p.position.z<60.8},dt,p.grounded));
+   if(!reference)p.step(dt,jump.update({push:!boosted&&p.position.z<58,crouch:!boosted&&p.position.z<60.8},dt,p.grounded));
    if(p.vertGuide&&!boosted){p.velocity.y=60;boosted=true;}
    extended||=!!p.vertGuide?.extended;
    const up=skaterSupportUp(p,new Vector3(0,1,0)),root=skaterRootPosition(p.position,up),heading=p.heading+(p.speed<0?Math.PI:0);
    const options={dt,up,grounded:p.grounded,velocity:p.velocity,guide:p.vertGuide,cast:(a,b)=>world.cameraHit(a,b),canTilt:(a,b)=>world.cameraHit(a,b)>=a.distanceTo(b)};
    if(boosted&&p.grounded&&!landed){landed=true;reference=new SkatingCameraRig();reference.step(root,Math.PI,{...options,dt:0});}
    r.step(root,heading,options);
-   if(reference){reference.step(root,heading,options);if(++recovery>=600)break;}
+   if(reference){reference.step(root,heading,options);if(++recovery>=600)break;
+    // The stronger requested downhill pump can start another air. After the
+    // genuine above-guide flight, isolate this stationary camera-recovery case.
+    p.speed=0;p.velocity.set(0,0,0);
+   }
   }
   assert(extended&&landed&&recovery===600,'must test a complete flight above the authored guide');
   assert.equal(r.airRecoveryPending,false);assert.equal(r.bigAirTimer,0);

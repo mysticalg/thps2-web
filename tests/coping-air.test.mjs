@@ -32,7 +32,7 @@ test('held approach intent rides out across Marseille coping only within45 degre
   p.position.copy(mid).addScaledVector(n,.008).add(new Vector3(0,.18,0));p.normal.copy(normal);p.velocity.copy(v);p.speed=v.length();p.grounded=false;p.guideEligible=true;p.airTransfer=true;
   const facing=absolute?v.clone().applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0,1,0),normal).invert()):v;
   p.heading=Math.atan2(facing.x,facing.z);const before=p.velocity.clone();for(let tick=0;tick<12&&!p.vertGuide&&p.guideEligible;tick++)p.step(1/hz,{absolute,aimHeading:absolute?p.heading:undefined});
-  if(degrees<45){assert(!p.vertGuide);assert(!p.guideEligible,'ride-out must not be recaptured');assert(p.velocity.dot(n)<before.dot(n)-4,'exit must carry outward');assert(Math.abs(p.velocity.dot(across)-before.dot(across))<1e-8,'preserve along-coping speed');}
+  if(degrees<45){assert(!p.vertGuide);assert(!p.guideEligible,'ride-out must not be recaptured');assert(Math.abs(p.velocity.dot(n)-before.dot(n))<1e-8,'roll intent must not add a transfer shove');assert(Math.abs(p.velocity.dot(across)-before.dot(across))<1e-8,'preserve along-coping speed');}
   else{assert(p.vertGuide,'shallow approach must keep its air at '+degrees+' degrees');assert(p.velocity.dot(across)>before.dot(across)-.4);}
  }
 });
@@ -43,7 +43,7 @@ test('grounded720 pointing can select a Marseille ride-out without kicking; airb
   const p=new SkaterPhysics(new World(data.collision));p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),Math.PI);p.speed=30;const profile=new ControlProfile(absolute?'720':'traditional');let guided=false,exited=false,eligible=false;
   for(let tick=0;tick<600;tick++){
    const active=held||!p.grounded,input=profile.read({pad:{axes:[0,active?(absolute?1:-1):0],buttons:[]},heading:p.heading,grounded:p.grounded});p.step(1/120,input);
-   guided||=!!p.vertGuide;eligible||=p.guideEligible;if(guided)break;if(eligible&&!p.grounded&&!p.guideEligible){exited=true;break;}
+   guided||=!!p.vertGuide;eligible||=p.guideEligible;if(guided)break;if(held&&p.position.z<40){exited=true;assert(p.grounded,'ride out stays on deck');assert(p.position.y<3.5,'no transfer hop');break;}
   }
   if(held){assert(exited,'held approach exits in '+absolute);assert(!guided);}
   else assert(guided,'input first applied airborne must keep the guide in '+absolute);

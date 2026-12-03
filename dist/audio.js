@@ -1,6 +1,12 @@
 // The WAVs are decoded from the user's PlayStation VAB banks, not synthesized replacements.
 export class OriginalAudio {
-  constructor(manifest,{map}={}){this.manifest=map&&manifest.maps?.[map]?{...manifest,bindings:manifest.maps[map].bindings}:manifest;this.buffers=new Map();this.loops=new Map();this.enabled=true;this.ready=false;}
+  constructor(manifest,{map}={}){
+    const bindings={...(map&&manifest.maps?.[map]?manifest.maps[map].bindings:manifest.bindings)};
+    // User-selected B replaces the port's kick timbre. Keep the original
+    // alias records intact, preserve kick mix level and fade in output time.
+    if(bindings.push&&manifest.effects?.['skate2:7'])bindings.push={...manifest.effects['skate2:7'],volumeScale:bindings.push.volumeScale??1,fadeSeconds:.0001,userSelectedKick:'B',nativeKickAlias:34};
+    this.manifest={...manifest,bindings};this.buffers=new Map();this.loops=new Map();this.enabled=true;this.ready=false;
+  }
   async start(){
     if(!this.context){this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=this.enabled ? .45 : 0;this.master.connect(this.context.destination);}
     await this.context.resume();
@@ -25,7 +31,10 @@ export class OriginalAudio {
     const nativePitch=this.manifest.pitchTables?.[binding.center]?.[effective];
     source.playbackRate.value=binding.sampleRate?Math.min(16383,nativePitch??Math.round(4096*binding.rate/44100*2**((effective-note)/12)))/4096:Math.min(44100*16383/4096/(binding.rate||44100),2**((effective-note)/12));
     if(Number.isFinite(spuPitch))source.playbackRate.value=Math.max(0,Math.min(16383,Math.trunc(spuPitch)))/4096;
-    gain.gain.value=Math.min(1,Math.max(0,volume*(binding.volumeScale??1)));source.connect(gain).connect(this.master);source.start();
+    const level=Math.min(1,Math.max(0,volume*(binding.volumeScale??1))),duration=buffer.duration/Math.max(1e-9,source.playbackRate.value),fade=Number.isFinite(duration)?Math.min(binding.fadeSeconds||0,duration/2):0;
+    source.connect(gain).connect(this.master);
+    if(fade>0){const now=this.context.currentTime;gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(level,now+fade);gain.gain.setValueAtTime(level,now+duration-fade);gain.gain.linearRampToValueAtTime(0,now+duration);source.start(now);}
+    else{gain.gain.value=level;source.start();}
     source.onended=()=>{source.disconnect();gain.disconnect();};
   }
   loop(name,volume,rate=1,{spuPitch}={}){

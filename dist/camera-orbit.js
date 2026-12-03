@@ -12,13 +12,15 @@ export function readCameraStick(axes=[]){
 export class CameraOrbit {
  constructor(){this.reset();}
  reset(){this.yaw=0;this.pitch=0;this.weight=0;this.idle=0;}
- update(dt,{x=0,y=0}={}){
+ update(dt,{x=0,y=0}={},retain=false){
   const elapsed=Math.max(0,dt),moving=Number.isFinite(x)&&Number.isFinite(y)&&Math.hypot(x,y)>1e-5;
   if(moving){
    this.yaw=Math.atan2(Math.sin(this.yaw+clamp(x,-1,1)*2.4*elapsed),Math.cos(this.yaw+clamp(x,-1,1)*2.4*elapsed));
    // Non-inverted: stick up lowers the viewpoint to look upward.
    this.pitch=clamp(this.pitch+clamp(y,-1,1)*1.4*elapsed,-1.2,1.2);this.idle=0;
    this.weight+=(1-this.weight)*(1-Math.exp(-12*elapsed));
+  }else if(retain){
+   this.idle+=elapsed;if(this.weight>0)this.weight+=(1-this.weight)*(1-Math.exp(-12*elapsed));
   }else{
    const oldIdle=this.idle;this.idle+=elapsed;
    const returning=Math.max(0,this.idle-.75)-Math.max(0,oldIdle-.75),decay=Math.exp(-3.5*returning);

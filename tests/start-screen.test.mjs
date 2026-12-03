@@ -612,3 +612,34 @@ test('the actual Marseille game releases the curved-guide air, lands and keeps t
   for(let tick=0;tick<180;tick++){const guided=!!p.vertGuide;g.step({absolute:controls==='720',aimHeading:p.heading},1/120);if(guided&&!p.vertGuide&&p.airSnapTotal< -1024)released=true;assert([...g.camera.position.toArray(),...g.camera.quaternion.toArray()].every(Number.isFinite));if(p.grounded){landed=true;break;}}assert(released&&landed);assert(!g.state().bailing);g.step({},.25);const toSkater=p.position.clone().add(new THREE.Vector3(0,1,0)).sub(g.camera.position).normalize(),look=g.camera.getWorldDirection(new THREE.Vector3());assert(look.dot(toSkater)>.6);assert.equal(app.errors.length,0);
  }
 });
+
+
+test('the actual720 Marseille camera stays continuous when obstruction face normals alternate',async()=>{
+ const app=await boot('hawk','720','original',{map:'marseille'}),g=app.game;app.elements.get('start-button').onclick();let frame=0;
+ g.world.cameraBlocker=(a,b)=>({point:a.clone().addScaledVector(b.clone().sub(a).normalize(),5),normal:new THREE.Vector3(frame%2?1:0,0,frame%2?0:1)});
+ g.step({},0);let previous=g.camera.position.clone();
+ for(frame=1;frame<50;frame++){g.step({},0);assert(g.camera.position.distanceTo(previous)<.05,'no angular obstruction snap');previous.copy(g.camera.position);}
+ assert.equal(g.state().controls,'720');assert.equal(app.errors.length,0);
+});
+
+
+test('actively overbalancing into Marseille ramps drops from a real grind, keeps score and plays the exit sound in both profiles',async()=>{
+ for(const controls of ['traditional','720'])for(const sign of [-1,1]){
+  const app=await boot('hawk',controls,'original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();const rail=g.rails.find(r=>r.id==='4:402');assert(rail);p.position.copy(rail.a).lerp(rail.b,.5).add(new THREE.Vector3(0,.3,0));p.velocity.copy(rail.b).sub(rail.a).normalize().multiplyScalar(sign*14);p.heading=Math.atan2(p.velocity.x,p.velocity.z);p.normal.set(0,1,0);p.grounded=false;p.airtime=.3;p.jumpLock=0;
+  g.step({absolute:controls==='720',grind:true,direction:1},.2);assert(p.grind);assert(g.state().combo>0);const b=g.balance,inward=-5000*sign,axis=Math.sign(inward)*(p.grind.facing??1);b.mode='rail';b.rail.lean=inward;b.rail.direction=0;b.accumulator=0;
+  g.step({absolute:controls==='720',grind:true,balance:axis},1/30);assert(!g.state().bailing);assert(!p.grind&&p.grounded);assert(p.velocity.y<0&&p.velocity.z<0);assert(app.elements.get('balance').hidden);assert.doesNotMatch(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.audio().calls.some(c=>c[0]==='rail-6'));assert(g.state().combo>0||g.state().total>0);
+  g.step({absolute:controls==='720'},.35);assert(!g.state().bailing);assert(p.position.y> -1);assert(g.state().total>0);assert.equal(app.errors.length,0);
+ }
+});
+
+test('outward overbalance on Marseille coping still bails instead of being redirected into the bowl',async()=>{
+ const app=await boot('hawk','720','original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();const rail=g.rails.find(r=>r.id==='4:402');p.position.copy(rail.a).lerp(rail.b,.5).add(new THREE.Vector3(0,.3,0));p.velocity.copy(rail.b).sub(rail.a).normalize().multiplyScalar(14);p.heading=Math.PI/2;p.normal.set(0,1,0);p.grounded=false;p.airtime=.3;p.jumpLock=0;
+ g.step({absolute:true,grind:true,direction:1},1/120);assert(p.grind);const b=g.balance,axis=p.grind.facing??1;b.mode='rail';b.rail.lean=5000;b.rail.direction=0;b.accumulator=0;g.step({absolute:true,grind:true,balance:axis},1/30);assert(g.state().bailing);assert.equal(g.state().combo,0);assert.match(app.elements.get('notice').textContent,/LOST BALANCE/);assert.equal(app.errors.length,0);
+});
+
+
+test('720 keeps its right-stick view after release and remembers its world angle and high preset across respawn and another map',async()=>{
+ const app=await boot('hawk','720','original',{map:'marseille'}),g=app.game;app.elements.get('start-button').onclick();g.step({cameraX:.8,cameraY:-.3},.5);g.step({},2);app.elements.get('camera-button').onclick();const stored=JSON.parse(app.storage.get('thps2-camera-720-qa'));assert(stored&&stored.high);assert(Math.abs(stored.pitch)>.1);g.step({},2);const after=JSON.parse(app.storage.get('thps2-camera-720-qa'));assert(Math.abs(after.heading-stored.heading)<.001);assert(Math.abs(after.pitch-stored.pitch)<.001);
+ g.respawn();g.step({},0);const offset=g.camera.position.clone().sub(g.physics.position),heading=Math.atan2(-offset.x,-offset.z);assert(Math.abs(Math.atan2(Math.sin(heading-after.heading),Math.cos(heading-after.heading)))<.01);assert.equal(app.elements.get('camera-button').textContent,'Camera: high');
+ const second=await boot('hawk','720','original',{map:'school-ii',savedEntries:[...app.storage]});second.elements.get('start-button').onclick();second.game.step({},0);const v=second.game.camera.position.clone().sub(second.game.physics.position),angle=Math.atan2(-v.x,-v.z);assert(Math.abs(Math.atan2(Math.sin(angle-after.heading),Math.cos(angle-after.heading)))<.01);assert.equal(second.elements.get('camera-button').textContent,'Camera: high');assert.equal(app.errors.length+second.errors.length,0);
+});

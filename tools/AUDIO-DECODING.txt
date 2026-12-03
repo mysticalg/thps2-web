@@ -95,3 +95,13 @@ not identified. Chopper Drop alias49 references sample39 in a bank containing
 30 samples; this unresolved source record is retained in metadata and skipped,
 with global alias lookup providing the fallback. No synthetic cue is invented.
 Wallride entry uses skate2g alias179; its continuous cue remains alias15.
+
+User-selected kick override (0.2.108)
+-----------------------------------
+Retail HandleKick 8001caac emits global alias0x22/34 at clip2 frame11,
+volume8192. The user compared previews and selected B, global skate2 alias7,
+as a substitute. Original alias records remain intact; only runtime push
+binding is replaced, retaining its prior mix level. Linear gain fades last
+0.0001 seconds (0.1 milliseconds) at each end in playback/output time,
+including when absolute SPU pitch changes playback rate. Tests check both
+1024 and2048 pitch schedules against the actual manifest.

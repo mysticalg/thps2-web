@@ -1,6 +1,6 @@
-import {SCALE} from './physics.js?v=0.2.107';
+import {SCALE} from './physics.js?v=0.2.108';
 import {Vector3,Triangle,Ray} from './vendor/three.module.js';
-import {CareerGapProgress} from './career-gaps.js?v=0.2.107';
+import {CareerGapProgress} from './career-gaps.js?v=0.2.108';
 
 // Swept board/body contact with the original script object's bounds. Inputs are world units.
 export function crossesBox(from,to,bounds,radius=.35,height=1.5){

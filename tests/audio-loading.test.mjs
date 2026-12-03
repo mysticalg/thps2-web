@@ -43,3 +43,10 @@ test('stopping a grind loop releases its source and a later contact starts a fre
  audio.stop('rail');assert.equal(stopped,1);assert.equal(disconnected,2);assert(!audio.loops.has('rail'));
  audio.stop('rail');assert.equal(stopped,1);audio.loop('rail',.5);assert.equal(created,2);
 });
+
+
+test('selected kick B retains original source metadata and schedules0.1ms fades in playback time',async()=>{
+ const fs=await import('node:fs'),manifest=JSON.parse(fs.readFileSync(new URL('../dist/assets/audio.json',import.meta.url)));const audio=new OriginalAudio(manifest,{map:'marseille'}),binding=audio.manifest.bindings.push;assert.equal(binding.alias,7);assert.equal(binding.nativeKickAlias,34);assert.equal(binding.fadeSeconds,.0001);assert.equal(manifest.maps.marseille.bindings.push.alias,34);assert.equal(binding.volumeScale,manifest.maps.marseille.bindings.push.volumeScale);
+ const events=[],sources=[];audio.ready=true;audio.master={};const duration=binding.duration;audio.buffers.set(binding.path,{duration});audio.context={currentTime:10,createGain(){return {gain:{setValueAtTime(v,t){events.push(['set',v,t]);},linearRampToValueAtTime(v,t){events.push(['ramp',v,t]);}},connect(){return this;},disconnect(){}};},createBufferSource(){const s={playbackRate:{value:1},connect(n){return n;},start(t){this.started=t;},disconnect(){}};sources.push(s);return s;}};
+ for(const spuPitch of [1024,2048]){events.length=0;audio.play('push',.5,0,{spuPitch});const length=duration/(spuPitch/4096);assert(Math.abs(events[1][2]-10-.0001)<1e-10);assert(Math.abs(events[3][2]-events[2][2]-.0001)<1e-10);assert(Math.abs(events[3][2]-10-length)<1e-10);assert.equal(events[0][1],0);assert.equal(events[3][1],0);assert.equal(sources.at(-1).started,10);}
+});

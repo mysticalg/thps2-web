@@ -678,3 +678,17 @@ regressions. Rolled back the0.2.106 connected-face roll-in experiment after
 the player's stability report. Reliable native held-input roll-ins remain
 unfinished. Both supplied new songs and all HD assets remain included.
 The full goal remains active; no body-frame integration or GPU FPS claim.
+
+## Release 0.2.108: bowl contact, gravity, camera and selected kick
+
+Connected wheel contact transports motion across shared ramp edges. Held
+jump takes priority over automatic roll-in/out, and requested roll-out adds
+no hop. Descending receives a stronger grounded pump; steep-wall kick and
+720 rollback fixes prevent held uphill aim from sustaining a stationary hang.
+Inward grind overbalance can roll into an adjacent transition while keeping
+the combo. 720 camera motion is smoothed and its right-stick view is saved.
+The user's B kick choice has 0.1 ms output-time fades at both ends.
+
+BOWL-CONTROLS-108.md records behavior, validation and remaining limits.
+The full goal remains active. Native air body-frame research is not yet
+integrated; CPU camera measurements do not establish GPU frame rate.

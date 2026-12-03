@@ -1,0 +1,58 @@
+{
+  "method": "CPU-process time only, paired alternating order,2 warm and5 measured runs. Same8 candidate-generated Marseille surface trajectories,240 poses each, repeated16 times per run to avoid Windows CPU-clock quantization. Original720 frame plus shared visibility guard vs candidate follow. No manual orbit. Cast counts and maximum camera displacement/angle are across these finite sampled routes, not universal bounds. Geometry construction, physics generation, GPU/rendering/shadow/skinning/audio/network omitted from timing; power state/background work uncontrolled. Pump comparison is a separate30degree slope,0.75seconds fixed120Hz, initial8m/s, no kick. Not browser/device/controller/GPU FPS evidence.",
+  "baselineCommit": "ae15ccc3eb4fe816b6cf9284e803dfa4ab236852",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "sceneSha256": "469688562ab3b4444784b739e8bd532476381adb2b92de611b63ad0fc8d01837",
+  "candidateSha256": {
+    "physics.js": "50f9094d97018038566e051846ecca9a00d3c462bbcef37f32025ceb36bfb374",
+    "arcade-camera.js": "ff0b6547954f61547be0d05d34765c29c6194704b35925e01cd3b7b39efdeb09",
+    "game.js": "415648662dd9b05c71e908dcb9fc089bbb97ecfd226a9d63f67e0a3c18a7e858"
+  },
+  "baseline": {
+    "cpuMsPerFrame": 0.01220703125,
+    "castsPerFrame": 1.0890625,
+    "maxStep": 6.26452497993488,
+    "maxAngle": 0.4834116235928248,
+    "minRange": 10.838287632301022,
+    "frames": 30720,
+    "median": 0.01220703125,
+    "samples": [
+      0.011165364583333334,
+      0.012727864583333333,
+      0.0126953125,
+      0.010677083333333334,
+      0.01220703125
+    ]
+  },
+  "candidate": {
+    "cpuMsPerFrame": 0.012727864583333333,
+    "castsPerFrame": 1.25,
+    "maxStep": 3.6497157055646885,
+    "maxAngle": 0.02760096835874859,
+    "minRange": 0.9784522731284871,
+    "frames": 30720,
+    "median": 0.012727864583333333,
+    "samples": [
+      0.011197916666666667,
+      0.012727864583333333,
+      0.013736979166666666,
+      0.013248697916666666,
+      0.012727864583333333
+    ]
+  },
+  "pump": [
+    {
+      "version": "baseline",
+      "speed": 13.874535089906335,
+      "height": -4.067479395318906,
+      "grounded": true
+    },
+    {
+      "version": "candidate",
+      "speed": 19.036604849328693,
+      "height": -5.058217760461646,
+      "grounded": true
+    }
+  ]
+}

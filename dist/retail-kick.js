@@ -66,7 +66,7 @@ export class KickController {
   return result.sounds.length;
  }
  step(dt,input){
-  if(input.state!==0||input.manual||input.bailing||input.braking||input.backwards){this.interrupt();return {acceleration:0,footsteps:0};}
+  if(input.eligible===false||input.state!==0||input.manual||input.bailing||input.braking||input.backwards){this.interrupt();return {acceleration:0,footsteps:0};}
   let remaining=Math.max(0,dt),impulse=0,footsteps=0;
   if(!this.initialized){footsteps+=this.tick(input,false);this.initialized=true;}
   while(remaining>1e-10){
