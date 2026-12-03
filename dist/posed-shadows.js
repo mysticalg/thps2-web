@@ -15,7 +15,7 @@ export class PosedSkaterShadow extends THREE.Mesh {
   this.elapsed+=dt;if(this.models===meshes&&this.elapsed<this.interval)return;this.elapsed=0;
   if(this.models!==meshes){for(const m of this.maskMaterials.values())m.dispose();this.maskMaterials.clear();}this.models=meshes;
   if(!meshes.length){this.visible=false;return;}
-  meshes[0].updateWorldMatrix(true,false);const center=new THREE.Vector3().setFromMatrixPosition(meshes[0].matrixWorld),floor=world.ground(center.x,center.z,center.y+1,center.y-90);
+  meshes[0].updateWorldMatrix(true,false);const center=new THREE.Vector3().setFromMatrixPosition(meshes[0].matrixWorld),floorHit=world.shadowHit(center.clone().add(new THREE.Vector3(0,1,0)),new THREE.Vector3(0,-1,0),91),floor=floorHit?{y:floorHit.point.y}:null;
   if(!floor){this.visible=false;return;}
   const direction=light?.position?center.clone().sub(light.position).normalize():light?.direction?.clone().normalize()||DOWN.clone();
   if(direction.y>-.08){this.visible=false;return;}

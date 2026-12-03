@@ -266,16 +266,17 @@ test('all20 key-bound grinds equip in Free Skate and enter their recovered scrip
 function approachCoping(app){
  const p=app.game.physics,floor=app.game.world.ground(-49.12,61.7,6,-5);assert(floor.normal.y<1500/4096);p.position.set(-49.12,3.4,61.7);p.velocity.set(0,12,4);p.heading=0;p.normal.copy(floor.normal);p.groundFace=floor.face;p.grounded=false;p.grind=null;p.vertGuide=null;p.airtime=.3;p.jumpLock=0;p.lastGroundPosition.set(-49.12,floor.y+.06,61.7);
 }
-test('all12 lip moves equip, hold their source pose on actual Marseille coping and return into the bowl',async()=>{
- const app=await boot('hawk'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist)));
+for(const character of ['hawk','rowley'])for(const mode of ['traditional','720'])test('all12 lip moves hold above Marseille coping and return onto support: '+character+' '+mode,async()=>{
+ const app=await boot(character,mode),advance=app.game.step;app.game.step=(input,seconds)=>advance({absolute:mode==='720',...input},seconds);const bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist)));
  for(const row of bank.catalog.filter(r=>r.kind==='lip')){
   app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · '+row.name+(row.special?' · SPECIAL':''));assert(item,row.name);item.children[2].onclick();app.elements.get('close-tricks').onclick();app.game.respawn();app.elements.get('start-button').onclick();
   for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}
   approachCoping(app);const p=app.game.physics;p.special.land(3000);app.game.step({direction:row.buttons.at(-2)??0,grind:true},1/120);assert(app.game.state().lip,row.name);assert(!p.grind,row.name);assert.equal(app.game.state().trick,row.name);const held=p.position.clone();
   for(let i=0;app.game.state().lipTicks<3&&i<100;i++)app.game.step({grind:true},1/30);
-  assert(app.game.state().lip,row.name+' held');assert(p.position.distanceTo(held)<1e-9,row.name+' stationary');assert(app.game.state().combo>0,row.name+' scored');
+  assert(app.game.state().lip,row.name+' held');assert(p.position.distanceTo(held)<1e-9,row.name+' stationary');assert(app.game.state().combo>0,row.name+' scored');const avatar=app.game.scene.children[1],bounds=new THREE.Box3().setFromObject(avatar,true);assert(bounds.max.y>p.lip.entry.position[1]+.4,row.name+' body must extend above coping, not hang entirely below the ramp');
   for(let i=0;app.game.state().lip&&i<100;i++)app.game.step({},1/30);
   assert(!app.game.state().lip,row.name+' released');assert(p.position.z<62.04,row.name+' returns inside '+JSON.stringify({p:p.position.toArray(),held:held.toArray(),normal:p.normal.toArray()}));assert(!p.vertGuide,row.name+' no curtain snap');assert(app.game.state().combo>0||app.game.state().total>0,row.name+' no false bail');assert.equal(app.errors.length,0,row.name);
+  let supported=false;for(let tick=0;tick<180;tick++){app.game.step({},1/120);assert(p.position.y>-.1,row.name+' must not fall under the map');if(p.grounded){supported=true;const floor=app.game.world.ground(p.position.x,p.position.z,p.position.y+.2,p.position.y-2);assert(floor);assert(p.position.y>=floor.y+.059,row.name+' wheel clearance');}}assert(supported,row.name+' return must reach solid support');
  }
  assert(app.audio().calls.some(c=>c[0]==='trick-6'));assert(app.audio().calls.some(c=>c[0]==='trick-5'));
 });
@@ -594,4 +595,13 @@ test('NY hydrants respond to charged sidewalk ollies, reveal source water, count
  }
  assert(app.game.state().goals.includes('objects'));assert(JSON.parse(app.storage.get('thps2-ny-city-qa')).goals.includes('objects'));assert.equal(app.audio().calls.filter(c=>c[0]==='trick-362').length,3);assert.equal(env.waterLoops.size,3);assert(water.every(id=>!app.game.world.disabled.has('ny-city:'+id)));
  for(const node of [898,899,900])assert(app.audio().loopCalls.some(c=>c[0]==='hydrant-'+node&&c[1]>0));app.game.respawn();app.game.step({},1);for(const node of [898,899,900])assert.equal(app.audio().loopCalls.findLast(c=>c[0]==='hydrant-'+node)[1],0,'distant camera mutes the water voice');const saved=app.storage.get('thps2-ny-city-qa');app.elements.get('restart-button').onclick();app.game.step({},1/120);assert.equal(env.waterLoops.size,0);assert.equal(env.hydrantCount,0);assert(water.every(id=>app.game.world.disabled.has('ny-city:'+id)));for(const node of [898,899,900])assert(app.audio().stopCalls.some(c=>c[0]==='hydrant-'+node));const loaded=await boot('hawk',undefined,'original',{map:'ny-city',savedEntries:[['thps2-ny-city-qa',saved]]});assert(loaded.game.rules.environment.objectGoalComplete);assert.equal(loaded.game.rules.environment.waterLoops.size,0);assert.equal(app.errors.length+loaded.errors.length,0);
+});
+
+
+test('lip entry discards an unfinished airborne fakie visual turn instead of rotating the held skater underneath coping',async()=>{
+ const app=await boot('rowley'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist))),row=bank.catalog.find(r=>r.kind==='lip'&&r.name==='Ho Ho Handplant');app.elements.get('tricks-button').onclick();app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · '+row.name+' · SPECIAL').children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();for(const direction of row.buttons.slice(0,-1)){app.game.step({direction:0},1/120);app.game.step({direction},1/120);}approachCoping(app);const p=app.game.physics;p.special.land(3000);
+ // Both airborne switches are valid physical inputs and return the travel
+ // frame to its original facing, while their visual turn is still unfinished.
+ app.game.step({fakie:true},1/120);app.game.step({fakie:false},1/120);app.game.step({fakie:true},1/120);app.game.step({fakie:false},1/120);app.game.step({direction:row.buttons.at(-2),grind:true},1/120);assert(p.lip);
+ const {skaterOrientation}=await import('../dist/skater-orientation.js');for(let tick=0;tick<40;tick++){app.game.step({grind:true},1/120);assert(p.lip);const avatar=app.game.scene.children[1],expected=skaterOrientation(p.normal,p.heading,p.lip.entry.guideHeading??null);assert(avatar.quaternion.angleTo(expected)<1e-6,'the source lip frame must not inherit the old fakie render turn');const bounds=new THREE.Box3().setFromObject(avatar,true);assert(bounds.max.y>p.lip.entry.position[1]+.4,'held body stays above coping');}
 });

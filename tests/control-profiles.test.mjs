@@ -69,3 +69,10 @@ test('720 can ollie on the same tick as native fakie resolution without an extra
   for(let i=0;i<120/hz;i++)p.step(1/120,input);assert(Math.abs(p.heading-heading)<1e-9,'one input packet must not carry a hidden360 at '+hz+'Hz');
  }
 });
+
+test('720 stick directions preserve their angle in the supported plane through steep and vertical transitions',()=>{
+ for(const degrees of [0,70,85,89,90])for(const angle of [0,.02,Math.PI/4,Math.PI/2,-Math.PI/2]){
+ const a=degrees*Math.PI/180,n=new Vector3(0,Math.cos(a),-Math.sin(a)),rise=new Vector3(0,Math.sin(a),Math.cos(a)),v=[new Vector3(-100,0,0).addScaledVector(rise,-100),new Vector3(100,0,0).addScaledVector(rise,-100),new Vector3(100,0,0).addScaledVector(rise,100),new Vector3(-100,0,0).addScaledVector(rise,100)],w=new World([face(v[0].toArray(),v[1].toArray(),v[2].toArray()),face(v[0].toArray(),v[2].toArray(),v[3].toArray())]),p=new SkaterPhysics(w);p.position.copy(n).multiplyScalar(.06);p.normal.copy(n);p.groundFace=w.faces[0];p.grounded=true;p.heading=angle;p.speed=24;p.velocity.set(Math.sin(angle)*24,Math.cos(angle)*rise.y*24,Math.cos(angle)*rise.z*24);p.step(1/120,{absolute:true,aimHeading:angle});
+ const expected=new Vector3(Math.sin(angle),Math.cos(angle)*rise.y,Math.cos(angle)*rise.z),gravity=new Vector3(0,-6500/4096*900/80,0).projectOnPlane(n),withoutGravity=p.velocity.clone().sub(gravity.multiplyScalar(1/120)).normalize();assert(expected.angleTo(withoutGravity)<1e-6,degrees+' degree point direction '+angle);assert(p.grounded);assert(p.position.toArray().every(Number.isFinite));
+ }
+});

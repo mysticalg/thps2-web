@@ -509,3 +509,25 @@ Marseille lip clipping, sideways carving and stationary vert remain under audit.
 
 Validation: all480 automated tests pass, including shuffled cycle boundaries,
 12 consecutive launch changes, saved settings and actual playlist controls.
+
+## 0.2.99 Bowl support, gravity and 720 lip frames
+
+Movement queries now use the executed retail solid-face classes and retain
+hidden authored proxies; visible art remains available to camera/shadows.
+Source trigger rays receive body coordinates instead of wheel coordinates.
+This preserves New York hydrant ollies with physically separate command faces.
+
+Sideways vert motion retains its tangent and receives cross-board gravity.
+The720 stick direction now rotates into the support plane without uphill
+amplification; rendering and lip entry share that frame and preserve Front.
+Lip entry also clears unfinished airborne fakie rendering, fixing a separately
+reproduced inverted hold. All12 lip moves are covered for Hawk/Rowley in both
+profiles at the tested coping; the exact screenshot trajectory remains unknown.
+
+BOWL-COLLISION.md records80 new native gravity captures, physical/visual query
+separation, fixture corrections, expanded lip/air cases, and72 paired CPU
+workloads. CPU medians0.05068→0.05671ms/step are not rendered FPS evidence.
+The broad decompile/HD/gameplay/SFX/environment/career work remains unfinished.
+
+Validation:495-test full local run passed; the additional720-air case passed
+in its nine-test focused file. The complete final tree has496 tests.

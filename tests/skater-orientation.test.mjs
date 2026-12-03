@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {Vector3} from '../dist/vendor/three.module.js';import {skaterOrientation,skaterRootPosition} from '../dist/skater-orientation.js';
+import {Vector3} from '../dist/vendor/three.module.js';import {skaterOrientation,skaterRootPosition,skaterCollisionPosition} from '../dist/skater-orientation.js';
 import fs from 'node:fs';import {World,SkaterPhysics} from '../dist/physics.js';
 import {samplePose} from '../dist/skater-pose.js';
 test('normal and fakie guide entry share the native travel frame and retain opposite side-facing stances',()=>{
@@ -63,4 +63,20 @@ test('ground orientation preserves the existing heading convention',()=>{
 test('visible vertical-ramp orientation preserves opposite normal and fakie poses',()=>{
  const up=new Vector3(0,0,1),a=new Vector3(0,0,1).applyQuaternion(skaterOrientation(up,Math.PI)),b=new Vector3(0,0,1).applyQuaternion(skaterOrientation(up,0));
  assert(a.dot(b)<-.999);assert(a.toArray().every(Number.isFinite));assert(b.toArray().every(Number.isFinite));
+});
+
+test('command queries convert wheel seating to the source thirty-unit body clearance without moving lip or wallride roots',()=>{
+ for(const normal of [new Vector3(0,1,0),new Vector3(0,.3,-.9539392014).normalize(),new Vector3(1,0,0)]){
+ const contact=new Vector3(1,2,3),p={normal,position:contact.clone().addScaledVector(normal,.06)};assert(skaterCollisionPosition(p).distanceTo(contact.clone().addScaledVector(normal,30/80))<1e-9);
+ p.vertGuide={normal};p.position.copy(contact).addScaledVector(normal,.04);assert(skaterCollisionPosition(p).distanceTo(contact.clone().addScaledVector(normal,30/80))<1e-9);
+ for(const state of ['lip','wallride']){p[state]={};const root=skaterCollisionPosition(p);assert(root.equals(p.position));assert.notEqual(root,p.position);delete p[state];}
+ }
+});
+
+test('720 render direction remains pitched uphill on exact vert with small stick angles and lip admission preserves that Front',async()=>{
+ const {lipEntryEligible}=await import('../dist/lip-tricks.js'),up=new Vector3(0,0,-1),rails=[{a:new Vector3(-10,10,0),b:new Vector3(10,10,0)}],raw={a:[-800,0,0],b:[800,0,0],c:[800,1600,0],surface:32,flags:0},w=new World([raw]);
+ for(const angle of [-.02,0,.02]){
+ const q=skaterOrientation(up,angle,null,true),front=new Vector3(0,0,-1).applyQuaternion(q);assert(front.y>.999);assert(Math.abs(front.x-Math.sin(angle))<1e-8);
+ const p=new SkaterPhysics(w,rails);p.position.set(0,9.5,-.06);p.normal.copy(up);p.groundFace=w.faces[0];p.heading=angle;p.velocity.copy(front).multiplyScalar(12);p.grounded=false;p.lastGroundPosition.copy(p.position);p.tryGrind({absolute:true});assert(p.grind);assert(lipEntryEligible(p.grind.entry));assert(new Vector3(...p.grind.entry.front).distanceTo(front)<1e-8);p.beginLip();const held=new Vector3(0,0,-1).applyQuaternion(skaterOrientation(p.normal,p.heading,null,p.lip.entry.pointControl));assert(held.distanceTo(front)<1e-8);
+ }
 });

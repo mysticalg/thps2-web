@@ -24,7 +24,8 @@
         12.488729996427098
       ],
       "landed": true,
-      "hitY": 4.275
+      "hitY": 4.275,
+      "collisionObject": 37
     },
     {
       "object": 194,
@@ -45,7 +46,8 @@
         10.635515956384793
       ],
       "landed": true,
-      "hitY": 4.8125
+      "hitY": 4.8125,
+      "collisionObject": 194
     },
     {
       "object": 194,
@@ -66,7 +68,8 @@
         8.788753845784095
       ],
       "landed": true,
-      "hitY": 4.275
+      "hitY": 4.275,
+      "collisionObject": 37
     },
     {
       "object": 194,
@@ -87,7 +90,8 @@
         15.547313816691922
       ],
       "landed": true,
-      "hitY": 4.275
+      "hitY": 4.275,
+      "collisionObject": 37
     },
     {
       "object": 194,
@@ -108,7 +112,8 @@
         14.902664981626593
       ],
       "landed": true,
-      "hitY": 4.275
+      "hitY": 4.275,
+      "collisionObject": 37
     },
     {
       "object": 194,
@@ -129,7 +134,8 @@
         14.459924415234733
       ],
       "landed": true,
-      "hitY": 4.8125
+      "hitY": 4.8125,
+      "collisionObject": 194
     },
     {
       "object": 194,
@@ -150,7 +156,8 @@
         12.296367459365127
       ],
       "landed": true,
-      "hitY": 4.8125
+      "hitY": 4.8125,
+      "collisionObject": 194
     },
     {
       "object": 194,
@@ -171,7 +178,8 @@
         11.853572800254886
       ],
       "landed": true,
-      "hitY": 4.275
+      "hitY": 4.275,
+      "collisionObject": 37
     },
     {
       "object": 194,
@@ -192,7 +200,9 @@
         11.202643735234206
       ],
       "landed": true,
-      "hitY": 4.275
+      "hitY": 4.275,
+      "collisionObject": 37
     }
-  ]
+  ],
+  "collisionNote": "Visual corner positions remain unchanged. Original class0 collision is object37 at4.275 and object194 at4.8125; class1 decorative treads are not physical support."
 }

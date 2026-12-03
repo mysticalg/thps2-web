@@ -84,3 +84,12 @@ test('original Marseille seam routes keep normal and fakie airs attached through
   assert(entered);assert(changes>=2,'traverse the triangle seam on ascent and descent');assert(landed);assert(!p.events.includes('bail'));
  }
 });
+
+test('720 Marseille approaches keep normal and fakie travel through guide takeoff and a solid return',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
+ for(const fakie of [false,true])for(const aimHeading of [undefined,Math.PI]){
+ const p=new SkaterPhysics(world);p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),fakie?0:Math.PI);p.speed=fakie?-30:30;let entered=false,air=0,landed=false;
+ for(let tick=0;tick<720;tick++){p.step(1/120,{absolute:true,aimHeading});entered||=!!p.vertGuide;if(!p.grounded)air+=1/120;else if(entered){landed=true;break;}}
+ assert(entered,'720 approach must reach the authored air guide');assert(landed);assert(air>.6);assert.equal(p.groundFace.surface&3,0);assert(!p.events.includes('bail'));
+ }
+});

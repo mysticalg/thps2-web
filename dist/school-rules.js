@@ -1,8 +1,8 @@
-import {HangarRules} from './level-rules.js?v=0.2.98';
-import {RetailGapQueue} from './retail-gaps.js?v=0.2.98';
-import {CareerGapProgress} from './career-gaps.js?v=0.2.98';
-import {SchoolEnvironment} from './school-environment.js?v=0.2.98';
-import {triggerSweep} from './trigger-sweep.js?v=0.2.98';
+import {HangarRules} from './level-rules.js?v=0.2.99';
+import {RetailGapQueue} from './retail-gaps.js?v=0.2.99';
+import {CareerGapProgress} from './career-gaps.js?v=0.2.99';
+import {SchoolEnvironment} from './school-environment.js?v=0.2.99';
+import {triggerSweep} from './trigger-sweep.js?v=0.2.99';
 
 // Original School II polygon command graph. Collision entry detection and
 // native actor shatter visuals remain browser adaptations.
@@ -35,7 +35,7 @@ export class SchoolRules extends HangarRules {
  outputs(events){for(const event of events){if(event.type==='award'){const d=this.data.definitions[event.index],before=this.career.generic.size;this.pendingGaps.add(d.id);this.career.record(d.id);this.landedGaps=new Set(this.career.generic);this.events.push({type:'gap',gap:{...d,points:event.points},lock:event.lock});this.careerEvents();if(this.career.generic.size!==before)this.events.push({type:'career-progress'});}else if(event.type==='sound')this.events.push(event);else if(event.type==='pulse')for(const node of this.points.get(event.node)?.links||[])this.pulse(node);}}
  step(dt,state){
   this.time+=dt;this.environment?.step(dt,node=>this.pulse(node));const context={state:state.state,manual:state.manual,bail:state.bail};this.outputs(this.queue.step(context));const touching=new Set();
-  const probe=triggerSweep(state.from,state.to);
+  const probe=triggerSweep(state.triggerFrom??state.from,state.triggerTo??state.to);
   if(probe)for(const gap of this.data.gaps){const objects=this.environment?this.environment.activeObjects(gap.objects):gap.objects;if(!objects.length||!this.gapContact(objects,probe.from,probe.to,!!this.directedGaps))continue;touching.add(gap.node);if(this.touching.has(gap.node))continue;this.outputs(this.queue.command({...context,node:gap.node,checksum:parseInt(gap.checksum,16),target:parseInt(gap.target,16),gap:gap.gap}));}
   if(probe)for(const point of this.environment?.contacts||[]){const objects=this.environment.activeObjects(point.objects);if(!objects.length||!this.gapContact(objects,probe.from,probe.to,true))continue;touching.add(point.node);if(!this.touching.has(point.node))this.pulse(point.node);}
   this.touching=touching;this.environmentEvents();

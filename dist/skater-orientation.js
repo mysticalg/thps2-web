@@ -5,12 +5,12 @@ export function skaterSupportUp(physics,fallback){if(physics.grounded&&!physics.
 // wheel-to-root offset.
 export function skaterRootPosition(position,up,lip=false){return position.clone().addScaledVector(up,lip?0:34.32/80);}
 // Recovered skater meshes face opposite the gameplay heading.
-export function skaterOrientation(up,heading,guideHeading=null){
+export function skaterOrientation(up,heading,guideHeading=null,pointControl=false){
   const forward=new Vector3();
   if(guideHeading!==null){
     forward.set(0,-1,0).projectOnPlane(up);
     forward.applyAxisAngle(up,heading-guideHeading);
-  }else forward.set(Math.sin(heading+Math.PI),0,Math.cos(heading+Math.PI)).projectOnPlane(up);
+  }else{forward.set(Math.sin(heading+Math.PI),0,Math.cos(heading+Math.PI));if(pointControl)forward.applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0,1,0),up));else forward.projectOnPlane(up);}
   if(forward.lengthSq()<1e-8){
     const facing=Math.sin(heading+Math.PI)*up.x+Math.cos(heading+Math.PI)*up.z;
     forward.set(0,Math.abs(up.y)<.9?(facing>=0?-1:1):0,Math.abs(up.y)<.9?0:1).projectOnPlane(up).normalize();
@@ -18,4 +18,12 @@ export function skaterOrientation(up,heading,guideHeading=null){
   forward.normalize();
   const right=new Vector3().crossVectors(up,forward).normalize();forward.crossVectors(right,up).normalize();
   return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(right,up,forward));
+}
+
+// Source ground/lip seating uses body = contact +30*Up. The browser's
+// ordinary solver instead seats wheels at contact +.06 (guide: +.04).
+// Command-trigger rays require body coordinates, independently of render roots.
+export function skaterCollisionPosition(physics){
+ if(physics.lip||physics.wallride)return physics.position.clone();
+ return physics.position.clone().addScaledVector(physics.vertGuide?.normal??physics.normal,30/80-(physics.vertGuide ? .04 : .06));
 }

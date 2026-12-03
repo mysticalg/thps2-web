@@ -16,5 +16,5 @@ test('the ledge recovery cannot pull a skater through the underside of a high pl
 test('the nine tread corners beside Marseille’s starting stairs catch descending wheels',()=>{
  const fixture=JSON.parse(fs.readFileSync(new URL('marseille-start-stairs.json',import.meta.url))),world=new World(JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))).collision);
  assert.equal(fixture.cases.length,9);
- for(const c of fixture.cases){const hit=world.landing(new Vector3(...c.from),new Vector3(...c.to));assert(hit,JSON.stringify(c.point));assert.equal(hit.face.object,194);assert(Math.abs(hit.point.y-c.point[1])<1e-6);}
+ for(const c of fixture.cases){const hit=world.landing(new Vector3(...c.from),new Vector3(...c.to));assert(hit,JSON.stringify(c.point));assert.equal(hit.face.object,c.collisionObject);assert.equal(hit.face.surface&3,0);assert(Math.abs(hit.point.y-c.point[1])<1e-6);}
 });

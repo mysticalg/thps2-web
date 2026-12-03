@@ -1,21 +1,22 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.98';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.98';
-import {retailBailVelocity} from './bail-script.js?v=0.2.98';
-import {advanceWallride} from './wallride-motion.js?v=0.2.98';
-import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.98';
-import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.98';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.98';
-import {AirSteering} from './air-steering.js?v=0.2.98';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.98';
-import {advanceFreeAir} from './free-air.js?v=0.2.98';
-import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.98';
-import {SpecialMeter} from './special-meter.js?v=0.2.98';
-import {KickController} from './retail-kick.js?v=0.2.98';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.98';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.98';
-import {landingQuality} from './landing-quality.js?v=0.2.98';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.98';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.99';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.99';
+import {retailBailVelocity} from './bail-script.js?v=0.2.99';
+import {advanceWallride} from './wallride-motion.js?v=0.2.99';
+import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.99';
+import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.99';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.99';
+import {AirSteering} from './air-steering.js?v=0.2.99';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.99';
+import {advanceFreeAir} from './free-air.js?v=0.2.99';
+import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.99';
+import {SpecialMeter} from './special-meter.js?v=0.2.99';
+import {KickController} from './retail-kick.js?v=0.2.99';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.99';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.99';
+import {landingQuality} from './landing-quality.js?v=0.2.99';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.99';
+import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.99';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 const wallrideCollisionFace=face=>wallrideSolidFace(face.surface);
@@ -25,22 +26,24 @@ function groundForward(normal,heading,velocity,speed){
 }
 export class World {
   constructor(faces) {
-    this.cells=new Map();this.size=12;this.faces=[];this.disabled=new Set();this.dynamicWorlds=new Map();
+    this.cells=new Map();this.size=12;this.faces=[];this.queryFaces=[];this.disabled=new Set();this.dynamicWorlds=new Map();
     for(const f of faces){
-      if ((f.flags&128) && !(f.surface&(64|16))) continue;
+      const solid=solidCollisionSurface(f.surface);if(!solid&&(f.flags&128))continue;
       const a=new Vector3(...f.a).multiplyScalar(SCALE),b=new Vector3(...f.b).multiplyScalar(SCALE),c=new Vector3(...f.c).multiplyScalar(SCALE);
       const triangle=new Triangle(a,b,c),normal=triangle.getNormal(new Vector3());
       if(normal.lengthSq()<.1) continue;
       const face={...f,a,b,c,triangle,normal,minY:Math.min(a.y,b.y,c.y),maxY:Math.max(a.y,b.y,c.y)};
-      this.faces.push(face);
+      if(solid)this.faces.push(face);this.queryFaces.push(face);
       for(let x=Math.floor(Math.min(a.x,b.x,c.x)/this.size);x<=Math.floor(Math.max(a.x,b.x,c.x)/this.size);x++)
         for(let z=Math.floor(Math.min(a.z,b.z,c.z)/this.size);z<=Math.floor(Math.max(a.z,b.z,c.z)/this.size);z++) {
           const key=x+','+z;if(!this.cells.has(key))this.cells.set(key,[]);this.cells.get(key).push(face);
         }
     }
-    this.rayIndex=new CollisionRayIndex(this.faces);
+    // One shared index retains visible art for camera/shadow queries as well
+    // as hidden physical proxies. Movement query filters select only class0.
+    this.rayIndex=new CollisionRayIndex(this.queryFaces);
     const corners=new Map(),vertexKey=v=>v.toArray().map(x=>Math.round(x*10000)).join(',');
-    for(const f of this.faces)if(!(f.flags&(128|64))&&!(f.surface&256)){
+    for(const f of this.faces)if(movementCollisionFace(f)&&!(f.flags&64)&&!(f.surface&256)){
       const normal=f.normal.y<0?f.normal.clone().negate():f.normal.clone();f.supportNormal=normal;const vertices=[f.a,f.b,f.c];
       f.cornerNormals=[];for(let i=0;i<3;i++){const p=vertices[i],a=vertices[(i+1)%3].clone().sub(p).normalize(),b=vertices[(i+2)%3].clone().sub(p).normalize(),angle=Math.acos(Math.max(-1,Math.min(1,a.dot(b)))),key=vertexKey(p);if(!corners.has(key))corners.set(key,[]);corners.get(key).push({normal,angle,face:f,index:i});}
     }
@@ -50,7 +53,7 @@ export class World {
     // Invisible ramp quads are exported as two triangles. Their shared edge
     // is a support seam, not an exit from the original on-invisible state.
     this.guideNeighbors=new Map();const edges=new Map(),key=v=>v.toArray().map(n=>Math.round(n*1e6)).join(',');
-    for(const f of this.faces)if((f.flags&128)&&(f.surface&64)){
+    for(const f of this.faces)if(airGuideFace(f)){
       this.guideNeighbors.set(f,new Set());
       for(const [a,b] of [[f.a,f.b],[f.b,f.c],[f.c,f.a]]){const edge=[key(a),key(b)].sort().join('|');if(!edges.has(edge))edges.set(edge,[]);edges.get(edge).push(f);}
     }
@@ -70,7 +73,7 @@ export class World {
   ground(x,z,cap=Infinity,bottom=-Infinity,faceFilter=null) {
     let best=null;
     for(const f of this.nearby(x,z,0)) {
-      if(!this.enabled(f)||faceFilter&&!faceFilter(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || (f.flags&128) || f.minY>cap || f.maxY<bottom)continue;
+      if(!this.enabled(f)||!movementCollisionFace(f)||faceFilter&&!faceFilter(f)||Math.abs(f.normal.y)<.13 || (f.surface&256) || f.minY>cap || f.maxY<bottom)continue;
       const {a,b,c}=f,den=(b.z-c.z)*(a.x-c.x)+(c.x-b.x)*(a.z-c.z);
       if(Math.abs(den)<1e-9)continue;
       const u=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/den;
@@ -88,7 +91,7 @@ export class World {
     const ray=new Ray(origin,delta.clone().divideScalar(length));let best=null;
     const radius=Math.hypot(delta.x,delta.z)/2;
     for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,radius+.01)){
-      if(!this.enabled(f)||faceFilter&&!faceFilter(f)||Math.abs(f.normal.y)<.13||(f.surface&256)||(f.flags&128))continue;
+      if(!this.enabled(f)||!movementCollisionFace(f)||faceFilter&&!faceFilter(f)||Math.abs(f.normal.y)<.13||(f.surface&256))continue;
       const normal=f.normal.clone();if(normal.y<0)normal.negate();
       if(delta.dot(normal)>=-1e-9)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());
@@ -111,16 +114,17 @@ export class World {
   }
   cameraBlocker(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return null;
-    const hit=this.castRay(from,delta.divideScalar(length),length+1e-8,f=>this.enabled(f)&&!(f.flags&128));if(!hit)return null;
+    const hit=this.castVisibleRay(from,delta.divideScalar(length),length+1e-8,f=>this.enabled(f)&&!(f.flags&128));if(!hit)return null;
     const normal=hit.face.normal.clone();if(normal.dot(from.clone().sub(hit.point))<0)normal.negate();return {...hit,normal};
   }
-  castRay(origin,direction,distance,filter){let best=this.rayIndex.cast(origin,direction,distance,filter);if(this.dynamicWorlds.size)for(const child of this.dynamicWorlds.values()){const hit=child.castRay(origin,direction,best?.distance??distance,filter);if(hit&&(!best||hit.distance<best.distance))best=hit;}return best;}
-  shadowHit(origin,direction,distance){return this.castRay(origin,direction,distance,f=>this.enabled(f)&&!(f.flags&(128|64))&&!(f.surface&256)&&Math.abs(f.normal.y)>=.13);}
+  castRay(origin,direction,distance,filter){return this.castVisibleRay(origin,direction,distance,f=>solidCollisionSurface(f.surface)&&filter(f));}
+  castVisibleRay(origin,direction,distance,filter){let best=this.rayIndex.cast(origin,direction,distance,filter);if(this.dynamicWorlds.size)for(const child of this.dynamicWorlds.values()){const hit=child.castVisibleRay(origin,direction,best?.distance??distance,filter);if(hit&&(!best||hit.distance<best.distance))best=hit;}return best;}
+  shadowHit(origin,direction,distance){return this.castVisibleRay(origin,direction,distance,f=>this.enabled(f)&&!(f.flags&(128|64))&&!(f.surface&256)&&Math.abs(f.normal.y)>=.13);}
   airGuide(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return null;
     const ray=new Ray(from,delta.clone().divideScalar(length));let best=null;
     for(const f of this.nearby((from.x+to.x)/2,(from.z+to.z)/2,Math.hypot(delta.x,delta.z)/2+.1)){
-      if(!this.enabled(f)||!(f.flags&128)||!(f.surface&64)||Math.abs(f.normal.y)>.4)continue;
+      if(!this.enabled(f)||!airGuideFace(f)||Math.abs(f.normal.y)>.4)continue;
       if(f.normal.dot(delta)>=-1e-9)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,true,new Vector3());if(!point)continue;
       const distance=point.distanceTo(from);if(distance>length+1e-7||best&&distance>=best.distance)continue;
@@ -155,7 +159,7 @@ export class World {
   transitionSupport(position,previousNormal,{wallride=false}={}){
     const origin=position.clone().addScaledVector(previousNormal,.5),ray=new Ray(origin,previousNormal.clone().negate());let best=null;
     for(const f of this.nearby(position.x,position.z,1.5)){
-      if(!this.enabled(f)||(f.flags&128)||!wallride&&(f.surface&256))continue;
+      if(!this.enabled(f)||!movementCollisionFace(f)||!wallride&&(f.surface&256))continue;
       const normal=f.normal.clone();if(normal.dot(previousNormal)<0)normal.negate();if(normal.dot(previousNormal)<.7)continue;
       const point=ray.intersectTriangle(f.a,f.b,f.c,false,new Vector3());if(!point)continue;
       const distance=point.distanceTo(origin);if(distance>1.3||best&&distance>=best.distance)continue;
@@ -167,7 +171,7 @@ export class World {
     if(!probe)return null;
     const origin=new Vector3(...probe.start),delta=new Vector3(...probe.end).sub(origin),length=delta.length();if(length<1e-9)return null;delta.divideScalar(length);
     const hit=this.castRay(origin,delta,length+1e-8,f=>{
-      if(!this.enabled(f)||(f.flags&128)||!wallrideSolidFace(f.surface))return false;
+      if(!this.enabled(f)||!movementCollisionFace(f))return false;
       // Never turn an upward underside hit into a grounded skateable surface.
       if(!(f.surface&256)){const up=f.normal.y<0?f.normal.clone().negate():f.normal;return delta.dot(up)<-1e-9;}
       return true;
@@ -179,7 +183,7 @@ export class World {
   wallRideContact(from,to,velocity,entry={}){
     const horizontal=velocity.clone().setY(0);if(horizontal.length()<1)return null;let nearest=null;
     for(const f of this.nearby(to.x,to.z,.9)){
-      if(!this.enabled(f)||(f.flags&128)||(f.surface&128)||!wallrideSolidFace(f.surface)||!(f.surface&256)||Math.abs(f.normal.y)>=.8)continue;
+      if(!this.enabled(f)||!movementCollisionFace(f)||(f.surface&128)||!(f.surface&256)||Math.abs(f.normal.y)>=.8)continue;
       const normal=f.normal.clone();if(from.clone().sub(f.a).dot(normal)<0)normal.negate();
       if(velocity.dot(normal)>=-.01)continue;
       const before=from.clone().sub(f.a).dot(normal),after=to.clone().sub(f.a).dot(normal);if(after>.55||after>before+.001)continue;
@@ -194,7 +198,7 @@ export class World {
     let hit=false;
     for(const f of this.nearby(position.x,position.z,1.2)) {
       const riser=Math.abs(f.normal.y)<.13;
-      if(!this.enabled(f)||(f.flags&128)||Math.abs(f.normal.y)>.38||f.maxY<position.y+(riser?-.05:.3)||f.minY>position.y+2.5)continue;
+      if(!this.enabled(f)||!movementCollisionFace(f)||Math.abs(f.normal.y)>.38||f.maxY<position.y+(riser?-.05:.3)||f.minY>position.y+2.5)continue;
       // Steep but skateable transition triangles are support, not vertical barriers.
       if(riding&&Math.abs(f.normal.y)>=.13&&!(f.surface&256))continue;
       if(riding&&supportNormal&&Math.abs(f.normal.dot(supportNormal))>.7&&!(f.surface&256))continue;
@@ -354,18 +358,22 @@ export class SkaterPhysics {
       const steer=input.absolute?0:this.steering.step(dt,groundSteeringInput(input));
       if(input.absolute&&Number.isFinite(input.aimHeading)){const delta=Math.atan2(Math.sin(input.aimHeading-this.heading),Math.cos(input.aimHeading-this.heading));this.heading+=Math.max(-24*dt,Math.min(24*dt,delta));}else this.heading-=steer;
       const dir=new Vector3(Math.sin(this.heading),0,Math.cos(this.heading));
+      // 720 points in the surface frame; lifting X/Z by dividing by normal.Y
+      // magnifies tiny inward inputs into an uphill snap close to vert.
+      if(input.absolute)dir.applyQuaternion(new Quaternion().setFromUnitVectors(UP,this.normal));
       if(input.absolute&&this.speed<0&&previousVelocity.lengthSq()>.001){
         const travel=previousVelocity.clone().projectOnPlane(this.normal).normalize();
         if(dir.dot(travel)>.985)this.speed=Math.abs(this.speed);
         else dir.copy(travel).negate();
       }
-      const uphill=-(this.normal.x*dir.x+this.normal.z*dir.z);
-      if(this.normal.y>.001)dir.y=uphill/this.normal.y;
-      else dir.set(0,Math.sign(uphill)||1,0);
+      if(!input.absolute){const uphill=-(this.normal.x*dir.x+this.normal.z*dir.z);
+        if(this.normal.y>.001)dir.y=uphill/this.normal.y;
+        else dir.set(0,Math.sign(uphill)||1,0);
+      }
       dir.normalize();
       // Keep the supported travel frame even when the turn rate reaches zero.
       // A stale world yaw after a bank/fakie transition can reverse coasting.
-      if(!input.absolute&&(Math.abs(steer)>1e-10||flippedToVelocity)){dir.copy(groundForward(this.normal,this.heading+steer,previousVelocity,this.speed)).applyAxisAngle(this.normal,-steer).normalize();if(Math.hypot(dir.x,dir.z)>1e-6)this.heading+=Math.atan2(Math.sin(Math.atan2(dir.x,dir.z)-this.heading),Math.cos(Math.atan2(dir.x,dir.z)-this.heading));}
+      if(!input.absolute&&(Math.abs(steer)>1e-10||flippedToVelocity||this.normal.y<.13)){dir.copy(groundForward(this.normal,this.heading+steer,previousVelocity,this.speed)).applyAxisAngle(this.normal,-steer).normalize();if(Math.hypot(dir.x,dir.z)>1e-6)this.heading+=Math.atan2(Math.sin(Math.atan2(dir.x,dir.z)-this.heading),Math.cos(Math.atan2(dir.x,dir.z)-this.heading));}
       const rawSpeed=Math.abs(this.speed)*4096*80/30;
       // Below FlipToVelocity's speed gate, a native kick brakes the slow
       // reverse roll and accelerates forward. Only transition locks suppress it.
@@ -382,6 +390,11 @@ export class SkaterPhysics {
       this.speed*=Math.exp(-.10*dt);this.speed=Math.max(-34,Math.min(34,this.speed));
       this.speed=Math.max(-34,Math.min(34,this.speed-GROUND_GRAVITY*dir.y*dt));
       this.velocity.copy(dir).multiplyScalar(this.speed);
+      // Ground gravity also has a component across the board. The native
+      // owner removes last tick's side velocity before adding full projected
+      // gravity again; preserving only its forward dot made sideways vert stick.
+      const sideGravity=new Vector3(0,-GROUND_GRAVITY,0).projectOnPlane(this.normal);
+      sideGravity.addScaledVector(dir,-sideGravity.dot(dir));this.velocity.addScaledVector(sideGravity,dt);
       this.position.addScaledVector(this.velocity,dt);
       const allowance=Math.max(.9,Math.abs(this.velocity.y*dt)+.45);
       const sourceNormal=this.groundFace?.normal?.clone()||this.normal.clone();if(sourceNormal.dot(this.normal)<0)sourceNormal.negate();
@@ -451,7 +464,7 @@ export class SkaterPhysics {
       // Prevent tunneling without making contact permanently stop steering.
       this.speed*=.99;
     }
-    if(input.grind&&!this.grounded&&this.jumpLock<=0&&this.airtime>.08)this.tryGrind();
+    if(input.grind&&!this.grounded&&this.jumpLock<=0&&this.airtime>.08)this.tryGrind({absolute:!!input.absolute});
     this.updateJumpHeightReferences();
     if(this.grounded&&input.manual&&Math.abs(this.speed)>2)this.events.push('manual');
     if(!Number.isFinite(this.position.x+this.position.y+this.position.z))throw Error('Non-finite physics position');
@@ -486,7 +499,7 @@ export class SkaterPhysics {
   landWallride(contact){
     this.endWallRide();this.lastLandingQuality=landingQuality(this.velocity,new Vector3(Math.sin(this.heading),0,Math.cos(this.heading)),contact.normal);this.position.copy(contact.point).addScaledVector(UP,.06);this.normal.copy(contact.normal);this.groundFace=contact.face;this.grounded=true;this.velocity.projectOnPlane(this.normal);this.speed=this.velocity.length()*(this.lastLandingQuality.signedAlignment<0?-1:1);this.events.push(this.lastLandingQuality.bail?'bail':this.lastLandingQuality.sloppy?'sketchy':'land');
   }
-  tryGrind(){
+  tryGrind({absolute=false}={}){
     let nearest=null;
     for(const rail of this.rails){
       const ab=rail.b.clone().sub(rail.a),length=ab.length();if(length<.1)continue;
@@ -496,7 +509,8 @@ export class SkaterPhysics {
     }
     if(nearest){
       const dir=nearest.ab.normalize(),facing=this.velocity.x*Math.sin(this.heading)+this.velocity.z*Math.cos(this.heading)<0?-1:1;let sign=this.velocity.dot(dir)>=0?1:-1;
-      const entry={heading:this.heading,mirrored:!!this.stanceMirrored,position:nearest.p.toArray(),ground:this.lastGroundPosition.toArray(),normal:(this.vertGuide?.normal??this.normal).toArray(),groundNormal:(this.vertGuide?.normal??this.groundFace?.normal??UP).toArray(),velocity:this.velocity.toArray(),...(this.vertGuide?{guideHeading:this.vertGuide.heading}:{})};
+      const facingNormal=this.vertGuide?.normal??this.normal,front=new Vector3(0,0,-1).applyQuaternion(skaterOrientation(facingNormal,this.heading,this.vertGuide?.heading??null,absolute));
+      const entry={front:front.toArray(),pointControl:absolute,heading:this.heading,mirrored:!!this.stanceMirrored,position:nearest.p.toArray(),ground:this.lastGroundPosition.toArray(),normal:(this.vertGuide?.normal??this.normal).toArray(),groundNormal:(this.vertGuide?.normal??this.groundFace?.normal??UP).toArray(),velocity:this.velocity.toArray(),...(this.vertGuide?{guideHeading:this.vertGuide.heading}:{})};
       this.grind={...nearest,sign,facing,entry,speed:Math.max(8,this.velocity.length())};this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
       this.vertGuide=null;this.speed=this.grind.speed*facing;this.alignGrindFrame(dir.clone().multiplyScalar(sign),facing);
       this.events.push('grind');

@@ -1,4 +1,5 @@
-import {retailSquareRoot} from './retail-kick.js?v=0.2.98';
+import {retailSquareRoot} from './retail-kick.js?v=0.2.99';
+export {solidCollisionSurface as wallrideSolidFace} from './collision-face.js?v=0.2.99';
 const dot=(a,b)=>Math.floor(a.reduce((s,v,i)=>s+v*b[i],0)/4096)|0;
 const magnitude=v=>(retailSquareRoot(dot(v,v))<<6)>>8;
 export function retailWallrideTransport(velocity,normal){
@@ -13,9 +14,6 @@ export function retailWallrideFrontProbe(first,last){
 }
 export const wallrideSupportDecision=(hit,permission,distance)=>!hit||!permission?'exit':distance<=116?'seat':'keep-unseated';
 export const wallrideSurfaceKind=(skateable,normalY)=>skateable?'ground':normalY>=3278?'bounce':'wallride';
-// Normal movement queries have RecordTriggerZoneHits=0. Surface class1 is
-// non-colliding, and classes2/3 are trigger-only, not solid support.
-export const wallrideSolidFace=surface=>(surface&3)===0;
 const fixed=(v,scale)=>v.map((x,i)=>Math.round(x*scale*(i===1?-1:1))|0),browser=v=>v.map((x,i)=>x/(80*4096)*(i===1?-1:1));
 const probe=r=>r?{start:browser(r.start),end:browser(r.end)}:null;
 export const wallrideSupportProbe=(position,up)=>probe(retailWallrideSupportProbe(fixed(position,80*4096),fixed(up,4096)));

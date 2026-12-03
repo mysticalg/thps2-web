@@ -5,7 +5,8 @@ export function nativeLipEligible({velocityY,upY,frontY,normalY,rightY}){
 }
 export function approachFrame(entry){
  const up=new Vector3(...entry.normal).normalize(),front=new Vector3(Math.sin(entry.heading),0,Math.cos(entry.heading)).projectOnPlane(up);
- if(entry.guideHeading!==undefined)front.set(0,1,0).projectOnPlane(up).applyAxisAngle(up,entry.heading-entry.guideHeading);
+ if(entry.front)front.fromArray(entry.front).projectOnPlane(up);
+ else if(entry.guideHeading!==undefined)front.set(0,1,0).projectOnPlane(up).applyAxisAngle(up,entry.heading-entry.guideHeading);
  if(front.lengthSq()<1e-8)front.set(0,1,0).projectOnPlane(up);front.normalize();
  const right=new Vector3().crossVectors(up,front).normalize();
  return {up,front,right};
