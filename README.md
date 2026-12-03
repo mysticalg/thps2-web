@@ -561,3 +561,5 @@ two more registered Hangar HD sheets. Full scoring/port parity remains open;
 see tools/SCORING.md and tools/PORT-PROGRESS.md for evidence and remaining scope.
 
 [Buy me a coffee](https://buymeacoffee.com/dhooksterm)
+
+Donate with crypto — Solana (SOL): `G7UcLGoFL8fMuJk1D2eHBCtX8sLYedLZygg4kmK9Kwuw`
