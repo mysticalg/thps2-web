@@ -353,3 +353,20 @@ No new GPU resources. Native matrix/velocity rotation, global owner phase,
 auto-turn, collision/state ownership and physical/browser playtest remain
 open, alongside964 additional-park HD paths /65 sheets, other SFX, actors,
 career and broad gameplay work. This release does not complete the goal.
+
+
+##0.2.90 Ordinary-air owner correction
+
+446 tests pass.
+
+The actual ordinary-air caller80019e40 disproved the.89 assumption that
+untagged free airs skip Spin-stat/current-spin-run scaling. They apply it in
+a separate branch and do not rotate travel velocity. Traditional ordinary
+airs now use that source rate.3120 actual owner captures and606 helper/matrix
+captures with explicitly modeled used GTE operations match JS references.
+Runtime checks cover52 stat contexts and source-control180 fakie landings
+across13 profiles. The104-context37440-step/version CPU comparison retains
+every position/velocity tuple; costs and boundaries are in AIR-OWNER.md.
+No new GPU resources. Full original ownership/scheduler, other gameplay/SFX,
+actors/career,964 remaining HD paths /65 sheets and real GPU/controller/
+multiplayer acceptance remain open. The broad goal remains unfinished.

@@ -1,0 +1,1790 @@
+{
+  "method": "CPU only:104 contexts,13 skaters x Special x switch x analogue/digital spin patterns,360 fixed120Hz steps each. Actual Marseille World queried from ordinary air high above the park. Every-step position/velocity arrays must match .89 exactly; headings intentionally change. Eight warm contexts, alternating old/new order. Baseline physics and AirSteering loaded from exact Git blobs; other imported helpers are unchanged current files. Includes collision queries and trajectory capture overhead, excludes construction, camera, skinning, shadow, audio, network, renderer/GPU. Route-average costs are not FPS or peak latency; power state uncontrolled.",
+  "baselineCommit": "e2fbd513aa0aa8555f6986e855e5af4b3f7f235d",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "candidateSha256": {
+    "physics.js": "c42316394877777caf815b95608b2b5e3061b2286918b6ff649ff9bd9ad573b7",
+    "air-steering.js": "a868f72c0bd1c97e4785720b0bb4be33e1d318e25fe00512ab4ccd1abc26a34e"
+  },
+  "baseline": {
+    "medianRouteAverageMs": 0.015459166666666609,
+    "p95RouteAverageMs": 0.01888055555555531,
+    "worstRouteAverageMs": 0.022882222222222342
+  },
+  "candidate": {
+    "medianRouteAverageMs": 0.01514611111111132,
+    "p95RouteAverageMs": 0.019536944444444593,
+    "worstRouteAverageMs": 0.025312222222222482
+  },
+  "rows": [
+    {
+      "character": "hawk",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.022882222222222342,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.023042222222221968,
+        "heading": 1.2655341500056523,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "hawk",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01888055555555531,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.018106666666666785,
+        "heading": 0.8789709914584725,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "hawk",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.019252222222222472,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01777888888888886,
+        "heading": 1.217980745581197,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "hawk",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015524444444444422,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015512499999999818,
+        "heading": 0.8421554525492171,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "hawk",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.018323055555555672,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01602527777777772,
+        "heading": 1.2808739578845132,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "hawk",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.020144722222222338,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016755833333333373,
+        "heading": 0.8851069146100159,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "hawk",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.021505000000000035,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015857222222222352,
+        "heading": 1.2471263805510246,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "hawk",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.018519999999999943,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014804999999999938,
+        "heading": 0.8651651643675016,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "burnquist",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015802222222222263,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016350000000000225,
+        "heading": 1.1658253987930913,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "burnquist",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.018485833333333326,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.025312222222222482,
+        "heading": 0.8053399136399612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "burnquist",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015908055555555557,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01661638888888888,
+        "heading": 1.1612234564294308,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "burnquist",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014976944444444484,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016471666666666666,
+        "heading": 0.7961360289126466,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "burnquist",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.016029722222222317,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015953333333333337,
+        "heading": 1.1811652066719422,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "burnquist",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01623805555555546,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.019536944444444593,
+        "heading": 0.8176117599430471,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "burnquist",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01467250000000004,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01773166666666681,
+        "heading": 1.1811652066719422,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "burnquist",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.017131388888889078,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015235,
+        "heading": 0.8176117599430471,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "caballero",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01597722222222223,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.0183647222222223,
+        "heading": 1.1013982057018916,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "caballero",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014584444444444481,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.018671666666666434,
+        "heading": 0.7639224323670495,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "caballero",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.016816111111111177,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014390833333333337,
+        "heading": 1.0829904362472649,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "caballero",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01570000000000012,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015444444444444292,
+        "heading": 0.7439806821245352,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "caballero",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015901388888888986,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016408888888888543,
+        "heading": 1.1167380135807445,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "caballero",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.017889722222222796,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016777777777777676,
+        "heading": 0.7761942786701348,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "caballero",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015331666666666403,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01471527777777813,
+        "heading": 1.1060001480655468,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "caballero",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01598694444444454,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.0163261111111107,
+        "heading": 0.7761942786701348,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "campbell",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015505000000000437,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01667055555555584,
+        "heading": 1.2655341500056523,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "campbell",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.017323333333333343,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.0207261111111115,
+        "heading": 0.8789709914584725,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "campbell",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015745833333333317,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.017064722222222092,
+        "heading": 1.2302525918842833,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "campbell",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014969444444444788,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016210000000000314,
+        "heading": 0.8528933180644169,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "campbell",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014354444444444425,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01662527777777743,
+        "heading": 1.2808739578845132,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "campbell",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015459166666666609,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01459027777777793,
+        "heading": 0.8851069146100159,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "campbell",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015484722222222698,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.0209652777777775,
+        "heading": 1.2640001692177678,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "campbell",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014498888888889243,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01834444444444456,
+        "heading": 0.8789709914584733,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "glifberg",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014142777777777837,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.018883611111111046,
+        "heading": 1.1658253987930913,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "glifberg",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014412777777778274,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015533055555555899,
+        "heading": 0.8053399136399612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "glifberg",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015605833333333723,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014125833333333225,
+        "heading": 1.138213744611149,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "glifberg",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01517277777777824,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014213888888888783,
+        "heading": 0.7884661249732184,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "glifberg",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015731111111111633,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014281111111111184,
+        "heading": 1.1811652066719422,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "glifberg",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01579055555555505,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014900555555555507,
+        "heading": 0.8176117599430471,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "glifberg",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015549722222222171,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014311111111111233,
+        "heading": 1.1535535524900018,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "glifberg",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01764305555555552,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014630000000000285,
+        "heading": 0.81300981757939,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "koston",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.013723611111111545,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014337222222222737,
+        "heading": 1.1366797638232589,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "koston",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01421111111111107,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014596666666666478,
+        "heading": 0.7807962210337909,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "koston",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014356944444444429,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01483277777777769,
+        "heading": 1.106000148065547,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "koston",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01471055555555583,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.017342777777777325,
+        "heading": 0.7761942786701348,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "koston",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.016455833333333204,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014908333333333227,
+        "heading": 1.148951610126342,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "koston",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015857499999999743,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.017445277777778125,
+        "heading": 0.7946020481247612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "koston",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015259444444444626,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.017856666666666694,
+        "heading": 1.148951610126342,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "koston",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014510000000000092,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.0155766666666668,
+        "heading": 0.7946020481247612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "lasek",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015110277777777507,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014838611111111453,
+        "heading": 1.2302525918842833,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "lasek",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014479444444443997,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01514611111111132,
+        "heading": 0.8528933180644169,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "lasek",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.016654166666666647,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01996472222222173,
+        "heading": 1.20110695691446,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "lasek",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014752499999999853,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.017695277777777896,
+        "heading": 0.8375535101855593,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "lasek",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014373611111111333,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014219166666666498,
+        "heading": 1.248660361338911,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "lasek",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01730500000000019,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015007222222221926,
+        "heading": 0.8636311835796158,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "lasek",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.017076388888888357,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016638333333332866,
+        "heading": 1.2333205534600542,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "lasek",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015202499999999949,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015328333333333275,
+        "heading": 0.860563222003845,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "mullen",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.016661666666666658,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.013973888888889027,
+        "heading": 1.2655341500056523,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "mullen",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.016924166666666452,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01475611111111132,
+        "heading": 0.8789709914584725,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "mullen",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.0159255555555559,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015101388888888954,
+        "heading": 1.248660361338911,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "mullen",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014298055555555796,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01430805555555518,
+        "heading": 0.8636311835796158,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "mullen",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01545583333333285,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014574722222222489,
+        "heading": 1.2808739578845132,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "mullen",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.013986666666666755,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016690277777777537,
+        "heading": 0.8851069146100159,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "mullen",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014596666666666478,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01579083333333339,
+        "heading": 1.2808739578845132,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "mullen",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.013525833333333518,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014784999999999906,
+        "heading": 0.8851069146100159,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "muska",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014484722222222343,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016003611111111444,
+        "heading": 1.1366797638232589,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "muska",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015950277777778233,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014670555555555766,
+        "heading": 0.7807962210337909,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "muska",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01422694444444422,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015142499999999852,
+        "heading": 1.1152040327928598,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "muska",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015202777777777657,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015730833333333295,
+        "heading": 0.7761942786701348,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "muska",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.017096111111111315,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014806388888889108,
+        "heading": 1.148951610126342,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "muska",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014088611111110873,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014648333333333438,
+        "heading": 0.7946020481247612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "muska",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01417527777777789,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015227777777777698,
+        "heading": 1.1412817061869185,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "muska",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01592361111111068,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014743611111111301,
+        "heading": 0.7930680673368755,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "reynolds",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01605694444444402,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014596666666666478,
+        "heading": 1.1658253987930913,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "reynolds",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01454138888888868,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014956111111111012,
+        "heading": 0.8053399136399612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "reynolds",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015144166666666731,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014484722222221712,
+        "heading": 1.1412817061869185,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "reynolds",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.016430277777777745,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014301388888888924,
+        "heading": 0.7930680673368755,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "reynolds",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01490805555555552,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014376666666666753,
+        "heading": 1.1811652066719422,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "reynolds",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014946944444444752,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015093611111111235,
+        "heading": 0.8176117599430471,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "reynolds",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014789999999999913,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014861666666666907,
+        "heading": 1.1719613219446279,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "reynolds",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.013709722222221723,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.017185277777777706,
+        "heading": 0.8160777791551608,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "rowley",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015893611111111264,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014178611111111019,
+        "heading": 1.1658253987930913,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "rowley",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015503888888888973,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015548055555555922,
+        "heading": 0.8053399136399612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "rowley",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01889222222222189,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.017374444444444886,
+        "heading": 1.138213744611149,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "rowley",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015375277777777304,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014693888888888295,
+        "heading": 0.7884661249732184,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "rowley",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014863888888889202,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.013803333333333336,
+        "heading": 1.1811652066719422,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "rowley",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015568055555555323,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014869166666666286,
+        "heading": 0.8176117599430471,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "rowley",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01873444444444456,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014822777777778306,
+        "heading": 1.1535535524900018,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "rowley",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014677222222222024,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01417833333333331,
+        "heading": 0.81300981757939,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "steamer",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015067222222222022,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01465888888888887,
+        "heading": 1.1658253987930913,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "steamer",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01700555555555512,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01511611111111064,
+        "heading": 0.8053399136399612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "steamer",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.016292499999999818,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014785277777777613,
+        "heading": 1.1412817061869185,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "steamer",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.0144961111111109,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014720833333333556,
+        "heading": 0.7930680673368755,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "steamer",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014195277777777923,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016641944444444334,
+        "heading": 1.1811652066719422,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "steamer",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01641750000000002,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014150555555555557,
+        "heading": 0.8176117599430471,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "steamer",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015231666666666241,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015413055555555704,
+        "heading": 1.1719613219446279,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "steamer",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014636944444444883,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.01491138888888928,
+        "heading": 0.8160777791551608,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "thomas",
+      "special": false,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014775833333333644,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.015655277777777758,
+        "heading": 1.1366797638232589,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "thomas",
+      "special": false,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014825833333333094,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.016587777777778,
+        "heading": 0.7807962210337909,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "thomas",
+      "special": false,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01779777777777806,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014449999999999994,
+        "heading": 1.1060001480655468,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "thomas",
+      "special": false,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014228055555555683,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014531111111110957,
+        "heading": 0.7761942786701348,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "thomas",
+      "special": true,
+      "switched": false,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014706388888888948,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.017621388888888607,
+        "heading": 1.148951610126342,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "thomas",
+      "special": true,
+      "switched": false,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.014204722222221891,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014880000000000058,
+        "heading": 0.7946020481247612,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "thomas",
+      "special": true,
+      "switched": true,
+      "pattern": "analogue",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.01537777777777794,
+        "heading": 1.328427362308965,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.014783611111111365,
+        "heading": 1.138213744611149,
+        "airborne": 360
+      }
+    },
+    {
+      "character": "thomas",
+      "special": true,
+      "switched": true,
+      "pattern": "digital",
+      "sameTrajectory": true,
+      "baseline": {
+        "msPerStep": 0.015375277777777936,
+        "heading": 1.472621556370215,
+        "airborne": 360
+      },
+      "candidate": {
+        "msPerStep": 0.013576944444444431,
+        "heading": 0.7884661249732184,
+        "airborne": 360
+      }
+    }
+  ]
+}

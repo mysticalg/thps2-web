@@ -1,4 +1,4 @@
-// Retail HandleSpin15014..15464 and Rotate17770..17940, without auto-turn.
+// Retail HandleSpin15014..15464; shared17770 and ordinary-air19e60 rate math.
 export function airSteeringTick({lean=0,neutralFrame=0},{axis=0,left=false,right=false,shoulderLeft=false,shoulderRight=false,fast=false,option=true,noSpin=false,frame=100,timeScale=256}={}){
  axis=(Math.max(-128,Math.min(127,axis))<<24)>>24;
  if(!option){left=left||shoulderLeft;right=right||shoulderRight;}
@@ -17,11 +17,13 @@ export function airSteeringTick({lean=0,neutralFrame=0},{axis=0,left=false,right
  else{lean=(lean-(lean>>2))|0;if(((lean+0x800)>>12)===0)lean=0;}
  return {lean,neutralFrame,turning};
 }
-export function retailAirTurn(lean,{vert=false,stat=0,spins=0,timeScale=256}={}){
+export function retailTurnAngle(lean,{scaled=false,stat=0,spins=0,timeScale=256}={}){
  let angle=lean>>12;
- if(vert)angle=Math.trunc(Math.imul(Math.trunc(Math.imul(angle,25*stat+7500)/10000),100-9*spins)/100);
+ if(scaled)angle=Math.trunc(Math.imul(Math.trunc(Math.imul(angle,25*stat+7500)/10000),100-9*spins)/100);
  return Math.imul(angle,timeScale)>>8;
 }
+// Ordinary-air owner19e60 scales too;17770's unscaled branch is a ground path.
+export const retailAirTurn=(lean,context)=>retailTurnAngle(lean,{...context,scaled:true});
 export class AirSteering {
  constructor(){this.reset();}
  reset(){this.lean=0;this.neutralFrame=0;this.frame=0;this.clock=0;this.rate=0;this.active=false;}

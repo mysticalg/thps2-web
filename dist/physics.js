@@ -1,18 +1,18 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.89';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.89';
-import {retailBailVelocity} from './bail-script.js?v=0.2.89';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.89';
-import {AirSteering} from './air-steering.js?v=0.2.89';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.89';
-import {advanceFreeAir} from './free-air.js?v=0.2.89';
-import {CharacterStats} from './character-stats.js?v=0.2.89';
-import {SpecialMeter} from './special-meter.js?v=0.2.89';
-import {KickController} from './retail-kick.js?v=0.2.89';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.89';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.89';
-import {landingQuality} from './landing-quality.js?v=0.2.89';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.89';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.90';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.90';
+import {retailBailVelocity} from './bail-script.js?v=0.2.90';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.90';
+import {AirSteering} from './air-steering.js?v=0.2.90';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.90';
+import {advanceFreeAir} from './free-air.js?v=0.2.90';
+import {CharacterStats} from './character-stats.js?v=0.2.90';
+import {SpecialMeter} from './special-meter.js?v=0.2.90';
+import {KickController} from './retail-kick.js?v=0.2.90';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.90';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.90';
+import {landingQuality} from './landing-quality.js?v=0.2.90';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.90';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -376,7 +376,7 @@ export class SkaterPhysics {
       this.kick.interrupt();
       const spinRate=Number.isFinite(input.spinRate)?Math.max(-24,Math.min(24,input.spinRate)):turn*5.2,headingBefore=this.heading;
       this.airtime+=dt;
-      if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else if(input.nativeAir)this.heading-=this.airSteering.step(dt,groundSteeringInput(input),{vert:!!this.vertGuide,stat:this.stats.values[4],spins:input.spinRun??0},initialAirLean);else this.heading-=spinRate*dt;
+      if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else if(input.nativeAir)this.heading-=this.airSteering.step(dt,groundSteeringInput(input),{stat:this.stats.values[4],spins:input.spinRun??0},initialAirLean);else this.heading-=spinRate*dt;
       this.inputSpinDelta=this.heading-headingBefore;
       if(this.vertGuide){this.velocity.y-=this.stats.vertGravity*dt;this.position.addScaledVector(this.velocity,dt);}else advanceFreeAir(this.position,this.velocity,dt,AIR_GRAVITY);
       if(this.velocity.y>0){

@@ -55,8 +55,8 @@ test('native ground traces drive the actual game heading, input accumulator and 
 
 test('game simulation uses recovered Traditional air rates and returns to neutral without moving the flight path',async()=>{
  const app=await boot('hawk',undefined,'original',{map:'marseille'}),g=app.game,p=g.physics,s=new AirSteering();app.elements.get('start-button').onclick();p.position.set(0,100,0);p.heading=0;p.grounded=false;p.velocity.set(0,0,0);p.vertGuide=null;let heading=0;
- for(let i=0;i<60;i++){g.step({nativeAir:true,steerAxis:127},1/120);heading-=s.step(1/120,{axis:127},{vert:false});assert(Math.abs(p.heading-heading)<1e-8);assert.equal(p.position.x,0);assert.equal(p.position.z,0);}
- for(let i=0;i<4;i++){g.step({nativeAir:true,steerAxis:0},1/120);heading-=s.step(1/120,{axis:0},{vert:false});assert(Math.abs(p.heading-heading)<1e-8);}
+ for(let i=0;i<60;i++){g.step({nativeAir:true,steerAxis:127},1/120);heading-=s.step(1/120,{axis:127},{stat:p.stats.values[4]});assert(Math.abs(p.heading-heading)<1e-8);assert.equal(p.position.x,0);assert.equal(p.position.z,0);}
+ for(let i=0;i<4;i++){g.step({nativeAir:true,steerAxis:0},1/120);heading-=s.step(1/120,{axis:0},{stat:p.stats.values[4]});assert(Math.abs(p.heading-heading)<1e-8);}
  assert.equal(p.airSteering.lean,0);assert.equal(app.errors.length,0);
 });
 
