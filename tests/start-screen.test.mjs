@@ -363,7 +363,7 @@ test('Marseille wallride enters native pose and audio, scores on exit and releas
 });
 
 test('rendering and shadow controls apply independently, preserve lamp lighting and show measured frame intervals',async()=>{
- const app=await boot('hawk');assert.equal(app.elements.get('render-select').value,'auto');assert.equal(app.game.performance().shadows,'skaters');assert(!app.game.renderer.shadowMap.enabled);
+ const app=await boot('hawk');assert.equal(app.elements.get('render-select').value,'auto');assert.equal(app.game.performance().shadows,'skaters');assert(!app.game.renderer.shadowMap.enabled);assert.equal(app.game.scene.children.find(o=>o.name==='skater-posed-shadow').interval,0);
  app.elements.get('pause-render-select').value='high';app.elements.get('pause-render-select').onchange();app.elements.get('shadows-select').value='full';app.elements.get('shadows-select').onchange();assert(app.game.renderer.shadowMap.enabled);assert.equal(app.elements.get('render-select').value,'high');assert.equal(app.elements.get('pause-shadows-select').value,'full');
  app.elements.get('start-button').onclick();app.game.step({},1/120);const lamps=app.game.scene.children.filter(o=>o.isPointLight),power=lamps.map(l=>l.intensity);
  app.elements.get('shadows-select').value='off';app.elements.get('shadows-select').onchange();app.game.step({},1/120);assert(!app.game.renderer.shadowMap.enabled);assert(!app.game.scene.children.find(o=>o.name==='skater-posed-shadow').visible);assert.deepEqual(lamps.map(l=>l.intensity),power);

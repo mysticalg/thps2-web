@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-03T12:12:48.020Z",
+  "method": "Node HTTP request with Pages Origin header through actual MarseilleWeather; not a browser CORS or rendered-lighting test",
+  "sourceSha256": "f755e13e9f0691d0a7337fdb6e019494a65b60f9c718705b8b003a2d2ad2566f",
+  "transport": {
+    "status": 200,
+    "allowOrigin": "*"
+  },
+  "snapshot": {
+    "sun": {
+      "elevation": 23.917114774796193,
+      "azimuth": 191.22103271163508,
+      "direction": [
+        -0.17788517605255164,
+        0.40541466474197135,
+        0.8966581365006997
+      ]
+    },
+    "daylight": 1,
+    "cloud": 1,
+    "code": 3,
+    "description": "Overcast",
+    "snow": false,
+    "rain": false,
+    "wet": 0,
+    "fog": false,
+    "precipitation": 0,
+    "warmth": 0,
+    "brightness": 0.78,
+    "fogNear": 150,
+    "fogFar": 550,
+    "localTime": "13:12",
+    "windSpeed": 1.2222222222222223,
+    "windDirection": 261,
+    "temperature": 15.2,
+    "observedAt": 1796299200000,
+    "checkedAt": 1796299967953,
+    "status": "Live",
+    "error": null,
+    "source": "Open-Meteo"
+  }
+}

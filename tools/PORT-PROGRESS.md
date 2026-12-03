@@ -531,3 +531,37 @@ The broad decompile/HD/gameplay/SFX/environment/career work remains unfinished.
 
 Validation:495-test full local run passed; the additional720-air case passed
 in its nine-test focused file. The complete final tree has496 tests.
+
+## 0.2.100 Angled airs, local shadow cadence and weather
+
+Guide entry retains projected approach Front instead of forcing every pose
+straight up. The recovered sharp-normal release branch admits shallow rising
+airs alongside the existing curved-ramp release.180 executed branch cases,
+a synthetic low-wide arc in both profiles and original Marseille guide-entry
+cases cover this change; they do not establish full curved-bowl/native parity.
+
+The local posed shadow now updates each rendered frame in every quality mode;
+remote distance throttles remain. CPU cadence and per-update measurements are
+recorded in render-cpu-0.2.100.json, not browser/GPU FPS.
+
+Marseille's wide concrete patch uses a full-frame1254px Imagegen texture
+instead of a314px atlas cell. Its PNG is unchanged and has a derived compressed
+mip chain. Twenty render triangles forming ten baked lamp-base disks are
+removed; source collision/art files remain unchanged. Prompt and source hash
+are in hd-marseille-300-prompt.json.
+
+Weather fetch keeps the Window/global receiver and uses AbortController with
+a cleared timer instead of AbortSignal.timeout. Errors are visible in weather
+details and successful retries clear them. Actual Node HTTP with Pages Origin
+and validated live conditions are recorded in weather-live-0.2.100.json;
+this is not a real-browser CORS/rendered-weather observation.
+
+Remaining Philadelphia sheets05/06 are privately preserved for later admission;
+07/08 are not generated. The broad goal remains unfinished.
+
+Validation: all504 tests pass on the final stamped tree. The static Marseille
+render audit yields66 batches after removing the two lamp-disk groups.
+The added compressed concrete mip chain is2,105,968 bytes and the unchanged
+PNG is3,376,445 bytes. Per-frame silhouette projection intentionally spends
+more CPU than the former20/10Hz schedule; these timings are not a GPU FPS
+guarantee. Physical-controller and actual browser visual acceptance remain open.

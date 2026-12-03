@@ -127,3 +127,20 @@ steps1077→625. These bounded starts do not establish correctness for every
 carve or faster rendering. Dedicated720 normal/fakie approaches, both neutral
 and held point input, also reach the original guide and return to class0
 support. No new HD textures, shadow passes or render resources are introduced.
+
+## 0.2.100 Shallow coping release and facing
+
+probe_retail_coping_air.py executes80018abc..80018ae4 against the same retail
+executable.180 combinations establish frontDot<0, Y-down velocityY<=0,
+0<upDot<3000 for the sharp skateable-normal branch. This does not capture the
+contact queries, dot construction or other branches. The browser adapter
+quantizes these dots and retains its existing curved-ramp release; replacing
+that release outright regressed Hangar gap2709.
+
+Guide entry computes its yaw origin from actual projected Front, preserving
+diagonal facing in720 and Traditional frames. Earlier seam tests incorrectly
+required yaw origin=PI; they now require stable captured entry origin through
+seams. The real Marseille boundary fixture seeds a just-airborne approach, not
+a complete controller approach. A separate ramp/deck fixture tests low wide
+flight and landing in both profiles. Large curved guide bends and full retail
+AirSnap ownership still require further investigation.

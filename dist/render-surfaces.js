@@ -17,7 +17,7 @@ export function levelSurfaces(meshes,selection={}){
  const planes=new Map(),faces=[];
  for(const mesh of meshes)for(let i=0;i<mesh.positions.length/9;i++){
   const object=mesh.objectIds?.[i]??mesh.object,flags=mesh.faceFlags?.[i]??0,state=surfaceState(flags);
-  if(!state.visible||selection.only!==undefined&&object!==selection.only||selection.exclude?.has(object))continue;
+  if(!state.visible||selection.only!==undefined&&object!==selection.only||selection.exclude?.has(object)||selection.skipFace?.(mesh,i,state))continue;
   const positions=mesh.positions.slice(i*9,i*9+9),a=positions.slice(0,3),u=positions.slice(3,6).map((v,j)=>v-a[j]),v=positions.slice(6,9).map((v,j)=>v-a[j]);
   let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],length=Math.hypot(...n);if(length<1e-8)continue;
   n=n.map(v=>v/length);const axis=n.map(Math.abs).indexOf(Math.max(...n.map(Math.abs)));if(n[axis]<0)n=n.map(v=>-v);

@@ -20,3 +20,8 @@ test('Marseille shadow follows an elevated skater and the selected light directi
 test('invisible bail parts do not leave ghost triangles in the projected shadow',()=>{
  const a=actor(),s=new PosedSkaterShadow(),w=receiver();a.group.position.set(0,2,0);skinSkater(a.meshes,rig,samplePose(clips.find(c=>c.name==='ride'),0));s.update(w,a.meshes,null,1);const initial=positions(s);assert(initial.length>0);for(const mesh of a.meshes)mesh.visible=false;s.update(w,a.meshes,null,1);assert.equal(s.geometry.drawRange.count,0);assert(!s.visible);for(const mesh of a.meshes)mesh.visible=true;s.update(w,a.meshes,null,1);assert.deepEqual(positions(s),initial);s.dispose();
 });
+
+test('the local silhouette follows every rendered frame instead of stepping at10 or20 Hz',()=>{
+ const a=actor(),s=new PosedSkaterShadow(),w=receiver(),clip=clips.find(c=>c.name==='ride');a.group.position.set(0,2,0);let version=s.geometry.attributes.position.version,previous;
+ for(let i=0;i<60;i++){a.group.position.x=i/60;skinSkater(a.meshes,rig,samplePose(clip,i/60,true));s.update(w,a.meshes,null,1/60);assert.equal(s.geometry.attributes.position.version,++version);const next=positions(s);if(previous)assert.notDeepEqual(next,previous);previous=next;}s.dispose();
+});

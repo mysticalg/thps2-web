@@ -16,7 +16,9 @@ test('forward grab from the first airborne frame preserves normal and fakie Mars
  for(const fakie of [false,true])for(const ollie of [false,true]){
   const flights=[];
   for(const useTrick of [false,true]){
-   const p=new SkaterPhysics(world),t=new TrickInput();p.respawn(new Vector3(-49.12083333333334,3.3975,64.05),fakie?0:Math.PI);p.speed=fakie?-30:30;p.jumpLock=0;
+   const p=new SkaterPhysics(world),t=new TrickInput();// Start a natural vert approach inside the bowl: the source coping rule
+   // correctly makes the outside deck drop airborne before reaching the ramp.
+   p.respawn(new Vector3(-49.12083333333334,ollie?3.3975:1,ollie?64.05:50),fakie?0:Math.PI);p.speed=fakie?-30:30;p.jumpLock=0;
    const path=[];let launched=false,entered=false,grab=null,unguidedInput=false;
    for(let i=0;i<600;i++){
     const inAir=!p.grounded,input={jump:ollie&&i===0,push:useTrick&&inAir,grab:useTrick&&inAir&&!launched};

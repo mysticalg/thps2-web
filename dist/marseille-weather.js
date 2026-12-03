@@ -40,7 +40,7 @@ export function environmentState(conditions,now=Date.now()){
 }
 export class MarseilleWeather {
  constructor({fetcher=globalThis.fetch,storage,now=Date.now,onChange=()=>{},interval=10*60000}={}){
-  Object.assign(this,{fetcher,storage,now,onChange,interval});this.key='thps2-marseille-weather-v1';this.conditions=null;this.checkedAt=0;this.status='Checking weather';
+  Object.assign(this,{fetcher,storage,now,onChange,interval});this.key='thps2-marseille-weather-v1';this.conditions=null;this.checkedAt=0;this.status='Checking weather';this.lastError=null;
   try{const cached=JSON.parse(storage?.getItem(this.key)||'null');if(cached&&now()-cached.checkedAt<3*3600000){this.conditions=parseConditions(cached.data,now());this.checkedAt=cached.checkedAt;this.status='Last reported';}}catch{}
  }
  start(){this.refresh();this.timer=setInterval(()=>this.refresh(),this.interval);this.timer.unref?.();return this;}
@@ -48,15 +48,17 @@ export class MarseilleWeather {
  refresh(){
   if(this.loading)return this.loading;
   this.loading=(async()=>{try{
-   const response=await this.fetcher(weatherUrl(),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error('Weather HTTP '+response.status);
-   const data=await response.json(),conditions=parseConditions(data,this.now());this.conditions=conditions;this.checkedAt=this.now();this.status='Live';
+   // Browser fetch is a Window method: do not call it with MarseilleWeather as its receiver.
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);let response,data;
+   try{response=await Reflect.apply(this.fetcher,globalThis,[weatherUrl(),{cache:'no-store',signal:controller.signal}]);if(!response.ok)throw Error('Weather HTTP '+response.status);data=await response.json();}finally{clearTimeout(timeout);}
+   const conditions=parseConditions(data,this.now());this.lastError=null;this.conditions=conditions;this.checkedAt=this.now();this.status='Live';
    try{this.storage?.setItem(this.key,JSON.stringify({data,checkedAt:this.checkedAt}));}catch{}
-  }catch{this.status=this.conditions?'Last reported':'Weather unavailable';}
+  }catch(error){this.lastError=error?.name==='AbortError'?'Weather request timed out':String(error?.message||'Weather request failed');this.status=this.conditions?'Last reported':'Weather unavailable';}
   this.cachedKey=null;this.onChange(this.snapshot());})();
   return this.loading.finally(()=>{this.loading=null;});
  }
  snapshot(){
   const now=this.now(),key=[Math.floor(now/1000),this.checkedAt,this.status].join('|');if(this.cachedKey===key)return this.cachedSnapshot;
-  const state=environmentState(this.conditions,now);this.cachedKey=key;return this.cachedSnapshot={...state,temperature:this.conditions?.temperature??null,observedAt:this.conditions?.observedAt??null,checkedAt:this.checkedAt,status:this.status,source:'Open-Meteo'};
+  const state=environmentState(this.conditions,now);this.cachedKey=key;return this.cachedSnapshot={...state,temperature:this.conditions?.temperature??null,observedAt:this.conditions?.observedAt??null,checkedAt:this.checkedAt,status:this.status,error:this.lastError,source:'Open-Meteo'};
  }
 }

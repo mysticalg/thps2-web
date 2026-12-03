@@ -72,14 +72,14 @@ test('original Marseille seam routes keep normal and fakie airs attached through
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
  for(const x of [-48.5,-48])for(const fakie of [false,true])for(const forward of [false,true]){
   const p=new SkaterPhysics(world);p.respawn(new Vector3(x,3.3975,64.05),fakie?0:Math.PI);p.speed=fakie?-30:30;
-  let entered=false,changes=0,landed=false;
+  let entered=false,changes=0,landed=false,guideHeading=null;
   for(let i=0;i<600;i++){
    const guide=p.vertGuide,oldFace=guide?.face;p.step(1/120,{push:entered&&forward,turn:entered?.3:0});
-   entered||=!!p.vertGuide;
+   if(p.vertGuide&&guideHeading===null)guideHeading=p.vertGuide.heading;entered||=!!p.vertGuide;
    if(guide&&!p.grounded)assert(p.vertGuide,'Marseille quad seam must not pop the skater out of an air');
    if(oldFace&&p.vertGuide&&oldFace!==p.vertGuide.face)changes++;
    if(entered&&p.grounded){landed=true;break;}
-   if(p.vertGuide){assert(Math.abs(p.velocity.dot(p.vertGuide.normal))<1e-7);assert.equal(p.vertGuide.heading,Math.PI);}
+   if(p.vertGuide){assert(Math.abs(p.velocity.dot(p.vertGuide.normal))<1e-7);assert.equal(p.vertGuide.heading,guideHeading,'seams preserve the captured incoming facing origin');}
   }
   assert(entered);assert(changes>=2,'traverse the triangle seam on ascent and descent');assert(landed);assert(!p.events.includes('bail'));
  }

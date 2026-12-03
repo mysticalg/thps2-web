@@ -1,0 +1,117 @@
+{
+  "evidence": "CPU geometry timings, not browser/GPU FPS",
+  "method": "Same process, actual Marseille collision and skinned Hawk; alternating order;per-update:40 warmup/60 recorded pairs; cadence:60 warmup/180 recorded rendered frames at60Hz",
+  "baselineCommit": "006b37dacf78ee7808b20af78e1da017165f6f73",
+  "candidatePhysicsSha256": "eeee362334d959be53463ca5b4f8186c5d06b1589cf30c7a08bb1b53d2e86b4f",
+  "candidateShadowSha256": "ebbe0650353edb92b486350bcf6e009b4b4d0ee638c40972a58b817a538d927d",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "platform": "win32",
+  "powerState": "not controlled",
+  "results": {
+    "shadow.grounded": {
+      "unit": "ms/update",
+      "baseline": {
+        "median": 0.8717999999998938,
+        "p95": 1.661299999999983
+      },
+      "candidate": {
+        "median": 0.8605999999999767,
+        "p95": 1.4223000000001775
+      },
+      "triangles": 585,
+      "medianReductionPercent": 1.2846983252946087
+    },
+    "shadow.high-air": {
+      "unit": "ms/update",
+      "baseline": {
+        "median": 2.2116000000000895,
+        "p95": 5.366899999999987
+      },
+      "candidate": {
+        "median": 2.188799999999901,
+        "p95": 6.258200000000215
+      },
+      "triangles": 1017,
+      "medianReductionPercent": 1.0309278350600248
+    },
+    "camera.near": {
+      "unit": "ms/ray",
+      "baseline": {
+        "median": 0.01622499999999718,
+        "p95": 0.05102999999999156
+      },
+      "candidate": {
+        "median": 0.017412500000000365,
+        "p95": 0.03300500000000284
+      },
+      "medianReductionPercent": -7.318952234227383
+    },
+    "camera.wide-air": {
+      "unit": "ms/ray",
+      "baseline": {
+        "median": 0.015652499999998782,
+        "p95": 0.024337500000001455
+      },
+      "candidate": {
+        "median": 0.01647000000000389,
+        "p95": 0.030987500000003367
+      },
+      "medianReductionPercent": -5.2228078582026605
+    },
+    "cadence.grounded-auto": {
+      "unit": "ms/rendered-frame",
+      "baseline": {
+        "median": 0.0017000000002553861,
+        "p95": 1.237500000000182,
+        "mean": 0.3419294444444606
+      },
+      "candidate": {
+        "median": 0.8274000000001251,
+        "p95": 1.6159999999999854,
+        "mean": 0.9390333333333248
+      },
+      "updatesIn180Frames": [
+        60,
+        180
+      ],
+      "medianReductionPercent": -48570.588227989836
+    },
+    "cadence.air-auto": {
+      "unit": "ms/rendered-frame",
+      "baseline": {
+        "median": 0.002399999999852298,
+        "p95": 3.6118000000001302,
+        "mean": 0.8060033333333346
+      },
+      "candidate": {
+        "median": 1.8733999999999469,
+        "p95": 7.405799999999999,
+        "mean": 2.7698855555555535
+      },
+      "updatesIn180Frames": [
+        60,
+        180
+      ],
+      "medianReductionPercent": -77958.33333813502
+    },
+    "cadence.air-performance": {
+      "unit": "ms/rendered-frame",
+      "baseline": {
+        "median": 0.0018000000000029104,
+        "p95": 2.0015000000003056,
+        "mean": 0.3056838888889211
+      },
+      "candidate": {
+        "median": 1.8281999999999243,
+        "p95": 3.062800000000607,
+        "mean": 1.9644477777777258
+      },
+      "updatesIn180Frames": [
+        26,
+        180
+      ],
+      "medianReductionPercent": -101466.66666649825
+    }
+  }
+}

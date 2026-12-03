@@ -5,7 +5,7 @@ const DOWN=new THREE.Vector3(.45,-1,.3).normalize(),ray=new THREE.Ray(),point=ne
 // No oval or radial texture is used. Native filtered light shadows remain in
 // Marseille; this supplies readable silhouettes under diffuse/baked lighting.
 export class PosedSkaterShadow extends THREE.Mesh {
- constructor({interval=.05}={}){
+ constructor({interval=0}={}){
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(90000),3).setUsage(THREE.DynamicDrawUsage));geometry.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(60000),2).setUsage(THREE.DynamicDrawUsage));geometry.setDrawRange(0,0);
   super(geometry,new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.34,alphaTest:.15,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.ReplaceStencilOp}));
   this.baseMaterial=this.material;this.maskMaterials=new Map();this.vertexCache=new WeakMap();this.uvCache=new WeakMap();

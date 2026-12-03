@@ -1,5 +1,5 @@
-import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.99';
-import {SHARED_HD_TEXTURES,ADDITIONAL_HD_REGIONS} from './hd-additional-parks.js?v=0.2.99';
+import {EXTRA_HD_REGIONS} from './hd-texture-regions.js?v=0.2.100';
+import {SHARED_HD_TEXTURES,ADDITIONAL_HD_REGIONS} from './hd-additional-parks.js?v=0.2.100';
 export const HD_TEXTURES={
  'assets/marseille-df84dd24.png':'assets/hd/grass.png',
  'assets/marseille-517d83e8.png':'assets/hd/concrete.png',
@@ -360,6 +360,9 @@ export const HD_ATLAS_REGIONS={
 };
 Object.assign(HD_ATLAS_REGIONS,EXTRA_HD_REGIONS);
 Object.assign(HD_TEXTURES,SHARED_HD_TEXTURES);Object.assign(HD_ATLAS_REGIONS,ADDITIONAL_HD_REGIONS);
+// Full-frame concrete replaces the small shared atlas cell at this source UV density.
+HD_TEXTURES['assets/marseille-e795bfb4.png']='assets/hd/marseille-floor-detail.png';
+delete HD_ATLAS_REGIONS['assets/marseille-e795bfb4.png'];
 export function parkTexture(path,hd=true){return hd?(HD_TEXTURES[path]||HD_ATLAS_REGIONS[path]?.path||path):path;}
 
 // Source masks remain separate: generated albedo must not change cutouts.

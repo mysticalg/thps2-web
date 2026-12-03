@@ -1,0 +1,1447 @@
+{
+  "method": "Execute the retail coping-release branches with controlled dot/velocity inputs.\n\n80018abc..80018ae4 runs; stops at SkateOffGround or the keep-ground branch.\nThe two dot products, contact query and full ground owner are outside this\nscalar boundary capture. No native scene trajectory is claimed.\n",
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "0x80018abc..0x80018ae4",
+  "cases": [
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -100000,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -100000,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -1,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -1,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": -1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 0,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 0,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 0,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 0,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 0,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 0,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -4096,
+        "velocityY": 100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -100000,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -100000,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -1,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -1,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": -1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 0,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 0,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 0,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 0,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 0,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 0,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -2048,
+        "velocityY": 100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -100000,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -100000,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -1,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -1,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": -1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 0,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 0,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 0,
+        "upDot": 1
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 0,
+        "upDot": 2999
+      },
+      "release": true
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 0,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 0,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": -1,
+        "velocityY": 100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": -1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 0,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 0,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 0,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 0,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 0,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 0,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 0,
+        "velocityY": 100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": -1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 0,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 0,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 0,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 0,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 0,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 0,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 1,
+        "velocityY": 100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -100000,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": -1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 0,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 0,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 0,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 0,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 0,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 0,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 1,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 1,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 1,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 1,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 1,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 1,
+        "upDot": 4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 100000,
+        "upDot": -4096
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 100000,
+        "upDot": 0
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 100000,
+        "upDot": 1
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 100000,
+        "upDot": 2999
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 100000,
+        "upDot": 3000
+      },
+      "release": false
+    },
+    {
+      "input": {
+        "frontDot": 4096,
+        "velocityY": 100000,
+        "upDot": 4096
+      },
+      "release": false
+    }
+  ]
+}

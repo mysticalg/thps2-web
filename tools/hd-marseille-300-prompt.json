@@ -1,0 +1,8 @@
+{
+  "tool": "built-in imagegen",
+  "source": "assets/marseille-e795bfb4.png",
+  "reference": "assets/hd/park-5.png",
+  "output": "dist/assets/hd/marseille-floor-detail.png",
+  "sha256": "4257a7f5525da5bf3be26c6745d32905aa5a071c82474a7133e6e538fba7c566",
+  "prompt": "Create a single full-frame seamless high-resolution game albedo texture for weathered Marseille skatepark floor concrete. Edit target is the first small source image: preserve its cool gray-blue concrete palette and subtle mottling. The second image is only a material reference: row 1 column 2 shows the worn concrete/cracks currently stretched over the floor; restore that material at full-frame detail, not an atlas. Fine smooth skateable poured concrete with delicate aggregate, subtle small pores, a few thin hairline cracks, restrained wear. Avoid coarse pebbles, large pits, exaggerated raised relief, black holes, oversized cracks or blurry enlarged pixels. Entire image is one continuous flat square orthographic surface, evenly lit neutral albedo; no poles, no cast shadows, no ambient shadow disks, no lighting gradients, no objects, text, border, grid or panels. Match opposite edges for tiling."
+}

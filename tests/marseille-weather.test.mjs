@@ -28,3 +28,13 @@ test('weather refreshes deduplicate, retain the last successful report on failur
  const cached=new MarseilleWeather({storage,now:()=>now});assert.equal(cached.snapshot().status,'Last reported');assert.equal(cached.snapshot().temperature,14.2);
  const fresh=new MarseilleWeather({now:()=>now,fetcher:async()=>{throw Error('offline');}});await fresh.refresh();assert.equal(fresh.snapshot().status,'Weather unavailable');assert.equal(fresh.snapshot().temperature,null);assert.equal(fresh.snapshot().localTime,'16:45');
 });
+
+// Native Window.fetch rejects an arbitrary object as its receiver. Node fetch does not.
+test('browser fetch keeps its global receiver and does not require AbortSignal.timeout',async()=>{
+ let receiver,signal;const client=new MarseilleWeather({now:()=>now,fetcher:async function(url,options){receiver=this;signal=options.signal;if(this!==globalThis)throw new TypeError('Illegal invocation');return {ok:true,json:async()=>data};}});
+ const original=AbortSignal.timeout;AbortSignal.timeout=undefined;
+ try{await client.refresh();assert.equal(receiver,globalThis);assert(signal instanceof AbortSignal);assert.equal(client.snapshot().status,'Live');assert.equal(client.snapshot().error,null);}finally{AbortSignal.timeout=original;}
+});
+test('failed weather reports expose a diagnosis and a retry clears it',async()=>{
+ let fail=true;const client=new MarseilleWeather({now:()=>now,fetcher:async()=>{if(fail)throw new TypeError('Failed to fetch');return {ok:true,json:async()=>data};}});await client.refresh();assert.equal(client.snapshot().error,'Failed to fetch');fail=false;await client.refresh();assert.equal(client.snapshot().error,null);assert.equal(client.snapshot().status,'Live');
+});

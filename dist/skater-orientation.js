@@ -27,3 +27,12 @@ export function skaterCollisionPosition(physics){
  if(physics.lip||physics.wallride)return physics.position.clone();
  return physics.position.clone().addScaledVector(physics.vertGuide?.normal??physics.normal,30/80-(physics.vertGuide ? .04 : .06));
 }
+
+// The guide's yaw origin must retain the incoming Front, including a wide
+// diagonal approach. Using heading itself as the origin forces every entry
+// pose straight up the wall regardless of its along-coping component.
+export function guideFacingHeading(normal,heading,front){
+ const vertical=new Vector3(0,1,0).projectOnPlane(normal).normalize(),facing=front.clone().projectOnPlane(normal).normalize();
+ if(vertical.lengthSq()<1e-8||facing.lengthSq()<1e-8)return heading;
+ const angle=Math.atan2(new Vector3().crossVectors(vertical,facing).dot(normal),vertical.dot(facing));return heading-(Math.abs(angle)<1e-12?0:angle);
+}

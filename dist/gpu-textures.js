@@ -135,6 +135,15 @@ export const GPU_TEXTURES={
   "bytes": 1356696,
   "bc7MipBytes": 2105968
  },
+ "assets/hd/marseille-floor-detail.png": {
+  "path": "assets/gpu/marseille-floor-detail.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "a0ea5697ee936ed86bea0534abf33e54925fd9140062298da139e2d1d5ff1bfb",
+  "bytes": 1798651,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/night.png": {
   "path": "assets/gpu/night.ktx2",
   "width": 1776,
