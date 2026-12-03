@@ -14,7 +14,21 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.115
+## Current build — 0.2.116
+
+Marseille ramp panels have matching curved render/contact geometry, adding
+about25% to the park's source render triangle count. Requested axle stalls
+and rock n rolls can catch rising coping approaches without the ordinary
+airborne-grind delay. Rolling ollies add a small bounded speed gain, and the
+stronger downhill pump can reach the existing38m/s top end. See
+[bowl geometry and physics](tools/ROUNDED-BOWLS.md).
+
+All171 Venice level/object texture paths now resolve to admitted HD artwork,
+including original functional masks/colours. Eleven unchanged imagegen sheets
+use the existing compressed pipeline; see [coverage and resource costs](tools/VENICE-HD.md)
+and the [complete generation prompts](tools/hd-venice-316-prompts.json).
+
+Previous build (0.2.115):
 
 720 uses a stable camera again, with no chase/body-yaw following. R3 / C cycles
 Normal, Close and Wide zoom; right-stick angles stay remembered. Traditional

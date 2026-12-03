@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {CHARACTER_STAT_DATA as data} from '../dist/character-stat-data.js';
 import {CharacterStats,retailStat} from '../dist/character-stats.js';
-import {jumpChargeFrames,retailJumpVelocity,AIR_GRAVITY} from '../dist/skating-constants.js';
+import {jumpChargeFrames,retailJumpVelocity,AIR_GRAVITY,OLLIE_SPEED_GAIN} from '../dist/skating-constants.js';
 import {SkaterPhysics,World} from '../dist/physics.js';
 import {skatingSnapshot,restoreSkatingSnapshot} from '../dist/skating-replay.js';
 import {kickSpeedLimit,retailKick,KickController} from '../dist/retail-kick.js';
@@ -38,7 +38,7 @@ test('actual physics uses selected character charge/launch in flat and steep rel
   const p=new SkaterPhysics(new World([]));p.setCharacter(row.character);p.stanceMirrored=data.skaters[row.character].naturalMirrored!==row.switched;if(row.special)p.special.land(3000);
   const limit=Math.max(...row.charge),native=row.jumps.find(j=>j.frames===limit&&j.upY===up);
   assert.equal(p.jumpChargeSeconds,limit/30);p.grounded=true;p.jumpLock=0;p.normal.set(0,up/4096,Math.sqrt(1-(up/4096)**2));p.velocity.set(1,-2,3);p.jump();
-  assert.equal(p.velocity.y,-2-native.verticalVelocity/4096*30/80);assert.equal(p.velocity.x,1);assert.equal(p.velocity.z,3);assert(!p.grounded);
+  const momentumScale=(Math.sqrt(10)+OLLIE_SPEED_GAIN)/Math.sqrt(10);assert.equal(p.velocity.y,-2-native.verticalVelocity/4096*30/80);assert.equal(p.velocity.x,momentumScale);assert.equal(p.velocity.z,3*momentumScale);assert(!p.grounded);
   const restored=new SkaterPhysics(new World([]));restoreSkatingSnapshot(restored,skatingSnapshot(p));assert.equal(restored.characterStats.character,row.character);assert.deepEqual(restored.stats,p.stats);assert.equal(restored.jumpChargeSeconds,p.jumpChargeSeconds);
   p.respawn(p.position);assert.equal(p.characterStats.character,row.character,'respawn preserves selected profile');
  }

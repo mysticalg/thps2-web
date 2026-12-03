@@ -1,0 +1,1045 @@
+{
+  "method": "Two warm routes per version; three alternating-order measured passes over8 authored Marseille ramp starts, Traditional/720 and12/28m/s,240 fixed120Hz steps each. Baseline physics and orientation owners from0.2.115 use unchanged current helper kernels; candidate includes rounded support and requested momentum tuning. Routes diverge and may leave bowls or bail; outcomes are recorded. CPU route averages exclude construction, camera, skinning, rendering, GPU, textures, SFX and multiplayer. They are not device FPS, peak latency or whole-build parity.",
+  "baselineCommit": "26e651d71e33c8d022e3141918ff98b6e58caa57",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "geometry": {
+    "sourceRampTriangles": 489,
+    "refinedRampTriangles": 487,
+    "visibleRefinedTriangles": 487,
+    "movedEdges": 567,
+    "maxOffset": 0.12000000000000002,
+    "sourceCollisionTriangles": 7233,
+    "collisionTriangles": 8694,
+    "sourceRenderTriangles": 5836,
+    "renderTriangles": 7297
+  },
+  "refinementMs": 200.84499999999997,
+  "candidateSha256": {
+    "curved-ramps.js": "fa598919aaff9b528dbe17f7c43eaa0a4d886b2267284eee65a2a662fed161c2",
+    "physics.js": "1362067a59caa087f25f06ba58744db319b1b505ceb69cb34aab531af48e4b4f",
+    "skater-orientation.js": "2656227b485ec97d37c7cf141f8215fa193a9b792336903acde61f43fcbb7314",
+    "skating-constants.js": "bb61caed0bb4b1af96133e3b65a4057ee6c09c84a3a0b3ce3446be0e77065ede"
+  },
+  "contexts": 32,
+  "measuredStepsPerVersion": 23040,
+  "baseline": {
+    "medianCpuMsPerStep": 0.06666666666666667,
+    "p95RouteAverageCpuMs": 0.19166666666666668,
+    "worstRouteAverageCpuMs": 0.32916666666666666
+  },
+  "candidate": {
+    "medianCpuMsPerStep": 0.06666666666666667,
+    "p95RouteAverageCpuMs": 0.13333333333333333,
+    "worstRouteAverageCpuMs": 0.25833333333333336
+  },
+  "rows": [
+    {
+      "object": 186,
+      "absolute": false,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 8.952648539202803,
+        "position": [
+          57.42637178724338,
+          3.3975000000000004,
+          4.240222559436383
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.13333333333333333,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4033707449182412,
+        "finalSpeed": 9.293854041571773,
+        "position": [
+          57.675017867953166,
+          3.3975000000000004,
+          4.545654486788177
+        ]
+      }
+    },
+    {
+      "object": 186,
+      "absolute": false,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.12916666666666668,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 11.236344540774573,
+        "position": [
+          57.084211673223244,
+          3.3975000000000004,
+          3.068749821994794
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.12916666666666668,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4033707449182412,
+        "finalSpeed": 11.788144063662772,
+        "position": [
+          57.32769389893066,
+          3.3975000000000004,
+          3.3425549017619587
+        ]
+      }
+    },
+    {
+      "object": 186,
+      "absolute": true,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.12916666666666668,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.40892049635231825,
+        "finalSpeed": 1.326686031150982,
+        "position": [
+          57.28352545702461,
+          5.271888884906863,
+          -5.369838233158776
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.12916666666666668,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.3590182700164886,
+        "finalSpeed": 1.313404332008172,
+        "position": [
+          57.28287022162958,
+          5.269267017564762,
+          -5.368066272746673
+        ]
+      }
+    },
+    {
+      "object": 186,
+      "absolute": true,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.40892049635231825,
+        "finalSpeed": 2.5068303034993824,
+        "position": [
+          57.289040841960905,
+          5.292950600151856,
+          -5.384747969192816
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.3590182700164886,
+        "finalSpeed": 2.5115756952885495,
+        "position": [
+          57.287454483909755,
+          5.286777636938504,
+          -5.380458931078734
+        ]
+      }
+    },
+    {
+      "object": 186,
+      "absolute": false,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.12916666666666668,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 8.056617541405526,
+        "position": [
+          57.02364838304715,
+          3.3975000000000004,
+          3.7253143306687404
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4033707449182412,
+        "finalSpeed": 7.996548981327854,
+        "position": [
+          57.50504279272077,
+          3.3975000000000004,
+          3.6922891657507146
+        ]
+      }
+    },
+    {
+      "object": 186,
+      "absolute": false,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.19583333333333333,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 10.232406040678775,
+        "position": [
+          56.82848967393664,
+          3.3975000000000004,
+          2.3550632285746764
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.12916666666666668,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4033707449182412,
+        "finalSpeed": 10.7649698134538,
+        "position": [
+          57.08453253265268,
+          3.3975000000000004,
+          2.9008306665202115
+        ]
+      }
+    },
+    {
+      "object": 186,
+      "absolute": true,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0,
+        "finalSpeed": 0.9050690566958612,
+        "position": [
+          57.26200553911412,
+          5.189742907398548,
+          -5.311663635393932
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.11164515962079709,
+        "finalSpeed": 1.103689317948658,
+        "position": [
+          57.24846782523686,
+          5.137870071287177,
+          -5.275066167951405
+        ]
+      }
+    },
+    {
+      "object": 186,
+      "absolute": true,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0,
+        "finalSpeed": 2.1598596145660194,
+        "position": [
+          57.3177963980667,
+          5.402709414751956,
+          -5.46248256240793
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.12916666666666668,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.11164515962079709,
+        "finalSpeed": 2.392975508609375,
+        "position": [
+          57.29315879404293,
+          5.308550083064197,
+          -5.395879329071078
+        ]
+      }
+    },
+    {
+      "object": 252,
+      "absolute": false,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 13.758877783043966,
+        "position": [
+          60.49540020964991,
+          3.3975000000000004,
+          8.812268549338066
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.13333333333333333,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4041031600091544,
+        "finalSpeed": 14.104277382966687,
+        "position": [
+          61.07227040769414,
+          3.3975000000000004,
+          9.083497399980244
+        ]
+      }
+    },
+    {
+      "object": 252,
+      "absolute": false,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 12.307507638274783,
+        "position": [
+          57.22151282084745,
+          3.3975000000000004,
+          1.2902009900720455
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4033707449182412,
+        "finalSpeed": 13.665689947162956,
+        "position": [
+          57.672744315760845,
+          3.397500000000001,
+          2.9327760632131508
+        ]
+      }
+    },
+    {
+      "object": 252,
+      "absolute": true,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.40893201365818355,
+        "finalSpeed": 4.236305826796021,
+        "position": [
+          57.3167773095766,
+          5.39883565246065,
+          -5.459727760126146
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.3590182700164886,
+        "finalSpeed": 3.9761462832477292,
+        "position": [
+          57.34919633428511,
+          5.743598753712824,
+          -5.549746667839749
+        ]
+      }
+    },
+    {
+      "object": 252,
+      "absolute": true,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 4.082647685031236,
+        "position": [
+          57.33455238363867,
+          5.572767104838017,
+          -5.508366533071026
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.3590182700164886,
+        "finalSpeed": 3.7830500158306766,
+        "position": [
+          57.349983329903864,
+          5.753702140767101,
+          -5.552044832476275
+        ]
+      }
+    },
+    {
+      "object": 252,
+      "absolute": false,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 9.601805239810869,
+        "position": [
+          59.40957009994226,
+          3.3975000000000004,
+          5.318534840735461
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.12916666666666668,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4033707449182412,
+        "finalSpeed": 9.565593004524017,
+        "position": [
+          59.50243772247748,
+          3.3975000000000004,
+          5.155897698751033
+        ]
+      }
+    },
+    {
+      "object": 252,
+      "absolute": false,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5156261922386564,
+        "finalSpeed": 11.912387296280706,
+        "position": [
+          57.26146201940642,
+          3.3975,
+          2.7875068299414654
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4033707449182412,
+        "finalSpeed": 12.597633733082162,
+        "position": [
+          57.454257744544634,
+          3.3975000000000004,
+          3.270022742240486
+        ]
+      }
+    },
+    {
+      "object": 252,
+      "absolute": true,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.40892049635231825,
+        "finalSpeed": 2.2708495219969875,
+        "position": [
+          57.32050658215662,
+          5.413055199957201,
+          -5.469808980837282
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.13333333333333333,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.24878767682300745,
+        "finalSpeed": 2.276645803237971,
+        "position": [
+          57.31939416176882,
+          5.408690871470102,
+          -5.466801131407553
+        ]
+      }
+    },
+    {
+      "object": 252,
+      "absolute": true,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.40892049635231825,
+        "finalSpeed": 3.1419081656028967,
+        "position": [
+          57.28166636123037,
+          5.264806745629327,
+          -5.364812636296526
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.3590182700164886,
+        "finalSpeed": 3.133854862318777,
+        "position": [
+          57.280723320610306,
+          5.26109072555545,
+          -5.362262679345411
+        ]
+      }
+    },
+    {
+      "object": 570,
+      "absolute": false,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 200,
+        "air": 40,
+        "bails": 0,
+        "maxNormalStep": 0.735712192017591,
+        "finalSpeed": 6.006540252868538,
+        "position": [
+          -36.55362726559879,
+          -238.1775,
+          217.80087146046785
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0,
+        "grounded": 200,
+        "air": 40,
+        "bails": 0,
+        "maxNormalStep": 0.735712192017591,
+        "finalSpeed": 6.128512617808915,
+        "position": [
+          -38.25705461118777,
+          -238.1775,
+          218.9176241029821
+        ]
+      }
+    },
+    {
+      "object": 570,
+      "absolute": false,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 143,
+        "air": 97,
+        "bails": 0,
+        "maxNormalStep": 0.016562644216306155,
+        "finalSpeed": 14.984387351660928,
+        "position": [
+          -42.639332667212535,
+          -239.8775,
+          196.98124312739947
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 143,
+        "air": 97,
+        "bails": 0,
+        "maxNormalStep": 0.016562644216306155,
+        "finalSpeed": 12.47474753449214,
+        "position": [
+          -42.551799240744515,
+          -239.8775,
+          199.89093440629813
+        ]
+      }
+    },
+    {
+      "object": 570,
+      "absolute": true,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 201,
+        "air": 39,
+        "bails": 0,
+        "maxNormalStep": 0.735712192017591,
+        "finalSpeed": 6.290658598253567,
+        "position": [
+          -39.545694903185776,
+          -238.1775,
+          218.63591182864178
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0,
+        "grounded": 201,
+        "air": 39,
+        "bails": 0,
+        "maxNormalStep": 0.735712192017591,
+        "finalSpeed": 6.056759145103809,
+        "position": [
+          -39.52064043016304,
+          -238.1775,
+          218.6190920425566
+        ]
+      }
+    },
+    {
+      "object": 570,
+      "absolute": true,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 137,
+        "air": 103,
+        "bails": 0,
+        "maxNormalStep": 0.735712192017591,
+        "finalSpeed": 10.764877509011239,
+        "position": [
+          -42.64880932965454,
+          -239.8775,
+          199.2187317548242
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 137,
+        "air": 103,
+        "bails": 0,
+        "maxNormalStep": 0.735712192017591,
+        "finalSpeed": 10.950114101865637,
+        "position": [
+          -42.693965280901686,
+          -239.87750000000003,
+          198.9058369775984
+        ]
+      }
+    },
+    {
+      "object": 575,
+      "absolute": false,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.44911786601630327,
+        "finalSpeed": 13.230179445727616,
+        "position": [
+          -30.167467869525876,
+          -239.87749999999997,
+          217.25709788676107
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.33948709548818745,
+        "finalSpeed": 13.088182339836223,
+        "position": [
+          -30.133835557504188,
+          -239.8775,
+          217.71054948636555
+        ]
+      }
+    },
+    {
+      "object": 575,
+      "absolute": false,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 210,
+        "air": 30,
+        "bails": 0,
+        "maxNormalStep": 0.2599038683793867,
+        "finalSpeed": 9.98826351691646,
+        "position": [
+          -40.681835639920486,
+          -238.1775,
+          219.39759335574814
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 208,
+        "air": 32,
+        "bails": 0,
+        "maxNormalStep": 0.21445860534949374,
+        "finalSpeed": 10.013634909181741,
+        "position": [
+          -40.68236423963325,
+          -238.1775,
+          219.39698419888737
+        ]
+      }
+    },
+    {
+      "object": 575,
+      "absolute": true,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.5107832778685826,
+        "finalSpeed": 0.2775993151037066,
+        "position": [
+          -24.218824688889594,
+          -238.7232081355537,
+          227.9310242729622
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.3791125508703877,
+        "finalSpeed": 0.5888894999267524,
+        "position": [
+          -24.57436353774712,
+          -238.14538767268027,
+          228.16753525051132
+        ]
+      }
+    },
+    {
+      "object": 575,
+      "absolute": true,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 175,
+        "air": 65,
+        "bails": 0,
+        "maxNormalStep": 0.2599038683793867,
+        "finalSpeed": 11.20009824423894,
+        "position": [
+          -40.687681578757456,
+          -238.1775,
+          219.39085651184868
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 175,
+        "air": 65,
+        "bails": 0,
+        "maxNormalStep": 0.3791125508703877,
+        "finalSpeed": 10.909691105589712,
+        "position": [
+          -40.687442301774894,
+          -238.1775,
+          219.39113225398785
+        ]
+      }
+    },
+    {
+      "object": 575,
+      "absolute": false,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.44911786601630327,
+        "finalSpeed": 11.81059128171504,
+        "position": [
+          -26.219406461397384,
+          -239.8775,
+          220.46438801517044
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.33948709548818745,
+        "finalSpeed": 11.813093876868736,
+        "position": [
+          -26.268946471305416,
+          -239.87749999999997,
+          221.0459817253711
+        ]
+      }
+    },
+    {
+      "object": 575,
+      "absolute": false,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 206,
+        "air": 34,
+        "bails": 0,
+        "maxNormalStep": 0.4422319293865559,
+        "finalSpeed": 12.171880469915303,
+        "position": [
+          -38.37666077794848,
+          -238.1775,
+          217.85110570260838
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0,
+        "grounded": 210,
+        "air": 30,
+        "bails": 0,
+        "maxNormalStep": 0.33716922364593105,
+        "finalSpeed": 11.935120437706905,
+        "position": [
+          -39.668046469141714,
+          -238.1775,
+          218.71804994284997
+        ]
+      }
+    },
+    {
+      "object": 575,
+      "absolute": true,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.4422319293865559,
+        "finalSpeed": 2.472966728713644,
+        "position": [
+          -23.730948662788304,
+          -237.87607192675588,
+          228.75879955561552
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.37942874026560847,
+        "finalSpeed": 2.3049424156432146,
+        "position": [
+          -23.55690945648052,
+          -237.8962114464621,
+          228.87016392869938
+        ]
+      }
+    },
+    {
+      "object": 575,
+      "absolute": true,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 166,
+        "air": 74,
+        "bails": 0,
+        "maxNormalStep": 0.4422319293865559,
+        "finalSpeed": 12.80152685125401,
+        "position": [
+          -39.959748788403026,
+          -238.17750000000004,
+          220.22972426511672
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0,
+        "grounded": 167,
+        "air": 73,
+        "bails": 0,
+        "maxNormalStep": 0.37942874026560847,
+        "finalSpeed": 12.507497652426398,
+        "position": [
+          -39.63039489814365,
+          -238.1775,
+          220.6092707859122
+        ]
+      }
+    },
+    {
+      "object": 576,
+      "absolute": false,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.451914992836329,
+        "finalSpeed": 11.070925350079817,
+        "position": [
+          -19.25040156292739,
+          -239.8775,
+          225.80143599852988
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.3457027412862982,
+        "finalSpeed": 11.241720161410697,
+        "position": [
+          -18.349902207707675,
+          -239.8775,
+          225.7881787453584
+        ]
+      }
+    },
+    {
+      "object": 576,
+      "absolute": false,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 204,
+        "air": 36,
+        "bails": 0,
+        "maxNormalStep": 0.735712192017591,
+        "finalSpeed": 17.971668652710637,
+        "position": [
+          -34.53527009341659,
+          -237.2242913964515,
+          218.81054671478142
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 206,
+        "air": 34,
+        "bails": 0,
+        "maxNormalStep": 0.735712192017591,
+        "finalSpeed": 18.126321702775964,
+        "position": [
+          -34.3170120557484,
+          -237.296302609873,
+          218.59439621090928
+        ]
+      }
+    },
+    {
+      "object": 576,
+      "absolute": true,
+      "speed": 12,
+      "baseline": {
+        "cpuMsPerStep": 0,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.451914992836329,
+        "finalSpeed": 2.4144346119387756,
+        "position": [
+          -14.711300508397494,
+          -237.69525537214943,
+          231.78661205723046
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.3791125508703877,
+        "finalSpeed": 2.2701916970862324,
+        "position": [
+          -14.388945394873046,
+          -237.79436015655838,
+          231.88192073074293
+        ]
+      }
+    },
+    {
+      "object": 576,
+      "absolute": true,
+      "speed": 28,
+      "baseline": {
+        "cpuMsPerStep": 0.0625,
+        "grounded": 240,
+        "air": 0,
+        "bails": 0,
+        "maxNormalStep": 0.451914992836329,
+        "finalSpeed": 5.317430422171655,
+        "position": [
+          -25.124282459021114,
+          -237.92230939917164,
+          227.86723179909754
+        ]
+      },
+      "candidate": {
+        "cpuMsPerStep": 0.06666666666666667,
+        "grounded": 132,
+        "air": 108,
+        "bails": 0,
+        "maxNormalStep": 0.32124301123296656,
+        "finalSpeed": 14.811054841824339,
+        "position": [
+          -33.05216006562825,
+          -238.1775,
+          222.93901429261578
+        ]
+      }
+    }
+  ],
+  "facetBends": {
+    "method": "Nonflat undirected shared ramp edges below60 degrees; winding discontinuities, boundaries and harder creases are excluded.",
+    "baseline": {
+      "nonflatSharedEdges": 485,
+      "meanDegrees": 14.307988300200781,
+      "p95Degrees": 31.568971129318328,
+      "maxDegrees": 57.8813348174085
+    },
+    "candidate": {
+      "nonflatSharedEdges": 2539,
+      "meanDegrees": 7.583542146176526,
+      "p95Degrees": 24.120393831936628,
+      "maxDegrees": 58.09275647915029
+    }
+  }
+}

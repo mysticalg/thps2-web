@@ -1,5 +1,5 @@
-import {retailSquareRoot} from './retail-kick.js?v=0.2.115';
-export {solidCollisionSurface as wallrideSolidFace} from './collision-face.js?v=0.2.115';
+import {retailSquareRoot} from './retail-kick.js?v=0.2.116';
+export {solidCollisionSurface as wallrideSolidFace} from './collision-face.js?v=0.2.116';
 const dot=(a,b)=>Math.floor(a.reduce((s,v,i)=>s+v*b[i],0)/4096)|0;
 const magnitude=v=>(retailSquareRoot(dot(v,v))<<6)>>8;
 export function retailWallrideTransport(velocity,normal){

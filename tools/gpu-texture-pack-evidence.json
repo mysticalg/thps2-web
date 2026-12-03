@@ -7181,6 +7181,1040 @@
     },
     {
       "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "b77cab1ba50efca135d562a56bd08b7a0ac6cc271ebc88a03f2d8eb42c4addbe",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3121198,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 1927503,
+      "ktx2Sha256": "030cb77a394c8a6082e2ae18b5d3e25adbe632bc843f90638d051bb726be1913",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 45.88147781929398,
+      "encodeMs": 44095.4367,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-01.png",
+      "path": "assets/gpu/venice-beach-hd-01.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "98209a78197f0b14deb27bb1aaa007e24e27249b8f372f476123ca9a20d41bbf",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3768314,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2067800,
+      "ktx2Sha256": "44553740a6f70fda8cb151f0ba1ef53601a9d3661421875a7cfa7e5bc66610d3",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 44.2271404367431,
+      "encodeMs": 45686.8707,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-02.png",
+      "path": "assets/gpu/venice-beach-hd-02.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "e48a89b0fce6864a656417438464f368433a60696de103fecf757011ffd26401",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3703334,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2057506,
+      "ktx2Sha256": "cc929ca1b6684ab9ba0bd063ee88f529080742b8cd0f722edfbf0fe4ced551fb",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 43.14052384559663,
+      "encodeMs": 55927.3218,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-03.png",
+      "path": "assets/gpu/venice-beach-hd-03.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": 3,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "2c926ca0d141a1023ccc3bc7de1e3d3a9fe67ac606eb5ceffd0ee0f2d74eea63",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 4208770,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2106549,
+      "ktx2Sha256": "6facce83d04c3674fba790f2f4983eae90ca34b73da005d8668c773c7216a8ca",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 40.413391600927994,
+      "encodeMs": 192520.6464,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-04.png",
+      "path": "assets/gpu/venice-beach-hd-04.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "b96f04f1ea332361480ce6828dbe7abb162e05237872ddd2f3986d30bf8e2c6e",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3961913,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2090746,
+      "ktx2Sha256": "1c91e0c3abbda9ed29ba1757fdf295fc0d9b475077bb4a82bfb6366599f3d8d3",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 41.56855613374403,
+      "encodeMs": 116994.80729999999,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-05.png",
+      "path": "assets/gpu/venice-beach-hd-05.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "d10b59792d1219fdde28f602506ff06b72108f01cf825dead0b7443163698840",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3733642,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2050554,
+      "ktx2Sha256": "b6a4cf4fb044259e6f4fdc765e782fd612378b367833fb41e2eb832fcf093680",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 40.81947246670133,
+      "encodeMs": 129226.07909999999,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-06.png",
+      "path": "assets/gpu/venice-beach-hd-06.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "d377d93c070f8a62c719e12a5b045e8bdb0ff3274b875c1b69faee8766c2a70b",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3692704,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2054846,
+      "ktx2Sha256": "68bfbeb20c8e4bff35373bc95702641e96eb61b3826d08dfca976a179555659b",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 43.07779298218277,
+      "encodeMs": 117583.80769999999,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-07.png",
+      "path": "assets/gpu/venice-beach-hd-07.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "95419b917acb0673fc1b71f59a69a425e7a4765dfb36712daeed6616802c0f9e",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3769868,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2079329,
+      "ktx2Sha256": "8d5a0a3a835b17c55aa99798353e52aeea294fd4aeca41a8756a10f8c7978bc3",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 42.08640288192693,
+      "encodeMs": 117699.7542,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-08.png",
+      "path": "assets/gpu/venice-beach-hd-08.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "5cbf41e069183a496833e5b93e1d72072a60fa9cbc86cded504a924eeb07abfd",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3898386,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2082514,
+      "ktx2Sha256": "c45a15581949dcd22d50138325dd547fb0d6a9cb4608452b59fe6854e177c2b2",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 42.34265482072292,
+      "encodeMs": 42299.2019,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-09.png",
+      "path": "assets/gpu/venice-beach-hd-09.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "6daeef4fee6e04db0a6cc0bed564c6a15c0df86c46319532b353675e9a30a2a4",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 3475478,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 2015244,
+      "ktx2Sha256": "5b711406c340131f612d48053d010e9a9f640527ea3d8b4fb2735c88165032fc",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 43.790927662645885,
+      "encodeMs": 40053.1817,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-10.png",
+      "path": "assets/gpu/venice-beach-hd-10.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
+      "packFlags": null,
+      "opaqueAlbedo": false,
+      "encoder": "Binomial Basis Universal v2_50 WASM",
+      "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
+      "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",
+      "pngjsVersion": "7.0.0",
+      "node": "v24.20.0",
+      "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+      "sourceSha256": "6c92e78f9bbf09302b116fb69bd8e73bf3a035b444249ceb0aa0819c6fef9aca",
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "sourcePngBytes": 1356362,
+      "width": 1256,
+      "height": 1256,
+      "levels": 11,
+      "ktx2Bytes": 1292071,
+      "ktx2Sha256": "7068c6b7ba003d605c263a5663986422d1e9395166f42875aeae3cc2a25bfe70",
+      "rgba8MipBytes": 8412932,
+      "bc7MipBytes": 2105968,
+      "psnrRgbAgainstAlignedSource": 56.959538477142566,
+      "encodeMs": 35566.0833,
+      "rows": [
+        {
+          "level": 0,
+          "width": 1256,
+          "height": 1256,
+          "bc7Bytes": 1577536
+        },
+        {
+          "level": 1,
+          "width": 628,
+          "height": 628,
+          "bc7Bytes": 394384
+        },
+        {
+          "level": 2,
+          "width": 314,
+          "height": 314,
+          "bc7Bytes": 99856
+        },
+        {
+          "level": 3,
+          "width": 157,
+          "height": 157,
+          "bc7Bytes": 25600
+        },
+        {
+          "level": 4,
+          "width": 78,
+          "height": 78,
+          "bc7Bytes": 6400
+        },
+        {
+          "level": 5,
+          "width": 39,
+          "height": 39,
+          "bc7Bytes": 1600
+        },
+        {
+          "level": 6,
+          "width": 19,
+          "height": 19,
+          "bc7Bytes": 400
+        },
+        {
+          "level": 7,
+          "width": 9,
+          "height": 9,
+          "bc7Bytes": 144
+        },
+        {
+          "level": 8,
+          "width": 4,
+          "height": 4,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 9,
+          "width": 2,
+          "height": 2,
+          "bc7Bytes": 16
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "bc7Bytes": 16
+        }
+      ],
+      "source": "assets/hd/venice-beach-hd-11.png",
+      "path": "assets/gpu/venice-beach-hd-11.ktx2"
+    },
+    {
+      "method": "Experimental UASTC GPU derivative, aligned with bilinear sampling over normalized UVs, Y flipped, full mip chain. BC7 buffers and dimensions validated on CPU; not GPU upload or FPS evidence. Source PNG unchanged.",
       "encoder": "Binomial Basis Universal v2_50 WASM",
       "encoderJsSha256": "d225ce1e7012609bcfbe338351c8778d95eb1c19d404314d513b2b2df94a6ffb",
       "encoderWasmSha256": "48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db",

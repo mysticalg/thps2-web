@@ -60,6 +60,12 @@ test('ground orientation preserves the existing heading convention',()=>{
   assert(forward.distanceTo(new Vector3(Math.sin(heading+Math.PI),0,Math.cos(heading+Math.PI)))<1e-8);
  }
 });
+
+test('Traditional ramp Front retains the same horizontal bearing as supported travel on diagonal steep faces',()=>{
+ for(const up of [new Vector3(.15,.2,-.9682458).normalize(),new Vector3(-.4,.5,-.7681146).normalize()])for(const heading of [-.3,0,.3,Math.PI]){
+  const expected=new Vector3(Math.sin(heading),0,Math.cos(heading));expected.y=-(up.x*expected.x+up.z*expected.z)/up.y;expected.normalize();const actual=new Vector3(0,0,-1).applyQuaternion(skaterOrientation(up,heading,null,false,true));assert(actual.distanceTo(expected)<1e-7);assert(Math.abs(actual.dot(up))<1e-7);
+ }
+});
 test('visible vertical-ramp orientation preserves opposite normal and fakie poses',()=>{
  const up=new Vector3(0,0,1),a=new Vector3(0,0,1).applyQuaternion(skaterOrientation(up,Math.PI)),b=new Vector3(0,0,1).applyQuaternion(skaterOrientation(up,0));
  assert(a.dot(b)<-.999);assert(a.toArray().every(Number.isFinite));assert(b.toArray().every(Number.isFinite));

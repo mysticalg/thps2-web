@@ -7,7 +7,7 @@ const cache=path.resolve('../../work/gpu-texture-cache');fs.mkdirSync(cache,{rec
 const pending=[...paths],failures=[];
 async function worker(){while(pending.length){const source=pending.shift(),output='dist/assets/gpu/'+path.basename(source,'.png')+'.ktx2',reportPath=path.join(cache,path.basename(output)+'.json'),sourceSha=sha(fs.readFileSync('dist/'+source));
  // This region uses an original source mask; its generated alpha is unused by the shader.
- const opaqueAlbedo=source==='assets/hd/philadelphia-foliage.png',packFlags=opaqueAlbedo?2:null;
+ const opaqueAlbedo=source==='assets/hd/philadelphia-foliage.png',packFlags=source==='assets/hd/venice-beach-hd-04.png'?3:opaqueAlbedo?2:null;
  if(opaqueAlbedo&&Object.values(HD_TEXTURES).includes(source))throw Error('Cannot discard alpha from a direct texture');
  const previous=fs.existsSync(reportPath)?JSON.parse(fs.readFileSync(reportPath)):priorBySource.get(source);if(previous&&!fs.existsSync(reportPath))fs.writeFileSync(reportPath,JSON.stringify(previous,null,2)+'\n');
  if((previous?.opaqueAlbedo??false)===opaqueAlbedo&&(previous?.packFlags??null)===packFlags&&previous?.sourceSha256===sourceSha&&fs.existsSync(output)&&previous.ktx2Sha256===sha(fs.readFileSync(output))){console.log('Cached '+source);continue;}

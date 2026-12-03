@@ -15,7 +15,7 @@ test('the pinned KTX2Loader worker and WASM produce valid compressed textures th
   loader=new HdTextureLoader({THREE,renderer:{extensions:{has:name=>name==='EXT_texture_compression_bptc'}},pngLoader:{load(){throw Error('Unexpected PNG fallback');}},url:path=>new URL(path,dist).href,registry,timeoutMs:10000});
   const textures=await Promise.race([Promise.all(Object.keys(registry).map(path=>new Promise((resolve,reject)=>{const initial=loader.load(path,t=>{assert.equal(t,initial);resolve(t);},undefined,reject);}))),bridge.failure]);
   for(const texture of textures){assert.equal(texture.isCompressedTexture,true);assert.equal(texture.format,THREE.RGBA_BPTC_Format);assert.equal(texture.colorSpace,THREE.SRGBColorSpace);assert.equal(texture.flipY,false);assert.equal(texture.generateMipmaps,false);const expected=registry[texture.userData.assetPath];assert.equal(texture.image.width,expected.width);assert.equal(texture.userData.gpuMipBytes,expected.bc7MipBytes);assert.equal(texture.mipmaps.length,expected.levels);texture.dispose();}
-  assert.equal(loader.stats.compressed,79);assert.equal(loader.stats.fallbacks,0);
+  assert.equal(loader.stats.compressed,90);assert.equal(loader.stats.fallbacks,0);
  }finally{loader?.dispose();await bridge.restore();}
 });
 

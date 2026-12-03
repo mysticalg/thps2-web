@@ -5,12 +5,14 @@ export function skaterSupportUp(physics,fallback){if(!physics.grounded&&!physics
 // wheel-to-root offset.
 export function skaterRootPosition(position,up,lip=false){return position.clone().addScaledVector(up,lip?0:34.32/80);}
 // Recovered skater meshes face opposite the gameplay heading.
-export function skaterOrientation(up,heading,guideHeading=null,pointControl=false){
+// Default heading is an incoming native Front projection. Supported browser
+// movement can explicitly supply its world X/Z travel bearing instead.
+export function skaterOrientation(up,heading,guideHeading=null,pointControl=false,travelBearing=false){
   const forward=new Vector3();
   if(guideHeading!==null){
     forward.set(0,-1,0).projectOnPlane(up);
     forward.applyAxisAngle(up,heading-guideHeading);
-  }else{forward.set(Math.sin(heading+Math.PI),0,Math.cos(heading+Math.PI));if(pointControl)forward.applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0,1,0),up));else forward.projectOnPlane(up);}
+  }else{forward.set(Math.sin(heading+Math.PI),0,Math.cos(heading+Math.PI));if(pointControl)forward.applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0,1,0),up));else if(travelBearing&&up.y>.001)forward.y=-(up.x*forward.x+up.z*forward.z)/up.y;else forward.projectOnPlane(up);}
   if(forward.lengthSq()<1e-8){
     const facing=Math.sin(heading+Math.PI)*up.x+Math.cos(heading+Math.PI)*up.z;
     forward.set(0,Math.abs(up.y)<.9?(facing>=0?-1:1):0,Math.abs(up.y)<.9?0:1).projectOnPlane(up).normalize();
@@ -39,5 +41,5 @@ export function guideFacingHeading(normal,heading,front){
 
 export function skaterPhysicsOrientation(physics,offset=0,pointControl=false){
  if(!physics.grounded&&!physics.grind&&!physics.lip&&!physics.wallride&&!physics.vertGuide&&physics.airFrame?.mode==='air')return physics.airFrame.quaternion.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(0,1,0),offset));
- return skaterOrientation(physics.normal,physics.heading+offset,physics.vertGuide?.heading??physics.lip?.entry.guideHeading??null,physics.lip?.entry.pointControl??pointControl);
+ return skaterOrientation(physics.normal,physics.heading+offset,physics.vertGuide?.heading??physics.lip?.entry.guideHeading??null,physics.lip?.entry.pointControl??pointControl,!!physics.grounded&&!physics.grind&&!physics.lip&&!physics.wallride);
 }

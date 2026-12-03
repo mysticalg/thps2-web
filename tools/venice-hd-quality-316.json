@@ -1,0 +1,18 @@
+{
+  "qualityGateRgbDb": 40,
+  "defaultEffortRgbDb": 39.79010387330529,
+  "selected": {
+    "source": "assets/hd/venice-beach-hd-04.png",
+    "sourceSha256": "2c926ca0d141a1023ccc3bc7de1e3d3a9fe67ac606eb5ceffd0ee0f2d74eea63",
+    "packFlags": 3,
+    "opaqueAlbedo": false,
+    "ktx2Sha256": "6facce83d04c3674fba790f2f4983eae90ca34b73da005d8668c773c7216a8ca",
+    "psnrRgbAgainstAlignedSource": 40.413391600927994,
+    "encodeMs": 192520.6464
+  },
+  "higherEffortExperiment": {
+    "packFlags": 4,
+    "status": "Intentionally cancelled after the passing effort3 candidate completed; no output admitted."
+  },
+  "method": "Offline CPU encoding quality against aligned generated source. Not rendering or GPU FPS."
+}

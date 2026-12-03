@@ -8,6 +8,14 @@ export class TrickSequences {
  reset(){this.time=0;this.previous={};this.events=[];this.pending=[];this.manualPending=null;this.grindPending=null;this.serial=0;}
  get table(){const index=this.bank.skaters[this.character]?.index??0,rows=this.unlocked?[...this.bank.keyTables[index],...this.bank.keyTables.flat()]:this.bank.keyTables[index];return [this.override,this.manualOverride,this.grindOverride,...rows].filter(Boolean);}
  takeGrind(lipEligible=false){const request=this.grindPending;if(!request||this.time-request.time>=1-1e-9){this.grindPending=null;return null;}if(request.kind==='lip'&&!lipEligible)return null;this.grindPending=null;return request;}
+ peekGrind(input,dt=0,special=false){
+  if(!input.grind)return null;
+  if(this.previous.grind)return this.grindPending&&this.time+Math.max(0,dt)-this.grindPending.time<1-1e-9?this.grindPending:null;
+  // Predict the same input edge before movement catches a rail. The real
+  // update still owns the input buffer, Special gate and request consumption.
+  const preview=Object.assign(Object.create(Object.getPrototypeOf(this)),this,{events:this.events.slice(),pending:this.pending.map(p=>({...p})),manualPending:this.manualPending&&{...this.manualPending},grindPending:this.grindPending&&{...this.grindPending}});
+  preview.update(input,dt,false,false,special);const request=preview.grindPending;return request&&preview.time-request.time<1-1e-9?request:null;
+ }
  update(input,dt,air,ready=true,special=false,context={}){
   this.time+=Math.max(0,dt);const direction=trickDirection(input);
   this.pending=this.pending.filter(p=>(p.remaining-=dt)>0);

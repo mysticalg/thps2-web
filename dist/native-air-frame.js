@@ -1,5 +1,5 @@
 import {Vector3,Matrix4,Quaternion} from './vendor/three.module.js';
-import {retailAirPitchInput,retailAirPitch,retailAirUpright,retailMatrixMultiply,retailRotationY} from './air-frame-kernel.js?v=0.2.115';
+import {retailAirPitchInput,retailAirPitch,retailAirUpright,retailMatrixMultiply,retailRotationY} from './air-frame-kernel.js?v=0.2.116';
 const SCALE=4096,TAU=Math.PI*2,TICK=1/30,BODY_OFFSET=30/80-.06;
 const up=m=>new Vector3(m[1],-m[4],m[7]).multiplyScalar(1/SCALE);
 function quaternion(m){const b=m.map((v,i)=>v*(i>=3&&i<6?-1:1)/SCALE),matrix=new Matrix4().set(b[0],b[1],b[2],0,b[3],b[4],b[5],0,b[6],b[7],b[8],0,0,0,0,1);return new Quaternion().setFromRotationMatrix(matrix).normalize();}

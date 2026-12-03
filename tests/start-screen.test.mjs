@@ -253,6 +253,10 @@ test('real Marseille rails select native approach variants, source poses and cal
  }
 });
 
+test('a recent ramp contact cannot turn a level-body along-rail approach into a blocked lip request',async()=>{
+ const app=await boot('hawk');app.elements.get('start-button').onclick();approachRail(app);const p=app.game.physics;p.groundFace=app.game.world.faces.find(f=>(f.surface&32)&&f.normal.y>.1&&f.normal.y<.7);assert(p.groundFace);p.normal.set(0,1,0);app.game.step({grind:true,direction:1},1/120);assert(p.grind);assert(!p.lip);assert.equal(app.errors.length,0);
+});
+
 test('all20 key-bound grinds equip in Free Skate and enter their recovered scripts on a real rail',async()=>{
  const app=await boot('hawk'),bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist))),clips=JSON.parse(fs.readFileSync(new URL('assets/animations.json',dist))).clips,{AirTrickScript}=await import('../dist/trick-script.js'),{railGrindContext}=await import('../dist/grind-tricks.js');
  for(const row of bank.catalog.filter(r=>r.kind==='grind')){
@@ -280,6 +284,18 @@ for(const character of ['hawk','rowley'])for(const mode of ['traditional','720']
   let supported=false;for(let tick=0;tick<180;tick++){app.game.step({},1/120);assert(p.position.y>-.1,row.name+' must not fall under the map');if(p.grounded){supported=true;const floor=app.game.world.ground(p.position.x,p.position.z,p.position.y+.2,p.position.y-2);assert(floor);assert(p.position.y>=floor.y+.059,row.name+' wheel clearance');}}assert(supported,row.name+' return must reach solid support');
  }
  assert(app.audio().calls.some(c=>c[0]==='trick-6'));assert(app.audio().calls.some(c=>c[0]==='trick-5'));
+});
+
+test('axle stall and rock n roll catch natural Marseille approaches before the ordinary airborne grind delay',async()=>{
+ const bank=JSON.parse(fs.readFileSync(new URL('assets/trick-table.json',dist)));
+ for(const mode of ['traditional','720']){const app=await boot('hawk',mode);app.elements.get('start-button').onclick();assert.equal(app.game.world.rampGeometry.renderTriangles,7297);
+  for(const name of ['BS Axle Stall','Rock n Roll'])for(const speed of [8,18,28])for(const angle of [-.2,0,.2]){
+   app.game.respawn();app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · '+name);assert(item);item.children[2].onclick();app.elements.get('close-tricks').onclick();const row=bank.catalog.find(r=>r.name===name),p=app.game.physics,floor=app.game.world.ground(-49.12,60.2,6,-5);assert(floor);
+   p.position.set(-49.12,floor.y+.06,60.2);p.normal.copy(floor.normal);p.groundFace=floor.face;p.grounded=true;p.heading=angle;p.speed=speed;const forward=new THREE.Vector3(Math.sin(angle),0,Math.cos(angle));forward.y=-(p.normal.x*forward.x+p.normal.z*forward.z)/p.normal.y;forward.normalize();p.velocity.copy(forward).multiplyScalar(speed);p.jumpLock=0;p.lastGroundPosition.copy(p.position);
+   let caught=false;for(let tick=0;tick<180;tick++){app.game.step({absolute:mode==='720',direction:row.buttons.at(-2),grind:true},1/120);assert(!p.grind,'requested lip must not fall back to an early ordinary grind: '+[mode,name,speed,angle,tick]);if(p.lip){caught=true;break;}}
+   assert(caught,'natural lip catch '+[mode,name,speed,angle]);assert.equal(app.game.state().trick,name);assert.equal(app.errors.length,0);
+  }
+ }
 });
 
 test('real lip hold durations use selected character, Special and switch stats at the native bail boundary',async()=>{
@@ -487,6 +503,19 @@ test('Philadelphia loads all fourteen HD images through the actual compressed wo
  const bridge=installCpuKtxWorkers();let loader;
  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'philadelphia',gpu:true,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();app.game.scene.traverse(m=>{if(m.isMesh&&m.material?.map?.userData.assetPath?.includes('assets/hd/philadelphia-'))maps.set(m.material.map.userData.assetPath,m.material.map);if(m.material?.userData.sourceMap)assert(!m.material.userData.sourceMap.isCompressedTexture);if(m.material?.map?.userData.assetPath==='assets/hd/philadelphia-foliage.png')assert.equal(m.material.userData.sourceMap.userData.assetPath,'assets/philadelphia-69bb60d3.png');});assert.equal(maps.size,14);for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);}assert.equal(app.game.performance().compression.fallbacks,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/philadelphia-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/philadelphia-')));app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
  }finally{loader?.dispose();await bridge.restore();}
+});
+
+test('Venice loads all eleven HD atlases through the real worker with source masks retained in BC7 and ETC2',async()=>{
+ for(const [extensions,format,divisor] of [[['EXT_texture_compression_bptc'],THREE.RGBA_BPTC_Format,1],[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format,2]]){
+  const bridge=installCpuKtxWorkers();let loader;
+  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'venice-beach',gpu:true,gpuExtensions:extensions,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();let sourceMaps=0;app.game.scene.traverse(m=>{const map=m.material?.map;if(m.isMesh&&map?.userData.assetPath?.includes('assets/hd/venice-beach-hd-'))maps.set(map.userData.assetPath,map);if(m.material?.userData.sourceMap){sourceMaps++;assert(!m.material.userData.sourceMap.isCompressedTexture);}});assert.equal(maps.size,11);assert(sourceMaps>=23);
+   for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.format,format);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);assert.equal(map.userData.gpuMipBytes,GPU_TEXTURES[map.userData.assetPath].bc7MipBytes/divisor);}assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.pending,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/venice-beach-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/venice-beach-')));assert(app.game.state().ready);app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+  }finally{loader?.dispose();await bridge.restore();}
+ }
+});
+
+test('Original Venice keeps source textures and does not load restored park atlases',async()=>{
+ const app=await boot('hawk',undefined,'original',{map:'venice-beach'});assert(app.game.state().ready);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/venice-beach-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/venice-beach-')));assert.equal(app.errors.length,0);
 });
 
 test('Marseille ETC2 albedos use RGB mip buffers while original colour and shadow cutouts remain active',async()=>{

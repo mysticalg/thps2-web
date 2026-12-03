@@ -6,7 +6,7 @@ test('additional park sheets admit only existing generated PNGs with source hash
  for(const sheet of plan.sheets){if(!fs.existsSync(new URL('dist/'+sheet.output,root)))continue;admitted++;const file=fs.readFileSync(new URL('dist/'+sheet.output,root)),entry=manifest.assets.find(r=>r.path===sheet.output.split('/').at(-1));assert(entry);assert.equal(hash(file),entry.sha256);assert(entry.width>=1024&&entry.height===entry.width);
   for(const row of plan.regions.filter(r=>r.atlas===sheet.name)){const r=HD_ATLAS_REGIONS[row.source];assert(r);assert.equal(r.path,sheet.output);assert.equal(r.column,row.column);assert.equal(r.row,row.row);assert.equal(r.sourceAlpha,row.sourceAlpha);assert.equal(hash(fs.readFileSync(new URL('dist/'+row.source,root))),row.fileSha256);assert.equal(parkTexture(row.source,false),row.source);}
  }
- assert.equal(admitted,46);assert.equal(Object.keys(SHARED_HD_TEXTURES).length+Object.keys(ADDITIONAL_HD_REGIONS).length,777);
+ assert.equal(admitted,57);assert.equal(Object.keys(SHARED_HD_TEXTURES).length+Object.keys(ADDITIONAL_HD_REGIONS).length,939);
  for(const row of plan.reuse){assert.deepEqual(fs.readFileSync(new URL('dist/'+row.source,root)),fs.readFileSync(new URL('dist/'+row.match.source,root)),'reuse is an exact source-image match');assert.equal(parkTexture(row.source),parkTexture(row.match.source));}
 });
 
@@ -45,4 +45,11 @@ test('all196 Philadelphia world/object textures resolve to admitted artwork with
 test('dedicated Philadelphia concrete and foliage preserve source files and the original foliage mask',()=>{
  const m=JSON.parse(fs.readFileSync(new URL('tools/hd-philadelphia-301-shared-prompts.json',root)));assert.equal(m.assets.length,2);for(const a of m.assets){assert.equal(hash(fs.readFileSync(new URL(a.output,root))),a.sha256);assert.equal(hash(fs.readFileSync(new URL(a.reference,root))),a.referenceSha256);assert.equal(parkTexture(a.reference.replace('dist/','')),'assets/hd/'+a.output.split('/').at(-1));}
  const r=HD_ATLAS_REGIONS['assets/philadelphia-69bb60d3.png'];assert(r.sourceAlpha);assert.equal(r.columns,1);assert.equal(r.rows,1);assert(!r.sourceColor);
+});
+
+test('all171 Venice world/object paths resolve to admitted artwork while source cutouts and functional colours remain original',()=>{
+ const paths=new Set(['venice-beach','venice-beach-objects'].flatMap(name=>JSON.parse(fs.readFileSync(new URL('dist/assets/'+name+'.json',root))).meshes.map(m=>m.texture).filter(Boolean))),receipt=JSON.parse(fs.readFileSync(new URL('tools/hd-venice-316-prompts.json',root))),rows=plan.regions.filter(r=>r.atlas.startsWith('venice-beach-hd-'));
+ assert.equal(paths.size,171);assert.equal(receipt.tool,'built-in imagegen');assert(receipt.originalsCopiedUnchanged);assert.equal(receipt.assets.length,11);assert.equal(rows.length,162);assert.equal(rows.filter(r=>r.sourceAlpha).length,37);assert.equal(rows.filter(r=>r.semiFaces&&!r.opaqueFaces).length,23);
+ for(const path of paths){assert.notEqual(parkTexture(path),path,path);assert.equal(parkTexture(path,false),path);assert(fs.existsSync(new URL('dist/'+parkTexture(path),root)));}
+ for(const a of receipt.assets){assert(a.prompt.length>500);assert.equal(hash(fs.readFileSync(new URL(a.output,root))),a.sha256);const sheet=plan.sheets.find(s=>'dist/'+s.output===a.output);assert(sheet);for(const row of rows.filter(r=>r.atlas===sheet.name)){const region=HD_ATLAS_REGIONS[row.source];assert.equal(region.path,sheet.output);assert.equal(region.sourceAlpha,row.sourceAlpha);assert.equal(!!region.sourceColor,!!row.semiFaces&&!row.opaqueFaces);}}
 });

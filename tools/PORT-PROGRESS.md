@@ -802,3 +802,30 @@ wallride contact, preserving intended circles only after takeoff. Synthetic
 CAMERA-VIEWS.md and720-GRIND-EXIT.md give scope, CPU evidence and limits.
 The earlier black flicker correction was confirmed by the player. New GPU/
 controller acceptance and the broad native/HD/gameplay goal remain open.
+
+
+## Release 0.2.116: curved Marseille ramps, lip catches and momentum; Venice HD
+
+Marseille refines487 ramp triangles with shared, bounded Hermite midpoints in
+both visible and physical geometry. Its source render triangles rise25%;
+authored coping boundaries, guide curtains, stairs, rails and native goal
+geometry remain. Native plane classifications survive subdivision.
+
+Lip requests preview without consuming inputs, check rising ramp approaches
+before the ordinary airborne grind delay and wait for native admission.
+Flat-body/along-rail approaches retain their ordinary grinds. The native
+projection helper remains intact; supported browser world-bearing frames
+explicitly match travel. Rolling ollies gain0.4-0.8m/s within the existing
+ceiling; full downhill pump rises1.8 to2.25 times ground gravity. See
+ROUNDED-BOWLS.md for source/adaptation boundaries and bounded CPU evidence.
+
+All171 Venice world/object paths now resolve to admitted artwork, including
+37 source masks and23 functional-colour paths whose original data stay active.
+Eleven unchanged built-in imagegen sheets use compressed derivatives. Quality
+passes the unchanged40dB RGB gate; every pinned-decoder BC7 mip/RGBA hash
+matches. Game tests load all eleven in BC7/ETC2 with no PNG fallback. See
+VENICE-HD.md and hd-venice-316-prompts.json for coverage, costs and provenance.
+
+Browser access again reported unavailable. GPU FPS, rendered acceptance and
+physical controller feel remain unverified; the broad native/HD/gameplay/SFX
+goal remains active.

@@ -59,3 +59,11 @@ test('lip requests keep their original inputs, meter gate, expiry and steep-copi
   if(row.special){sequence.reset();perform(false);assert.notEqual(sequence.takeGrind(true)?.script,row.script,row.name+' meter');}
  }
 });
+
+test('a pre-movement lip preview matches input admission without consuming or changing the real buffer',()=>{
+ for(const row of bank.catalog.filter(r=>r.kind==='lip'))for(const special of [false,true]){const sequence=new TrickSequences(bank);sequence.unlocked=true;sequence.grindOverride=row;for(const direction of row.buttons.slice(0,-1)){sequence.update({},1/120,false,true,special);sequence.update({direction},1/120,false,true,special);}const input={direction:row.buttons.at(-2)??0,grind:true},before=JSON.stringify(sequence),preview=sequence.peekGrind(input,1/120,special);assert.equal(JSON.stringify(sequence),before);sequence.update(input,1/120,true,true,special);assert.deepEqual(preview,sequence.grindPending);assert.deepEqual(sequence.peekGrind(input,1/120,special),sequence.grindPending);}
+});
+
+test('lip previews cannot revive an expired request on a held or newly pressed grind button',()=>{
+ const sequence=new TrickSequences(bank),row=bank.catalog.find(r=>r.name==='BS Axle Stall');sequence.unlocked=true;sequence.grindOverride=row;sequence.update({direction:5,grind:true},1/120,false);const before=JSON.stringify(sequence);assert.equal(sequence.peekGrind({direction:5,grind:true},1),null);assert.equal(JSON.stringify(sequence),before);sequence.update({},1.1,false);assert.equal(sequence.peekGrind({direction:0,grind:true},1/120),null);
+});

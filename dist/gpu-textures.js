@@ -702,6 +702,105 @@ export const GPU_TEXTURES={
   "bytes": 1780764,
   "bc7MipBytes": 2104384
  },
+ "assets/hd/venice-beach-hd-01.png": {
+  "path": "assets/gpu/venice-beach-hd-01.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "030cb77a394c8a6082e2ae18b5d3e25adbe632bc843f90638d051bb726be1913",
+  "bytes": 1927503,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-02.png": {
+  "path": "assets/gpu/venice-beach-hd-02.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "44553740a6f70fda8cb151f0ba1ef53601a9d3661421875a7cfa7e5bc66610d3",
+  "bytes": 2067800,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-03.png": {
+  "path": "assets/gpu/venice-beach-hd-03.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "cc929ca1b6684ab9ba0bd063ee88f529080742b8cd0f722edfbf0fe4ced551fb",
+  "bytes": 2057506,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-04.png": {
+  "path": "assets/gpu/venice-beach-hd-04.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "6facce83d04c3674fba790f2f4983eae90ca34b73da005d8668c773c7216a8ca",
+  "bytes": 2106549,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-05.png": {
+  "path": "assets/gpu/venice-beach-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "1c91e0c3abbda9ed29ba1757fdf295fc0d9b475077bb4a82bfb6366599f3d8d3",
+  "bytes": 2090746,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-06.png": {
+  "path": "assets/gpu/venice-beach-hd-06.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "b6a4cf4fb044259e6f4fdc765e782fd612378b367833fb41e2eb832fcf093680",
+  "bytes": 2050554,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-07.png": {
+  "path": "assets/gpu/venice-beach-hd-07.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "68bfbeb20c8e4bff35373bc95702641e96eb61b3826d08dfca976a179555659b",
+  "bytes": 2054846,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-08.png": {
+  "path": "assets/gpu/venice-beach-hd-08.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "8d5a0a3a835b17c55aa99798353e52aeea294fd4aeca41a8756a10f8c7978bc3",
+  "bytes": 2079329,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-09.png": {
+  "path": "assets/gpu/venice-beach-hd-09.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "c45a15581949dcd22d50138325dd547fb0d6a9cb4608452b59fe6854e177c2b2",
+  "bytes": 2082514,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-10.png": {
+  "path": "assets/gpu/venice-beach-hd-10.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "5b711406c340131f612d48053d010e9a9f640527ea3d8b4fb2735c88165032fc",
+  "bytes": 2015244,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/venice-beach-hd-11.png": {
+  "path": "assets/gpu/venice-beach-hd-11.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "7068c6b7ba003d605c263a5663986422d1e9395166f42875aeae3cc2a25bfe70",
+  "bytes": 1292071,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/wall.png": {
   "path": "assets/gpu/wall.ktx2",
   "width": 1256,

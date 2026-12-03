@@ -1,5 +1,8 @@
 // Requested arcade top end; native stat and kick tables remain unchanged.
 export const MAX_SKATE_SPEED=38;
+// Requested momentum tuning; the recovered jump/stat kernels stay separate.
+export const OLLIE_SPEED_GAIN=.8;
+export const DOWNHILL_PUMP_GAIN=1.25;
 // Retail baseline Tony stats: GetStat executes against record0xa7034's bytes.
 // Fixed-point accelerations are units/tick²; the original nominal tick is30Hz.
 const SCALE=1/80,FIXED=4096,HZ=30;
