@@ -1,10 +1,10 @@
 import {Vector3,Triangle} from './vendor/three.module.js';
-const inputKeys=['steerVertical','steerAxis','steerLeft','steerRight','turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','balanceY','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','flipAfter','rotateAfter'];
+const inputKeys=['steerVertical','steerAxis','steerLeft','steerRight','turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','balanceY','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','animationFrame','flipAfter','rotateAfter'];
 const stateKeys=['nativeBail','bailFrozen','bailFriction','bailGravity','bailClock','heading','grounded','speed','airtime','jumpLock','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible','wallrideCooldown','grindReleaseTime'];
 const copyEntry=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Array.isArray(v)?v.slice():v]));
 export function skatingSnapshot(p){
  const state={};
- state.character=p.characterStats.character;state.steering={};for(const key of ['lean','clock','turning','sharp','setting'])state.steering[key]=p.steering[key];
+ state.character=p.characterStats.character;state.leanPose={};for(const key of ['clock','clip','frame','squeaked','active','controlled'])state.leanPose[key]=p.leanPose[key];state.steering={};for(const key of ['lean','clock','turning','sharp','setting'])state.steering[key]=p.steering[key];
  for(const key of stateKeys)state[key]=p[key]??0;
  state.disabled=[...p.world.disabled];
  state.special={points:p.special.points,time:p.special.time,accumulator:p.special.accumulator};
@@ -17,7 +17,7 @@ export function skatingSnapshot(p){
  return state;
 }
 export function restoreSkatingSnapshot(p,state){
- p.setCharacter(state.character??'hawk');p.steering.reset();if(state.steering)Object.assign(p.steering,state.steering);
+ p.setCharacter(state.character??'hawk');p.leanPose.reset();if(state.leanPose)Object.assign(p.leanPose,state.leanPose);p.steering.reset();if(state.steering)Object.assign(p.steering,state.steering);
  for(const key of stateKeys)p[key]=state[key]??(key==='grindReleaseTime'?1e6:0);
  p.special.reset();if(state.special)Object.assign(p.special,state.special);
  p.kick.reset();if(state.kick)Object.assign(p.kick,state.kick);

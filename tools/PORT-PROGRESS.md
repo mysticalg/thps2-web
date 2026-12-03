@@ -313,3 +313,24 @@ Full air-spin/stat/count gating at80017770, matrix/GTE rotation at8001d180,
 braking acceleration, tap turns and global30Hz owner scheduling remain open.
 Other actors/career, SFX,964 remaining additional-park HD paths /65 sheets and
 live GPU/controller acceptance remain part of the unchanged broad goal.
+
+
+##0.2.88 Lean frame selection, truck cue and skin reuse
+
+Original CalcAnimLeanFrame144f4/interpolation14490 and truck-squeak17674 now
+drive regular/mirrored/crouched held poses and alias232 requests.90 helper,
+162 speed/latch and3432 selector cases plus2160 successive updates match
+retail executions. Four recovered clips are copied unchanged; all12 rigs
+and outgoing/remote held frames are tested.432 tests pass. Local/remote
+static full poses reuse skin buffers, with motion/network/shadow updates
+and frame/model invalidation preserved. The24-context CPU skinning workload
+reduces held calls120→1 and changing calls120→60 with equal final hashes.
+Paired48-context physics routes retain endpoints/contact counts. No new GPU
+resource/pass; resource and CPU limits are in STEERING-POSES.md.
+
+Full animation clocks, crouch-return range playback, global actor/clip owner
+scheduling and SPU voice allocation remain open; current native frame/SFX
+requests are proved, whole-actor fidelity and perceived audio/controller feel
+are not. Native air/stat/spin-count gates at17770, braking/GTE rotation and
+other physics/actors/career/SFX,964 remaining HD paths /65 sheets and live
+GPU FPS/controller/multiplayer acceptance stay in the broad goal.

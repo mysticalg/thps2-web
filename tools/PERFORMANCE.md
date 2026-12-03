@@ -389,3 +389,20 @@ zero bail events, and a reduction in maximum grounded direction change from
 1.40943 to0.40943 radians. They do not prove every bowl/lip route is fixed.
 See GROUND-STEERING.md and ground-steering-cpu-0.2.87.json for hashes, machine,
 native/input boundaries, the captured neutral-fakie regression and all routes.
+
+
+## Lean poses and held-frame skin reuse,0.2.88
+
+All12 skater rigs /24 CPU contexts retain identical final position hashes.
+Full held-pose skin calls120→1; changing30Hz poses sampled60Hz120→60.
+Largest context median held cost0.03102→0.00047ms/frame, changing cost
+0.03370→0.01558ms/frame. Excludes game blending, physics, camera, shadows,
+renderer, audio, networking and GPU. Actual local/remote game tests verify
+buffer-version reuse while roots move, and invalidation on frame/model change.
+
+The48-context Marseille physics pair against0.2.87 has equal endpoints and
+grounded/airborne/bail counts. Median route average0.04398→0.04662ms/step,
+p95 average0.05642→0.05820ms; worst0.07783→0.09770ms. These are not FPS or
+peak-latency evidence. No new texture, mesh, light, shader or render pass.
+The220989-byte pose bank and11804-byte WAV reference add23520 float PCM bytes
+per map. See STEERING-POSES.md and lean-{skinning,physics}-cpu-0.2.88.json.

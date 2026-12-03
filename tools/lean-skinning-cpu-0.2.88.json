@@ -1,0 +1,469 @@
+{
+  "method": "CPU-only actual samplePose/skinSkater on all12 recovered model/rig pairs and four lean clips. Held frame or changing integer frames at30Hz sampled at60Hz.8 alternating pairs of120 frames per character/workload;first two warm pairs omitted. Geometry creation/hash/disposal excluded from timing. Cached comparison skips identical full held poses; actual local/remote game branches are separately verified by BufferAttribute version, movement, networking, frame and model invalidation tests. Excludes game blending, physics, camera, shadow projection, renderer, audio, network and GPU. Attribute update requests are CPU flags, not measured GL uploads/FPS. Power state uncontrolled.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "sourceSha256": {
+    "game.js": "fa0d01650d9143d562a123c72c1f2285f20a613fe9ec1ad6d64c6dc1b5a49496",
+    "multiplayer.js": "43213d00450d053708c7ed73fdcd025dd49d575fd31600fc65be345f78465878",
+    "skater-pose.js": "34df3c4898a40b6401e8e6668197d594e3356fbec402a53b513a8f27f8f59bd1",
+    "assets/lean-animations.json": "9fcdf3cc884d061e3e25855dc3ffbf0ed486da145e9bf1581df183dbc29dc032"
+  },
+  "rows": [
+    {
+      "character": "hawk",
+      "kind": "held",
+      "vertices": 1683,
+      "baseline": {
+        "medianMsPerFrame": 0.030996666666666547,
+        "maxBatchAverageMs": 0.033663333333333156
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00047083333333333146,
+        "maxBatchAverageMs": 0.0004891666666667996
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3480,
+      "cachedAttributeUpdateRequests": 29,
+      "finalPositionsSha256": "5ebe7d9704a5ec3f86867ee9fc7c55dd5def33675d6b3b04bd8bc545c21778b6"
+    },
+    {
+      "character": "hawk",
+      "kind": "changing",
+      "vertices": 1683,
+      "baseline": {
+        "medianMsPerFrame": 0.02932833333333325,
+        "maxBatchAverageMs": 0.029755833333333235
+      },
+      "cached": {
+        "medianMsPerFrame": 0.015330833333333278,
+        "maxBatchAverageMs": 0.018515000000000014
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3480,
+      "cachedAttributeUpdateRequests": 1740,
+      "finalPositionsSha256": "093289ca26c57ae16094e01ec5c05b1587cd2b695438034da256310357ea57a6"
+    },
+    {
+      "character": "burnquist",
+      "kind": "held",
+      "vertices": 1677,
+      "baseline": {
+        "medianMsPerFrame": 0.028829166666666593,
+        "maxBatchAverageMs": 0.031108333333333366
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00035083333333337424,
+        "maxBatchAverageMs": 0.000548333333333062
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3480,
+      "cachedAttributeUpdateRequests": 29,
+      "finalPositionsSha256": "17b9c31575eba33e4f78d8f73620402eb7ed42906d7f52800c8665bbc63580ee"
+    },
+    {
+      "character": "burnquist",
+      "kind": "changing",
+      "vertices": 1677,
+      "baseline": {
+        "medianMsPerFrame": 0.02922000000000035,
+        "maxBatchAverageMs": 0.029519999999999887
+      },
+      "cached": {
+        "medianMsPerFrame": 0.014661666666666899,
+        "maxBatchAverageMs": 0.015694999999999956
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3480,
+      "cachedAttributeUpdateRequests": 1740,
+      "finalPositionsSha256": "a67dbb429d4984d336c79c2df3cd2881f5692e31722449ebad481d17285e1f81"
+    },
+    {
+      "character": "campbell",
+      "kind": "held",
+      "vertices": 1710,
+      "baseline": {
+        "medianMsPerFrame": 0.029829999999999756,
+        "maxBatchAverageMs": 0.030492500000000197
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00033999999999991817,
+        "maxBatchAverageMs": 0.0004024999999998613
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 26,
+      "finalPositionsSha256": "ccee4b1101a47445d26639968049e6533ac996890d2e7d3ae8c1e2dbe987c75d"
+    },
+    {
+      "character": "campbell",
+      "kind": "changing",
+      "vertices": 1710,
+      "baseline": {
+        "medianMsPerFrame": 0.029192500000000145,
+        "maxBatchAverageMs": 0.032344999999999874
+      },
+      "cached": {
+        "medianMsPerFrame": 0.014721666666666995,
+        "maxBatchAverageMs": 0.015918333333333597
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 1560,
+      "finalPositionsSha256": "fe2002c360ccf6f9f3e142edd227fadaf7b2a9f91da93de74b42d1099e4dfe01"
+    },
+    {
+      "character": "glifberg",
+      "kind": "held",
+      "vertices": 1551,
+      "baseline": {
+        "medianMsPerFrame": 0.028682499999999795,
+        "maxBatchAverageMs": 0.030877500000000186
+      },
+      "cached": {
+        "medianMsPerFrame": 0.0002974999999996915,
+        "maxBatchAverageMs": 0.0003666666666669964
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3240,
+      "cachedAttributeUpdateRequests": 27,
+      "finalPositionsSha256": "c7e12c46e098adbb8dba429fa7275621650cb800638a9835693374ca9bb2ab01"
+    },
+    {
+      "character": "glifberg",
+      "kind": "changing",
+      "vertices": 1551,
+      "baseline": {
+        "medianMsPerFrame": 0.02670333333333351,
+        "maxBatchAverageMs": 0.028064166666666304
+      },
+      "cached": {
+        "medianMsPerFrame": 0.013641666666667144,
+        "maxBatchAverageMs": 0.014205833333333355
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3240,
+      "cachedAttributeUpdateRequests": 1620,
+      "finalPositionsSha256": "061e9decc4af2c4faf2f764a9532f34c26ad86b5d5abe8c480e20218e04dccd2"
+    },
+    {
+      "character": "koston",
+      "kind": "held",
+      "vertices": 1665,
+      "baseline": {
+        "medianMsPerFrame": 0.03102333333333339,
+        "maxBatchAverageMs": 0.03584166666666609
+      },
+      "cached": {
+        "medianMsPerFrame": 0.0003466666666668061,
+        "maxBatchAverageMs": 0.0005249999999999015
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 26,
+      "finalPositionsSha256": "0e978f6d427f266c89140c88b697ac9558544a5eda76ca222b1909f6509e736e"
+    },
+    {
+      "character": "koston",
+      "kind": "changing",
+      "vertices": 1665,
+      "baseline": {
+        "medianMsPerFrame": 0.030506666666666623,
+        "maxBatchAverageMs": 0.033532500000000215
+      },
+      "cached": {
+        "medianMsPerFrame": 0.01459166666666647,
+        "maxBatchAverageMs": 0.016351666666666157
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 1560,
+      "finalPositionsSha256": "c7f82978e627a484786ce63f2eaf81d899c5c2209ebb6ff38f62d91036888dce"
+    },
+    {
+      "character": "lasek",
+      "kind": "held",
+      "vertices": 1680,
+      "baseline": {
+        "medianMsPerFrame": 0.02839583333333356,
+        "maxBatchAverageMs": 0.029591666666667037
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00031916666666707746,
+        "maxBatchAverageMs": 0.00043499999999975595
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3480,
+      "cachedAttributeUpdateRequests": 29,
+      "finalPositionsSha256": "af49d10f2ff67273109d53327779afc212cc8475cd188fc73f946b847c860f38"
+    },
+    {
+      "character": "lasek",
+      "kind": "changing",
+      "vertices": 1680,
+      "baseline": {
+        "medianMsPerFrame": 0.028338333333332837,
+        "maxBatchAverageMs": 0.029944999999999784
+      },
+      "cached": {
+        "medianMsPerFrame": 0.014140833333333566,
+        "maxBatchAverageMs": 0.014995000000000876
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3480,
+      "cachedAttributeUpdateRequests": 1740,
+      "finalPositionsSha256": "ba3d1524cf263e5ca655fd2c3ecf8ca71222124269a89c646bf322f213395c84"
+    },
+    {
+      "character": "mullen",
+      "kind": "held",
+      "vertices": 1695,
+      "baseline": {
+        "medianMsPerFrame": 0.029347500000000082,
+        "maxBatchAverageMs": 0.032605833333333105
+      },
+      "cached": {
+        "medianMsPerFrame": 0.000332499999999906,
+        "maxBatchAverageMs": 0.0007099999999998848
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 26,
+      "finalPositionsSha256": "47fd1eb8ea8a944e2709f0b4de9fccd6959430a90f0665c8dee0937a64379283"
+    },
+    {
+      "character": "mullen",
+      "kind": "changing",
+      "vertices": 1695,
+      "baseline": {
+        "medianMsPerFrame": 0.02898500000000013,
+        "maxBatchAverageMs": 0.03586416666666613
+      },
+      "cached": {
+        "medianMsPerFrame": 0.014975833333333336,
+        "maxBatchAverageMs": 0.017617500000000064
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 1560,
+      "finalPositionsSha256": "99e87ea5222eca44eb57b556b4efafbd9a39c549e8acaed35a9a5bed388b0c85"
+    },
+    {
+      "character": "muska",
+      "kind": "held",
+      "vertices": 1731,
+      "baseline": {
+        "medianMsPerFrame": 0.02922749999999989,
+        "maxBatchAverageMs": 0.03222333333333343
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00034166666666711384,
+        "maxBatchAverageMs": 0.0004083333333340988
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3240,
+      "cachedAttributeUpdateRequests": 27,
+      "finalPositionsSha256": "be54a998bc8f33d3e44e86ee9fbc0b9a2b6adf56200d95c33f0e452cdb4c6085"
+    },
+    {
+      "character": "muska",
+      "kind": "changing",
+      "vertices": 1731,
+      "baseline": {
+        "medianMsPerFrame": 0.031344166666666715,
+        "maxBatchAverageMs": 0.034758333333333745
+      },
+      "cached": {
+        "medianMsPerFrame": 0.01490666666666698,
+        "maxBatchAverageMs": 0.015653333333332853
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3240,
+      "cachedAttributeUpdateRequests": 1620,
+      "finalPositionsSha256": "a7d26b8ea7b3b6ae5f16f326843534e7f4117123c76ab6228d836bd3cc2bf0b1"
+    },
+    {
+      "character": "reynolds",
+      "kind": "held",
+      "vertices": 1617,
+      "baseline": {
+        "medianMsPerFrame": 0.029087500000000925,
+        "maxBatchAverageMs": 0.03465499999999982
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00024333333333383204,
+        "maxBatchAverageMs": 0.0002708333333326133
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 26,
+      "finalPositionsSha256": "4a1cf42223f7b8b9ef5b93585ad6cfbd5d7a64d4408475259595243a06644751"
+    },
+    {
+      "character": "reynolds",
+      "kind": "changing",
+      "vertices": 1617,
+      "baseline": {
+        "medianMsPerFrame": 0.028580833333333545,
+        "maxBatchAverageMs": 0.03014500000000074
+      },
+      "cached": {
+        "medianMsPerFrame": 0.014698333333333835,
+        "maxBatchAverageMs": 0.018970833333333794
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 1560,
+      "finalPositionsSha256": "8e61995a9e5572a1461adf1aaa4c844017dda06a357b477c6e6c6093287e55cb"
+    },
+    {
+      "character": "rowley",
+      "kind": "held",
+      "vertices": 1659,
+      "baseline": {
+        "medianMsPerFrame": 0.03060583333333303,
+        "maxBatchAverageMs": 0.03121583333333433
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00027166666666668485,
+        "maxBatchAverageMs": 0.0003300000000005336
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 26,
+      "finalPositionsSha256": "cddf4e3e494639c0092db1cfafde0c41b969ef35a5f27a05806f802ef48c261b"
+    },
+    {
+      "character": "rowley",
+      "kind": "changing",
+      "vertices": 1659,
+      "baseline": {
+        "medianMsPerFrame": 0.03370250000000018,
+        "maxBatchAverageMs": 0.03739083333333421
+      },
+      "cached": {
+        "medianMsPerFrame": 0.015284166666666958,
+        "maxBatchAverageMs": 0.016626666666667234
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 1560,
+      "finalPositionsSha256": "cdfb91c71e63a88055392a6c999d074c1d94849468408b85f3ee5141d973b8ce"
+    },
+    {
+      "character": "steamer",
+      "kind": "held",
+      "vertices": 1662,
+      "baseline": {
+        "medianMsPerFrame": 0.029966666666666697,
+        "maxBatchAverageMs": 0.030508333333333817
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00027083333333356073,
+        "maxBatchAverageMs": 0.00031250000000113685
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3360,
+      "cachedAttributeUpdateRequests": 28,
+      "finalPositionsSha256": "b101f4cbbc6544bf3595f821ddca0420e7c759e830299ac150dfdd1480a4db82"
+    },
+    {
+      "character": "steamer",
+      "kind": "changing",
+      "vertices": 1662,
+      "baseline": {
+        "medianMsPerFrame": 0.029963333333332304,
+        "maxBatchAverageMs": 0.03099166666666709
+      },
+      "cached": {
+        "medianMsPerFrame": 0.015583333333332424,
+        "maxBatchAverageMs": 0.016133333333334575
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3360,
+      "cachedAttributeUpdateRequests": 1680,
+      "finalPositionsSha256": "05d6b6d28e2c464c11812255e592ae811f4de2b7c8a262f242f641de887598df"
+    },
+    {
+      "character": "thomas",
+      "kind": "held",
+      "vertices": 1608,
+      "baseline": {
+        "medianMsPerFrame": 0.029646666666665548,
+        "maxBatchAverageMs": 0.0328125
+      },
+      "cached": {
+        "medianMsPerFrame": 0.00026416666666667274,
+        "maxBatchAverageMs": 0.0005674999999996544
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 1,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 26,
+      "finalPositionsSha256": "f0784faa6950ab75e6a2f0c1e571d6d1f4e071ad33c094e6de8e2b3497aba825"
+    },
+    {
+      "character": "thomas",
+      "kind": "changing",
+      "vertices": 1608,
+      "baseline": {
+        "medianMsPerFrame": 0.029608333333332362,
+        "maxBatchAverageMs": 0.03331833333333331
+      },
+      "cached": {
+        "medianMsPerFrame": 0.014576666666666445,
+        "maxBatchAverageMs": 0.014695833333333515
+      },
+      "framesPerBatch": 120,
+      "baselineUpdates": 120,
+      "cachedUpdates": 60,
+      "baselineAttributeUpdateRequests": 3120,
+      "cachedAttributeUpdateRequests": 1560,
+      "finalPositionsSha256": "b200e2ccb0131cd16b9046e964607482957b86ff2578370e2574f2b522de7113"
+    }
+  ]
+}

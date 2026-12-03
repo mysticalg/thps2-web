@@ -1,0 +1,96 @@
+{
+  "baselineCommit": "6668cf8811aa0e09de9628d286ecc546f03da27b",
+  "animationAssetBytes": 220989,
+  "clips": [
+    6,
+    7,
+    9,
+    10
+  ],
+  "addedAudio": {
+    "hangar": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "marseille": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "school-ii": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "ny-city": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "venice-beach": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "skatestreet": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "philadelphia": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "bullring": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "chopper-drop": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "skate-heaven": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "warehouse": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    },
+    "roswell": {
+      "paths": [
+        "assets/audio/skate2-0e8-raw.wav"
+      ],
+      "transferBytes": 11804,
+      "decodedFloatBytes": 23520
+    }
+  }
+}

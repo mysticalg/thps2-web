@@ -1,0 +1,8 @@
+"""Copy four recovered lean clips unchanged and bind their native truck cue."""
+import json,hashlib,pathlib,subprocess
+ROOT=pathlib.Path(__file__).resolve().parents[1];DIST=ROOT/'dist';read=lambda p:json.loads(p.read_text(encoding='utf-8'));source=DIST/'assets/animations-all.json';allclips=read(source)['clips'];indices=[6,7,9,10]
+bank=dict(source='animations-all.json',sourceSha256=hashlib.sha256(source.read_bytes()).hexdigest(),indices=indices,clips=[c for c in allclips if c['index'] in indices]);path=DIST/'assets/lean-animations.json';path.write_text(json.dumps(bank,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
+baseline='6668cf8811aa0e09de9628d286ecc546f03da27b';old=json.loads(subprocess.check_output(['git','show',baseline+':dist/assets/audio.json'],cwd=ROOT));audio=read(DIST/'assets/audio.json');added={}
+for park,data in audio['maps'].items():
+ cue=next(e for b in audio['banks'] if b['name']==data['globalBank'] for e in b['entries'] if e['alias']==232);data['bindings']['trick-232']=cue;paths={e['path'] for e in data['bindings'].values()}-{e['path'] for e in old['maps'][park]['bindings'].values()};added[park]=dict(paths=sorted(paths),transferBytes=sum((DIST/p).stat().st_size for p in paths),decodedFloatBytes=sum(cue['samples']*4 for p in paths))
+(DIST/'assets/audio.json').write_text(json.dumps(audio,separators=(',',':'))+'\n',encoding='utf-8',newline='\n');report=dict(baselineCommit=baseline,animationAssetBytes=path.stat().st_size,clips=indices,addedAudio=added);(ROOT/'tools/lean-assets-evidence.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n');print(json.dumps(report))

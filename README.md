@@ -14,7 +14,18 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.87
+## Current build — 0.2.88
+
+Original regular/mirrored and crouched lean poses now follow Traditional
+steering, with the recovered truck-squeak cue and speed/latch guards.
+Multiplayer holds the matching lean frame. Identical held poses reuse skin
+buffers locally and remotely while movement, networking and shadows update.
+All432 tests pass. Four clips add no texture, mesh or render pass.
+See [native pose/sound evidence and CPU/resource costs](tools/STEERING-POSES.md).
+Actual browser GPU FPS, controller feel and full native animation/voice
+scheduling remain unverified.
+
+Previous build (0.2.87):
 
 Traditional ground steering now uses the original analogue/digital turn-rate
 accumulator, neutral decay and sharp-turn range. Neutral coasting on a

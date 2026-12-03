@@ -1,10 +1,10 @@
-import {setSkaterBoard} from './skater-board.js?v=0.2.87';
-import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.87';
-import {parkId,parkRoom} from './parks.js?v=0.2.87';
+import {setSkaterBoard} from './skater-board.js?v=0.2.88';
+import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.88';
+import {parkId,parkRoom} from './parks.js?v=0.2.88';
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.87';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.87';
-import {characterId} from './characters.js?v=0.2.87';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.88';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.88';
+import {characterId} from './characters.js?v=0.2.88';
 
 function releaseBody(data){if(data?.dispose)data.dispose();else for(const mesh of data?.meshes||[])mesh.geometry.dispose();}
 
@@ -62,7 +62,7 @@ export class SharedFreeSkate {
       const data=await this.buildCharacter(character);
       if(this.peers.get(id)!==peer||peer.requestedCharacter!==character){releaseBody(data);return;}
       releaseBody(peer.bodyResource);if(peer.body)peer.group.remove(peer.body);
-      peer.bodyResource=data;peer.body=data.group;peer.rig=data.rig;peer.meshes=data.meshes;peer.group.add(data.group);
+      peer.bodyResource=data;peer.body=data.group;peer.rig=data.rig;peer.meshes=data.meshes;peer.lastSkin=null;peer.group.add(data.group);
     }catch(error){console.error('Could not load remote skater:',error);if(peer.requestedCharacter===character)peer.requestedCharacter=null;}
   }
   update(state){
@@ -84,7 +84,12 @@ export class SharedFreeSkate {
       peer.group.position.set(...a.p.map((v,i)=>v+(b.p[i]-v)*t));
       peer.group.rotation.set(...a.r.map((v,i)=>interpolateAngle(v,b.r[i],t)));
       const clip=this.animations.clips.find(c=>c.name===b.clip);
-      if(peer.body){if(setSkaterBoard(peer.body,!b.boardHidden)&&peer.shadow)peer.shadow.elapsed=peer.shadow.interval;peer.body.scale.x=b.mirrored?-1:1;skinSkater(peer.meshes,peer.rig,samplePose(clip,remoteAnimationTime(b,clip,(at-b.at)/1000),b.loop));if(peer.shadow){const distance=peer.group.position.distanceTo(this.avatar.position);peer.shadow.interval=distance<15?.1:distance<35?.2:.5;if(distance<65&&this.shadows!=='off')peer.shadow.update(this.world,peer.meshes,this.shadowLight(peer.group.position),dt);else peer.shadow.visible=false;}}
+      if(peer.body){
+        if(setSkaterBoard(peer.body,!b.boardHidden)&&peer.shadow)peer.shadow.elapsed=peer.shadow.interval;peer.body.scale.x=b.mirrored?-1:1;
+        const phase=remoteAnimationTime(b,clip,(at-b.at)/1000),last=peer.lastSkin;
+        if(!(b.rate===0&&last?.clip===clip&&last.phase===phase&&last.loop===b.loop&&last.meshes===peer.meshes)){skinSkater(peer.meshes,peer.rig,samplePose(clip,phase,b.loop));peer.lastSkin={clip,phase,loop:b.loop,meshes:peer.meshes};}
+        if(peer.shadow){const distance=peer.group.position.distanceTo(this.avatar.position);peer.shadow.interval=distance<15?.1:distance<35?.2:.5;if(distance<65&&this.shadows!=='off')peer.shadow.update(this.world,peer.meshes,this.shadowLight(peer.group.position),dt);else peer.shadow.visible=false;}
+      }
     }
   }
   remove(id){const peer=this.peers.get(id);if(!peer)return;this.scene.remove(peer.group);if(peer.shadow){this.scene.remove(peer.shadow);peer.shadow.dispose();}releaseBody(peer.bodyResource);if(peer.label){peer.label.material.map.dispose();peer.label.material.dispose();}this.peers.delete(id);this.profiles.delete(id);this.roster();this.connectionStatus();}

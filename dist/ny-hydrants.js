@@ -1,4 +1,4 @@
-import {NySubway} from './ny-subway.js?v=0.2.87';
+import {NySubway} from './ny-subway.js?v=0.2.88';
 // Recovered Panel_GoalCounter: the table's kind4 goal, not the bytecode's0
 // parameter, supplies the required count. Completion replaces the count by99.
 export function objectCounterStep(count,{game=1,got=false,playback=false,slot=4,target=3}={}){

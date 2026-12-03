@@ -1,16 +1,17 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.87';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.87';
-import {retailBailVelocity} from './bail-script.js?v=0.2.87';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.87';
-import {advanceFreeAir} from './free-air.js?v=0.2.87';
-import {CharacterStats} from './character-stats.js?v=0.2.87';
-import {SpecialMeter} from './special-meter.js?v=0.2.87';
-import {KickController} from './retail-kick.js?v=0.2.87';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.87';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.87';
-import {landingQuality} from './landing-quality.js?v=0.2.87';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.87';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.88';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.88';
+import {retailBailVelocity} from './bail-script.js?v=0.2.88';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.88';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.88';
+import {advanceFreeAir} from './free-air.js?v=0.2.88';
+import {CharacterStats} from './character-stats.js?v=0.2.88';
+import {SpecialMeter} from './special-meter.js?v=0.2.88';
+import {KickController} from './retail-kick.js?v=0.2.88';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.88';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.88';
+import {landingQuality} from './landing-quality.js?v=0.2.88';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.88';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -194,13 +195,13 @@ export class SkaterPhysics {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.characterStats=new CharacterStats();this.jumpUprightY=0;this.jumpGroundY=0;
     this.resetBailPhysics();
-    this.steering=new GroundSteering();this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
+    this.leanPose=new GroundLeanPose();this.steering=new GroundSteering();this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
     this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
   }
   respawn(position,heading=Math.PI) {
-    this.steering.reset();
+    this.steering.reset();this.leanPose.reset();
     this.resetBailPhysics();
     this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
     this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
@@ -250,7 +251,7 @@ export class SkaterPhysics {
   }
   resetBailPhysics(){this.nativeBail=false;this.bailFrozen=false;this.bailFriction=0;this.bailGravity=100;this.bailClock=0;}
   beginBail(){
-    this.steering.reset();
+    this.steering.reset();this.leanPose.reset();
     this.resetBailPhysics();
     if(this.wallride)this.endWallRide(false);
     this.lip=null;
@@ -289,7 +290,7 @@ export class SkaterPhysics {
     this.special.step(dt);
     this.wallrideCooldown=Math.max(0,this.wallrideCooldown-dt);this.grindReleaseTime=input.grind?0:Math.min(1e6,this.grindReleaseTime+dt);
     // Retail state8 holds position while its lip script owns entry/release.
-    if(this.lip){this.steering.reset();this.kick.interrupt();return;}
+    if(this.lip){this.steering.reset();this.leanPose.reset();this.kick.interrupt();return;}
     let flippedToVelocity=false;
     if(this.grounded){
       const direction=groundForward(this.normal,this.heading,this.velocity,this.speed);
@@ -317,7 +318,7 @@ export class SkaterPhysics {
     if(input.jump&&!this.lastJump){this.jumpBuffer=.18;this.pendingJumpStrength=Number.isFinite(input.jumpStrength)?input.jumpStrength:1;}this.lastJump=!!input.jump;
     if(this.jumpBuffer>0){if((this.grounded||this.grind||this.wallride||this.takeoffGrace>0)&&this.jumpLock<=0){this.jump(this.pendingJumpStrength);this.jumpBuffer=0;}else this.jumpBuffer-=dt;}
     const turn=input.turn||0;
-    if(!this.grounded||this.grind||this.wallride||input.absolute)this.steering.reset();
+    if(!this.grounded||this.grind||this.wallride||input.absolute){this.steering.reset();this.leanPose.reset();}
     if(this.grind){this.stepGrind(dt,input);this.updateJumpHeightReferences();return;}
     if(this.wallride){this.stepWallRide(dt);this.updateJumpHeightReferences();return;}
     const old=this.position.clone();
@@ -342,6 +343,11 @@ export class SkaterPhysics {
       // Below FlipToVelocity's speed gate, a native kick brakes the slow
       // reverse roll and accelerates forward. Only transition locks suppress it.
       const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0&&(!!input.flipAfter||!!input.rotateAfter||input.animationClip===34),special:this.special.active,speedStat:this.stats.speed,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
+      if(!input.absolute){
+        const steeringInput=groundSteeringInput(input),unit=4096*80/30;
+        const cues=this.leanPose.step(dt,{lean:this.steering.lean,mirrored:this.stanceMirrored,crouched:!!input.crouch,brake:steeringInput.brake,vertical:steeringInput.vertical,clearSqueak:!steeringInput.left&&!steeringInput.right,clip:this.kick.playback?this.kick.clip:input.animationClip??this.kick.clip,frame:input.animationFrame??0,vx:Math.round(this.velocity.x*unit),vz:Math.round(this.velocity.z*unit),disabled:!!input.manual||this.fakieCooldown>0});
+        for(const cue of cues)this.events.push('truck-squeak');
+      }
       if(input.brake)this.speed=Math.sign(this.speed)*Math.max(0,Math.abs(this.speed)-26*dt);
       else this.speed+=kick.acceleration*dt;
       for(let i=0;i<kick.footsteps;i++)this.events.push('push');
