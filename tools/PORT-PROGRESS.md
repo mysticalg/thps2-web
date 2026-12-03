@@ -768,3 +768,7 @@ views on all twelve parks with the canvas presentation fix. CAMERA-VIEWS.md
 records controls, source/adaptation boundaries and CPU resource measurements.
 No new graphics assets or passes; full GPU/controller acceptance and the broad
 native/HD/SFX/gameplay/career work remain open.
+
+The player confirmed that the black flicker has gone in live0.2.112. This is
+acceptance on their setup; broad GPU FPS and the new camera toggle remain
+subject to separate validation.

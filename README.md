@@ -30,8 +30,8 @@ Automatic resolution changes now resize immediately before drawing, preventing
 a finished frame from being cleared before presentation. Graphics controls and
 viewport changes share that path and skip unchanged dimensions. See
 [black-frame regression and verification limits](tools/BLACK-FRAMES.md).
-The user-reported flicker still needs live acceptance; browser access is
-unavailable in this chat.
+The player confirmed that the flicker has gone in live0.2.112. Direct browser
+access is unavailable in this chat.
 
 Previous build (0.2.111):
 

@@ -215,7 +215,7 @@ test('Free Skate manual specials equip across characters, require Special and pl
  input();assert.equal(app.game.state().manual,0);p.special.land(3000);input();assert.equal(app.game.state().manual,1);
  app.game.step({},1);assert.match(app.elements.get('combo-name').textContent,/Casper/);assert(app.audio().calls.some(c=>c[0]==='trick-162'));assert(app.audio().calls.some(c=>c[0]==='trick-178'));assert.equal(p.kick.playback,null);
  app.game.step({brake:true},.6);assert.equal(app.game.state().manual,0);assert.equal(app.errors.length,0);
- app.elements.get('pause-tricks').onclick();const extra=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL · One Foot 5-0 Manual'));assert(extra);assert.match(extra.children[1].textContent,/I \/ R3/);extra.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('resume-button').onclick();p.speed=9;p.special.land(3000);
+ app.elements.get('pause-tricks').onclick();const extra=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL · One Foot 5-0 Manual'));assert(extra);assert.match(extra.children[1].textContent,/L3 \+ R3 \/ I \/ touch Manual/);extra.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('resume-button').onclick();p.speed=9;p.special.land(3000);
  app.game.step({manual:true},.8);assert.equal(app.game.state().manual,1);assert.match(app.elements.get('combo-name').textContent,/One Foot 5-0 Manual/);app.game.step({},1/120);assert.equal(app.game.state().manual,0);assert.equal(app.errors.length,0);
 });
 

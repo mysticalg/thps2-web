@@ -57,9 +57,9 @@ node --test tests/render-quality.test.mjs tests/park-lamps.test.mjs tests/park-s
 
 The live in-app tab was identified, but CUA acquisition returned Local browser
 access is unavailable for this chat. No browser/GPU screenshot or physical
-controller acceptance is claimed. Continued flicker after this update needs
-further live investigation; this release is a verified correction of the
-specific presentation bug rather than a guarantee about every possible cause.
+controller acceptance is claimed by the agent. The player subsequently
+confirmed that the flicker has gone on their setup in live0.2.112. This is
+user acceptance of the correction, not a guarantee about every GPU/driver.
 
 Three newly generated Venice sheets and their prompts remain private under
 work/hd-venice in the parent workspace. They are not registered or loaded by
