@@ -735,3 +735,23 @@ a full native tick. Continuous 720 yaw now updates both committed/preview
 frames with an integer remainder; native upright remains at 30 Hz. The
 Traditional air path is unchanged from 0.2.109. Short aim-stop regressions
 cover both signs at 30/60/120 Hz. The broader goal remains active.
+
+
+## Release 0.2.111: supported vert speed and stable-radius 720 view
+
+Slow sideways vert carries projected downhill velocity; fast contours avoid
+artificial rolling/coping drag. The existing pump remains and the arcade
+ceiling is 38 m/s. The 720 camera seeks nearby clear elevations before zoom.
+All 577 CI tests passed and 36 changed hosted files matched committed hashes.
+See VERT-CARVING-CAMERA.md for source/tuning distinctions and CPU limits.
+
+## Release 0.2.112: avoid clearing the finished frame
+
+The reported whole-view black flicker exposed automatic quality resizing the
+canvas after rendering. Buffer sizing now commits once immediately before
+drawing and skips unchanged size/ratio. Settings/viewport changes share that
+path. Actual-game renderer-boundary regressions reproduce the original clear
+and verify Original/HD frame order; lamp-area tests retain minimum lighting.
+See BLACK-FRAMES.md. Live GPU/driver and user acceptance remain unverified.
+Three Venice imagegen sheets and source actor research are privately preserved
+for later admission; the broad goal remains active.

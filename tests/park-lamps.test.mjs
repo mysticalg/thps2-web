@@ -29,3 +29,10 @@ test('all twelve brighter emitters sit below their housings and do not shadow th
   for(const distance of [15,10,5,0]){const viewer=entry.light.position.clone().add(new THREE.Vector3(distance,-8,0));lamps.update(0,viewer,4);assert(entry.light.visible,'nearest emitter remains lit on approach');assert.equal(entry.light.intensity,220);assert.equal(entry.light.distance,52);assert(lamps.entries.filter(e=>e.light.visible).length<=4);}
  }
 });
+
+test('moving between night lamp areas retains ambient, sky and fog without blacking out the environment',()=>{
+ const scene=new THREE.Scene();scene.background=new THREE.Color();scene.fog=new THREE.Fog(0,1,100);const weather={snapshot:()=>environmentState(null,Date.UTC(2026,11,3,23))},atmosphere=new ParkAtmosphere(scene,weather,{loader:{load:()=>new THREE.Texture()}});atmosphere.setPark(data);atmosphere.lampLimit=4;
+ const camera=new THREE.PerspectiveCamera(),skater=new THREE.MeshBasicMaterial(),park=new THREE.MeshStandardMaterial(),materials=new Map([['skater',skater],['park',park]]),positions=atmosphere.lamps.entries.map(e=>new THREE.Vector3(e.light.position.x,2,e.light.position.z));positions.push(new THREE.Vector3(1000,2,1000));const sets=new Set();let background=null,fog=null;
+ for(const position of positions){camera.position.copy(position).add(new THREE.Vector3(0,7,11));atmosphere.update(1/60,camera,materials,position);assert(atmosphere.ambient.intensity>=.48);assert(skater.color.toArray().every(v=>Number.isFinite(v)&&v>0));assert(park.color.toArray().every(v=>Number.isFinite(v)&&v>0));assert.equal(scene.background.getHex(),background??=scene.background.getHex());assert.equal(scene.fog.color.getHex(),fog??=scene.fog.color.getHex());assert(scene.background.getHex()>0);assert.equal(atmosphere.sky.material.uniforms.daylight.value,0);assert(atmosphere.sky.position.equals(camera.position));sets.add(atmosphere.lamps.entries.filter(e=>e.light.visible).map(e=>e.object).join(','));assert.equal(atmosphere.lamps.entries.filter(e=>e.light.visible).length,4);}
+ assert(sets.size>3,'exercise actual changes in the nearest lamp set');
+});

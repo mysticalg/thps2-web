@@ -14,7 +14,16 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.111
+## Current build — 0.2.112
+
+Automatic resolution changes now resize immediately before drawing, preventing
+a finished frame from being cleared before presentation. Graphics controls and
+viewport changes share that path and skip unchanged dimensions. See
+[black-frame regression and verification limits](tools/BLACK-FRAMES.md).
+The user-reported flicker still needs live acceptance; browser access is
+unavailable in this chat.
+
+Previous build (0.2.111):
 
 Fast sideways vert carving retains momentum; slow sideways movement descends
 under gravity instead of clinging to the wall. The downhill pump remains,

@@ -18,3 +18,14 @@ export class FrameBudget {
   const sorted=this.frames.slice().sort((a,b)=>a-b);return {fps:1000/(this.frames.reduce((a,b)=>a+b,0)/n),p95:sorted[Math.min(n-1,Math.floor(n*.95))],cpu:this.cpu.reduce((a,b)=>a+b,0)/n,pixelRatio:this.ratio,rendering:this.mode};
  }
 }
+
+// Changing canvas dimensions clears its drawing buffer. Commit size/ratio only
+// immediately before drawing, and skip identical requests from UI/resize events.
+export class RenderSurface {
+ constructor(renderer){this.renderer=renderer;this.width=0;this.height=0;this.ratio=0;}
+ sync(width,height,ratio){
+  width=Math.max(1,Math.floor(width));height=Math.max(1,Math.floor(height));
+  if(width===this.width&&height===this.height&&ratio===this.ratio)return false;
+  this.renderer.setDrawingBufferSize(width,height,ratio);this.width=width;this.height=height;this.ratio=ratio;return true;
+ }
+}
