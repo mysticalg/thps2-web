@@ -5290,5 +5290,612 @@ export const ADDITIONAL_HD_REGIONS={
   "sourceAlpha": false,
   "atlasWidth": 1254,
   "sourceColor": true
+ },
+ "assets/philadelphia-4beecd74.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-0df21e38.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-2453f175.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-object-2453f175.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-de0c6434.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-object-de0c6434.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-f4c14d82.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-01ac3032.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-fc78839f.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-704a195b.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-object-bfdd2a2e.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-object-c3371ddf.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-object-de764411.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-object-da36e85a.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-0936b512.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-c52d982d.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-52a02a70.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-ac35d4ef.png": {
+  "path": "assets/hd/philadelphia-hd-01.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-3a2cca39.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-831fd40e.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-63c54242.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-501fc084.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-8927c3c8.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-72554db6.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-d0048775.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-9001e5f5.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-e1a68f57.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-96d3596d.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-221c0004.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/philadelphia-object-221c0004.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/philadelphia-c33c63a3.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-f1f6fca6.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-8bdb5dc1.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-c2350f9d.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-7dbb6b08.png": {
+  "path": "assets/hd/philadelphia-hd-02.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-7f53594d.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-9b6083b4.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-1e37b6c2.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-4617f05b.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-b14c90bb.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-4cd74860.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-dd788811.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-705535ed.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-20394d01.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-fffffff8.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/philadelphia-3b80bc37.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-302315f5.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-81e0f162.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-1515ef67.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/philadelphia-390b37d9.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-d0079a81.png": {
+  "path": "assets/hd/philadelphia-hd-03.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-4df563ab.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-dbf80897.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-a345945b.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-b90efab4.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-33bdb1c1.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-89effe3d.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-96841e59.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-4121d2aa.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-887d5ec9.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-a10b58c8.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-f80c1c73.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-957908cd.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-60e042ff.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-38161ea7.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-b9c18017.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/philadelphia-5dc94e83.png": {
+  "path": "assets/hd/philadelphia-hd-04.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
  }
 };

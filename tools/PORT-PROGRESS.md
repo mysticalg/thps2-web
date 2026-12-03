@@ -370,3 +370,20 @@ every position/velocity tuple; costs and boundaries are in AIR-OWNER.md.
 No new GPU resources. Full original ownership/scheduler, other gameplay/SFX,
 actors/career,964 remaining HD paths /65 sheets and real GPU/controller/
 multiplayer acceptance remain open. The broad goal remains unfinished.
+
+
+##0.2.91 Philadelphia HD surfaces and compressed delivery
+
+448 tests pass.
+
+Four built-in imagegen atlases restore67 more source paths; Philadelphia has
+69/196 tracked level/object paths covered.12 original cutout masks and four
+functional colour mappings remain original. Selected PNGs are copied
+unchanged; prompts/source paths/hashes are in hd-philadelphia-291-prompts.json.
+All four11-mip KTX2s match the pinned decoder.65 compressed albedos now pass
+the real async worker path; Philadelphia initialization is checked with all
+four sheets, original masks and no fallback. Static world batches217 to169;
+HD world compressed/original mip estimate13.93MiB versus49.85MiB RGBA8.
+PHILADELPHIA-HD.md records scope, costs and exclusions.897 additional-park
+paths /61 sheets remain. Live GPU FPS/controller/appearance, other physics,
+SFX, gameplay, actors/career and environment work stay in the broad goal.

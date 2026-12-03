@@ -288,6 +288,42 @@ export const GPU_TEXTURES={
   "bytes": 1465555,
   "bc7MipBytes": 2105968
  },
+ "assets/hd/philadelphia-hd-01.png": {
+  "path": "assets/gpu/philadelphia-hd-01.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "93c173484a1b11c30632223add25a5c19675469b8f03fb71ee14672a670314ac",
+  "bytes": 1774380,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-02.png": {
+  "path": "assets/gpu/philadelphia-hd-02.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "f7b3dcc0393d72007e221a04b271c426cdb30d67d101a2ad75ce45a8c64644b6",
+  "bytes": 2067767,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-03.png": {
+  "path": "assets/gpu/philadelphia-hd-03.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "b0e6606b1bb4c41c547c56c819f36c11a1c18e97efcdca4fd6a55e7e944c8b07",
+  "bytes": 1805104,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/philadelphia-hd-04.png": {
+  "path": "assets/gpu/philadelphia-hd-04.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "1f7863b0758519169aa0411084520f44309eb84857506f1e6adebf8983adfae8",
+  "bytes": 2074060,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/plywood.png": {
   "path": "assets/gpu/plywood.ktx2",
   "width": 1256,

@@ -449,6 +449,34 @@
       "height": 1254,
       "bytes": 1879397,
       "sha256": "de96c8aac9f34eb29e50c594f1d01b9ddf15a84ec0713e7f11b0133504b778c1"
+    },
+    {
+      "path": "philadelphia-hd-01.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3367862,
+      "sha256": "d610e9f967e54a5cf7700cae18156276bfcef008856f9fc5f9b3c65264309462"
+    },
+    {
+      "path": "philadelphia-hd-02.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3505029,
+      "sha256": "26139364c755622ed63277f804ba5b9fbbb9fdaa816e1f9c9c346892fa4552c6"
+    },
+    {
+      "path": "philadelphia-hd-03.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2918457,
+      "sha256": "f61506e5006055ce8ab8aa6f6212ff2c6d23a3e2c4fc40675ac0df772f9895b7"
+    },
+    {
+      "path": "philadelphia-hd-04.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3540112,
+      "sha256": "991414cdbb6dc978ae2be8b1041ff6db77f173240f543b1f9d0fd5b4def2d1f1"
     }
   ]
 }
