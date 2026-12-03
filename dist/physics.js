@@ -1,12 +1,12 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.74';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.74';
-import {SpecialMeter} from './special-meter.js?v=0.2.74';
-import {KickController} from './retail-kick.js?v=0.2.74';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.74';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.74';
-import {landingQuality} from './landing-quality.js?v=0.2.74';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.74';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.75';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.75';
+import {SpecialMeter} from './special-meter.js?v=0.2.75';
+import {KickController} from './retail-kick.js?v=0.2.75';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.75';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.75';
+import {landingQuality} from './landing-quality.js?v=0.2.75';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.75';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -15,7 +15,7 @@ function groundForward(normal,heading,velocity,speed){
 }
 export class World {
   constructor(faces) {
-    this.cells=new Map();this.size=12;this.faces=[];this.disabled=new Set();
+    this.cells=new Map();this.size=12;this.faces=[];this.disabled=new Set();this.dynamicWorlds=new Map();
     for(const f of faces){
       if ((f.flags&128) && !(f.surface&(64|16))) continue;
       const a=new Vector3(...f.a).multiplyScalar(SCALE),b=new Vector3(...f.b).multiplyScalar(SCALE),c=new Vector3(...f.c).multiplyScalar(SCALE);
@@ -54,6 +54,7 @@ export class World {
   }
   nearby(x,z,r=.8){
     const set=new Set();for(let ix=Math.floor((x-r)/this.size);ix<=Math.floor((x+r)/this.size);ix++)for(let iz=Math.floor((z-r)/this.size);iz<=Math.floor((z+r)/this.size);iz++)for(const f of this.cells.get(ix+','+iz)||[])set.add(f);
+    if(this.dynamicWorlds.size)for(const child of this.dynamicWorlds.values()){const b=child.dynamicBounds;if(b&&(x+r<b[0]||z+r<b[1]||x-r>b[2]||z-r>b[3]))continue;for(const face of child.nearby(x,z,r))set.add(face);}
     return set;
   }
   ground(x,z,cap=Infinity,bottom=-Infinity) {
@@ -96,14 +97,15 @@ export class World {
   }
   cameraHit(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return Infinity;
-    return this.rayIndex.cast(from,delta.divideScalar(length),length+1e-8,f=>this.enabled(f)&&!!(f.surface&16)&&(f.surface&3)!==1)?.distance??Infinity;
+    return this.castRay(from,delta.divideScalar(length),length+1e-8,f=>this.enabled(f)&&!!(f.surface&16)&&(f.surface&3)!==1)?.distance??Infinity;
   }
   cameraBlocker(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return null;
-    const hit=this.rayIndex.cast(from,delta.divideScalar(length),length+1e-8,f=>this.enabled(f)&&!(f.flags&128));if(!hit)return null;
+    const hit=this.castRay(from,delta.divideScalar(length),length+1e-8,f=>this.enabled(f)&&!(f.flags&128));if(!hit)return null;
     const normal=hit.face.normal.clone();if(normal.dot(from.clone().sub(hit.point))<0)normal.negate();return {...hit,normal};
   }
-  shadowHit(origin,direction,distance){return this.rayIndex.cast(origin,direction,distance,f=>this.enabled(f)&&!(f.flags&(128|64))&&!(f.surface&256)&&Math.abs(f.normal.y)>=.13);}
+  castRay(origin,direction,distance,filter){let best=this.rayIndex.cast(origin,direction,distance,filter);if(this.dynamicWorlds.size)for(const child of this.dynamicWorlds.values()){const hit=child.castRay(origin,direction,best?.distance??distance,filter);if(hit&&(!best||hit.distance<best.distance))best=hit;}return best;}
+  shadowHit(origin,direction,distance){return this.castRay(origin,direction,distance,f=>this.enabled(f)&&!(f.flags&(128|64))&&!(f.surface&256)&&Math.abs(f.normal.y)>=.13);}
   airGuide(from,to){
     const delta=to.clone().sub(from),length=delta.length();if(length<1e-9)return null;
     const ray=new Ray(from,delta.clone().divideScalar(length));let best=null;

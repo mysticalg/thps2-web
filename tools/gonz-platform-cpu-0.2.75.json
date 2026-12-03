@@ -1,0 +1,27 @@
+{
+  "method": "CPU only:24 batches with4 warm batches omitted; paired real-School physics240 fixed120Hz steps per batch, idle/distant platform. Separate180-tick source motion plus changed-pose collider updates. No rendering, audio, animation, GTE, driver or GPU/FPS measurement.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "physics": [
+    {
+      "case": "School spawn without platform",
+      "medianMs": 0.021979583333333132,
+      "p95Ms": 0.03371916666666668
+    },
+    {
+      "case": "School spawn with idle distant platform",
+      "medianMs": 0.021635000000000085,
+      "p95Ms": 0.03239083333333355
+    }
+  ],
+  "sourceMotionAndColliderMsPerTick": {
+    "median": 0.020069444444444823,
+    "p95": 0.04668722222222199
+  },
+  "collider": {
+    "triangles": 36,
+    "updatesAcross24Runs": 1271,
+    "staticIndexPreserved": true,
+    "cells": 2
+  }
+}

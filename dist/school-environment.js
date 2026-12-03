@@ -1,3 +1,4 @@
+import {GonzPlatform,ScriptCameraShake} from './gonz-platform.js?v=0.2.75';
 // Retail item-origin box selection. "Outside" means outside on every axis,
 // rather than the ordinary complement of an inside-box test.
 export function visibilityFlags(position,lo,hi,{inside=true,visible=true,flags=0,player=0,mech=0,players=1,game=1,usable=true}={}){
@@ -27,8 +28,8 @@ export class SchoolClockScript {
 }
 
 export class SchoolEnvironment {
- constructor(data,{flags=[]}={}){this.data=data;this.flags=new Set(flags);this.visibility=new Map(data.visibility.map(c=>[c.node,c]));this.reset();}
- reset(){this.hidden=new Set();this.events=[];this.revision=0;this.activeCache=new WeakMap();this.accumulator=0;this.frame=0;this.scripts=this.data.startupScripts.map(s=>new SchoolClockScript(s.words));this.applyVisibility(this.data.startupVisibilityNode);}
+ constructor(data,{flags=[]}={}){this.data=data;this.flags=new Set(flags);this.contacts=data.gonz?[...data.contacts,data.gonz.trigger]:data.contacts;this.visibility=new Map(data.visibility.map(c=>[c.node,c]));this.reset();}
+ reset(){this.hidden=new Set();this.events=[];this.revision=0;this.activeCache=new WeakMap();this.accumulator=0;this.frame=0;this.scripts=this.data.startupScripts.map(s=>new SchoolClockScript(s.words));this.gonz=this.data.gonz?new GonzPlatform(this.data.gonz.words,this.data.gonz.angles):null;this.cameraShake=this.data.cameraShake?new ScriptCameraShake(this.data.cameraShake):null;this.railEnabled=false;if(this.gonz)this.events.push({type:'platform-rail',enabled:false});this.applyVisibility(this.data.startupVisibilityNode);}
  setObjects(objects,visible){
   const changed=[];for(const id of objects){if(this.hidden.has(id)===!visible)continue;visible?this.hidden.delete(id):this.hidden.add(id);changed.push(id);}
   if(changed.length){this.revision++;this.events.push({type:'visibility',objects:changed,visible});}
@@ -36,10 +37,13 @@ export class SchoolEnvironment {
  activeObjects(objects){let cached=this.activeCache.get(objects);if(cached?.revision!==this.revision){cached={revision:this.revision,objects:objects.filter(o=>!this.hidden.has(o.object))};this.activeCache.set(objects,cached);}return cached.objects;}
  applyVisibility(node){const op=this.visibility.get(node);if(op)this.setObjects(op.objects,!!(op.mode&1));}
  setFlag(flag){if(this.flags.has(flag))return;this.flags.add(flag);this.events.push({type:'career-progress'});}
+ enableRail(){if(this.railEnabled)return;this.railEnabled=true;this.events.push({type:'platform-rail',enabled:true});}
  step(dt,pulse){
   this.accumulator+=dt;
   while(this.accumulator+1e-10>=1/30){
    this.accumulator-=1/30;for(const script of this.scripts)for(const event of script.tick())event.type==='pulse'?pulse(event.node):this.events.push(event);
+   if(this.gonz)for(const event of this.gonz.tick()){if(event.type==='pulse')pulse(event.node);else{if(event.type==='camera-shake')this.cameraShake?.trigger(event.magnitude);this.events.push(event);}}
+   this.cameraShake?.tick(this.frame);
    this.frame++;
   }
  }

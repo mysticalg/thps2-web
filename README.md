@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.74
+## Current build — 0.2.75
+
+School II's original Gonz support now falls after its authored trigger, with
+recovered motion, sounds, brief camera shake and delayed grind-rail activation.
+Its collider follows the source pose without rebuilding the park's static
+index. The actor matches720 executed retail AI ticks; a game-loop route drops
+and grinds it, then checks reset. Real GPU FPS and full native collision,
+campaign and script parity remain open. All371 automated tests pass.
+See [source evidence](tools/GONZ-PLATFORM.md).
+
+Previous build (0.2.74):
 
 School II's original bell clock now enables the linked gym approach triggers.
 Crossing them opens the static doorway and interior, with access saved across

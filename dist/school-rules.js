@@ -1,7 +1,7 @@
-import {HangarRules} from './level-rules.js?v=0.2.74';
-import {RetailGapQueue} from './retail-gaps.js?v=0.2.74';
-import {CareerGapProgress} from './career-gaps.js?v=0.2.74';
-import {SchoolEnvironment} from './school-environment.js?v=0.2.74';
+import {HangarRules} from './level-rules.js?v=0.2.75';
+import {RetailGapQueue} from './retail-gaps.js?v=0.2.75';
+import {CareerGapProgress} from './career-gaps.js?v=0.2.75';
+import {SchoolEnvironment} from './school-environment.js?v=0.2.75';
 
 // Original School II polygon command graph. Collision entry detection and
 // native actor shatter visuals remain browser adaptations.
@@ -11,9 +11,10 @@ export class SchoolRules extends HangarRules {
  clearAttempt(){super.clearAttempt();this.queue.reset();this.touching.clear();}
  careerEvents(){for(const kind of this.career.events.splice(0))this.events.push({type:'goal',id:kind===2?'gaps':'trick'});}
  bank(names=[]){this.pendingGaps.clear();this.career.bank(names);this.careerEvents();}
- signal(node){const actor=this.actorNodes.get(node);if(!actor?.prototype||this.bells.has(node))return;this.bells.add(node);this.events.push({type:'bell',actor:node,sound:actor.sound,count:this.bells.size});}
+ signal(node){if(node===this.environment?.data.gonz?.node){this.environment.gonz.signal();return;}const actor=this.actorNodes.get(node);if(!actor?.prototype||this.bells.has(node))return;this.bells.add(node);this.events.push({type:'bell',actor:node,sound:actor.sound,count:this.bells.size});}
  pulse(node,seen=new Set()){
   if(seen.has(node))return;seen.add(node);const actor=this.actorNodes.get(node);if(actor?.counter){this.counter++;if(this.counter===5)this.events.push({type:'goal',id:'objects'});return;}
+  if(node===this.environment?.data.gonz?.railActivateNode){this.environment.enableRail();return;}
   const point=this.points.get(node);if(!point)return;
   let skip=false;
   for(const command of point.commands){
@@ -34,7 +35,7 @@ export class SchoolRules extends HangarRules {
  step(dt,state){
   this.time+=dt;this.environment?.step(dt,node=>this.pulse(node));const context={state:state.state,manual:state.manual,bail:state.bail};this.outputs(this.queue.step(context));const touching=new Set();
   for(const gap of this.data.gaps){const objects=this.environment?this.environment.activeObjects(gap.objects):gap.objects;if(!objects.length||!this.gapContact(objects,state.from,state.to))continue;touching.add(gap.node);if(this.touching.has(gap.node))continue;this.outputs(this.queue.command({...context,node:gap.node,checksum:parseInt(gap.checksum,16),target:parseInt(gap.target,16),gap:gap.gap}));}
-  for(const point of this.environment?.data.contacts||[]){const objects=this.environment.activeObjects(point.objects);if(!objects.length||!this.gapContact(objects,state.from,state.to,true))continue;touching.add(point.node);if(!this.touching.has(point.node))this.pulse(point.node);}
+  for(const point of this.environment?.contacts||[]){const objects=this.environment.activeObjects(point.objects);if(!objects.length||!this.gapContact(objects,state.from,state.to,true))continue;touching.add(point.node);if(!this.touching.has(point.node))this.pulse(point.node);}
   this.touching=touching;this.environmentEvents();
  }
 }

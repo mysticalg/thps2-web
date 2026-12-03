@@ -139,3 +139,13 @@ now re-applies visibility after their pulse count is exhausted. Ten visibility
 cohorts retain batching and source triangles; initial visible candidates89,
 gym-open92 (all155). See SCHOOL-ENVIRONMENT.md. Full VM, other actors/secrets,
 native campaign/mode scheduling and live GPU/controller acceptance remain open.
+
+Release0.2.75 adds Gonz's original School II platform model, signal/wait motion,
+creak/impact cues, brief source camera-shake envelope and delayed grind rail.
+The actor matches720 executed retail AI ticks. Its36 source collision faces
+move in a small independent index; a real game-loop route crosses its trigger,
+grinds the fallen support and checks reset. Source angles/flags remain intact;
+browser collision/transform/GTE and moving-body carry/push parity remain open.
+See GONZ-PLATFORM.md. No new HD files, render targets or shadow passes are
+introduced. Five programmatic gap endpoints, vehicles, other scripts/campaign,
+remaining HD coverage and actual browser GPU/controller acceptance are unfinished.

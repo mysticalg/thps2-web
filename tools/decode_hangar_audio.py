@@ -85,7 +85,7 @@ def convert(src,dest):
   # Continuous terrain voices and script/landed-combo cues use the same native lookup.
   for alias in [0,1,33,55,56,57,61,72,73,105,119,169]:
    if alias in lookup:mapped['surface-'+str(alias)]=lookup[alias]
-  for alias in [5,6,28,29,30,162,176,178,185,186,187,188,189,198,199,200,202,203,213,222,231,46,48,49,161,266,267,285]:
+  for alias in [5,6,28,29,30,162,176,178,185,186,187,188,189,198,199,200,202,203,213,222,231,40,46,48,49,161,266,267,268,285]:
    if alias in lookup:mapped['trick-'+str(alias)]=lookup[alias]
   if 202 in lookup:mapped['land-terrain3-5']=lookup[202]
   manifest['maps'][map_id]=dict(globalBank='skate2',levelBank=level_bank,bindings=mapped)

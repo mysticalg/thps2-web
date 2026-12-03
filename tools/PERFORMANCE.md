@@ -212,3 +212,22 @@ method, scenarios and exclusions. Added rules have a small CPU cost; these
 numbers do not measure full physics, animation, audio, rendering or GPU. No
 new HD textures, render targets or shadow passes are introduced. Actual live
 browser/controller appearance and FPS during airs or wide views remain open.
+
+## Gonz platform (0.2.75)
+
+The actor reuses existing School II HD atlas assets and adds36 original
+collision triangles. Only its small child grid/ray hierarchy rebuilds when
+native angles change; the park's static grid/index stay intact. Distant
+physics queries reject the child's XZ bounds before building a candidate set.
+Unchanged poses skip updates. The falling motion runs once per activation;
+restart restores it. No new HD files, shadow passes or render targets are added.
+
+Paired real-School spawn physics on the recorded FX-8320 measured medians
+0.02198ms without and0.02164ms with the distant idle collider, with sampled
+p95 batch averages0.03372/0.03239ms. These similar values do not establish an
+improvement. Source motion plus changed-pose collision updates averaged
+0.02007ms per30Hz tick (median of180-tick batches); sampled p95 batch average
+0.04669ms. See benchmark_gonz_platform.mjs and gonz-platform-cpu-0.2.75.json.
+These component CPU samples exclude rendering, animation, audio, driver/GPU
+work, GTE and peak frame latency. Actual live GPU FPS/memory and controller
+acceptance remain unverified.

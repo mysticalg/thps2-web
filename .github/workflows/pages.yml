@@ -35,6 +35,8 @@ jobs:
           node --check dist/retail-gaps.js
           node --check dist/school-rules.js
           node --check dist/school-environment.js
+          node --check dist/gonz-platform.js
+          node --check dist/platform-collider.js
           node --check dist/career-gaps.js
           node --check dist/rails.js
           node --check dist/level-rules.js

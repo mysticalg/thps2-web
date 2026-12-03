@@ -65,7 +65,9 @@ draw candidates are89 and the gym-open state has92. These are static groups,
 not measured driver draws or GPU FPS. See PERFORMANCE.md and the paired CPU
 report for scope and measurements.
 
-Remaining: Gonz's moving support mechanism, five programmatic gap endpoints,
+Gonz's moving support, cues and rail activation are connected in0.2.75; see
+GONZ-PLATFORM.md for executed evidence and the moving-collision limits.
+Remaining: five programmatic gap endpoints,
 dynamic vehicles, other actor scripts, full trigger VM, pickup/body/light
 visibility, native suspension and contact scheduling, full per-skater campaign,
 ordinary controller playthrough and real browser GPU FPS. Only static level
