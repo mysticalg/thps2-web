@@ -9,7 +9,7 @@ test('720 requires X to kick and uses RT for flips; pointing alone never kicks o
  p.buttons[6].pressed=true;input=c.read({pad:p});assert(input.transfer&&!input.flip&&!input.brake);
 });
 test('Traditional retains Up/RT kicking, X flips, Down braking and left/right air spin',()=>{
- const c=new ControlProfile('traditional'),p=pad();p.axes=[1,-1,0,0];p.buttons[2].pressed=true;let input=c.read({pad:p});assert(input.push&&input.flip);assert.equal(input.spinRate,5.2);assert.equal(input.turn,1);assert.equal(input.aimHeading,undefined);
+ const c=new ControlProfile('traditional'),p=pad();p.axes=[1,-1,0,0];p.buttons[2].pressed=true;let input=c.read({pad:p});assert(input.push&&input.flip);assert.equal(input.spinRate,undefined);assert(input.nativeAir);assert.equal(input.turn,1);assert.equal(input.aimHeading,undefined);
  p.axes=[0,1,0,0];input=c.read({pad:p});assert(input.brake&&!input.push);
 });
 

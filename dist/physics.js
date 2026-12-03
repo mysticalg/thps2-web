@@ -1,17 +1,18 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.88';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.88';
-import {retailBailVelocity} from './bail-script.js?v=0.2.88';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.88';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.88';
-import {advanceFreeAir} from './free-air.js?v=0.2.88';
-import {CharacterStats} from './character-stats.js?v=0.2.88';
-import {SpecialMeter} from './special-meter.js?v=0.2.88';
-import {KickController} from './retail-kick.js?v=0.2.88';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.88';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.88';
-import {landingQuality} from './landing-quality.js?v=0.2.88';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.88';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.89';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.89';
+import {retailBailVelocity} from './bail-script.js?v=0.2.89';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.89';
+import {AirSteering} from './air-steering.js?v=0.2.89';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.89';
+import {advanceFreeAir} from './free-air.js?v=0.2.89';
+import {CharacterStats} from './character-stats.js?v=0.2.89';
+import {SpecialMeter} from './special-meter.js?v=0.2.89';
+import {KickController} from './retail-kick.js?v=0.2.89';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.89';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.89';
+import {landingQuality} from './landing-quality.js?v=0.2.89';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.89';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -195,13 +196,13 @@ export class SkaterPhysics {
     this.world=world;this.rails=rails;this.position=new Vector3();this.velocity=new Vector3();this.normal=UP.clone();
     this.special=new SpecialMeter();this.characterStats=new CharacterStats();this.jumpUprightY=0;this.jumpGroundY=0;
     this.resetBailPhysics();
-    this.leanPose=new GroundLeanPose();this.steering=new GroundSteering();this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
+    this.airSteering=new AirSteering();this.leanPose=new GroundLeanPose();this.steering=new GroundSteering();this.kick=new KickController();this.lastGroundPosition=new Vector3();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
     this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.inputSpinDelta=0;this.guideEligible=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
     this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
   }
   respawn(position,heading=Math.PI) {
-    this.steering.reset();this.leanPose.reset();
+    this.steering.reset();this.leanPose.reset();this.airSteering.reset();
     this.resetBailPhysics();
     this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
     this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
@@ -251,7 +252,7 @@ export class SkaterPhysics {
   }
   resetBailPhysics(){this.nativeBail=false;this.bailFrozen=false;this.bailFriction=0;this.bailGravity=100;this.bailClock=0;}
   beginBail(){
-    this.steering.reset();this.leanPose.reset();
+    this.steering.reset();this.leanPose.reset();this.airSteering.reset();
     this.resetBailPhysics();
     if(this.wallride)this.endWallRide(false);
     this.lip=null;
@@ -290,7 +291,7 @@ export class SkaterPhysics {
     this.special.step(dt);
     this.wallrideCooldown=Math.max(0,this.wallrideCooldown-dt);this.grindReleaseTime=input.grind?0:Math.min(1e6,this.grindReleaseTime+dt);
     // Retail state8 holds position while its lip script owns entry/release.
-    if(this.lip){this.steering.reset();this.leanPose.reset();this.kick.interrupt();return;}
+    if(this.lip){this.steering.reset();this.leanPose.reset();this.airSteering.reset();this.kick.interrupt();return;}
     let flippedToVelocity=false;
     if(this.grounded){
       const direction=groundForward(this.normal,this.heading,this.velocity,this.speed);
@@ -318,6 +319,8 @@ export class SkaterPhysics {
     if(input.jump&&!this.lastJump){this.jumpBuffer=.18;this.pendingJumpStrength=Number.isFinite(input.jumpStrength)?input.jumpStrength:1;}this.lastJump=!!input.jump;
     if(this.jumpBuffer>0){if((this.grounded||this.grind||this.wallride||this.takeoffGrace>0)&&this.jumpLock<=0){this.jump(this.pendingJumpStrength);this.jumpBuffer=0;}else this.jumpBuffer-=dt;}
     const turn=input.turn||0;
+    const initialAirLean=this.steering.lean;
+    if(this.grounded||this.grind||this.wallride||input.absolute||!input.nativeAir)this.airSteering.reset();
     if(!this.grounded||this.grind||this.wallride||input.absolute){this.steering.reset();this.leanPose.reset();}
     if(this.grind){this.stepGrind(dt,input);this.updateJumpHeightReferences();return;}
     if(this.wallride){this.stepWallRide(dt);this.updateJumpHeightReferences();return;}
@@ -373,7 +376,7 @@ export class SkaterPhysics {
       this.kick.interrupt();
       const spinRate=Number.isFinite(input.spinRate)?Math.max(-24,Math.min(24,input.spinRate)):turn*5.2,headingBefore=this.heading;
       this.airtime+=dt;
-      if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else this.heading-=spinRate*dt;
+      if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else if(input.nativeAir)this.heading-=this.airSteering.step(dt,groundSteeringInput(input),{vert:!!this.vertGuide,stat:this.stats.values[4],spins:input.spinRun??0},initialAirLean);else this.heading-=spinRate*dt;
       this.inputSpinDelta=this.heading-headingBefore;
       if(this.vertGuide){this.velocity.y-=this.stats.vertGravity*dt;this.position.addScaledVector(this.velocity,dt);}else advanceFreeAir(this.position,this.velocity,dt,AIR_GRAVITY);
       if(this.velocity.y>0){

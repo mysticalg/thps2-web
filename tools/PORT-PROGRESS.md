@@ -334,3 +334,22 @@ requests are proved, whole-actor fidelity and perceived audio/controller feel
 are not. Native air/stat/spin-count gates at17770, braking/GTE rotation and
 other physics/actors/career/SFX,964 remaining HD paths /65 sheets and live
 GPU FPS/controller/multiplayer acceptance stay in the broad goal.
+
+
+##0.2.89 Original Traditional air steering
+
+441 tests pass.
+
+Traditional air inputs use the recovered accumulator, analogue ramp/deadzone,
+digital release gate and source Spin-stat/current-spin-run rate arithmetic.
+1536 input cases,540 consecutive ticks,3744 rotation cases and64 native queue
+executions match.720 and L/R fakie remain separate. Partial30Hz state and
+combo context survive replay. Actual game simulation verifies rotation and
+neutral recovery while preserving flight-path coordinates. Existing ascent
+and descent support-smoothing regressions remain in the full suite.
+
+CPU48-route11520-step/version evidence and native scope are in AIR-STEERING.md.
+No new GPU resources. Native matrix/velocity rotation, global owner phase,
+auto-turn, collision/state ownership and physical/browser playtest remain
+open, alongside964 additional-park HD paths /65 sheets, other SFX, actors,
+career and broad gameplay work. This release does not complete the goal.

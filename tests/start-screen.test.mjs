@@ -8,6 +8,7 @@ import {CHARACTER_STAT_DATA} from '../dist/character-stat-data.js';
 import {retailJumpVelocity,AIR_GRAVITY} from '../dist/skating-constants.js';
 import {kickSpeedLimit} from '../dist/retail-kick.js';
 import {RetailRandom} from '../dist/retail-balance.js';
+import {AirSteering} from '../dist/air-steering.js';
 const dist=new URL('../dist/',import.meta.url),source=fs.readFileSync(new URL('game.js',dist),'utf8'),html=fs.readFileSync(new URL('index.html',dist),'utf8');
 class Element {
  constructor(){this.hidden=false;this.value='';this.textContent='';this.disabled=false;this.checked=false;this.style={};this.dataset={};this.children=[];this.classList={add(){},remove(){},toggle(){}};}
@@ -50,6 +51,13 @@ test('native ground traces drive the actual game heading, input accumulator and 
  for(const trace of e.traces){g.respawn();p.position.copy(spot);p.normal.set(0,1,0);p.heading=0;p.speed=0;p.velocity.set(0,0,0);p.grounded=true;p.groundFace=face;p.steering.setting=trace.setting;let heading=0;
   for(const row of trace.rows){const i=row.input;g.step({turn:i.left?-1:i.right?1:i.axis/128,steerAxis:i.axis,steerLeft:i.left,steerRight:i.right,brake:i.brake},1/30);heading-=(row.after.lean>>12)*Math.PI*2/4096;assert.equal(p.steering.lean,row.after.lean);assert.equal(p.steering.turning,row.after.turning);assert.equal(p.steering.sharp,row.after.sharp);assert(Math.abs(p.heading-heading)<1e-8);assert(p.grounded);}
  }assert.equal(app.errors.length,0);
+});
+
+test('game simulation uses recovered Traditional air rates and returns to neutral without moving the flight path',async()=>{
+ const app=await boot('hawk',undefined,'original',{map:'marseille'}),g=app.game,p=g.physics,s=new AirSteering();app.elements.get('start-button').onclick();p.position.set(0,100,0);p.heading=0;p.grounded=false;p.velocity.set(0,0,0);p.vertGuide=null;let heading=0;
+ for(let i=0;i<60;i++){g.step({nativeAir:true,steerAxis:127},1/120);heading-=s.step(1/120,{axis:127},{vert:false});assert(Math.abs(p.heading-heading)<1e-8);assert.equal(p.position.x,0);assert.equal(p.position.z,0);}
+ for(let i=0;i<4;i++){g.step({nativeAir:true,steerAxis:0},1/120);heading-=s.step(1/120,{axis:0},{vert:false});assert(Math.abs(p.heading-heading)<1e-8);}
+ assert.equal(p.airSteering.lean,0);assert.equal(app.errors.length,0);
 });
 
 test('held lean poses reuse local skin buffers while motion, networking, frame changes and character swaps still update',async()=>{

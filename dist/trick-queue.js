@@ -1,6 +1,6 @@
-import {TrickHistory} from './trick-history.js?v=0.2.88';
-import {queuedTrickScore,chainScore} from './combo-score.js?v=0.2.88';
-import {landingScoreQuality} from './landing-quality.js?v=0.2.88';
+import {TrickHistory} from './trick-history.js?v=0.2.89';
+import {queuedTrickScore,chainScore} from './combo-score.js?v=0.2.89';
+import {landingScoreQuality} from './landing-quality.js?v=0.2.89';
 
 // Retail PANEL TQ_SpinMultiplier: every entry through the next lock=1 shares
 // a spin run, including that locked endpoint. Lock=2 hides its spin label.
@@ -14,6 +14,7 @@ export function spinDisplay(entries,groups=spinRuns(entries)){return entries.map
 export class RetailTrickQueue {
  constructor(){this.history=new TrickHistory();this.clear();}
  clear(){this.entries=[];this.spinCounter=0;this.tally=0;this.manual=false;this.noSpin=false;this.state=0;this.oldState=0;this.perfect=false;this.sloppy=false;this.scoreBoost=false;}
+ currentSpinRun(){if(!this.entries.length)return this.spinCounter;let start=this.entries.length-1;while(start>0&&this.entries[start-1].lock!==1)start--;let sum=0;for(let i=start;i<this.entries.length;i++)sum+=this.entries[i].spins;return sum;}
  takeoff(){this.spinCounter=0;this.tally=0;this.perfect=this.sloppy=false;}
  land(quality){this.spinCounter=this.get180s();this.refresh();Object.assign(this,landingScoreQuality(this.entries,this.oldState,quality));}
  rotate(radians){
