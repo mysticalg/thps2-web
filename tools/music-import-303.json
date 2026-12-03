@@ -1,0 +1,22 @@
+{
+  "method": "User-supplied Downloads MP4. ffmpeg libmp3lame VBR quality2, first audio stream, no video, stripped source metadata, explicit artist/title; source unchanged. MP3 duration within0.2 seconds of source. Full decoding validation is separate.",
+  "tracks": [
+    {
+      "id": "full-throttle",
+      "sourceName": "YTSave.to_YouTube_Media_-X6NrMKqwpU_Full-Throttle-Remastered_001_1080p.mp4",
+      "sourceSha256": "55790d65d358166791d5487bda639664cd97d8f2de0a6142caaa680eefe3e346",
+      "sourceBytes": 11703144,
+      "sourceDuration": 302.507007,
+      "path": "assets/music/full-throttle.mp3",
+      "sha256": "b709f0c0805cde7713271cb8a258546c106caf23ee5a8f8e397f5e9168c30cd3",
+      "bytes": 7439191,
+      "duration": 302.519728,
+      "stream": {
+        "codec_name": "mp3",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2
+      }
+    }
+  ]
+}

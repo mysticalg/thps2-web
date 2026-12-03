@@ -68,3 +68,11 @@ automatic cycle visits all seven tracks once; the next shuffled cycle avoids
 repeating the song that just ended. Explicit track choices remain available;
 Previous follows the current shuffle order. Volume and manual pause persist.
 No song is loaded until requested, and restarting a run does not interrupt it.
+
+Release 0.2.103 adds The Prodigy - Full Throttle (Remastered) as track eight.
+The supplied Downloads MP4 was converted to a stereo MP3 with the same VBR
+quality2 recipe; its 302.52-second duration is preserved. The source remains
+unchanged. music-import-303.json records provenance; music-validation-2103.json
+records probes and full decodes of all eight tracks. Playlist and actual-game
+control tests pass with the new selection. Shuffle includes the new track
+automatically. Audible browser/device playback remains unverified.

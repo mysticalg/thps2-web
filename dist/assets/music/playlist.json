@@ -42,6 +42,12 @@
       "title": "Xpansions - Move Your Body",
       "path": "assets/music/move-your-body.mp3",
       "duration": 182.578503
+    },
+    {
+      "id": "full-throttle",
+      "title": "The Prodigy - Full Throttle (Remastered)",
+      "path": "assets/music/full-throttle.mp3",
+      "duration": 302.519728
     }
   ]
 }

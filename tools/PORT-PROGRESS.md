@@ -616,3 +616,11 @@ career work remain unfinished; this release does not complete the goal.
 Validation: all517 tests pass on the final stamped local tree. Source-normal
 export --check passes, and parsed original scene/collision fields other than
 the added nativeGuideNormal metadata match the published0.2.101 baseline.
+
+## Release 0.2.103: supplied Prodigy recording
+
+Added The Prodigy - Full Throttle (Remastered) to the shuffled streaming
+playlist after extracting the supplied local MP4 audio. All eight MP3s pass
+full decoding; playlist and actual-game music control tests pass. No physics
+or rendering behavior changes in this release. Native air-frame research
+is preserved separately and the broader implementation goal remains active.
