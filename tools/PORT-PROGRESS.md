@@ -653,3 +653,13 @@ introduced in0.2.105; targeted manual/grind/lip menu regressions pass again.
 Animal Chin Topic download probes return Video unavailable; a working source
 link/local copy has been requested. No soundtrack files were imported.
 The broader implementation and native orientation research remain active.
+
+## Native air-frame reference after0.2.106
+
+Recovered and verified2916 pitch inputs, all4096 SDK local-X rotations,176
+pivot/guard kernels,640 consecutive pitch frames and16 frame-preserving
+ground/guide transitions from the retail executable. The reference kernel
+and captures are testable outside the runtime. Current playable body-frame
+behavior is unchanged; AIR-FRAME.md identifies integration constraints and
+remaining source owners to inspect. This is evidence toward the broader
+physics goal, not a completion or performance claim.
