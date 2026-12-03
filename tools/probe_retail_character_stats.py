@@ -48,20 +48,23 @@ class Probe:
  def kick_cap(self,base):
   self.run(0x8001cd48 if base==170 else 0x8001d018,0x800118b0,A0=ACTOR,S1=ACTOR)
   return self.r(ACTOR+0x166c)
-cases=[]
-for key in profiles:
- for special in [False,True]:
-  for switched in [False,True]:
-   p=Probe(key,special,switched);stats=p.stats();charge=[p.charge(i) for i in range(16)];limit=max(charge)
-   jumps=[dict(frames=f,upY=up,verticalVelocity=p.jump(f,up)) for up in [4096,2500,2499,0] for f in sorted({0,1,3,limit-1,limit})]
-   cases.append(dict(character=key,special=special,switched=switched,stats=stats,charge=charge,jumps=jumps,rampJump=dict(speed=163840,height=600,verticalVelocity=p.jump(limit,0,163840,600)),kickCaps=[dict(base=b,value=p.kick_cap(b)) for b in [170,220]]))
-custom=[]
-for raw,modifier,special,switched in [(0,-4,False,False),(1,0,False,False),(10,0,True,False),(10,20,True,True),(2,-19,True,True),(9,7,False,True)]:
- abilities=[raw]*10+[0,1];modifiers=[modifier]*10;p=Probe('hawk',special,switched,abilities,modifiers)
- custom.append(dict(abilities=abilities,modifiers=modifiers,special=special,switched=switched,stats=p.stats()))
-asset=dict(source='SLUS_010.66',retailExeSha256=DIGEST,tableAddress='0x800b6834',recordStride=340,abilityOffset=296,**tables,skaters=profiles)
-(REPO/'dist/assets/character-stats.json').write_text(json.dumps(asset,indent=2)+'\n',encoding='utf-8',newline='\n')
-(REPO/'dist/character-stat-data.js').write_text('// Recovered retail data; regenerate with tools/probe_retail_character_stats.py.\nexport const CHARACTER_STAT_DATA='+json.dumps(asset,separators=(',',':'))+';\n',encoding='utf-8',newline='\n')
-report=dict(method=__doc__,retailExeSha256=DIGEST,routines=['0x8002600c','0x800105ac','0x8001bf68..0x8001c014','0x8001c3d4..0x8001c700','0x8001cd48..0x800118b0','0x8001d018..0x800118b0'],players=1,cheats=False,cases=cases,custom=custom)
-(REPO/'tests/retail-character-stats-evidence.json').write_text(json.dumps(report,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
-print(json.dumps(dict(profiles=len(profiles),cases=len(cases),statLookups=10*(len(cases)+len(custom)),chargeTicks=sum(len(c['charge']) for c in cases),launches=sum(len(c['jumps']) for c in cases),tables=tables)))
+def main():
+ cases=[]
+ for key in profiles:
+  for special in [False,True]:
+   for switched in [False,True]:
+    p=Probe(key,special,switched);stats=p.stats();charge=[p.charge(i) for i in range(16)];limit=max(charge)
+    jumps=[dict(frames=f,upY=up,verticalVelocity=p.jump(f,up)) for up in [4096,2500,2499,0] for f in sorted({0,1,3,limit-1,limit})]
+    cases.append(dict(character=key,special=special,switched=switched,stats=stats,charge=charge,jumps=jumps,rampJump=dict(speed=163840,height=600,verticalVelocity=p.jump(limit,0,163840,600)),kickCaps=[dict(base=b,value=p.kick_cap(b)) for b in [170,220]]))
+ custom=[]
+ for raw,modifier,special,switched in [(0,-4,False,False),(1,0,False,False),(10,0,True,False),(10,20,True,True),(2,-19,True,True),(9,7,False,True)]:
+  abilities=[raw]*10+[0,1];modifiers=[modifier]*10;p=Probe('hawk',special,switched,abilities,modifiers)
+  custom.append(dict(abilities=abilities,modifiers=modifiers,special=special,switched=switched,stats=p.stats()))
+ asset=dict(source='SLUS_010.66',retailExeSha256=DIGEST,tableAddress='0x800b6834',recordStride=340,abilityOffset=296,**tables,skaters=profiles)
+ (REPO/'dist/assets/character-stats.json').write_text(json.dumps(asset,indent=2)+'\n',encoding='utf-8',newline='\n')
+ (REPO/'dist/character-stat-data.js').write_text('// Recovered retail data; regenerate with tools/probe_retail_character_stats.py.\nexport const CHARACTER_STAT_DATA='+json.dumps(asset,separators=(',',':'))+';\n',encoding='utf-8',newline='\n')
+ report=dict(method=__doc__,retailExeSha256=DIGEST,routines=['0x8002600c','0x800105ac','0x8001bf68..0x8001c014','0x8001c3d4..0x8001c700','0x8001cd48..0x800118b0','0x8001d018..0x800118b0'],players=1,cheats=False,cases=cases,custom=custom)
+ (REPO/'tests/retail-character-stats-evidence.json').write_text(json.dumps(report,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
+ print(json.dumps(dict(profiles=len(profiles),cases=len(cases),statLookups=10*(len(cases)+len(custom)),chargeTicks=sum(len(c['charge']) for c in cases),launches=sum(len(c['jumps']) for c in cases),tables=tables)))
+
+if __name__=='__main__':main()

@@ -216,3 +216,23 @@ CPU physics per120Hz step. This excludes graphics and is not FPS evidence.
 See CHARACTER-STATS.md. Purchased upgrades, other stat-driven systems,
 full native physics/scheduler/actors/campaign, remaining HD and actual GPU/
 controller acceptance remain open; the broad goal remains active.
+
+##0.2.82 Guided Hangtime and lip stats
+
+Guided state2 now uses the source Hangtime gravity; other air states retain
+ordinary gravity. Lip scripts receive actual live character/Special/switch
+balance rather than shared60/90.1248 retail gravity constructions and520
+native lip boundaries match;52 actual Marseille bowl approaches retain their
+guide and land inside. Game-loop lip durations and Special expiry pass.
+All400 tests pass. Candidate CPU route average median0.04583ms/step versus
+0.04281 before (uncontrolled; not GPU FPS); no new graphics assets/passes.
+See HANGTIME-LIP.md. Native guided integration/frame ordering, turning and
+spin-count gates, rail/manual balance, purchased stats, other actors/career,
+remaining HD and actual browser/controller acceptance remain open.
+
+Next native turning entry:80017770. State2, or state1 with tagged1968, uses
+GetStat(4) at80017800 and a spin-count lookup/fallback before rotating at
+80017938. Preserve these guards when replacing the current input adaptation.
+Candidate stat7 callers include800160bc/800163a4; stat9 callers include
+8001943c/8001948c. These call-site observations are research pointers, not
+proof that their full balance implementations are ported.

@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.81
+## Current build — 0.2.82
+
+Guided airs now apply the recovered character-specific Hangtime gravity.
+Lip holds use actual character, Special and switch balance stats, including
+Special expiry during a hold. All400 tests pass;52 tested Marseille bowl
+approaches keep their air guide and return inside. No new graphics assets or
+passes. See [native Hangtime/lip evidence and limits](tools/HANGTIME-LIP.md).
+Full native movement/turning/balance, broader gameplay/HD and live GPU FPS/
+controller acceptance remain open.
+
+Previous build (0.2.81):
 
 Skater selection now applies recovered character-specific jump charge, flat
 and steep launch strength, supported high-ramp boost and kick-speed caps.

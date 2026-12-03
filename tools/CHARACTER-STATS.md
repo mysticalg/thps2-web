@@ -62,3 +62,10 @@ scene scheduling parity, broader actor/career behavior, HD completion, live
 browser frame rates and physical controller acceptance remain open. The
 current browser input/physics smoothing is an adaptation, not a full native
 game scheduler. No live GPU validation is available in this chat.
+
+## Extension,0.2.82
+
+HANGTIME-LIP.md adds state2 Hangtime gravity and live lip-balance integration.
+Native turning, rail/manual balance, further trick behavior and the other
+remaining limits above are still open. Physics exposes the shared stat context
+as `stats`; the former internal `jumpStats` getter was renamed.

@@ -1,14 +1,14 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.81';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.81';
-import {advanceFreeAir} from './free-air.js?v=0.2.81';
-import {CharacterStats} from './character-stats.js?v=0.2.81';
-import {SpecialMeter} from './special-meter.js?v=0.2.81';
-import {KickController} from './retail-kick.js?v=0.2.81';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.81';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.81';
-import {landingQuality} from './landing-quality.js?v=0.2.81';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.81';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.82';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.82';
+import {advanceFreeAir} from './free-air.js?v=0.2.82';
+import {CharacterStats} from './character-stats.js?v=0.2.82';
+import {SpecialMeter} from './special-meter.js?v=0.2.82';
+import {KickController} from './retail-kick.js?v=0.2.82';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.82';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.82';
+import {landingQuality} from './landing-quality.js?v=0.2.82';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.82';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){
@@ -211,8 +211,8 @@ export class SkaterPhysics {
     this.fakieCooldown=0;this.stanceMirrored=this.characterStats.profile.naturalMirrored;this.stancePending=false;this.inputSpinDelta=0;
   }
   setCharacter(id){if(this.characterStats.character!==id){this.characterStats=new CharacterStats(id);this.kick.reset(this.characterStats.get().speed);}}
-  get jumpStats(){return this.characterStats.get(this.special.active,this.stanceMirrored);}
-  get jumpChargeSeconds(){return jumpChargeFrames(this.special.active,this.jumpStats)/30;}
+  get stats(){return this.characterStats.get(this.special.active,this.stanceMirrored);}
+  get jumpChargeSeconds(){return jumpChargeFrames(this.special.active,this.stats)/30;}
   updateJumpHeightReferences(){
     if(this.stancePending&&(!this.grounded||this.grind))this.finishStanceSwitch();
     // Retail800207a8..207ec. Up is Y-down there, so its <-3800 test flips.
@@ -220,11 +220,11 @@ export class SkaterPhysics {
     if(this.grounded)this.jumpGroundY=this.position.y;
   }
   jump(strength=1){
-    if(this.wallride&&this.jumpLock<=0){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,8);this.velocity.y=Math.max(this.velocity.y,retailJumpVelocity(jumpChargeFrames(this.special.active,this.jumpStats)*strength,1,{special:this.special.active,stats:this.jumpStats}));this.jumpLock=.24;this.events.push('ollie');return;}
+    if(this.wallride&&this.jumpLock<=0){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,8);this.velocity.y=Math.max(this.velocity.y,retailJumpVelocity(jumpChargeFrames(this.special.active,this.stats)*strength,1,{special:this.special.active,stats:this.stats}));this.jumpLock=.24;this.events.push('ollie');return;}
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       this.takeoffGrace=0;
       this.finishStanceSwitch();
-      this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active,this.jumpStats)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,stats:this.jumpStats,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
+      this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active,this.stats)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,stats:this.stats,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});this.grounded=false;this.grind=null;this.jumpLock=.24;this.airtime=0;this.events.push('ollie');
     }
   }
   toggleFakie({manual=false}={}){
@@ -326,7 +326,7 @@ export class SkaterPhysics {
       const rawSpeed=Math.abs(this.speed)*4096*80/30;
       // Below FlipToVelocity's speed gate, a native kick brakes the slow
       // reverse roll and accelerates forward. Only transition locks suppress it.
-      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0&&(!!input.flipAfter||!!input.rotateAfter||input.animationClip===34),special:this.special.active,speedStat:this.jumpStats.speed,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
+      const kick=this.kick.step(dt,{state:0,push:!!input.push,crouched:!!input.crouch,manual:!!input.manual,braking:!!input.brake||this.fakieCooldown>0,backwards:this.speed<0&&(!!input.flipAfter||!!input.rotateAfter||input.animationClip===34),special:this.special.active,speedStat:this.stats.speed,speed:rawSpeed,fallDot:Math.floor(-6500*dir.y*this.speed*80/30),front:[-dir.x*4096,dir.y*4096,-dir.z*4096]});
       if(input.brake)this.speed=Math.sign(this.speed)*Math.max(0,Math.abs(this.speed)-26*dt);
       else this.speed+=kick.acceleration*dt;
       for(let i=0;i<kick.footsteps;i++)this.events.push('push');
@@ -354,7 +354,7 @@ export class SkaterPhysics {
       this.airtime+=dt;
       if(input.absolute&&Number.isFinite(input.aimHeading))this.heading+=Math.max(-24*dt,Math.min(24*dt,input.aimHeading-this.heading));else this.heading-=spinRate*dt;
       this.inputSpinDelta=this.heading-headingBefore;
-      if(this.vertGuide){this.velocity.y-=AIR_GRAVITY*dt;this.position.addScaledVector(this.velocity,dt);}else advanceFreeAir(this.position,this.velocity,dt,AIR_GRAVITY);
+      if(this.vertGuide){this.velocity.y-=this.stats.vertGravity*dt;this.position.addScaledVector(this.velocity,dt);}else advanceFreeAir(this.position,this.velocity,dt,AIR_GRAVITY);
       if(this.velocity.y>0){
         const ceiling=this.world.ground(this.position.x,this.position.z,this.position.y+2.5,old.y+2.5);
         if(ceiling){this.position.y=ceiling.y-2.5;this.velocity.y=0;}

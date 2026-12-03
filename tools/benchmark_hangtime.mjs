@@ -1,0 +1,20 @@
+// CPU-only actual Marseille bowl approaches, paired against release0.2.81.
+import fs from 'node:fs';import os from 'node:os';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';import {performance} from 'node:perf_hooks';
+import {World,SkaterPhysics} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';import {OllieInput} from '../dist/ollie-input.js';
+const baseline='ec0d44c66707f9b26e192b20f0c90552713bf714',dist=new URL('../dist/',import.meta.url),modules=new Map(),hashes={};
+for(const name of ['skating-constants.js','character-stat-data.js','character-stats.js','retail-kick.js','physics.js']){
+ const source=execFileSync('git',['show',baseline+':dist/'+name],{encoding:'utf8'}),code=source.replace(/from '(\.\/[^']+)'/g,(_,path)=>"from '"+(modules.get(path.slice(2).split('?')[0])??new URL(path,dist).href)+"'");modules.set(name,'data:text/javascript;base64,'+Buffer.from(code).toString('base64'));hashes[name]=crypto.createHash('sha256').update(fs.readFileSync(new URL(name,dist))).digest('hex');
+}
+const old=await import(modules.get('physics.js')),data=JSON.parse(fs.readFileSync(new URL('assets/marseille.json',dist))),cases=JSON.parse(fs.readFileSync(new URL('../tests/retail-hangtime-lip-evidence.json',import.meta.url))).cases,players=[new old.SkaterPhysics(new old.World(data.collision)),new SkaterPhysics(new World(data.collision))],samples=[[],[]],rows=[];
+function run(p,row){
+ const input=new OllieInput(),dt=1/120;p.setCharacter(row.character);p.respawn(new Vector3(-49.12083333333334,1,50),0);p.stanceMirrored=p.characterStats.profile.naturalMirrored!==row.switched;if(row.special)p.special.land(3000);
+ let entered=false,landed=false,lost=false,apex=-Infinity,steps=0,guided=0,airborne=0;const began=performance.now();
+ for(;steps<1000;){p.step(dt,input.update({push:p.position.z<58,crouch:p.position.z<60.8},dt,p.grounded,p.jumpChargeSeconds));steps++;if(p.vertGuide)entered=true;if(entered&&!p.grounded){apex=Math.max(apex,p.position.y);lost||=!p.vertGuide;airborne++;}guided+=!!p.vertGuide;if(entered&&p.grounded){landed=true;break;}}
+ if(!entered||!landed||lost||p.position.z>=62.1)throw Error('Bowl return failed '+JSON.stringify(row.character));return {cpuMsPerStep:(performance.now()-began)/steps,steps,guided,airborne,apex,landing:p.position.toArray()};
+}
+// Warm all code with four alternating Tony approaches, then measure52 contexts.
+for(let i=0;i<4;i++)for(const n of i%2?[1,0]:[0,1])run(players[n],cases[i]);
+for(let i=0;i<cases.length;i++){const row=cases[i],result=[];for(const n of i%2?[1,0]:[0,1])result[n]=run(players[n],row);for(let n=0;n<2;n++)samples[n].push(result[n].cpuMsPerStep);rows.push({character:row.character,special:row.special,switched:row.switched,baseline:result[0],candidate:result[1]});}
+const stats=a=>{a.sort((a,b)=>a-b);return {medianCpuMsPerStep:a[a.length>>1],p95RouteAverageMs:a[Math.floor(a.length*.95)],maxRouteAverageMs:a.at(-1)};};
+const out={method:'CPU-only paired original Marseille north-bowl approaches for52 character/Special/stance contexts, alternating old/new order, fixed120Hz. Four warm pairs. Each starts at source bowl position, pushes to z58 and releases jump at z60.8. Both baseline and candidate must retain the air guide and land inside the bowl. Timings include input/physics, exclude geometry construction, rendering, animation, camera, audio, networking, rules and GPU. Routes differ in duration/apex; these are route-average CPU costs, not FPS or peak latency.',baselineCommit:baseline,candidateSha256:hashes,cpu:os.cpus()[0].model,node:process.version,powerState:'uncontrolled',baseline:stats(samples[0]),candidate:stats(samples[1]),rows};
+fs.writeFileSync(new URL('hangtime-cpu-0.2.82.json',import.meta.url),JSON.stringify(out,null,2)+'\n');console.log(JSON.stringify({baseline:out.baseline,candidate:out.candidate,contexts:rows.length,guidedSteps:rows.reduce((s,r)=>s+r.candidate.guided,0),airborneSteps:rows.reduce((s,r)=>s+r.candidate.airborne,0),minimumApexIncrease:Math.min(...rows.map(r=>r.candidate.apex-r.baseline.apex)),maximumApexIncrease:Math.max(...rows.map(r=>r.candidate.apex-r.baseline.apex))}));

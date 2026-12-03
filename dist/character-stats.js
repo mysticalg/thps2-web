@@ -1,4 +1,5 @@
-import {CHARACTER_STAT_DATA as DATA} from './character-stat-data.js?v=0.2.81';
+import {CHARACTER_STAT_DATA as DATA} from './character-stat-data.js?v=0.2.82';
+import {retailAirGravity} from './skating-constants.js?v=0.2.82';
 // Retail GetStat800105ac, one local skater, without cheats or replay overrides.
 // Online peers are independent local skaters, not native split-screen players.
 export function retailStat(index,abilities,{modifiers=[],special=false,switched=false}={}){
@@ -19,7 +20,7 @@ export class CharacterStats {
   // Four fixed contexts avoid allocating/looking up all stats at120Hz.
   this.contexts=Array.from({length:4},(_,i)=>{
    const options={special:!!(i&2),switched:!!(i&1)},values=Array.from({length:10},(_,index)=>retailStat(index,this.profile.abilities,options));
-   return Object.freeze({values:Object.freeze(values),air:values[0],ollie:values[2],speed:values[3]});
+   return Object.freeze({values:Object.freeze(values),air:values[0],ollie:values[2],speed:values[3],hangTime:values[1],lipBalance:values[8],vertGravity:retailAirGravity(100,2,values[1])/4096*30*30/80});
   });
  }
  get(special=false,mirrored=this.profile.naturalMirrored){return this.contexts[(special?2:0)+(!!mirrored!==this.profile.naturalMirrored?1:0)];}

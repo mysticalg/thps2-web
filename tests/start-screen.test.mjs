@@ -36,7 +36,7 @@ test('every startup character selection applies its own native charge and launch
   select.value=option.value;await select.onchange();assert.equal(p.characterStats.character,option.value);assert.equal(p.stanceMirrored,CHARACTER_STAT_DATA.skaters[option.value].naturalMirrored);
   for(const special of [false,true]){
    p.respawn(spawn);if(special)p.special.land(3000);app.game.step({crouch:true},.6);assert(p.grounded,option.value+' remains supported while preparing');
-   const stats=p.jumpStats,frames=15-Math.trunc((stats.air+stats.ollie)/20);assert.equal(p.jumpChargeSeconds,frames/30);
+   const stats=p.stats,frames=15-Math.trunc((stats.air+stats.ollie)/20);assert.equal(p.jumpChargeSeconds,frames/30);
    assert.equal(p.kick.maxSpeed,kickSpeedLimit(special,220,stats.speed),'crouched kick cap also uses selected character/Special/stance stats');
    assert.equal(p.normal.y,1,'test uses the flat authored spawn');const expected=retailJumpVelocity(frames,1,{stats});
    app.game.step({crouch:false},1/120);assert(!p.grounded);assert(Math.abs(p.velocity.y-(expected-AIR_GRAVITY/120))<1e-8,option.value+' release uses selected native stats');
@@ -176,6 +176,26 @@ test('all12 lip moves equip, hold their source pose on actual Marseille coping a
  assert(app.audio().calls.some(c=>c[0]==='trick-6'));assert(app.audio().calls.some(c=>c[0]==='trick-5'));
 });
 
+test('real lip hold durations use selected character, Special and switch stats at the native bail boundary',async()=>{
+ const evidence=JSON.parse(fs.readFileSync(new URL('retail-hangtime-lip-evidence.json',import.meta.url)));
+ for(const character of ['mullen','rowley']){
+  const app=await boot(character),item=(()=>{app.elements.get('tricks-button').onclick();return app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Gymnast Plant');})();item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
+  for(const special of [false,true])for(const switched of [false,true]){
+   app.game.respawn();const p=app.game.physics;p.stanceMirrored=p.characterStats.profile.naturalMirrored!==switched;if(special)p.special.land(3000);
+   app.game.step({direction:1},1/120);approachCoping(app);app.game.step({direction:1,grind:true},1/120);assert(app.game.state().lip);
+   const row=evidence.cases.find(c=>c.character===character&&c.special===special&&c.switched===(p.stanceMirrored!==p.characterStats.profile.naturalMirrored));assert.equal(p.stats.lipBalance,row.lipBalance);
+   const limit=Math.min(...row.holds.filter(h=>h.limit===20&&h.events.some(e=>e.type==='bail')).map(h=>h.ticks));let maximum=0;
+   for(let i=0;i<400&&app.game.state().lip;i++){maximum=Math.max(maximum,app.game.state().lipTicks);app.game.step({grind:true},1/120);}
+   assert.equal(maximum,limit,JSON.stringify({character,special,switched}));assert(!app.game.state().lip);assert.match(app.elements.get('notice').textContent,/LIP HOLD TOO LONG/);
+  }
+  if(character==='mullen'){
+   app.game.respawn();const p=app.game.physics;p.special.land(3000);app.game.step({direction:1},1/120);approachCoping(app);app.game.step({direction:1,grind:true},1/120);
+   for(let i=0;i<400&&app.game.state().lipTicks<11;i++)app.game.step({grind:true},1/120);assert(app.game.state().lip);assert.equal(app.game.state().lipTicks,11);
+   p.special.reset();app.game.step({grind:true},.1);assert(!app.game.state().lip,'expiry refreshes the live stat instead of retaining the Special hold allowance');assert.match(app.elements.get('notice').textContent,/LIP HOLD TOO LONG/);
+  }
+  assert.equal(app.errors.length,0);
+ }
+});
 test('lip specials require Special, flat/outside approaches keep rolling, and holding too long bails',async()=>{
  const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Ho Ho Handplant · SPECIAL');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
  const input=()=>{app.game.step({direction:3},1/120);app.game.step({direction:0},1/120);app.game.step({direction:4},1/120);};input();approachCoping(app);app.game.step({direction:4,grind:true},1/120);assert.notEqual(app.game.state().trick,'Ho Ho Handplant');

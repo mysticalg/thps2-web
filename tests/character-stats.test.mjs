@@ -39,7 +39,7 @@ test('actual physics uses selected character charge/launch in flat and steep rel
   const limit=Math.max(...row.charge),native=row.jumps.find(j=>j.frames===limit&&j.upY===up);
   assert.equal(p.jumpChargeSeconds,limit/30);p.grounded=true;p.jumpLock=0;p.normal.set(0,up/4096,Math.sqrt(1-(up/4096)**2));p.velocity.set(1,-2,3);p.jump();
   assert.equal(p.velocity.y,-2-native.verticalVelocity/4096*30/80);assert.equal(p.velocity.x,1);assert.equal(p.velocity.z,3);assert(!p.grounded);
-  const restored=new SkaterPhysics(new World([]));restoreSkatingSnapshot(restored,skatingSnapshot(p));assert.equal(restored.characterStats.character,row.character);assert.deepEqual(restored.jumpStats,p.jumpStats);assert.equal(restored.jumpChargeSeconds,p.jumpChargeSeconds);
+  const restored=new SkaterPhysics(new World([]));restoreSkatingSnapshot(restored,skatingSnapshot(p));assert.equal(restored.characterStats.character,row.character);assert.deepEqual(restored.stats,p.stats);assert.equal(restored.jumpChargeSeconds,p.jumpChargeSeconds);
   p.respawn(p.position);assert.equal(p.characterStats.character,row.character,'respawn preserves selected profile');
  }
  for(const row of evidence.cases){

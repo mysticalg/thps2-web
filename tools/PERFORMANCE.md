@@ -313,3 +313,14 @@ candidate0.02891ms. Power state is uncontrolled;
 this does not establish an FPS improvement or peak frame latency. Excludes
 rules, rendering/camera/animation/audio/network/GPU. No new graphics resources.
 Hashes, method and hardware are in character-stats-cpu-0.2.81.json.
+
+## Guided Hangtime/lip stats,0.2.82
+
+`node tools/benchmark_hangtime.mjs` compares52 paired actual Marseille
+north-bowl approaches against0.2.81, alternating order after four warm pairs.
+Candidate records7100 guided steps and returns inside for every context.
+Median route-average CPU step:0.04281→0.04583ms; p95 route averages
+0.05250→0.05375ms. Power state is uncontrolled; duration/apex differ, and
+renderer/camera/animation/audio/rules/network/GPU are excluded. No FPS claim
+or added graphics assets/passes. See HANGTIME-LIP.md and the source-hashed
+hangtime-cpu-0.2.82.json report for scope and limits.

@@ -8,6 +8,10 @@ export const JUMP_CHARGE_FRAMES=jumpChargeFrames();
 export const JUMP_CHARGE_SECONDS=JUMP_CHARGE_FRAMES/HZ;
 export const GROUND_GRAVITY=6500/FIXED*HZ*HZ*SCALE;
 export const AIR_GRAVITY=13000/FIXED*HZ*HZ*SCALE;
+// Retail8001fba8..1fc20: Hangtime applies only in on-invisible state2.
+export function retailAirGravity(multiplier=100,state=1,hangTime=0){
+ const raw=130*multiplier;return state===2?Math.trunc(raw*(10000-20*hangTime)/10000):raw;
+}
 export function retailJumpVelocity(chargeFrames,upY=1,{special=false,speed=0,rampHeight=0,stats=special?TONY_SPECIAL_STATS:TONY_STATS}={}){
  const limit=jumpChargeFrames(special,stats);
  const frames=Math.max(0,Math.min(limit,Math.trunc(chargeFrames+1e-8)));

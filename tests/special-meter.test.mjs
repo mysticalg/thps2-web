@@ -40,7 +40,7 @@ test('high-ramp boosts require supported height and retain their source impulse 
   const p=new SkaterPhysics(new World([]));p.grounded=true;p.normal.set(0,0,1);p.velocity.set(speed,0,0);p.speed=speed;p.heading=Math.PI/2;
   p.jumpUprightY=-2;p.jumpGroundY=6;if(special)p.special.land(3000);
   const before=skatingSnapshot(p),input={jump:true,jumpStrength:1};p.step(1/120,input);
-  const stats=p.jumpStats,frames=15-Math.trunc((stats.air+stats.ollie)/20),expected=retailJumpVelocity(frames,0,{stats,speed:20,rampHeight:8});
+  const stats=p.stats,frames=15-Math.trunc((stats.air+stats.ollie)/20),expected=retailJumpVelocity(frames,0,{stats,speed:20,rampHeight:8});
   assert(expected>retailJumpVelocity(frames,0,{stats})*2);assert(p.velocity.y>expected-.4);
   assert(verifySkatingFrame(new SkaterPhysics(new World([])),{before,input,dt:1/120,after:skatingSnapshot(p),events:p.events.slice()}).matches);
   const restored=new SkaterPhysics(new World([]));restoreSkatingSnapshot(restored,skatingSnapshot(p));assert.equal(restored.special.time,p.special.time);assert.equal(restored.jumpGroundY,6);
