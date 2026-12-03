@@ -100,3 +100,10 @@ The earlier pack totals describe their respective releases. The bounded two
 worker/two download runtime, fallback and ownership rules still apply. The
 remaining real GPU verification above remains open. See PERFORMANCE.md for
 the static School II budget and its increase from broader HD coverage.
+
+## Asset pack extension (0.2.80)
+
+Four New York sheets raise the pack to53 albedos. KTX2 transfer91.12MiB,
+BC7 mips106.45MiB versus425.23MiB RGBA8. New files retain43.18–46.27dB PSNR;
+all four pass dual-decoder comparisons. PNG originals are unchanged. See
+NY-HD.md for the increased per-map memory budget, batching and limits.

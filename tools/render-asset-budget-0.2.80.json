@@ -1,0 +1,282 @@
+{
+  "addedSheets": [
+    "ny-city-hd-01.png",
+    "ny-city-hd-02.png",
+    "ny-city-hd-03.png",
+    "ny-city-hd-04.png"
+  ],
+  "method": "Static visible level geometry and PNG dimensions; RGBA8 with full mip chain estimate. Excludes skaters, dynamic object prototypes, separate environment sky resources (source-world sky cells may remain included), shadows, framebuffers and driver overhead. Queue benchmark is CPU only, with50 entries and labels every second tick.",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "parks": [
+    {
+      "map": "marseille",
+      "sourceGroups": 181,
+      "baselineGroups": 67,
+      "groups": 67,
+      "before": {
+        "images": 37,
+        "compressedImages": 15,
+        "estimatedBc7OrPngMipMiB": 30.36959457397461,
+        "gpuOrPngDownloadMiB": 27.04983139038086,
+        "pngMiB": 50.29356002807617,
+        "estimatedRgba8MipMiB": 120.17859268188477
+      },
+      "after": {
+        "images": 37,
+        "compressedImages": 15,
+        "estimatedBc7OrPngMipMiB": 30.36959457397461,
+        "gpuOrPngDownloadMiB": 27.04983139038086,
+        "pngMiB": 50.29356002807617,
+        "estimatedRgba8MipMiB": 120.17859268188477
+      }
+    },
+    {
+      "map": "hangar",
+      "sourceGroups": 130,
+      "baselineGroups": 71,
+      "groups": 71,
+      "before": {
+        "images": 38,
+        "compressedImages": 8,
+        "estimatedBc7OrPngMipMiB": 16.737831115722656,
+        "gpuOrPngDownloadMiB": 14.758638381958008,
+        "pngMiB": 23.19965648651123,
+        "estimatedRgba8MipMiB": 64.6359634399414
+      },
+      "after": {
+        "images": 38,
+        "compressedImages": 8,
+        "estimatedBc7OrPngMipMiB": 16.737831115722656,
+        "gpuOrPngDownloadMiB": 14.758638381958008,
+        "pngMiB": 23.19965648651123,
+        "estimatedRgba8MipMiB": 64.6359634399414
+      }
+    },
+    {
+      "map": "school-ii",
+      "sourceGroups": 247,
+      "baselineGroups": 99,
+      "groups": 99,
+      "before": {
+        "images": 65,
+        "compressedImages": 21,
+        "estimatedBc7OrPngMipMiB": 42.71951675415039,
+        "gpuOrPngDownloadMiB": 38.863144874572754,
+        "pngMiB": 66.10477828979492,
+        "estimatedRgba8MipMiB": 168.4521141052246
+      },
+      "after": {
+        "images": 65,
+        "compressedImages": 21,
+        "estimatedBc7OrPngMipMiB": 42.71951675415039,
+        "gpuOrPngDownloadMiB": 38.863144874572754,
+        "pngMiB": 66.10477828979492,
+        "estimatedRgba8MipMiB": 168.4521141052246
+      }
+    },
+    {
+      "map": "ny-city",
+      "sourceGroups": 232,
+      "baselineGroups": 232,
+      "groups": 183,
+      "before": {
+        "images": 177,
+        "compressedImages": 2,
+        "estimatedBc7OrPngMipMiB": 6.415058135986328,
+        "gpuOrPngDownloadMiB": 3.6249656677246094,
+        "pngMiB": 5.90977668762207,
+        "estimatedRgba8MipMiB": 18.389591217041016
+      },
+      "after": {
+        "images": 136,
+        "compressedImages": 6,
+        "estimatedBc7OrPngMipMiB": 13.622886657714844,
+        "gpuOrPngDownloadMiB": 11.152194023132324,
+        "pngMiB": 18.57394504547119,
+        "estimatedRgba8MipMiB": 49.546485900878906
+      }
+    },
+    {
+      "map": "venice-beach",
+      "sourceGroups": 176,
+      "baselineGroups": 176,
+      "groups": 176,
+      "before": {
+        "images": 154,
+        "compressedImages": 5,
+        "estimatedBc7OrPngMipMiB": 12.732925415039062,
+        "gpuOrPngDownloadMiB": 9.764566421508789,
+        "pngMiB": 18.47355556488037,
+        "estimatedRgba8MipMiB": 42.66925811767578
+      },
+      "after": {
+        "images": 154,
+        "compressedImages": 5,
+        "estimatedBc7OrPngMipMiB": 12.732925415039062,
+        "gpuOrPngDownloadMiB": 9.764566421508789,
+        "pngMiB": 18.47355556488037,
+        "estimatedRgba8MipMiB": 42.66925811767578
+      }
+    },
+    {
+      "map": "skatestreet",
+      "sourceGroups": 147,
+      "baselineGroups": 145,
+      "groups": 145,
+      "before": {
+        "images": 127,
+        "compressedImages": 3,
+        "estimatedBc7OrPngMipMiB": 8.106338500976562,
+        "gpuOrPngDownloadMiB": 6.006234169006348,
+        "pngMiB": 8.769879341125488,
+        "estimatedRgba8MipMiB": 26.068138122558594
+      },
+      "after": {
+        "images": 127,
+        "compressedImages": 3,
+        "estimatedBc7OrPngMipMiB": 8.106338500976562,
+        "gpuOrPngDownloadMiB": 6.006234169006348,
+        "pngMiB": 8.769879341125488,
+        "estimatedRgba8MipMiB": 26.068138122558594
+      }
+    },
+    {
+      "map": "philadelphia",
+      "sourceGroups": 217,
+      "baselineGroups": 217,
+      "groups": 217,
+      "before": {
+        "images": 184,
+        "compressedImages": 0,
+        "estimatedBc7OrPngMipMiB": 2.7886734008789062,
+        "gpuOrPngDownloadMiB": 0.44847965240478516,
+        "pngMiB": 0.44847965240478516,
+        "estimatedRgba8MipMiB": 2.7886734008789062
+      },
+      "after": {
+        "images": 184,
+        "compressedImages": 1,
+        "estimatedBc7OrPngMipMiB": 4.776248931884766,
+        "gpuOrPngDownloadMiB": 2.4107322692871094,
+        "pngMiB": 3.825103759765625,
+        "estimatedRgba8MipMiB": 10.76351547241211
+      }
+    },
+    {
+      "map": "bullring",
+      "sourceGroups": 76,
+      "baselineGroups": 76,
+      "groups": 76,
+      "before": {
+        "images": 62,
+        "compressedImages": 2,
+        "estimatedBc7OrPngMipMiB": 5.094532012939453,
+        "gpuOrPngDownloadMiB": 3.9750776290893555,
+        "pngMiB": 6.051959991455078,
+        "estimatedRgba8MipMiB": 17.06906509399414
+      },
+      "after": {
+        "images": 62,
+        "compressedImages": 2,
+        "estimatedBc7OrPngMipMiB": 5.094532012939453,
+        "gpuOrPngDownloadMiB": 3.9750776290893555,
+        "pngMiB": 6.051959991455078,
+        "estimatedRgba8MipMiB": 17.06906509399414
+      }
+    },
+    {
+      "map": "chopper-drop",
+      "sourceGroups": 68,
+      "baselineGroups": 68,
+      "groups": 68,
+      "before": {
+        "images": 49,
+        "compressedImages": 2,
+        "estimatedBc7OrPngMipMiB": 4.778896331787109,
+        "gpuOrPngDownloadMiB": 3.3064985275268555,
+        "pngMiB": 6.695277214050293,
+        "estimatedRgba8MipMiB": 16.753429412841797
+      },
+      "after": {
+        "images": 49,
+        "compressedImages": 2,
+        "estimatedBc7OrPngMipMiB": 4.778896331787109,
+        "gpuOrPngDownloadMiB": 3.3064985275268555,
+        "pngMiB": 6.695277214050293,
+        "estimatedRgba8MipMiB": 16.753429412841797
+      }
+    },
+    {
+      "map": "skate-heaven",
+      "sourceGroups": 123,
+      "baselineGroups": 123,
+      "groups": 123,
+      "before": {
+        "images": 98,
+        "compressedImages": 0,
+        "estimatedBc7OrPngMipMiB": 2.438831329345703,
+        "gpuOrPngDownloadMiB": 0.35574913024902344,
+        "pngMiB": 0.35574913024902344,
+        "estimatedRgba8MipMiB": 2.438831329345703
+      },
+      "after": {
+        "images": 98,
+        "compressedImages": 0,
+        "estimatedBc7OrPngMipMiB": 2.438831329345703,
+        "gpuOrPngDownloadMiB": 0.35574913024902344,
+        "pngMiB": 0.35574913024902344,
+        "estimatedRgba8MipMiB": 2.438831329345703
+      }
+    },
+    {
+      "map": "warehouse",
+      "sourceGroups": 134,
+      "baselineGroups": 134,
+      "groups": 134,
+      "before": {
+        "images": 81,
+        "compressedImages": 2,
+        "estimatedBc7OrPngMipMiB": 5.621051788330078,
+        "gpuOrPngDownloadMiB": 3.4475154876708984,
+        "pngMiB": 7.065425872802734,
+        "estimatedRgba8MipMiB": 17.595584869384766
+      },
+      "after": {
+        "images": 81,
+        "compressedImages": 2,
+        "estimatedBc7OrPngMipMiB": 5.621051788330078,
+        "gpuOrPngDownloadMiB": 3.4475154876708984,
+        "pngMiB": 7.065425872802734,
+        "estimatedRgba8MipMiB": 17.595584869384766
+      }
+    },
+    {
+      "map": "roswell",
+      "sourceGroups": 164,
+      "baselineGroups": 164,
+      "groups": 164,
+      "before": {
+        "images": 133,
+        "compressedImages": 3,
+        "estimatedBc7OrPngMipMiB": 7.935127258300781,
+        "gpuOrPngDownloadMiB": 4.748804092407227,
+        "pngMiB": 8.48973274230957,
+        "estimatedRgba8MipMiB": 25.896926879882812
+      },
+      "after": {
+        "images": 134,
+        "compressedImages": 4,
+        "estimatedBc7OrPngMipMiB": 9.943534851074219,
+        "gpuOrPngDownloadMiB": 6.707756996154785,
+        "pngMiB": 11.893604278564453,
+        "estimatedRgba8MipMiB": 33.892601013183594
+      }
+    }
+  ],
+  "queueCpuMsPerTick": {
+    "median": 0.005480800000000272,
+    "p95": 0.008956349999999929
+  },
+  "checksum": 241056000
+}

@@ -1,13 +1,13 @@
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.79';
-import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.79';
-import {advanceFreeAir} from './free-air.js?v=0.2.79';
-import {SpecialMeter} from './special-meter.js?v=0.2.79';
-import {KickController} from './retail-kick.js?v=0.2.79';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.79';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.79';
-import {landingQuality} from './landing-quality.js?v=0.2.79';
-import {skaterOrientation} from './skater-orientation.js?v=0.2.79';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.80';
+import {AIR_GRAVITY,GROUND_GRAVITY,jumpChargeFrames,retailJumpVelocity} from './skating-constants.js?v=0.2.80';
+import {advanceFreeAir} from './free-air.js?v=0.2.80';
+import {SpecialMeter} from './special-meter.js?v=0.2.80';
+import {KickController} from './retail-kick.js?v=0.2.80';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.80';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.80';
+import {landingQuality} from './landing-quality.js?v=0.2.80';
+import {skaterOrientation} from './skater-orientation.js?v=0.2.80';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function groundForward(normal,heading,velocity,speed){

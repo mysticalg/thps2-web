@@ -293,3 +293,10 @@ collision faces and492 gap polygons. No guided steps occur in this replay.
 Excludes camera, skinning, actual audio, scores/UI, network, replay encoding,
 native scene scheduling, rendering, driver/GPU, peak frame latency and actual
 FPS. Existing bowl/guide regression checks do not establish live GPU performance.
+
+## New York HD,0.2.80
+
+See NY-HD.md and ny-hd-batching-280.json: current visibility-aware static
+world batches242→193, unchanged8508 triangles. World BC7-or-PNG mip estimate
+6.42→13.62MiB (updated RGBA8 49.55MiB). This is a budget and decoder check,
+not measured browser FPS; more detailed art increases memory and transfer.

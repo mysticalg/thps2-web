@@ -320,6 +320,12 @@ test('the PNG comparison query preserves HD artwork while bypassing compressed l
  const app=await boot('hawk',undefined,'hd',{gpu:true,compression:'png'});assert.equal(app.game.performance().compression.residentCompressed,0);assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.compressed,0);const maps=[];app.game.scene.children[1].traverse(o=>{if(o.isMesh)maps.push(o.material.map);});assert(maps.every(t=>!t.isCompressedTexture&&t.userData.assetPath.includes('assets/hd/')));assert.equal(app.errors.length,0);
 });
 
+test('NY uses all four new HD atlases through the pinned GPU worker while original masks and material colours stay available',async()=>{
+ const bridge=installCpuKtxWorkers();let loader;
+ try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'ny-city',gpu:true,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();app.game.scene.traverse(m=>{if(m.isMesh&&m.material?.map?.userData.assetPath?.includes('assets/hd/ny-city-hd-'))maps.set(m.material.map.userData.assetPath,m.material.map);if(m.material?.userData.sourceMap)assert(!m.material.userData.sourceMap.isCompressedTexture);});assert.equal(maps.size,4);for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);}assert.equal(app.game.performance().compression.fallbacks,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/ny-city-hd-')),'HD PNGs are bypassed when the GPU format is supported');assert(app.loadedTextures.some(r=>r.path.includes('assets/ny-city-')),'source masks/functional colours remain original PNGs');app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+ }finally{loader?.dispose();await bridge.restore();}
+});
+
 test('five career parks instantiate original collectibles and complete letter, local item and tape goals without invented score',async()=>{
  for(const map of ['hangar','school-ii','ny-city','venice-beach','philadelphia']){
   const app=await boot('hawk',undefined,'hd',{map});app.elements.get('start-button').onclick();const p=app.game.physics;

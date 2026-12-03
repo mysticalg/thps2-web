@@ -6,7 +6,7 @@ test('additional park sheets admit only existing generated PNGs with source hash
  for(const sheet of plan.sheets){if(!fs.existsSync(new URL('dist/'+sheet.output,root)))continue;admitted++;const file=fs.readFileSync(new URL('dist/'+sheet.output,root)),entry=manifest.assets.find(r=>r.path===sheet.output.split('/').at(-1));assert(entry);assert.equal(hash(file),entry.sha256);assert(entry.width>=1024&&entry.height===entry.width);
   for(const row of plan.regions.filter(r=>r.atlas===sheet.name)){const r=HD_ATLAS_REGIONS[row.source];assert(r);assert.equal(r.path,sheet.output);assert.equal(r.column,row.column);assert.equal(r.row,row.row);assert.equal(r.sourceAlpha,row.sourceAlpha);assert.equal(hash(fs.readFileSync(new URL('dist/'+row.source,root))),row.fileSha256);assert.equal(parkTexture(row.source,false),row.source);}
  }
- assert.equal(admitted,22);assert.equal(Object.keys(SHARED_HD_TEXTURES).length+Object.keys(ADDITIONAL_HD_REGIONS).length,396);
+ assert.equal(admitted,26);assert.equal(Object.keys(SHARED_HD_TEXTURES).length+Object.keys(ADDITIONAL_HD_REGIONS).length,463);
  for(const row of plan.reuse){assert.deepEqual(fs.readFileSync(new URL('dist/'+row.source,root)),fs.readFileSync(new URL('dist/'+row.match.source,root)),'reuse is an exact source-image match');assert.equal(parkTexture(row.source),parkTexture(row.match.source));}
 });
 
@@ -20,4 +20,10 @@ test('every tracked Hangar level and object texture resolves to admitted HD artw
 test('every tracked School II level and object texture resolves to admitted HD artwork with the original option intact',()=>{
  const paths=new Set(['school-ii','school-ii-objects'].flatMap(name=>JSON.parse(fs.readFileSync(new URL('dist/assets/'+name+'.json',root))).meshes.map(m=>m.texture).filter(Boolean)));
  assert.equal(paths.size,221);for(const path of paths){assert.notEqual(parkTexture(path),path,path);assert(fs.existsSync(new URL('dist/'+parkTexture(path),root)));assert.equal(parkTexture(path,false),path);}
+});
+
+test('four registered NY imagegen sheets register67 source paths while preserving source cutouts and functional blend colours',()=>{
+ const sources=new Set(['ny-city','ny-city-objects'].flatMap(name=>JSON.parse(fs.readFileSync(new URL('dist/assets/'+name+'.json',root))).meshes.map(m=>m.texture).filter(Boolean))),restored=[...sources].filter(p=>parkTexture(p)!==p),prompts=JSON.parse(fs.readFileSync(new URL('tools/hd-ny-280-prompts.json',root)));
+ assert.equal(sources.size,186);assert.equal(restored.length,67);assert.equal(prompts.tool,'built-in imagegen');assert.equal(prompts.assets.length,4);assert(prompts.originalsCopiedUnchanged);
+ for(const asset of prompts.assets){assert(asset.prompt.includes('grid')||asset.prompt.includes('4x4'));assert(fs.existsSync(new URL(asset.output,root)));const sheet=plan.sheets.find(s=>'dist/'+s.output===asset.output);assert(sheet);const entry=manifest.assets.find(a=>a.path===asset.output.split('/').at(-1));assert.equal(entry.width,1254);assert.equal(entry.height,1254);for(const row of plan.regions.filter(r=>r.atlas===sheet.name)){const region=HD_ATLAS_REGIONS[row.source];assert.equal(region.columns,4);assert.equal(region.rows,4);assert.equal(!!region.sourceColor,!!row.semiFaces&&!row.opaqueFaces);assert.equal(region.sourceAlpha,row.sourceAlpha);assert.equal(parkTexture(row.source,false),row.source);}}
 });

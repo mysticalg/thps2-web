@@ -195,3 +195,11 @@ Marseille bowl/guide regressions pass. No new GPU assets/passes; a bounded CPU
 Marseille physics/rule replay measures0.03264ms median per120Hz step. Complete
 guided-air, per-skater/career, geometry/GTE/frame fidelity, other HD/scripts and
 actual browser GPU/controller acceptance remain open. See FREE-AIR.md.
+
+##0.2.80 New York HD milestone
+
+Four built-in imagegen atlas edits register67 source mappings with original
+masks/functional colours retained.53 compressed albedos total;1086 planned
+paths/73 sheets remain. NY-HD.md records provenance, decoder/game-loop checks,
+static batching reduction and increased memory cost. Real GPU FPS, broader
+HD/native behavior and the overall goal remain open.

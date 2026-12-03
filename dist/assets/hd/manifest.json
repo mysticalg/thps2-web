@@ -365,6 +365,34 @@
       "height": 1254,
       "bytes": 1778984,
       "sha256": "a2c2e9213b66b29646457a431188267973c709dccf83556aba0d7f5c34c3ad25"
+    },
+    {
+      "path": "ny-city-hd-01.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3124129,
+      "sha256": "f4f75aababe21534293aa6c3468e0549707d1d685360a56555d139bac64dd41e"
+    },
+    {
+      "path": "ny-city-hd-02.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3544037,
+      "sha256": "58df5422ef1c7b68dd007c7d414c6404a80444b10d62600f4966de779d1c8ffb"
+    },
+    {
+      "path": "ny-city-hd-03.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3569218,
+      "sha256": "ec467b5004a27a5a69db9980c9d8885b53755d8b9baba51d9788bb71747d5036"
+    },
+    {
+      "path": "ny-city-hd-04.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3183361,
+      "sha256": "29f850ce4ce48316e367b4f577a9430dd66db3fc6dfa837a6d4634288e88e5b9"
     }
   ]
 }

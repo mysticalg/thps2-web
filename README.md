@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.79
+## Current build — 0.2.80
+
+Four imagegen atlases add detailed New York masonry, windows, paving and
+surface materials across67 registrations, including3 object aliases.
+Original cutout masks and5 functional colour mappings retain source data.
+All53 HD albedos have compressed variants and PNG fallback. Static NY world
+batches fall242→193 with8508 triangles retained; this is not a measured FPS
+result. Remaining HD work includes1086 planned paths across73 sheets.
+See [New York art and verification](tools/NY-HD.md).
+
+Previous build (0.2.79):
 
 Ordinary jump height now follows recovered retail movement ordering, with a
 smooth120Hz path through the original30Hz free-flight frames. The source
@@ -84,7 +94,7 @@ Six more imagegen sheets complete HD registration for all221 tracked School II
 level/object texture paths. Original masks and functional blend colours remain
 source data. Static visible level batching groups fall142→99. Calculated texture
 mips are42.72MiB with compression and remaining PNGs, versus168.45MiB as RGBA8.
-All49 HD park/skater images have compressed variants and PNG fallback.
+All53 HD park/skater images have compressed variants and PNG fallback.
 All355 automated tests pass. Actual browser GPU FPS remains unverified.
 Other parks still need HD coverage.
 
