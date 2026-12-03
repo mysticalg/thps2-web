@@ -90,3 +90,13 @@ School II sheets05–08 add four KTX2 variants. The registry/evidence now includ
 The4 new files retain43.31–45.00dB RGB PSNR; source PNGs remain unchanged.
 The earlier39-image figures describe release0.2.67. Runtime limits, fallback,
 source-mask ownership and the remaining real GPU verification apply unchanged.
+
+## Asset pack extension (0.2.73)
+
+School II sheets09–14 add six aligned KTX2 variants:49 albedos total,83.46MiB
+KTX2 transfer,98.41MiB BC7 mips versus393.14MiB RGBA8. New-file RGB PSNR is
+42.70–49.21dB. Generated PNGs are unchanged; source masks remain PNGs.
+The earlier pack totals describe their respective releases. The bounded two
+worker/two download runtime, fallback and ownership rules still apply. The
+remaining real GPU verification above remains open. See PERFORMANCE.md for
+the static School II budget and its increase from broader HD coverage.

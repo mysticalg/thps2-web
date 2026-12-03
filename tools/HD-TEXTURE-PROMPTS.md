@@ -248,3 +248,26 @@ Decoded06 and08 samples were also inspected. Sixteen of99 planned sheets are
 now admitted: eight Hangar and eight School II.306 additional paths are
 registered, including19 exact prior-image matches;1243 paths and83 sheets
 remain. School II now has136 of221 level/object paths restored.
+
+## School II remaining sheets, 0.2.73
+
+Six built-in imagegen edits used individually inspected source references09–14
+under work/hd273-school. All final1254-square PNGs were inspected and copied
+byte-for-byte unchanged into dist/assets/hd/. The full per-sheet prompts and
+generated source filenames are preserved in hd-school-ii-273-prompts.json.
+Each sheet uses4×4 equal cells (about313pixels per cell);14 has only five
+registered cells. Unused cells are not addressed.
+
+The prompts retain cell crops, broad colours, silhouette and trim placement,
+restoring doors, graffiti, signs, vents, flags, vegetation and other material
+patterns without adding scene perspective. Functional blend colours and source
+transparency still come from the original textures. Inferred details are an
+artistic reconstruction, not recovered lost source detail. Derived KTX2 format
+conversion is separate from the unchanged imagegen PNGs. Decoded12 and14 were
+also inspected after compression.
+
+All221 tracked School II level/object texture paths now resolve to HD assets;
+that count includes functional-mask/colour paths whose data stay original.
+This batch registers85 School II paths plus five aliases in other parks.
+Total additional registrations are396 (including19 exact prior-image matches).
+Twenty-two of99 planned sheets are admitted;1153 paths and77 sheets remain.

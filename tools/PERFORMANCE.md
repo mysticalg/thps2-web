@@ -172,3 +172,23 @@ This measures rule stepping only, not whole-game CPU/GPU FPS or driver behavior.
 See school-rules-cpu-0.2.71.json and benchmark_school_rules.mjs. Five original
 bell actors add60 source triangles. Particle shatter and full native contact
 ordering remain incomplete; actual rendering/performance acceptance is open.
+
+## School II sheets09–14 (0.2.73)
+
+Six unchanged imagegen sheets complete registration for221 combined School II
+level/object texture paths. Five additional exact-image aliases in other parks
+are also covered:90 new registrations in total. Static visible level batching
+groups fall142→99 and referenced images105→65. Estimated BC7-plus-PNG mip
+storage rises31.18→42.72MiB; RGBA8 would rise120.99→168.45MiB. The greater
+HD coverage adds memory despite compression. Compressed-or-PNG transfer rises
+27.77→38.86MiB. See render-asset-budget-0.2.73.json. These level budgets exclude
+skaters, dynamic object prototypes, skies, shadows, framebuffers and driver
+overhead. Fewer batching groups do not establish actual WebGL draw calls/FPS.
+
+The full49-image pack totals83.46MiB KTX2 transfer,98.41MiB BC7 mips, versus
+393.14MiB RGBA8. These are pack totals, not all simultaneously resident. The six
+new files retain42.70–49.21dB RGB PSNR against their aligned source. Decoded12
+and14 samples were inspected; generated originals remain byte-identical.
+The real pinned worker regression covers all49 compressed albedos. Actual
+browser GPU frame rate, driver uploads, appearance and controller acceptance
+remain unverified; local browser access is unavailable in this chat.

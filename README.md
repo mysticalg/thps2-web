@@ -14,7 +14,17 @@ Two real browser sessions have been verified joining the public relay network, e
 
 The Hangar remains available in the test-map selector, with its existing goal research and routes.
 
-## Current build — 0.2.72
+## Current build — 0.2.73
+
+Six more imagegen sheets complete HD registration for all221 tracked School II
+level/object texture paths. Original masks and functional blend colours remain
+source data. Static visible level batching groups fall142→99. Calculated texture
+mips are42.72MiB with compression and remaining PNGs, versus168.45MiB as RGBA8.
+All49 HD park/skater images have compressed variants and PNG fallback.
+All355 automated tests pass. Actual browser GPU FPS remains unverified.
+Other parks still need HD coverage.
+
+Previous build (0.2.72):
 
 School II's Roll Call rails and TC Roof gap now use recovered career completion
 rules. Hangar's Hangtime and Nosegrind goals use the same native bookkeeping.
