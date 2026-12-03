@@ -498,3 +498,14 @@ Browser/device audibility remains unverified.
 
 Validation: all477 automated tests pass, including the actual start/pause
 playlist controls and the seven-track hash/metadata asset check.
+
+## 0.2.98 Shuffled music
+
+New launches shuffle the seven-track playlist and avoid the preceding launch's
+opening song. Automatic playback visits every track before reshuffling, with
+no immediate repeat at a cycle boundary. Manual track, volume and pause controls
+remain available. Physics/collision experiments are preserved in a named stash;
+Marseille lip clipping, sideways carving and stationary vert remain under audit.
+
+Validation: all480 automated tests pass, including shuffled cycle boundaries,
+12 consecutive launch changes, saved settings and actual playlist controls.

@@ -60,3 +60,11 @@ Release 0.2.97 appends Xpansions - Move Your Body as track seven. The supplied
 MP4 was converted with the same recipe; its 182.578503-second audio duration
 is preserved. Import metadata and seven complete decode results are recorded
 in music-import-297.json and music-validation-297.json.
+
+Release 0.2.98 enables shuffle by default. A new page/game launch chooses a
+random opening song and excludes the preceding launch's opening song stored
+in browser settings (falling back to the old saved track on upgrade). Each
+automatic cycle visits all seven tracks once; the next shuffled cycle avoids
+repeating the song that just ended. Explicit track choices remain available;
+Previous follows the current shuffle order. Volume and manual pause persist.
+No song is loaded until requested, and restarting a run does not interrupt it.
