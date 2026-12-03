@@ -755,3 +755,16 @@ and verify Original/HD frame order; lamp-area tests retain minimum lighting.
 See BLACK-FRAMES.md. Live GPU/driver and user acceptance remain unverified.
 Three Venice imagegen sheets and source actor research are privately preserved
 for later admission; the broad goal remains active.
+
+
+## Release 0.2.113: independent chase/free camera controls
+
+R3/C switches between regular chase and the previous free camera. Both
+skating profiles start in chase, and remembered720 free poses restore on
+selection. Angular transition blending and a warm chase owner avoid stale
+view changes. Held720 gestures retain a world heading while the camera moves.
+Manual/nollie shortcuts have explicit chord precedence. Tests exercise both
+views on all twelve parks with the canvas presentation fix. CAMERA-VIEWS.md
+records controls, source/adaptation boundaries and CPU resource measurements.
+No new graphics assets or passes; full GPU/controller acceptance and the broad
+native/HD/SFX/gameplay/career work remain open.
