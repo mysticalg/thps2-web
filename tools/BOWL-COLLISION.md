@@ -243,3 +243,28 @@ Original Marseille deck394/ramp3847 roll-in cases pass in both profiles at
 disconnected-drop case remains airborne. Prior ride-out, wide-air and guide
 cases also pass. Physical controller feel and live browser rendering remain
 unverified.
+
+
+## Release0.2.107: reported bowl regression
+
+The player reported missing airs and glitchy roll-ins after0.2.106. The
+ride-out flag was allowed to accumulate while crouching and survived an
+explicit ollie, so held direction diverted charged approaches into ordinary
+flight. Crouch/jump preparation now suppresses that flag, and an actual
+ollie clears it before guide entry. Forward applied later in the air still
+cannot cancel a guide. Non-jumping angle-gated ride-outs remain available.
+
+A paired original-Marseille route with actual ControlProfile/OllieInput
+reproduces the failure on f79fe17: both Traditional and720 release an ollie
+but never guide. The candidate guides and returns to solid ramp support in
+both modes. New regression cases also pass at30/60/120Hz. The short unit
+checks for crouch and latched-intent clearing fail before the fix and pass
+after it. This is CPU simulation, not physical-controller acceptance.
+
+The0.2.106 connected-face adhesion experiment and its adjacency index are
+rolled back to0.2.104 behavior. Its two short test cases checked supported
+state, not the stability the player reported; they are reverted with the
+experiment, which remains available in commit f79fe17. A reliable held-input
+roll-in still needs implementation from the native contact owner and full
+entry/carve/air/return routes. It is not claimed complete by this rollback.
+Native air-frame reference work is separate and has not changed gameplay.

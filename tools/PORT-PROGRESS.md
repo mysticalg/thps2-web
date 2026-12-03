@@ -669,3 +669,12 @@ local-roll adjustments, including reflected bases and stale-vector timing.
 The native ground basis must be calibrated from its actual owner before
 runtime integration; exploratory initialization matrices alone are insufficient.
 Both reference suites pass. Playable0.2.106 behavior remains unchanged.
+
+## Release0.2.107: restore charged bowl airs
+
+Corrected ride-out intent overriding crouched/released ollies in both profiles,
+with before/after actual-control Marseille route evidence and30/60/120Hz
+regressions. Rolled back the0.2.106 connected-face roll-in experiment after
+the player's stability report. Reliable native held-input roll-ins remain
+unfinished. Both supplied new songs and all HD assets remain included.
+The full goal remains active; no body-frame integration or GPU FPS claim.
