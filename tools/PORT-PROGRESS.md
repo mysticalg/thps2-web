@@ -424,3 +424,21 @@ Worker/startup/fallback/upload-stub checks and limits are in SKY-GPU.md.
 Live browser/GPU FPS, controller feel and appearance remain unverified;
 897 remaining additional-park HD paths /61 sheets and broad native/gameplay/
 SFX/environment/career work remain in the unfinished goal.
+
+
+##0.2.94 Retail wallride entry and straight-wall movement
+
+460 regression tests pass.
+
+112 actual retail entry-gate captures drive the60Hz input/cooldown clock,
+strict40-frame re-entry, original integer contact-angle normalization and
+previously missing approach-Up gate. Replay preserves fractional clock and
+input/entry history. Wallride movement now advances position before gravity
+changes velocity;135 actual straight-wall kernel frames match at30/60/120Hz.
+Existing collision and game-loop tests cover Marseille wallies/score/audio
+and School II bells. No new GPU resource/pass. Eight paired actual Marseille
+CPU routes preserve all unrelated trajectories and record bounded physics
+costs, not GPU FPS. See WALLRIDES.md for probe scope and remaining native
+fall-line/collision/exit/priority work.897 additional-park HD paths /61 sheets,
+other gameplay/SFX/environment/career and real browser/controller/GPU
+acceptance remain open. This release does not complete the broad goal.

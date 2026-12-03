@@ -1,6 +1,6 @@
-import {SchoolRules} from './school-rules.js?v=0.2.93';
-import {NySubway} from './ny-subway.js?v=0.2.93';
-import {NyEnvironment} from './ny-hydrants.js?v=0.2.93';
+import {SchoolRules} from './school-rules.js?v=0.2.94';
+import {NySubway} from './ny-subway.js?v=0.2.94';
+import {NyEnvironment} from './ny-hydrants.js?v=0.2.94';
 // Reuse the executed retail gap queue, banking and career kernels. These
 // NY's verified token access and hydrant chains have adapters here. Other linked
 // effects stay recorded as unsupported rather than completing object goals.

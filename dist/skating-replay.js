@@ -4,7 +4,7 @@ const stateKeys=['nativeBail','bailFrozen','bailFriction','bailGravity','bailClo
 const copyEntry=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Array.isArray(v)?v.slice():v]));
 export function skatingSnapshot(p){
  const state={};
- state.airSteering={...p.airSteering};
+ state.wallrideEntry={...p.wallrideEntry};state.airSteering={...p.airSteering};
  state.character=p.characterStats.character;state.leanPose={};for(const key of ['clock','clip','frame','squeaked','active','controlled'])state.leanPose[key]=p.leanPose[key];state.steering={};for(const key of ['lean','clock','turning','sharp','setting'])state.steering[key]=p.steering[key];
  for(const key of stateKeys)state[key]=p[key]??0;
  state.disabled=[...p.world.disabled];
@@ -18,6 +18,7 @@ export function skatingSnapshot(p){
  return state;
 }
 export function restoreSkatingSnapshot(p,state){
+ p.wallrideEntry.reset();if(state.wallrideEntry)Object.assign(p.wallrideEntry,state.wallrideEntry);
  p.setCharacter(state.character??'hawk');p.airSteering.reset();if(state.airSteering)Object.assign(p.airSteering,state.airSteering);p.leanPose.reset();if(state.leanPose)Object.assign(p.leanPose,state.leanPose);p.steering.reset();if(state.steering)Object.assign(p.steering,state.steering);
  for(const key of stateKeys)p[key]=state[key]??(key==='grindReleaseTime'?1e6:0);
  p.special.reset();if(state.special)Object.assign(p.special,state.special);

@@ -1,6 +1,6 @@
-import {TrickHistory} from './trick-history.js?v=0.2.93';
-import {queuedTrickScore,chainScore} from './combo-score.js?v=0.2.93';
-import {landingScoreQuality} from './landing-quality.js?v=0.2.93';
+import {TrickHistory} from './trick-history.js?v=0.2.94';
+import {queuedTrickScore,chainScore} from './combo-score.js?v=0.2.94';
+import {landingScoreQuality} from './landing-quality.js?v=0.2.94';
 
 // Retail PANEL TQ_SpinMultiplier: every entry through the next lock=1 shares
 // a spin run, including that locked endpoint. Lock=2 hides its spin label.
