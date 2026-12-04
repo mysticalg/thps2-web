@@ -1,4 +1,4 @@
-import {wallrideUnit} from './wallride-entry.js?v=0.2.119';
+import {wallrideUnit} from './wallride-entry.js?v=0.2.120';
 // Retail Utils_ArcCos: binary search over the original rounded cosine table.
 // Its ties differ from Math.acos (notably acos(0)=1023, acos(4096)=8).
 const cosine=Int16Array.from({length:1024},(_,i)=>Math.floor(4096*Math.cos(i*Math.PI/2048)+.5));

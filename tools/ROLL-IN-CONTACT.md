@@ -41,8 +41,8 @@ physics/controller-boundary checks, not physical-controller acceptance.
 
 The bounded published117 comparison was produced with
 node tools/benchmark_roll_ins.mjs from the 0.2.118 checkout. Use that checkout
-to reproduce the historical receipt; the current geometry comparison is
-node tools/benchmark_curved_bowls.mjs.
+to reproduce the historical receipt; the 0.2.119 geometry comparison is
+node tools/benchmark_curved_bowls.mjs from that checkout.
 Its receipt reports all routes and process CPU averages separately from loading.
 It excludes camera, rendering, audio, skinning, peers and GPU, and does not prove
 browser FPS. Browser access remains unavailable in this chat.

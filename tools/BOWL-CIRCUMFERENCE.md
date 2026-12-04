@@ -50,7 +50,8 @@ The prebuilt JSON is about 8.52 MB uncompressed and 822 KB with gzip. It avoids
 several seconds of runtime tessellation on the test PC. Static unfiltered HD
 surface batches increase from 68 to 69; no textures or postprocessing passes
 are added by this change. See `roll-in-cpu-0.2.119.json` for the measured route
-costs and source hashes, produced by `node tools/benchmark_curved_bowls.mjs`.
+costs and source hashes, produced by `node tools/benchmark_curved_bowls.mjs`
+from the 0.2.119 checkout. Use that checkout to reproduce the historical receipt.
 Those are process CPU measurements of controller/physics work, not browser FPS.
 
 Coverage includes 1,152 actual curved-rim roll-in routes, both control profiles,

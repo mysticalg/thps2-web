@@ -68,3 +68,8 @@ Reproduce (source files remain outside the repository):
  npm test
 The private Python runtime needs Unicorn2.1.4. It is only an offline research
 dependency; no emulator or source executable is delivered to the browser.
+
+0.2.120: executed swept-query, angle-ranking, height, endpoint and timer
+evidence plus the browser finite-segment adapter are documented in
+GRIND-ADMISSION.md. Native ledge-side collision classification, generated-park
+span validation and full integer movement remain separate unfinished work.

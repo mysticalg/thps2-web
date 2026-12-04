@@ -1,4 +1,4 @@
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.119';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.120';
 import {Vector3,Triangle} from './vendor/three.module.js';
 const inputKeys=['nativeAir','spinRun','steerVertical','steerAxis','steerLeft','steerRight','turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','balanceY','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','animationFrame','flipAfter','rotateAfter'];
 const stateKeys=['nativeBail','bailFrozen','bailFriction','bailGravity','bailClock','heading','grounded','speed','airtime','jumpLock','ollieIntentTime','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible','airSnapTotal','wallrideCooldown','grindReleaseTime'];
@@ -6,6 +6,7 @@ const copyEntry=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Array.is
 export function skatingSnapshot(p){
  const state={};state.airFrame=p.airFrame.snapshot();
  state.wallrideEntry={...p.wallrideEntry};state.airSteering={...p.airSteering};
+ state.railCatch={...p.railCatch};
  state.character=p.characterStats.character;state.statAbilities=p.characterStats.abilities.slice(0,10);state.leanPose={};for(const key of ['clock','clip','frame','squeaked','active','controlled'])state.leanPose[key]=p.leanPose[key];state.steering={};for(const key of ['lean','clock','turning','sharp','setting'])state.steering[key]=p.steering[key];
  for(const key of stateKeys)state[key]=p[key]??0;
  state.groundFace=p.groundFace?{index:p.world.faces.indexOf(p.groundFace),a:p.groundFace.a.toArray(),b:p.groundFace.b.toArray(),c:p.groundFace.c.toArray()}:null;
@@ -22,6 +23,7 @@ export function skatingSnapshot(p){
 export function restoreSkatingSnapshot(p,state){
  p.airFrame=new NativeAirFrame();if(state.airFrame)p.airFrame.restore(state.airFrame);
  p.wallrideEntry.reset();if(state.wallrideEntry)Object.assign(p.wallrideEntry,state.wallrideEntry);
+ p.railCatch.reset();if(state.railCatch)Object.assign(p.railCatch,state.railCatch);
  p.setCharacter(state.character??'hawk');p.setStatAbilities(state.statAbilities??null);p.airSteering.reset();if(state.airSteering)Object.assign(p.airSteering,state.airSteering);p.leanPose.reset();if(state.leanPose)Object.assign(p.leanPose,state.leanPose);p.steering.reset();if(state.steering)Object.assign(p.steering,state.steering);
  for(const key of stateKeys)p[key]=state[key]??(key==='grindReleaseTime'?1e6:0);
  p.special.reset();if(state.special)Object.assign(p.special,state.special);

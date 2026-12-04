@@ -676,7 +676,7 @@ test('actively overbalancing into Marseille ramps drops from a real grind, keeps
   const app=await boot('hawk',controls,'original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();const rail=g.rails.find(r=>r.id==='4:402');assert(rail);p.position.copy(rail.a).lerp(rail.b,.5).add(new THREE.Vector3(0,.3,0));p.velocity.copy(rail.b).sub(rail.a).normalize().multiplyScalar(sign*14);p.heading=Math.atan2(p.velocity.x,p.velocity.z);p.normal.set(0,1,0);p.grounded=false;p.airtime=.3;p.jumpLock=0;
   g.step({absolute:controls==='720',grind:true,direction:1},.2);assert(p.grind);assert(g.state().combo>0);const b=g.balance,inward=-5000*sign,axis=Math.sign(inward)*(p.grind.facing??1);b.mode='rail';b.rail.lean=inward;b.rail.direction=0;b.accumulator=0;
   g.step({absolute:controls==='720',grind:true,balance:axis},1/30);assert(!g.state().bailing);assert(!p.grind&&p.grounded);assert(p.velocity.y<0&&p.velocity.z<0);assert(app.elements.get('balance').hidden);assert.doesNotMatch(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.audio().calls.some(c=>c[0]==='rail-6'));assert(g.state().combo>0||g.state().total>0);
-  g.step({absolute:controls==='720'},.35);assert(!g.state().bailing);assert(p.position.y> -1);assert(g.state().total>0);assert.equal(app.errors.length,0);
+  g.step({absolute:controls==='720',grind:true},.35);assert(!p.grind,'held Grind cannot reattach after the intentional inward drop');assert(!g.state().bailing);assert(p.position.y> -1);assert(g.state().total>0);assert.equal(app.errors.length,0);
  }
 });
 
