@@ -398,6 +398,16 @@ test('Marseille wallride enters native pose and audio, scores on exit and releas
  app.game.step({grind:true,crouch:true},.2);app.game.step({grind:true,crouch:false},1/120);assert(!p.wallride);assert(p.velocity.z<0&&p.velocity.y>0);assert.equal(app.game.state().combo,500);assert.match(app.elements.get('combo-name').textContent,/Wallride/);assert(app.audio().calls.some(c=>c[0]==='ollie'));assert.equal(app.errors.length,0);
 });
 
+test('Marseille wallride catches a native edge and changes pose, rail audio and score in both control profiles',async()=>{
+ for(const controls of ['traditional','720'])for(const character of ['hawk','muska']){
+  const app=await boot(character,controls,'original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();
+  const rail=g.rails.find(r=>r.id==='232:233');assert(rail);const point=rail.a.clone().lerp(rail.b,.5).add(new THREE.Vector3(0,-.2,0)),near=new THREE.Vector3(),face=p.world.faces.find(f=>(f.surface&256)&&!(f.surface&128)&&Math.abs(f.normal.y)<.1&&f.triangle.closestPointToPoint(point,near).distanceTo(point)<.05);assert(face);
+  const normal=face.normal.clone(),tangent=rail.b.clone().sub(rail.a).normalize();p.position.copy(point).addScaledVector(normal,.8).add(new THREE.Vector3(0,-1.5-34.32/80,0));p.velocity.copy(tangent).multiplyScalar(12).addScaledVector(normal,-6).add(new THREE.Vector3(0,10,0));p.heading=Math.atan2(p.velocity.x,p.velocity.z);p.grounded=false;p.airtime=.3;p.jumpLock=.3;
+  let sawWallride=false;for(let i=0;i<30&&!p.grind;i++){g.step({absolute:controls==='720',grind:true},1/120);sawWallride||=!!p.wallride;}
+  assert(sawWallride,'approach must enter the original wall before catching its rail');assert(p.grind);assert.equal(p.grind.rail.chain,rail.chain);assert(!p.wallride);assert.equal(app.elements.get('state-label').textContent,'GRINDING');assert.doesNotMatch(g.multiplayer.latest.clip,/wallride-/);assert(app.audio().calls.some(c=>c[0]==='wallride-start'));assert(app.audio().calls.some(c=>/^rail-/.test(c[0])));assert.match(app.elements.get('combo-name').textContent,/Wallride/);assert(g.state().combo>=500);assert(!g.state().bailing);assert.equal(app.errors.length,0);
+ }
+});
+
 test('rendering and shadow controls apply independently, preserve lamp lighting and show measured frame intervals',async()=>{
  const app=await boot('hawk');assert.equal(app.elements.get('render-select').value,'auto');assert.equal(app.game.performance().shadows,'skaters');assert(!app.game.renderer.shadowMap.enabled);assert.equal(app.game.scene.children.find(o=>o.name==='skater-posed-shadow').interval,0);
  app.elements.get('pause-render-select').value='high';app.elements.get('pause-render-select').onchange();app.elements.get('shadows-select').value='full';app.elements.get('shadows-select').onchange();assert(app.game.renderer.shadowMap.enabled);assert.equal(app.elements.get('render-select').value,'high');assert.equal(app.elements.get('pause-shadows-select').value,'full');

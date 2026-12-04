@@ -1,10 +1,10 @@
-import {setSkaterBoard} from './skater-board.js?v=0.2.120';
-import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.120';
-import {parkId,parkRoom} from './parks.js?v=0.2.120';
+import {setSkaterBoard} from './skater-board.js?v=0.2.121';
+import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.121';
+import {parkId,parkRoom} from './parks.js?v=0.2.121';
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.120';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.120';
-import {characterId} from './characters.js?v=0.2.120';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.121';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.121';
+import {characterId} from './characters.js?v=0.2.121';
 
 function releaseBody(data){if(data?.dispose)data.dispose();else for(const mesh of data?.meshes||[])mesh.geometry.dispose();}
 

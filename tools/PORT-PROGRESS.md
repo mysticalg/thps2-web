@@ -1,5 +1,25 @@
 # Port progress and remaining scope
 
+## Latest continuation: 0.2.120–0.2.121
+
+Ordinary ground/fresh-ollie rail catches now use swept body contact and the
+retail angle/reach/height/endpoint gates. Source departure timers distinguish
+rail ollies from normal rail exits; intentional inward balance drops cannot
+reattach while Grind remains held. GRIND-ADMISSION.md records1972 executed
+kernel captures and the documented finite-segment browser adaptation.
+
+Wallride state5 now participates in those catches and clears its pose/gravity
+on transfer. Original-wall approaches in the game loop preserve Wallride
+scoring, native rail SFX and grind script selection in both controls.428 new
+retail captures confirm global dispatch and state5 admission/timer rules.
+The bounded Marseille audit improves0/624 to624/624 supported catches; other
+wallride/rail limitations and CPU cost are explicit in WALLRIDE-RAILS.md.
+
+These updates preserve the118 roll-in contact and119 coherent circumference
+geometry. They add no new HD bitmap or rendering pass. The wider decompile,
+HD coverage, environment, SFX, gameplay/items/scoring/career and live GPU/
+controller work remains unfinished under the active goal.
+
 This is a continuation ledger, not a completion claim. The user goal includes
 the decompile, HD assets, frame rate, physics, SFX, gameplay, environment,
 items, scoring and remaining missing behavior.
