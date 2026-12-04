@@ -389,13 +389,13 @@ test('all twelve map selections build the real park and share presence in free a
  }
 });
 
-test('Marseille wallride enters native pose and audio, scores on exit and releases a charged wallie',async()=>{
- const app=await boot('hawk');app.elements.get('start-button').onclick();const p=app.game.physics;
+for(const controls of ['traditional','720'])test('Marseille wallride enters native pose and audio and awards a charged Wallie: '+controls,async()=>{
+ const app=await boot('hawk',controls),advance=app.game.step;app.game.step=(input,seconds)=>advance({absolute:controls==='720',...input},seconds);app.elements.get('start-button').onclick();const p=app.game.physics;
  // Original wall object119, not the bowl’s hidden air curtain.
  p.position.set(3.5625,12.4041666667-34.32/80,-17.3875-.8);p.velocity.set(-10,4,4);p.heading=Math.atan2(-10,4);p.grounded=false;p.airtime=.3;p.jumpLock=0;
  app.game.step({grind:true},.3);assert(p.wallride);assert.match(app.game.multiplayer.latest.clip,/wallride-/);assert.equal(app.elements.get('state-label').textContent,'WALLRIDE');assert(app.audio().calls.some(c=>c[0]==='wallride-start'));assert(app.audio().loopCalls.some(c=>c[0]==='wallride'));
  const avatar=app.game.scene.children[1];assert(avatar.position.distanceTo(p.position)<1e-7,'native wallride root receives no extra wheel offset');
- app.game.step({grind:true,crouch:true},.2);app.game.step({grind:true,crouch:false},1/120);assert(!p.wallride);assert(p.velocity.z<0&&p.velocity.y>0);assert.equal(app.game.state().combo,500);assert.match(app.elements.get('combo-name').textContent,/Wallride/);assert(app.audio().calls.some(c=>c[0]==='ollie'));assert.equal(app.errors.length,0);
+ app.game.step({grind:true,crouch:true},.2);app.game.step({grind:true,crouch:false},1/120);assert(!p.wallride);assert(p.velocity.z<0&&p.velocity.y>0);assert.equal(app.game.state().combo,700);assert.match(app.elements.get('combo-name').textContent,/Wallride.*Wallie/);assert.equal(app.game.state().multiplier,2);assert(app.audio().calls.some(c=>c[0]==='ollie'));assert.equal(app.errors.length,0);
 });
 
 test('Marseille wallride catches a native edge and changes pose, rail audio and score in both control profiles',async()=>{

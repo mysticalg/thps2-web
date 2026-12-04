@@ -1,5 +1,15 @@
 # Port progress and remaining scope
 
+## Latest continuation:0.2.129
+
+Wallride jumps now award their separate native200-point Wallie entry once.
+1,728 executed jump-prefix captures and12 continuous-wallride voice captures
+document the award, forced charge and physical/SFX boundaries. Actual Marseille
+routes pass in both controls. WALLIE-AWARD.md distinguishes the integrated
+score correction from the still-unintegrated launch acceleration/velocity
+owner. No HD image or rendering pass is added; broad parity and live GPU/
+controller acceptance remain unfinished. The original ollie revert is retained.
+
 ## Latest continuation:0.2.128
 
 At the player request the ollie pitch/flight-retiming experiment is completely

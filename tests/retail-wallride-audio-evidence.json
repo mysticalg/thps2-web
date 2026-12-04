@@ -1,0 +1,348 @@
+{
+  "method": "Execute continuous wallride SFX start/retain/stop using controlled voice IDs.",
+  "retailExeSha256": "29f7f46814ab963822eb7505b27a15ded0eddb2516a487acc41f678c49262344",
+  "routine": "0x8001dc3c",
+  "cases": [
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 0
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 0,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 7
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 7
+        },
+        {
+          "type": "play",
+          "alias": 0,
+          "volume": 8192,
+          "pitch": 0
+        },
+        {
+          "type": "volume",
+          "voice": 1,
+          "left": 0,
+          "right": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 700
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 1,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 0
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 0,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 400
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 1,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 7
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 7
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 0,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 400
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 2,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 0
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 0,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 400
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 2,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 7
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 7
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 0,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 400
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 4,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 0
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "play",
+          "alias": 11,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 4,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 7
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 7
+        },
+        {
+          "type": "play",
+          "alias": 11,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 5,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 0
+      },
+      "wallrideVoice": 1,
+      "calls": [
+        {
+          "type": "play",
+          "alias": 15,
+          "volume": 8192,
+          "pitch": 0
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 5,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 7
+      },
+      "wallrideVoice": 7,
+      "calls": [],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 8,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 0
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 1736,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    },
+    {
+      "input": {
+        "state": 8,
+        "terrain": 0,
+        "speed": 0,
+        "stat": 60,
+        "bailing": false,
+        "existing": 0,
+        "previous": 0,
+        "wallrideVoice": 7
+      },
+      "wallrideVoice": 0,
+      "calls": [
+        {
+          "type": "stop",
+          "voice": 7
+        },
+        {
+          "type": "play",
+          "alias": 7,
+          "volume": 1736,
+          "pitch": 0
+        },
+        {
+          "type": "pitch",
+          "voice": 1,
+          "value": 1023
+        }
+      ],
+      "groundPitch": 100,
+      "groundVolume": 100
+    }
+  ]
+}

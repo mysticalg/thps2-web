@@ -1,32 +1,32 @@
-import {retailWallrideExit} from './wallride-exit.js?v=0.2.128';
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.128';
-import {sharedContactEdge} from './contact-edges.js?v=0.2.128';
-import {rollContactPath} from './roll-contact.js?v=0.2.128';
-import {findRailContact,RailCatchClock,railChainKey,retailRailTimer} from './rail-contact.js?v=0.2.128';
-import {lipEntryEligible,headOnCoping} from './lip-tricks.js?v=0.2.128';
-import {grindDropInContact} from './grind-drop-in.js?v=0.2.128';
-import {guideAirSnap} from './air-snap.js?v=0.2.128';
-import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.128';
+import {retailWallrideExit} from './wallride-exit.js?v=0.2.129';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.129';
+import {sharedContactEdge} from './contact-edges.js?v=0.2.129';
+import {rollContactPath} from './roll-contact.js?v=0.2.129';
+import {findRailContact,RailCatchClock,railChainKey,retailRailTimer} from './rail-contact.js?v=0.2.129';
+import {lipEntryEligible,headOnCoping} from './lip-tricks.js?v=0.2.129';
+import {grindDropInContact} from './grind-drop-in.js?v=0.2.129';
+import {guideAirSnap} from './air-snap.js?v=0.2.129';
+import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.129';
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.128';
-import {AIR_GRAVITY,GROUND_GRAVITY,MAX_SKATE_SPEED,OLLIE_SPEED_GAIN,DOWNHILL_PUMP_GAIN,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.128';
-import {retailBailVelocity} from './bail-script.js?v=0.2.128';
-import {advanceWallride} from './wallride-motion.js?v=0.2.128';
-import {WallrideSteering} from './fall-line.js?v=0.2.128';
-import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.128';
-import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.128';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.128';
-import {AirSteering} from './air-steering.js?v=0.2.128';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.128';
-import {advanceFreeAir} from './free-air.js?v=0.2.128';
-import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.128';
-import {SpecialMeter} from './special-meter.js?v=0.2.128';
-import {KickController} from './retail-kick.js?v=0.2.128';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.128';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.128';
-import {landingQuality} from './landing-quality.js?v=0.2.128';
-import {guideFacingHeading,skaterOrientation,skaterCollisionPosition} from './skater-orientation.js?v=0.2.128';
-import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.128';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.129';
+import {AIR_GRAVITY,GROUND_GRAVITY,MAX_SKATE_SPEED,OLLIE_SPEED_GAIN,DOWNHILL_PUMP_GAIN,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.129';
+import {retailBailVelocity} from './bail-script.js?v=0.2.129';
+import {advanceWallride} from './wallride-motion.js?v=0.2.129';
+import {WallrideSteering} from './fall-line.js?v=0.2.129';
+import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.129';
+import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.129';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.129';
+import {AirSteering} from './air-steering.js?v=0.2.129';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.129';
+import {advanceFreeAir} from './free-air.js?v=0.2.129';
+import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.129';
+import {SpecialMeter} from './special-meter.js?v=0.2.129';
+import {KickController} from './retail-kick.js?v=0.2.129';
+import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.129';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.129';
+import {landingQuality} from './landing-quality.js?v=0.2.129';
+import {guideFacingHeading,skaterOrientation,skaterCollisionPosition} from './skater-orientation.js?v=0.2.129';
+import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.129';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 const wallrideCollisionFace=face=>wallrideSolidFace(face.surface);
@@ -286,7 +286,7 @@ export class SkaterPhysics {
     if(this.grounded)this.jumpGroundY=this.position.y;
   }
   jump(strength=1){
-    if(this.wallride&&this.jumpLock<=0){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,8);this.velocity.y=Math.max(this.velocity.y,retailJumpVelocity(jumpChargeFrames(this.special.active,this.stats)*strength,1,{special:this.special.active,stats:this.stats}));this.jumpLock=.24;this.ollieIntentTime=.24;this.airTransfer=false;this.events.push('ollie');return;}
+    if(this.wallride&&this.jumpLock<=0){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,8);this.velocity.y=Math.max(this.velocity.y,retailJumpVelocity(jumpChargeFrames(this.special.active,this.stats)*strength,1,{special:this.special.active,stats:this.stats}));this.jumpLock=.24;this.ollieIntentTime=.24;this.airTransfer=false;this.events.push('ollie','wallie');return;}
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
       if(this.grind)this.railCatch.leave(this.grind.rail,5);
       this.takeoffGrace=0;this.airTransfer=false;this.straightPushTime=0;

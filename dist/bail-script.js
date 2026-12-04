@@ -1,6 +1,6 @@
-import {AirTrickScript} from './trick-script.js?v=0.2.128';
-import {RetailRandom} from './retail-balance.js?v=0.2.128';
-import {retailSquareRoot} from './retail-kick.js?v=0.2.128';
+import {AirTrickScript} from './trick-script.js?v=0.2.129';
+import {RetailRandom} from './retail-balance.js?v=0.2.129';
+import {retailSquareRoot} from './retail-kick.js?v=0.2.129';
 export function retailBailIndex(requested,velocity){
  const index=Number.isInteger(requested)&&requested>=0&&requested<22?requested:0;
  if(index)return index;const dot=Math.floor(velocity.reduce((n,v)=>n+v*v,0)/4096);
