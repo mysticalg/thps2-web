@@ -40,6 +40,7 @@ export function guideFacingHeading(normal,heading,front){
 }
 
 export function skaterPhysicsOrientation(physics,offset=0,pointControl=false){
+ if(physics.wallride)return physics.wallrideSteering.orientation(physics.normal).multiply(new Quaternion().setFromAxisAngle(new Vector3(0,1,0),offset));
  if(!physics.grounded&&!physics.grind&&!physics.lip&&!physics.wallride&&!physics.vertGuide&&physics.airFrame?.mode==='air')return physics.airFrame.quaternion.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(0,1,0),offset));
  return skaterOrientation(physics.normal,physics.heading+offset,physics.vertGuide?.heading??physics.lip?.entry.guideHeading??null,physics.lip?.entry.pointControl??pointControl,!!physics.grounded&&!physics.grind&&!physics.lip&&!physics.wallride);
 }

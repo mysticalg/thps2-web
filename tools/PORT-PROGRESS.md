@@ -1,6 +1,16 @@
 # Port progress and remaining scope
 
-## Latest assets continuation: 0.2.124
+## Latest native continuation: 0.2.125
+
+Wallrides now retain facing and apply the retail speed-scaled fall-line
+correction. The local avatar and shared online rotation use that facing.
+The kernels match 1,056 executed retail captures; the bounded Marseille rail
+audit retains 624/624 catches. Replay and actual wallride/audio/score/wallie
+routes pass targeted checks. Costs, adapter boundaries and remaining native
+work are recorded in WALLRIDE-FALL-LINE.md. No graphics pass is added.
+The wider goal and live GPU/controller acceptance remain open.
+
+## Assets continuation: 0.2.124
 
 Twenty-seven built-in imagegen atlases complete the existing 99-sheet park
 plan, adding Bullring, Chopper Drop, Roswell and Skate Heaven. Source masks

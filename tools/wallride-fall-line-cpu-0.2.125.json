@@ -1,0 +1,288 @@
+{
+  "method": "CPU only, actual Marseille collision, four routes x two stances; eight alternating pairs of240 steps at120Hz; first two warm pairs omitted. Includes state/collision and trajectory collection, excludes construction, camera, skinning, shadows, audio, network, renderer and GPU. Route averages are not FPS or peak latency. Ground/free-air trajectories must remain byte-identical; wallride trajectories intentionally change. Other imported helpers are unchanged current files, baseline physics is the exact Git blob. Power state uncontrolled.",
+  "baselineCommit": "838b9b2363ab85e8e9b048612407881b76ddfb81",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "sourceSha256": {
+    "physics.js": "46b8ddeb47015738a29a84f8167b6cdce3fc29cfce3c31fd324169fc32eadde5",
+    "wallride-entry.js": "c2c2db1645f20e4f054d0398be5ca8cf2654a08b088206d33846fb14c8af3ed4",
+    "wallride-motion.js": "d7e5fddf0ed2546a073b0f0df43b970bf60ba1e34b25f19d8e25727534828021",
+    "wallride-surface.js": "426662082402e23defd4ae6656b1be41bfa4d1059b7a03b8b8e6702b83df490c",
+    "fall-line.js": "b3be5b6bf09ca1b3602735e9d87a3509fb9bdad871cb80df3112affd28111650"
+  },
+  "stepsPerVersion": 15360,
+  "rows": [
+    {
+      "route": "coast",
+      "mirrored": false,
+      "baseline": {
+        "msPerStep": 0.016571666666666828,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          29.3458333333,
+          3.3975000000000004,
+          24.81103952262512
+        ],
+        "trajectorySha256": "0bfbbfd6b1310bc18baec515bb9d4ebc70655150821088abcfa5356db47db676",
+        "timing": {
+          "medianRouteAverageMs": 0.02423458333333362,
+          "maxRouteAverageMs": 0.05033416666666663
+        }
+      },
+      "candidate": {
+        "msPerStep": 0.01867500000000035,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          29.3458333333,
+          3.3975000000000004,
+          24.81103952262512
+        ],
+        "trajectorySha256": "0bfbbfd6b1310bc18baec515bb9d4ebc70655150821088abcfa5356db47db676",
+        "timing": {
+          "medianRouteAverageMs": 0.030173333333333593,
+          "maxRouteAverageMs": 0.05038499999999999
+        }
+      }
+    },
+    {
+      "route": "coast",
+      "mirrored": true,
+      "baseline": {
+        "msPerStep": 0.017728750000000085,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          29.3458333333,
+          3.3975000000000004,
+          24.81103952262512
+        ],
+        "trajectorySha256": "0bfbbfd6b1310bc18baec515bb9d4ebc70655150821088abcfa5356db47db676",
+        "timing": {
+          "medianRouteAverageMs": 0.016918749999999722,
+          "maxRouteAverageMs": 0.019462083333333168
+        }
+      },
+      "candidate": {
+        "msPerStep": 0.017199999999999705,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          29.3458333333,
+          3.3975000000000004,
+          24.81103952262512
+        ],
+        "trajectorySha256": "0bfbbfd6b1310bc18baec515bb9d4ebc70655150821088abcfa5356db47db676",
+        "timing": {
+          "medianRouteAverageMs": 0.016888333333333113,
+          "maxRouteAverageMs": 0.01865208333333328
+        }
+      }
+    },
+    {
+      "route": "carve",
+      "mirrored": false,
+      "baseline": {
+        "msPerStep": 0.02337958333333366,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          22.369139849938872,
+          3.3975000000000004,
+          22.214508840060578
+        ],
+        "trajectorySha256": "74914b369564775a9a1aae4d73eac5dc5bcaec252c4674ae61efefec0fe5323a",
+        "timing": {
+          "medianRouteAverageMs": 0.021608333333333483,
+          "maxRouteAverageMs": 0.03245416666666661
+        }
+      },
+      "candidate": {
+        "msPerStep": 0.026318750000000554,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          22.369139849938872,
+          3.3975000000000004,
+          22.214508840060578
+        ],
+        "trajectorySha256": "74914b369564775a9a1aae4d73eac5dc5bcaec252c4674ae61efefec0fe5323a",
+        "timing": {
+          "medianRouteAverageMs": 0.026318750000000554,
+          "maxRouteAverageMs": 0.04139874999999999
+        }
+      }
+    },
+    {
+      "route": "carve",
+      "mirrored": true,
+      "baseline": {
+        "msPerStep": 0.013793333333333635,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          22.369139849938872,
+          3.3975000000000004,
+          22.214508840060578
+        ],
+        "trajectorySha256": "74914b369564775a9a1aae4d73eac5dc5bcaec252c4674ae61efefec0fe5323a",
+        "timing": {
+          "medianRouteAverageMs": 0.014737083333333583,
+          "maxRouteAverageMs": 0.017865000000000464
+        }
+      },
+      "candidate": {
+        "msPerStep": 0.015676666666666013,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          22.369139849938872,
+          3.3975000000000004,
+          22.214508840060578
+        ],
+        "trajectorySha256": "74914b369564775a9a1aae4d73eac5dc5bcaec252c4674ae61efefec0fe5323a",
+        "timing": {
+          "medianRouteAverageMs": 0.016348749999999277,
+          "maxRouteAverageMs": 0.018377916666666275
+        }
+      }
+    },
+    {
+      "route": "free-air",
+      "mirrored": false,
+      "baseline": {
+        "msPerStep": 0.018991250000000074,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          14.000000000000034,
+          253.77905273438031,
+          19.999999999999986
+        ],
+        "trajectorySha256": "a83102cc284e04916a6281d5f2817bc87417e6ddd29d35d175c9dc3f5bf4567d",
+        "timing": {
+          "medianRouteAverageMs": 0.02452416666666674,
+          "maxRouteAverageMs": 0.03692791666666627
+        }
+      },
+      "candidate": {
+        "msPerStep": 0.019161250000000032,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          14.000000000000034,
+          253.77905273438031,
+          19.999999999999986
+        ],
+        "trajectorySha256": "a83102cc284e04916a6281d5f2817bc87417e6ddd29d35d175c9dc3f5bf4567d",
+        "timing": {
+          "medianRouteAverageMs": 0.02282666666666652,
+          "maxRouteAverageMs": 0.03699958333333389
+        }
+      }
+    },
+    {
+      "route": "free-air",
+      "mirrored": true,
+      "baseline": {
+        "msPerStep": 0.015523333333333274,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          14.000000000000034,
+          253.77905273438031,
+          19.999999999999986
+        ],
+        "trajectorySha256": "a83102cc284e04916a6281d5f2817bc87417e6ddd29d35d175c9dc3f5bf4567d",
+        "timing": {
+          "medianRouteAverageMs": 0.015523333333333274,
+          "maxRouteAverageMs": 0.016445416666667257
+        }
+      },
+      "candidate": {
+        "msPerStep": 0.016932083333333025,
+        "riding": 0,
+        "entered": 0,
+        "endpoint": [
+          14.000000000000034,
+          253.77905273438031,
+          19.999999999999986
+        ],
+        "trajectorySha256": "a83102cc284e04916a6281d5f2817bc87417e6ddd29d35d175c9dc3f5bf4567d",
+        "timing": {
+          "medianRouteAverageMs": 0.01737374999999967,
+          "maxRouteAverageMs": 0.017919999999999922
+        }
+      }
+    },
+    {
+      "route": "wallride",
+      "mirrored": false,
+      "baseline": {
+        "msPerStep": 0.03938958333333365,
+        "riding": 115,
+        "entered": 1,
+        "endpoint": [
+          -16.43764495849606,
+          -35.11099310302732,
+          -18.78416666666661
+        ],
+        "trajectorySha256": "a7ea78b526ebf6fe344b97b70728a00f432cb34decb92d7e27867a1ec7f18097",
+        "timing": {
+          "medianRouteAverageMs": 0.06033916666666623,
+          "maxRouteAverageMs": 0.06767458333333327
+        }
+      },
+      "candidate": {
+        "msPerStep": 0.03962874999999997,
+        "riding": 103,
+        "entered": 1,
+        "endpoint": [
+          -10.97313465692388,
+          -42.02852145800922,
+          -18.884166666666605
+        ],
+        "trajectorySha256": "de8c2a563106b6f7c467b6e0e3b0ea3c85df59b3c8bf7e7c380c14707eebd924",
+        "timing": {
+          "medianRouteAverageMs": 0.062125416666666905,
+          "maxRouteAverageMs": 0.07349666666666697
+        }
+      }
+    },
+    {
+      "route": "wallride",
+      "mirrored": true,
+      "baseline": {
+        "msPerStep": 0.038340416666666974,
+        "riding": 115,
+        "entered": 1,
+        "endpoint": [
+          -16.43764495849606,
+          -35.11099310302732,
+          -18.78416666666661
+        ],
+        "trajectorySha256": "a7ea78b526ebf6fe344b97b70728a00f432cb34decb92d7e27867a1ec7f18097",
+        "timing": {
+          "medianRouteAverageMs": 0.038303333333333474,
+          "maxRouteAverageMs": 0.03917749999999955
+        }
+      },
+      "candidate": {
+        "msPerStep": 0.03571416666666683,
+        "riding": 104,
+        "entered": 1,
+        "endpoint": [
+          -11.065128480750658,
+          -41.88318205900732,
+          -18.875833333333272
+        ],
+        "trajectorySha256": "c57119b8d921205f6c5c2e958a562b74b6c5a116e22afd6e1176b28d94695b47",
+        "timing": {
+          "medianRouteAverageMs": 0.037013749999999845,
+          "maxRouteAverageMs": 0.03977958333333333
+        }
+      }
+    }
+  ]
+}

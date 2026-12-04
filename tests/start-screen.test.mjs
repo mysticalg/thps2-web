@@ -883,3 +883,11 @@ test('skate-heaven loads all 7 HD atlases through the real worker with source ma
  }
  const app=await boot('hawk',undefined,'original',{map:'skate-heaven'});assert(app.game.state().ready);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/skate-heaven-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/skate-heaven-')));assert.equal(app.errors.length,0);
 });
+test('native wallride facing reaches the rendered avatar and shared online pose during a Marseille run',async()=>{
+ for(const controls of ['traditional','720']){
+  const app=await boot('hawk',controls,'original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();
+  const f=g.world.faces.filter(f=>(f.surface&256)&&!(f.surface&128)&&Math.abs(f.normal.y)<.01).sort((a,b)=>b.triangle.getArea()-a.triangle.getArea())[0],point=f.a.clone().add(f.b).add(f.c).multiplyScalar(1/3),normal=f.normal.clone(),travel=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),normal).multiplyScalar(12);
+  p.velocity.copy(travel);p.airFrame.matrix=null;p.beginWallRide({point,normal,face:f});g.step({},.5);assert(p.wallride);const expected=p.wallrideSteering.orientation(p.normal),avatar=g.scene.children[1];assert(avatar.quaternion.angleTo(expected)<1e-7);assert(Math.abs(p.wallrideSteering.front.y)>.01);
+  const shared=new THREE.Quaternion().setFromEuler(new THREE.Euler(...g.multiplayer.latest.r));assert(shared.angleTo(avatar.quaternion)<1e-7);assert.equal(app.errors.length,0);
+ }
+});

@@ -1,5 +1,16 @@
 # Rendering performance,0.2.61
 
+## Native wallride steering, 0.2.125
+
+Recovered fall-line steering adds no graphics resources or pass. The bounded
+paired CPU audit retains byte-identical coast/carve/free-air trajectories;
+wallride route averages change from about 0.0603 to 0.0621ms and 0.0383 to
+0.0370ms per step on the recorded FX-8320. These include collision/trajectory
+collection and exclude the renderer, camera, skinning, audio, peers and GPU.
+They do not establish whole-frame FPS or peak latency. See
+WALLRIDE-FALL-LINE.md and wallride-fall-line-cpu-0.2.125.json for source scope
+and unverified live performance. The 132-image HD distribution is unchanged.
+
 ## Four remaining parks HD admission, 0.2.124
 
 All 99 planned park atlases are admitted. The new four-park pack adds 27
