@@ -1,5 +1,5 @@
 import {Vector3,Matrix4,Quaternion} from './vendor/three.module.js';
-export function skaterSupportUp(physics,fallback){if(!physics.grounded&&!physics.grind&&!physics.lip&&!physics.wallride&&!physics.vertGuide&&physics.airFrame?.mode==='air')return physics.airFrame.up;if(physics.grounded&&!physics.grind&&!physics.lip&&physics.groundFace&&physics.world?.supportNormalAt){const up=physics.world.supportNormalAt(physics.groundFace,physics.position);if(up.dot(physics.normal)<0)up.negate();return up;}return physics.grounded||physics.grind||physics.lip||physics.wallride?physics.normal:physics.vertGuide?.normal||fallback;}
+export function skaterSupportUp(physics,fallback){if(physics.wallride)return physics.wallrideSteering.up;if(!physics.grounded&&!physics.grind&&!physics.lip&&!physics.vertGuide&&physics.airFrame?.mode==='air')return physics.airFrame.up;if(physics.grounded&&!physics.grind&&!physics.lip&&physics.groundFace&&physics.world?.supportNormalAt){const up=physics.world.supportNormalAt(physics.groundFace,physics.position);if(up.dot(physics.normal)<0)up.negate();return up;}return physics.grounded||physics.grind||physics.lip?physics.normal:physics.vertGuide?.normal||fallback;}
 // Ordinary physics tracks wheel contact. Lip opcode73 already supplies the
 // model root (rail +30*Up), as does wallride state5. Neither receives the
 // wheel-to-root offset.

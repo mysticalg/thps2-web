@@ -1,5 +1,24 @@
 # Stable720 camera and zoom levels, 0.2.115
 
+## Optional THPS follow, 0.2.126
+
+The player's later request adds THPS follow to720's R3/right-stick-click,
+C and pause-camera cycle: Normal, Close, Wide, THPS follow, then Normal.
+The three existing compass zooms and the separately selectable Cinematic
+view remain. THPS follow runs the existing source-based Traditional camera
+owner, including its air/collision behavior, with720 skating controls.
+Entering initializes that owner at the current skater; switching modes blends
+around the current focus instead of changing focus height abruptly. Returning
+to a compass view restores the remembered manual angle. Follow camera motion
+does not overwrite that preference or redirect a held pointing gesture.
+
+Tests exercise R3 press/release edges, a rendered transition into the behind
+view, changed travel direction, preference restoration, held pointing and
+finite output across all twelve parks. These use stubbed rendering boundaries;
+live GPU/controller acceptance remains open. No render pass or texture is
+added; native follow has its existing CPU collision-query cost. The sections
+below describe the earlier115 behavior before this optional view was added.
+
 The player rejected chase-style framing for720.720 now always uses the
 stable world-compass camera: turning or grinding does not turn the camera
 behind the skater, and no native chase owner runs for that profile. Traditional

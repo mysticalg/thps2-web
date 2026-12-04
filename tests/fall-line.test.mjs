@@ -24,7 +24,7 @@ test('ten executed retail gravity projections preserve signed rounding on vertic
  assert.equal(e.gravity.length,10);for(const c of e.gravity)assert.deepEqual(retailWallrideGravity(c.normal),c.after);
 });
 test('a square wall corner and zero-motion entry retain a finite orthogonal facing frame',()=>{
- const s=new WallrideSteering();s.begin(new Vector3(0,0,-1),new Vector3(1,0,0),new Vector3(0,0,10));s.support(new Vector3(0,0,1));assert(Math.abs(s.front.length()-1)<1e-10);assert(Math.abs(s.front.z)<1e-10);const q=s.orientation(new Vector3(0,0,1));assert(q.toArray().every(Number.isFinite));assert(Math.abs(q.length()-1)<1e-10);
+ const s=new WallrideSteering(),v=new Vector3(0,0,10),n=new Vector3(0,0,1);s.begin(new Vector3(0,0,-1),new Vector3(1,0,0),v);s.step(1/30,v,n,60,2,{flip:true});s.support(n);assert(Math.abs(s.front.length()-1)<1e-10);assert(Math.abs(s.front.dot(s.up))<1e-10);assert(s.up.dot(n)>0&&s.up.dot(n)<1);const q=s.orientation();assert(q.toArray().every(Number.isFinite));assert(Math.abs(q.length()-1)<1e-10);
  s.begin(new Vector3(),new Vector3(0,1,0),new Vector3());assert(Math.abs(s.front.length()-1)<1e-10);assert.equal(s.front.y,0);
 });
 test('wallride steering previews the same source decisions at30/60/120Hz and restores partial ticks',()=>{

@@ -1,5 +1,24 @@
 # Port progress and remaining scope
 
+## Latest native continuation: 0.2.126
+
+Wallride body orientation now follows the retail quarter-normal convergence
+and same-normal counter, independently of physical collision normals. All
+2,883 executed observations match. The bounded joined-wall audit retains all
+144 approaches up to60 degrees while reducing the largest body-angle step
+from60 to24.93 degrees;624/624 supported Marseille coping catches remain.
+Body Up reaches support queries, avatar, peer pose and camera support. See
+SURFACE-ORIENTATION.md for source boundaries, CPU cost and remaining work.
+The broad goal and live GPU/controller acceptance remain incomplete.
+
+The same release implements the player's subsequent requests: stationary
+lip tricks hold until release with a1,000-point base hold-bonus cap;720's
+R3 cycle gains an optional THPS follow view while retaining the existing
+zoom/Cinematic choices; neutral ollies pop, level at the apex and dip the
+nose before landing. LIP-HOLDS-AND-OLLIES.md and CAMERA-VIEWS.md distinguish
+these requested adaptations from recovered source behavior. No GPU asset
+or render pass is added; live graphics/controller feel remains unverified.
+
 ## Latest native continuation: 0.2.125
 
 Wallrides now retain facing and apply the retail speed-scaled fall-line

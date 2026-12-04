@@ -1,9 +1,10 @@
 // Retail bytecode UpdateScript800211ec. Addresses refer to the exported
 // tricks.bin image; no PlayStation emulation runs in the browser.
 const signed=n=>(n<<16)>>16,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+export const LIP_HOLD_SCORE_CAP=1000,LIP_HOLD_TICKS_CAP=90;
 export class AirTrickScript {
- constructor(bank,clips,{random=Math.random,randomInt=null}={}){this.bank=bank;this.clips=new Map(clips.map(c=>[c.index,c]));this.random=random;this.randomInt=randomInt;this.reset();}
- reset(){this.frozen=0;this.heavyFriction=0;this.gravityMultiplier=100;this.recovered=false;this.boardVisible=true;this.railBail=0;this.lipBail=0;this.lip=false;this.lipLimit=0;this.tweakTicks=0;this.waitingRail=false;this.railTicks=0;this.railFlip=1;this.sparks=false;this.manual=0;this.kind='air';this.offCursor=this.jumpCursor=null;this.holdRate=1;this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
+ constructor(bank,clips,{random=Math.random,randomInt=null,unlimitedLipHolds=false}={}){this.bank=bank;this.clips=new Map(clips.map(c=>[c.index,c]));this.random=random;this.randomInt=randomInt;this.unlimitedLipHolds=unlimitedLipHolds;this.reset();}
+ reset(){this.lipHoldPoints=0;this.frozen=0;this.heavyFriction=0;this.gravityMultiplier=100;this.recovered=false;this.boardVisible=true;this.railBail=0;this.lipBail=0;this.lip=false;this.lipLimit=0;this.tweakTicks=0;this.waitingRail=false;this.railTicks=0;this.railFlip=1;this.sparks=false;this.manual=0;this.kind='air';this.offCursor=this.jumpCursor=null;this.holdRate=1;this.active=false;this.doingTrick=false;this.clip=null;this.frame=0;this.rate=1;this.dir=1;this.pingDirection=1;this.usedNollie=false;this.startFrame=0;this.target=0;this.mode=0;this.name='';this.points=0;this.cursor=0;this.returnCursor=null;this.accumulator=0;this.events=[];this.noSpin=false;this.rotateAfter=false;this.flipAfter=false;this.rotation=[0,0,0];this.rotations=Array.from({length:3},()=>({remaining:0,speed:0}));this.released=false;this.action=null;}
  start(request,context={}){this.reset();this.kind=request.kind??'air';this.manual=0;this.offCursor=this.jumpCursor=null;this.holdRate=context.holdRate??(this.kind==='grind'?0:1);this.active=this.doingTrick=true;this.cursor=request.script;this.action=request.action;this.released=!!request.released;this.context={state:2,mirrored:false,naturalMirrored:false,backwards:false,nollie:false,...context};this.railTicks=context.railTicks??0;this.animation=context.initialClip??14;this.beginClip();this.frame=clamp(context.initialFrame??0,0,this.target);this.run();}
  get playing(){return this.active||!!this.manual;}
  leaveGrind(jump=false){
@@ -96,7 +97,7 @@ export class AirTrickScript {
     case 70:this.events.push({type:'dust'});break;
     case 71:if((this.context.speedUnits??0)>signed(a[0]))this.cursor=a[1];break;
     case 72:if(this.frame*this.dir>=this.scriptFrame(a[0])*this.dir||this.mode===0&&this.frame*this.dir>=this.target*this.dir)this.cursor=a[1];break;
-    case 73:this.lip=true;this.lipLimit=signed(a[0]);this.tweakTicks=0;this.context.onRail=false;this.context.state=8;this.events.push({type:'lip-start'});this.doingTrick=false;break;
+    case 73:this.lip=true;this.lipLimit=signed(a[0]);this.tweakTicks=0;this.lipHoldPoints=0;this.context.onRail=false;this.context.state=8;this.events.push({type:'lip-start'});this.doingTrick=false;break;
     case 74:this.lip=false;this.context.state=this.context.ledge?0:1;this.events.push({type:'lip-end',grounded:!!this.context.ledge,downSpeed:(40+Math.trunc(this.tweakTicks*3/2))*30/80});break;
     case 75:branch(this.context.backwards);break;
     case 76:if(this.context.state===a[0])this.cursor=a[1];break;
@@ -117,6 +118,13 @@ export class AirTrickScript {
   if(this.active)throw Error('Original trick script failed to yield');
  }
  hold(points){
+  // Requested gameplay policy. Keep the default VM's native timeout for
+  // executable evidence; the game explicitly enables unlimited coping holds.
+  if(this.lip&&this.unlimitedLipHolds){
+   this.tweakTicks=Math.min(LIP_HOLD_TICKS_CAP,this.tweakTicks+1);
+   points=clamp(points,0,LIP_HOLD_SCORE_CAP-this.lipHoldPoints);
+   this.lipHoldPoints+=points;if(points)this.events.push({type:'hold',points});return;
+  }
   this.tweakTicks++;const limit=this.lipLimit?Math.trunc(this.lipLimit*(2000+113*(this.context.lipBalance??50))/10000):0;
   if(this.lipLimit&&this.tweakTicks>limit){this.events.push({type:'bail',number:this.lipBail});return;}
   this.events.push({type:'hold',points});

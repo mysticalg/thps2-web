@@ -1,0 +1,6941 @@
+{
+  "baseline": "87832a0ef64bf95400ff434816612de8737c5200",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "method": "Synthetic adjoining vertical walls at15/30/60/90 degrees; both sides, travel signs, input profiles, stances and30/60/120Hz. Each starts0.8m before the join at10m/s and runs0.7s. Square outer corners may lack an intersecting next face and must release. This is bounded source-shaped collision/pose behavior, not every authored park route or browser FPS. Baseline freezes physics.js and fall-line.js Git blobs; other helper arithmetic is shared unchanged current code.",
+  "summary": [
+    {
+      "name": "published125",
+      "routes": 192,
+      "retained": 168,
+      "retainedUpTo60": 144,
+      "maxUpDegrees": 59.999999999999986
+    },
+    {
+      "name": "candidate126",
+      "routes": 192,
+      "retained": 168,
+      "retainedUpTo60": 144,
+      "maxUpDegrees": 24.929881881088072
+    }
+  ],
+  "rows": [
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 36.5924,
+          "endpoint": [
+            -1.7451905433177302,
+            2.974786376953125,
+            -5.064251037116901
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.715012024233433,
+          "routeMs": 30.301900000000046,
+          "endpoint": [
+            -1.7736334454634157,
+            2.971716937021663,
+            -5.170403563524269
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 7.516899999999964,
+          "endpoint": [
+            -1.7464481689490297,
+            2.9775299072265624,
+            -5.068944559869811
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.715012024233433,
+          "routeMs": 33.975900000000024,
+          "endpoint": [
+            -1.7748657189878045,
+            2.9745658733030567,
+            -5.175002447398082
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 4.61119999999994,
+          "endpoint": [
+            -1.7451905433177302,
+            2.974786376953125,
+            -5.064251037116901
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.715012024233433,
+          "routeMs": 11.168700000000058,
+          "endpoint": [
+            -1.7736334454634157,
+            2.971716937021663,
+            -5.170403563524269
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 6.721499999999992,
+          "endpoint": [
+            -1.7464481689490297,
+            2.9775299072265624,
+            -5.068944559869811
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.715012024233433,
+          "routeMs": 25.658300000000054,
+          "endpoint": [
+            -1.7748657189878045,
+            2.9745658733030567,
+            -5.175002447398082
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.9914000000001124,
+          "endpoint": [
+            -1.7452926569073344,
+            2.9747467041015625,
+            5.0646321302214465
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.7230864389573903,
+          "routeMs": 8.953100000000177,
+          "endpoint": [
+            -1.771687373836933,
+            2.979451059388977,
+            5.163139061526604
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.8248000000000957,
+          "endpoint": [
+            -1.7465512499061742,
+            2.9774658203125,
+            5.069329263239167
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.7230864389573903,
+          "routeMs": 5.183299999999917,
+          "endpoint": [
+            -1.7729333560676834,
+            2.982365023587237,
+            5.167789194408805
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 29.65560000000005,
+          "endpoint": [
+            -1.7452926569073344,
+            2.9747467041015625,
+            5.0646321302214465
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.7230864389573903,
+          "routeMs": 3.959400000000187,
+          "endpoint": [
+            -1.771687373836933,
+            2.979451059388977,
+            5.163139061526604
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.906099999999924,
+          "endpoint": [
+            -1.7465512499061742,
+            2.9774658203125,
+            5.069329263239167
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.7230864389573903,
+          "routeMs": 5.6805000000001655,
+          "endpoint": [
+            -1.7729333560676834,
+            2.982365023587237,
+            5.167789194408805
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 5.617799999999988,
+          "endpoint": [
+            -1.0207927530422967,
+            2.9747467041015625,
+            -5.258539157785564
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.723159851200848,
+          "routeMs": 3.6483999999998105,
+          "endpoint": [
+            -0.9980320184910538,
+            2.971807197468707,
+            -5.173594452825677
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 6.781399999999849,
+          "endpoint": [
+            -1.0220551607400914,
+            2.9774658203125,
+            -5.263250527453599
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.723159851200848,
+          "routeMs": 3.2980999999999767,
+          "endpoint": [
+            -0.9992662184907363,
+            2.9746910828298905,
+            -5.17820046784327
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 2.4491999999997915,
+          "endpoint": [
+            -1.0207927530422967,
+            2.9747467041015625,
+            -5.258539157785564
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.723159851200848,
+          "routeMs": 2.4266000000000076,
+          "endpoint": [
+            -0.9980320184910538,
+            2.971807197468707,
+            -5.173594452825677
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.5341000000000804,
+          "endpoint": [
+            -1.0220551607400914,
+            2.9774658203125,
+            -5.263250527453599
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.723159851200848,
+          "routeMs": 2.970199999999977,
+          "endpoint": [
+            -0.9992662184907363,
+            2.9746910828298905,
+            -5.17820046784327
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.1738000000000284,
+          "endpoint": [
+            -1.0208643891543905,
+            2.97474365234375,
+            5.258806507395554
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.7230470912001534,
+          "routeMs": 3.616999999999962,
+          "endpoint": [
+            -0.9961322768026413,
+            2.979379177639204,
+            5.166503151126119
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.7384999999999309,
+          "endpoint": [
+            -1.0221229821532305,
+            2.9774658203125,
+            5.263503640413275
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.7230470912001534,
+          "routeMs": 6.7193999999999505,
+          "endpoint": [
+            -0.9974115605789136,
+            2.9819630651393343,
+            5.171277695810795
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.6105000000000018,
+          "endpoint": [
+            -1.0208643891543905,
+            2.97474365234375,
+            5.258806507395554
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.7230470912001534,
+          "routeMs": 4.218000000000075,
+          "endpoint": [
+            -0.9961322768026413,
+            2.979379177639204,
+            5.166503151126119
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.973299999999881,
+          "endpoint": [
+            -1.0221229821532305,
+            2.9774658203125,
+            5.263503640413275
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 3.7230470912001534,
+          "routeMs": 3.6954000000000633,
+          "endpoint": [
+            -0.9974115605789136,
+            2.9819630651393343,
+            5.171277695810795
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.0221999999998843,
+          "endpoint": [
+            -1.7339968195340347,
+            2.9534820556640624,
+            -5.0224754912302565
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8575368596088977,
+          "routeMs": 3.207200000000057,
+          "endpoint": [
+            -1.7607101939366303,
+            2.9602240170997884,
+            -5.122173332227314
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.408999999999878,
+          "endpoint": [
+            -1.7353282204402585,
+            2.956341552734375,
+            -5.027444347057528
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8575368596088977,
+          "routeMs": 3.9510999999999967,
+          "endpoint": [
+            -1.7620137485553573,
+            2.9632713176389944,
+            -5.127038240766817
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 4.148500000000013,
+          "endpoint": [
+            -1.7339968195340347,
+            2.9534820556640624,
+            -5.0224754912302565
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8575368596088977,
+          "routeMs": 2.919900000000098,
+          "endpoint": [
+            -1.7607101939366303,
+            2.9602240170997884,
+            -5.122173332227314
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 2.235800000000154,
+          "endpoint": [
+            -1.7353282204402585,
+            2.956341552734375,
+            -5.027444347057528
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8575368596088977,
+          "routeMs": 3.9097999999999047,
+          "endpoint": [
+            -1.7620137485553573,
+            2.9632713176389944,
+            -5.127038240766817
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 5.752700000000004,
+          "endpoint": [
+            -1.7341539342168744,
+            2.953436279296875,
+            5.0230618512092295
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8615745948046698,
+          "routeMs": 4.588799999999992,
+          "endpoint": [
+            -1.7609628554365728,
+            2.9602432963262277,
+            5.123114613969753
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.8149999999998272,
+          "endpoint": [
+            -1.7354768880141902,
+            2.956298828125,
+            5.027999181996878
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8615745948046698,
+          "routeMs": 13.255699999999933,
+          "endpoint": [
+            -1.7622513724857614,
+            2.9634807462434876,
+            5.127923488955455
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 8.72849999999994,
+          "endpoint": [
+            -1.7341539342168744,
+            2.953436279296875,
+            5.0230618512092295
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8615745948046698,
+          "routeMs": 2.7533999999998287,
+          "endpoint": [
+            -1.7609628554365728,
+            2.9602432963262277,
+            5.123114613969753
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.797900000000027,
+          "endpoint": [
+            -1.7354768880141902,
+            2.956298828125,
+            5.027999181996878
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8615745948046698,
+          "routeMs": 2.6006999999999607,
+          "endpoint": [
+            -1.7622513724857614,
+            2.9634807462434876,
+            5.127923488955455
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.7025000000001,
+          "endpoint": [
+            -1.0095777618297899,
+            2.9534820556640624,
+            -5.216684240774049
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8616106526232894,
+          "routeMs": 3.364900000000034,
+          "endpoint": [
+            -0.9849120183457218,
+            2.9600945500884337,
+            -5.124629945687985
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 2.064200000000028,
+          "endpoint": [
+            -1.0108944076810285,
+            2.956341552734375,
+            -5.221598029986447
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8616106526232894,
+          "routeMs": 4.051999999999907,
+          "endpoint": [
+            -0.9862393266352288,
+            2.9630486262724203,
+            -5.12958344557381
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.7572999999999865,
+          "endpoint": [
+            -1.0095777618297899,
+            2.9534820556640624,
+            -5.216684240774049
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8616106526232894,
+          "routeMs": 2.964000000000169,
+          "endpoint": [
+            -0.9849120183457218,
+            2.9600945500884337,
+            -5.124629945687985
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.026299999999992,
+          "endpoint": [
+            -1.0108944076810285,
+            2.956341552734375,
+            -5.221598029986447
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8616106526232894,
+          "routeMs": 2.0997999999999593,
+          "endpoint": [
+            -0.9862393266352288,
+            2.9630486262724203,
+            -5.12958344557381
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 6.312400000000025,
+          "endpoint": [
+            -1.0097296855906346,
+            2.9533935546875,
+            5.217251227968399
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8615542566944845,
+          "routeMs": 2.4216999999998734,
+          "endpoint": [
+            -0.9852022073017053,
+            2.960089016506392,
+            5.125711576418367
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 1.5606000000000222,
+          "endpoint": [
+            -1.0110561000026135,
+            2.9562408447265627,
+            5.2222014739457965
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8615542566944845,
+          "routeMs": 3.3039000000001124,
+          "endpoint": [
+            -0.9865383742005651,
+            2.962617972365897,
+            5.130698411806634
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 2.965099999999893,
+          "endpoint": [
+            -1.0097296855906346,
+            2.9533935546875,
+            5.217251227968399
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8615542566944845,
+          "routeMs": 2.164600000000064,
+          "endpoint": [
+            -0.9852022073017053,
+            2.960089016506392,
+            5.125711576418367
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 2.109899999999925,
+          "endpoint": [
+            -1.0110561000026135,
+            2.9562408447265627,
+            5.2222014739457965
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 1.8615542566944845,
+          "routeMs": 2.4127999999998337,
+          "endpoint": [
+            -0.9865383742005651,
+            2.962617972365897,
+            5.130698411806634
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 4.401900000000069,
+          "endpoint": [
+            -1.7269350256869118,
+            2.9420867919921876,
+            -4.996120517800217
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8575368596090938,
+          "routeMs": 4.264499999999998,
+          "endpoint": [
+            -1.7536313553525502,
+            2.949133929209163,
+            -5.095754746972948
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 5.020600000000059,
+          "endpoint": [
+            -1.7283104873303408,
+            2.944866943359375,
+            -5.0012538105373565
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8575368596090938,
+          "routeMs": 7.109100000000126,
+          "endpoint": [
+            -1.7549707290982053,
+            2.952611527599932,
+            -5.100753334314029
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.3725999999999203,
+          "endpoint": [
+            -1.7269350256869118,
+            2.9420867919921876,
+            -4.996120517800217
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8575368596090938,
+          "routeMs": 8.038900000000012,
+          "endpoint": [
+            -1.7536313553525502,
+            2.949133929209163,
+            -5.095754746972948
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.71120000000019,
+          "endpoint": [
+            -1.7283104873303408,
+            2.944866943359375,
+            -5.0012538105373565
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8575368596090938,
+          "routeMs": 6.886899999999969,
+          "endpoint": [
+            -1.7549707290982053,
+            2.952611527599932,
+            -5.100753334314029
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 4.057199999999966,
+          "endpoint": [
+            -1.7271197157446398,
+            2.94207763671875,
+            4.996809790479311
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8615745948046698,
+          "routeMs": 4.42899999999986,
+          "endpoint": [
+            -1.7541202481344738,
+            2.948851084269055,
+            5.097577655862078
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 11.55769999999984,
+          "endpoint": [
+            -1.7284714167121347,
+            2.9448577880859377,
+            5.0018544071666415
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8615745948046698,
+          "routeMs": 5.131399999999985,
+          "endpoint": [
+            -1.755485592327838,
+            2.9525676603059874,
+            5.1026732536532435
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.200599999999895,
+          "endpoint": [
+            -1.7271197157446398,
+            2.94207763671875,
+            4.996809790479311
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8615745948046698,
+          "routeMs": 3.9232999999999265,
+          "endpoint": [
+            -1.7541202481344738,
+            2.948851084269055,
+            5.097577655862078
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.9675999999999476,
+          "endpoint": [
+            -1.7284714167121347,
+            2.9448577880859377,
+            5.0018544071666415
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8615745948046698,
+          "routeMs": 3.5107000000000426,
+          "endpoint": [
+            -1.755485592327838,
+            2.9525676603059874,
+            5.1026732536532435
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.1884999999999764,
+          "endpoint": [
+            -1.0025552466533767,
+            2.9420867919921876,
+            -5.190475857338752
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8616106526232894,
+          "routeMs": 6.775900000000092,
+          "endpoint": [
+            -0.9777569123635987,
+            2.948937323845896,
+            -5.097926726629162
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.4139999999999873,
+          "endpoint": [
+            -1.0039207353083157,
+            2.944866943359375,
+            -5.195571930376144
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8616106526232894,
+          "routeMs": 3.3742999999999483,
+          "endpoint": [
+            -0.9791087442914544,
+            2.9517754332606985,
+            -5.102971749979291
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.4890000000000327,
+          "endpoint": [
+            -1.0025552466533767,
+            2.9420867919921876,
+            -5.190475857338752
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8616106526232894,
+          "routeMs": 4.203899999999976,
+          "endpoint": [
+            -0.9777569123635987,
+            2.948937323845896,
+            -5.097926726629162
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 2.2740000000001146,
+          "endpoint": [
+            -1.0039207353083157,
+            2.944866943359375,
+            -5.195571930376144
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8616106526232894,
+          "routeMs": 4.777299999999968,
+          "endpoint": [
+            -0.9791087442914544,
+            2.9517754332606985,
+            -5.102971749979291
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 2.7409999999999854,
+          "endpoint": [
+            -1.0027016254079355,
+            2.94207763671875,
+            5.191022150287915
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8615542566944845,
+          "routeMs": 3.9614999999998872,
+          "endpoint": [
+            -0.9782653215132373,
+            2.948654079982954,
+            5.099822766209503
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 3.055900000000065,
+          "endpoint": [
+            -1.0040548522550121,
+            2.9448577880859377,
+            5.196072461635371
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8615542566944845,
+          "routeMs": 19.937799999999925,
+          "endpoint": [
+            -0.9796737361370458,
+            2.951271536819022,
+            5.1050792337780075
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 4.442800000000034,
+          "endpoint": [
+            -1.0027016254079355,
+            2.94207763671875,
+            5.191022150287915
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8615542566944845,
+          "routeMs": 6.675999999999931,
+          "endpoint": [
+            -0.9782653215132373,
+            2.948654079982954,
+            5.099822766209503
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 15,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 14.99999999999997,
+          "routeMs": 2.6152000000001863,
+          "endpoint": [
+            -1.0040548522550121,
+            2.9448577880859377,
+            5.196072461635371
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 1.8615542566944845,
+          "routeMs": 4.08380000000011,
+          "endpoint": [
+            -0.9796737361370458,
+            2.951271536819022,
+            5.1050792337780075
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.0140999999998712,
+          "endpoint": [
+            -2.970580366803496,
+            2.797247314453125,
+            -4.395196123270248
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.358254446582382,
+          "routeMs": 0.9076999999999771,
+          "endpoint": [
+            -3.0769852442998014,
+            2.815676374644182,
+            -4.579497500221203
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.9584999999999582,
+          "endpoint": [
+            -2.9755371774785875,
+            2.8026214599609376,
+            -4.403781571203005
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.358254446582382,
+          "routeMs": 1.0666000000001077,
+          "endpoint": [
+            -3.081929911204078,
+            2.8213009984087476,
+            -4.588061862241079
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.9185999999999694,
+          "endpoint": [
+            -2.970580366803496,
+            2.797247314453125,
+            -4.395196123270248
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.358254446582382,
+          "routeMs": 4.427999999999884,
+          "endpoint": [
+            -3.0769852442998014,
+            2.815676374644182,
+            -4.579497500221203
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.8863000000001193,
+          "endpoint": [
+            -2.9755371774785875,
+            2.8026214599609376,
+            -4.403781571203005
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.358254446582382,
+          "routeMs": 1.1316000000001623,
+          "endpoint": [
+            -3.081929911204078,
+            2.8213009984087476,
+            -4.588061862241079
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.3741999999999734,
+          "endpoint": [
+            -2.9706110193027833,
+            2.797247314453125,
+            4.395249214956393
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.363714632550945,
+          "routeMs": 1.0285999999998694,
+          "endpoint": [
+            -3.07708504663325,
+            2.8162819651407185,
+            4.579668973829877
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.6027000000001408,
+          "endpoint": [
+            -2.9755769305789173,
+            2.8026214599609376,
+            4.403850425592536
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.363714632550945,
+          "routeMs": 1.4709000000000287,
+          "endpoint": [
+            -3.082097701950647,
+            2.8214554257486117,
+            4.5883511850206204
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.0009999999999764,
+          "endpoint": [
+            -2.9706110193027833,
+            2.797247314453125,
+            4.395249214956393
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.363714632550945,
+          "routeMs": 1.156099999999924,
+          "endpoint": [
+            -3.07708504663325,
+            2.8162819651407185,
+            4.579668973829877
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.7461000000000695,
+          "endpoint": [
+            -2.9755769305789173,
+            2.8026214599609376,
+            4.403850425592536
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.363714632550945,
+          "routeMs": 0.930599999999913,
+          "endpoint": [
+            -3.082097701950647,
+            2.8214554257486117,
+            4.5883511850206204
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.8541999999999916,
+          "endpoint": [
+            -2.320848107015226,
+            2.797247314453125,
+            -4.769826838000423
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.364022032638636,
+          "routeMs": 1.97199999999998,
+          "endpoint": [
+            -2.226797999671122,
+            2.8161228416947717,
+            -4.606926218962296
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.5236999999999625,
+          "endpoint": [
+            -2.3258077650742117,
+            2.8026214599609376,
+            -4.778417217746754
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.364022032638636,
+          "routeMs": 1.9478999999998905,
+          "endpoint": [
+            -2.231723870939005,
+            2.8211891195777414,
+            -4.615457968854849
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.9195000000001983,
+          "endpoint": [
+            -2.320848107015226,
+            2.797247314453125,
+            -4.769826838000423
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.364022032638636,
+          "routeMs": 7.365400000000136,
+          "endpoint": [
+            -2.226797999671122,
+            2.8161228416947717,
+            -4.606926218962296
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.1097999999999502,
+          "endpoint": [
+            -2.3258077650742117,
+            2.8026214599609376,
+            -4.778417217746754
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.364022032638636,
+          "routeMs": 0.925899999999956,
+          "endpoint": [
+            -2.231723870939005,
+            2.8211891195777414,
+            -4.615457968854849
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.7563999999999851,
+          "endpoint": [
+            -2.320923239875636,
+            2.797247314453125,
+            4.769956971931971
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.363455507140936,
+          "routeMs": 1.2918999999999414,
+          "endpoint": [
+            -2.226952929019516,
+            2.815955292021519,
+            4.607193265396624
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.9365999999999985,
+          "endpoint": [
+            -2.325888388173592,
+            2.802581787109375,
+            4.778556861051145
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.363455507140936,
+          "routeMs": 2.0335000000000036,
+          "endpoint": [
+            -2.231910813375814,
+            2.821205014077397,
+            4.61578064738501
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.9248999999999796,
+          "endpoint": [
+            -2.320923239875636,
+            2.797247314453125,
+            4.769956971931971
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.363455507140936,
+          "routeMs": 1.2838999999999032,
+          "endpoint": [
+            -2.226952929019516,
+            2.815955292021519,
+            4.607193265396624
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 0.9864000000000033,
+          "endpoint": [
+            -2.325888388173592,
+            2.802581787109375,
+            4.778556861051145
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 7.363455507140936,
+          "routeMs": 1.5855999999998858,
+          "endpoint": [
+            -2.231910813375814,
+            2.821205014077397,
+            4.61578064738501
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.081899999999905,
+          "endpoint": [
+            -2.9442696499757774,
+            2.802093505859375,
+            -4.349624624941082
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.679189848940157,
+          "routeMs": 2.28430000000003,
+          "endpoint": [
+            -3.0544386163769515,
+            2.8290247633160575,
+            -4.540445595119476
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.6757000000000062,
+          "endpoint": [
+            -2.9460826079502085,
+            2.8036163330078123,
+            -4.352764760264783
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.679189848940157,
+          "routeMs": 1.4907000000000608,
+          "endpoint": [
+            -3.0544386163769515,
+            2.8290247633160575,
+            -4.540445595119476
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.1883000000000266,
+          "endpoint": [
+            -2.9442696499757774,
+            2.802093505859375,
+            -4.349624624941082
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.679189848940157,
+          "routeMs": 1.9488999999998668,
+          "endpoint": [
+            -3.0544386163769515,
+            2.8290247633160575,
+            -4.540445595119476
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.881399999999985,
+          "endpoint": [
+            -2.9460826079502085,
+            2.8036163330078123,
+            -4.352764760264783
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.679189848940157,
+          "routeMs": 3.114599999999882,
+          "endpoint": [
+            -3.0544386163769515,
+            2.8290247633160575,
+            -4.540445595119476
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.8699999999998909,
+          "endpoint": [
+            -2.944408376769297,
+            2.8020355224609377,
+            4.349864906795828
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.681920543042396,
+          "routeMs": 1.6199000000001433,
+          "endpoint": [
+            -3.054563021314077,
+            2.830017927899359,
+            4.540659681687717
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.8558000000000447,
+          "endpoint": [
+            -2.9462158445047573,
+            2.8035491943359374,
+            4.352995532746688
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.681920543042396,
+          "routeMs": 1.5139999999998963,
+          "endpoint": [
+            -3.054563021314077,
+            2.830017927899359,
+            4.540659681687717
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.2351999999998498,
+          "endpoint": [
+            -2.944408376769297,
+            2.8020355224609377,
+            4.349864906795828
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.681920543042396,
+          "routeMs": 3.070500000000038,
+          "endpoint": [
+            -3.054563021314077,
+            2.830017927899359,
+            4.540659681687717
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 6.314399999999978,
+          "endpoint": [
+            -2.9462158445047573,
+            2.8035491943359374,
+            4.352995532746688
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.681920543042396,
+          "routeMs": 1.6651999999999134,
+          "endpoint": [
+            -3.054563021314077,
+            2.830017927899359,
+            4.540659681687717
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.7704000000001088,
+          "endpoint": [
+            -2.294379549822001,
+            2.80206298828125,
+            -4.723981952138715
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.682072947675921,
+          "routeMs": 1.9355000000000473,
+          "endpoint": [
+            -2.201177720908846,
+            2.8296573890946424,
+            -4.562550594441955
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.7282000000000153,
+          "endpoint": [
+            -2.296192507796432,
+            2.8035888671875,
+            -4.727122087462417
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.682072947675921,
+          "routeMs": 2.1554000000000997,
+          "endpoint": [
+            -2.201177720908846,
+            2.8296573890946424,
+            -4.562550594441955
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.3111999999998716,
+          "endpoint": [
+            -2.294379549822001,
+            2.80206298828125,
+            -4.723981952138715
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.682072947675921,
+          "routeMs": 3.366899999999987,
+          "endpoint": [
+            -2.201177720908846,
+            2.8296573890946424,
+            -4.562550594441955
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.2153000000000702,
+          "endpoint": [
+            -2.296192507796432,
+            2.8035888671875,
+            -4.727122087462417
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.682072947675921,
+          "routeMs": 1.9470000000001164,
+          "endpoint": [
+            -2.201177720908846,
+            2.8296573890946424,
+            -4.562550594441955
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.021299999999883,
+          "endpoint": [
+            -2.294465663160352,
+            2.8020355224609377,
+            4.724131104815948
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.681789650020845,
+          "routeMs": 2.3167000000000826,
+          "endpoint": [
+            -2.201520025890239,
+            2.8296119082324567,
+            4.563142184992739
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.4626000000000658,
+          "endpoint": [
+            -2.2962765367290667,
+            2.803558349609375,
+            4.727267629843046
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.681789650020845,
+          "routeMs": 2.169800000000123,
+          "endpoint": [
+            -2.201520025890239,
+            2.8296119082324567,
+            4.563142184992739
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.8079999999999927,
+          "endpoint": [
+            -2.294465663160352,
+            2.8020355224609377,
+            4.724131104815948
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.681789650020845,
+          "routeMs": 3.2368999999998778,
+          "endpoint": [
+            -2.201520025890239,
+            2.8296119082324567,
+            4.563142184992739
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.4786000000001422,
+          "endpoint": [
+            -2.2962765367290667,
+            2.803558349609375,
+            4.727267629843046
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 3.681789650020845,
+          "routeMs": 1.7018000000000484,
+          "endpoint": [
+            -2.201520025890239,
+            2.8296119082324567,
+            4.563142184992739
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 5.979199999999992,
+          "endpoint": [
+            -2.930712674452826,
+            2.7910797119140627,
+            -4.326143254538362
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.6791898489400574,
+          "routeMs": 2.863200000000006,
+          "endpoint": [
+            -3.0413239539434276,
+            2.81777293226137,
+            -4.5177303334604995
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 4.112500000000182,
+          "endpoint": [
+            -2.9325659439769467,
+            2.792645263671875,
+            -4.329353211514259
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.6791898489400574,
+          "routeMs": 3.407600000000002,
+          "endpoint": [
+            -3.0413239539434276,
+            2.81777293226137,
+            -4.5177303334604995
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 7.664299999999912,
+          "endpoint": [
+            -2.930712674452826,
+            2.7910797119140627,
+            -4.326143254538362
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.6791898489400574,
+          "routeMs": 8.171199999999999,
+          "endpoint": [
+            -3.0413239539434276,
+            2.81777293226137,
+            -4.5177303334604995
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 7.646200000000135,
+          "endpoint": [
+            -2.9325659439769467,
+            2.792645263671875,
+            -4.329353211514259
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.6791898489400574,
+          "routeMs": 3.2618999999999687,
+          "endpoint": [
+            -3.0413239539434276,
+            2.81777293226137,
+            -4.5177303334604995
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 3.439999999999827,
+          "endpoint": [
+            -2.9309464106569205,
+            2.7910614013671875,
+            4.326548097519422
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.681920543042396,
+          "routeMs": 3.3313000000000557,
+          "endpoint": [
+            -3.0416302423138553,
+            2.8190071858725485,
+            4.518259451376273
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.7690999999999804,
+          "endpoint": [
+            -2.9328174723254907,
+            2.7926239013671874,
+            4.32978887139348
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.681920543042396,
+          "routeMs": 4.527900000000045,
+          "endpoint": [
+            -3.0416302423138553,
+            2.8190071858725485,
+            4.518259451376273
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.633299999999963,
+          "endpoint": [
+            -2.9309464106569205,
+            2.7910614013671875,
+            4.326548097519422
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.681920543042396,
+          "routeMs": 4.233699999999999,
+          "endpoint": [
+            -3.0416302423138553,
+            2.8190071858725485,
+            4.518259451376273
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 3.7653999999999996,
+          "endpoint": [
+            -2.9328174723254907,
+            2.7926239013671874,
+            4.32978887139348
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.681920543042396,
+          "routeMs": 2.9099999999998545,
+          "endpoint": [
+            -3.0416302423138553,
+            2.8190071858725485,
+            4.518259451376273
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.4713999999999032,
+          "endpoint": [
+            -2.280423981534122,
+            2.7910797119140627,
+            -4.699810198815611
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.6820729476758216,
+          "routeMs": 5.114100000000008,
+          "endpoint": [
+            -2.1870868338194382,
+            2.8183201094211734,
+            -4.538144462079386
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 3.4375,
+          "endpoint": [
+            -2.2822780140364216,
+            2.792645263671875,
+            -4.703021477308478
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.6820729476758216,
+          "routeMs": 4.057100000000219,
+          "endpoint": [
+            -2.1870868338194382,
+            2.8183201094211734,
+            -4.538144462079386
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 3.236499999999978,
+          "endpoint": [
+            -2.280423981534122,
+            2.7910797119140627,
+            -4.699810198815611
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.6820729476758216,
+          "routeMs": 2.6381999999998698,
+          "endpoint": [
+            -2.1870868338194382,
+            2.8183201094211734,
+            -4.538144462079386
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 1.894800000000032,
+          "endpoint": [
+            -2.2822780140364216,
+            2.792645263671875,
+            -4.703021477308478
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.6820729476758216,
+          "routeMs": 3.010200000000168,
+          "endpoint": [
+            -2.1870868338194382,
+            2.8183201094211734,
+            -4.538144462079386
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.8718999999998687,
+          "endpoint": [
+            -2.2805969711890013,
+            2.7910614013671875,
+            4.700109825687046
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.681789650020845,
+          "routeMs": 2.547599999999875,
+          "endpoint": [
+            -2.1876848359466687,
+            2.8186957705371443,
+            4.53917893307811
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.1440000000000055,
+          "endpoint": [
+            -2.282470117263288,
+            2.7926239013671874,
+            4.703354209857708
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.681789650020845,
+          "routeMs": 3.36200000000008,
+          "endpoint": [
+            -2.1876848359466687,
+            2.8186957705371443,
+            4.53917893307811
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 2.4990999999999985,
+          "endpoint": [
+            -2.2805969711890013,
+            2.7910614013671875,
+            4.700109825687046
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.681789650020845,
+          "routeMs": 3.4371000000001004,
+          "endpoint": [
+            -2.1876848359466687,
+            2.8186957705371443,
+            4.53917893307811
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 30,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 29.999999999999993,
+          "routeMs": 3.1715999999998985,
+          "endpoint": [
+            -2.282470117263288,
+            2.7926239013671874,
+            4.703354209857708
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 3.681789650020845,
+          "routeMs": 3.2479000000000724,
+          "endpoint": [
+            -2.1876848359466687,
+            2.8186957705371443,
+            4.53917893307811
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 0.9544000000000779,
+          "endpoint": [
+            -4.361609763427312,
+            1.7808837890625,
+            -2.0851638691226397
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 24.899791792036748,
+          "routeMs": 4.148799999999937,
+          "endpoint": [
+            -4.78292753026877,
+            1.819640194611719,
+            -2.328415463165628
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.0664999999999054,
+          "endpoint": [
+            -4.36732652904358,
+            1.7843170166015625,
+            -2.0884644452900867
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 24.899791792036748,
+          "routeMs": 5.342600000000175,
+          "endpoint": [
+            -4.788495641961722,
+            1.8231237716201811,
+            -2.331630384795174
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 2.202099999999973,
+          "endpoint": [
+            -4.361609763427312,
+            1.7808837890625,
+            -2.0851638691226397
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 24.899791792036748,
+          "routeMs": 1.3200999999999112,
+          "endpoint": [
+            -4.78292753026877,
+            1.819640194611719,
+            -2.328415463165628
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 0.6718000000000757,
+          "endpoint": [
+            -4.36732652904358,
+            1.7843170166015625,
+            -2.0884644452900867
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 24.899791792036748,
+          "routeMs": 1.1715999999998985,
+          "endpoint": [
+            -4.788495641961722,
+            1.8231237716201811,
+            -2.331630384795174
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.0789999999999509,
+          "endpoint": [
+            -4.361717622570876,
+            1.7808837890625,
+            2.085226141628211
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 24.929881881088072,
+          "routeMs": 1.2407000000000608,
+          "endpoint": [
+            -4.7831236352406865,
+            1.8198868025040933,
+            2.328527874950498
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 0.6961999999998625,
+          "endpoint": [
+            -4.367404892805952,
+            1.7843170166015625,
+            2.088509688629387
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 24.929881881088072,
+          "routeMs": 1.1760999999999058,
+          "endpoint": [
+            -4.788896016552223,
+            1.8234916028505592,
+            2.3318605926452336
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.9257000000000062,
+          "endpoint": [
+            -4.361717622570876,
+            1.7808837890625,
+            2.085226141628211
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 24.929881881088072,
+          "routeMs": 2.1410000000000764,
+          "endpoint": [
+            -4.7831236352406865,
+            1.8198868025040933,
+            2.328527874950498
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 0.6602000000000317,
+          "endpoint": [
+            -4.367404892805952,
+            1.7843170166015625,
+            2.088509688629387
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 24.929881881088072,
+          "routeMs": 1.1023000000000138,
+          "endpoint": [
+            -4.788896016552223,
+            1.8234916028505592,
+            2.3318605926452336
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.7307000000000698,
+          "endpoint": [
+            -3.85269775390625,
+            2.1499816894531247,
+            -2.6403778076171873
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 13.8976536100436,
+          "routeMs": 1.0226999999999862,
+          "endpoint": [
+            -3.4884277172212195,
+            1.8370619263765604,
+            -2.4470533545567115
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.7695999999998548,
+          "endpoint": [
+            -3.8545074462890625,
+            2.15089111328125,
+            -2.64141845703125
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 13.8976536100436,
+          "routeMs": 1.2121999999999389,
+          "endpoint": [
+            -3.494037985774141,
+            1.8405132872692418,
+            -2.4502925590190188
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.9219000000000506,
+          "endpoint": [
+            -3.85269775390625,
+            2.1499816894531247,
+            -2.6403778076171873
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 13.8976536100436,
+          "routeMs": 0.959999999999809,
+          "endpoint": [
+            -3.4884277172212195,
+            1.8370619263765604,
+            -2.4470533545567115
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.6379000000001724,
+          "endpoint": [
+            -3.8545074462890625,
+            2.15089111328125,
+            -2.64141845703125
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 13.8976536100436,
+          "routeMs": 1.3120000000001255,
+          "endpoint": [
+            -3.494037985774141,
+            1.8405132872692418,
+            -2.4502925590190188
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.56899999999996,
+          "endpoint": [
+            -3.852957153320313,
+            2.1499359130859372,
+            2.640573120117187
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 13.880640453209956,
+          "routeMs": 5.2789000000000215,
+          "endpoint": [
+            -3.4841534620251267,
+            1.8456136126890368,
+            2.444584587610799
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.7154000000000451,
+          "endpoint": [
+            -3.8547546386718756,
+            2.1508575439453117,
+            2.641616821289062
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 13.880640453209956,
+          "routeMs": 1.1306999999999334,
+          "endpoint": [
+            -3.4898752152416668,
+            1.8492764255619658,
+            2.447888137510726
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.8160000000000309,
+          "endpoint": [
+            -3.852957153320313,
+            2.1499359130859372,
+            2.640573120117187
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 13.880640453209956,
+          "routeMs": 1.0912999999998192,
+          "endpoint": [
+            -3.4841534620251267,
+            1.8456136126890368,
+            2.444584587610799
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 1.3169000000000324,
+          "endpoint": [
+            -3.8547546386718756,
+            2.1508575439453117,
+            2.641616821289062
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 13.880640453209956,
+          "routeMs": 1.3524999999999636,
+          "endpoint": [
+            -3.4898752152416668,
+            1.8492764255619658,
+            2.447888137510726
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 2.0009999999999764,
+          "endpoint": [
+            -4.617087830209669,
+            1.8389678955078126,
+            -2.2326641997514787
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 12.450141262779297,
+          "routeMs": 3.180599999999913,
+          "endpoint": [
+            -5.0646784134883935,
+            1.9076732553161342,
+            -2.4910847388742847
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.7472000000000207,
+          "endpoint": [
+            -4.628286624409393,
+            1.8492767333984375,
+            -2.2391298265972885
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 12.450141262779297,
+          "routeMs": 2.0299999999999727,
+          "endpoint": [
+            -5.077131040641333,
+            1.918239396875976,
+            -2.4982740998902093
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.7726999999999862,
+          "endpoint": [
+            -4.617087830209669,
+            1.8389678955078126,
+            -2.2326641997514787
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 12.450141262779297,
+          "routeMs": 3.447300000000041,
+          "endpoint": [
+            -5.0646784134883935,
+            1.9076732553161342,
+            -2.4910847388742847
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.4138000000000375,
+          "endpoint": [
+            -4.628286624409393,
+            1.8492767333984375,
+            -2.2391298265972885
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 12.450141262779297,
+          "routeMs": 2.264599999999973,
+          "endpoint": [
+            -5.077131040641333,
+            1.918239396875976,
+            -2.4982740998902093
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 2.590900000000147,
+          "endpoint": [
+            -4.6172700885646965,
+            1.8389617919921875,
+            2.2327694266618163
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 12.46518909108174,
+          "routeMs": 1.5850000000000364,
+          "endpoint": [
+            -5.065441571132724,
+            1.9056103932525217,
+            2.491524019498107
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.6807000000001153,
+          "endpoint": [
+            -4.628531838077714,
+            1.8492767333984375,
+            2.2392714007747023
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 12.46518909108174,
+          "routeMs": 2.0622000000000753,
+          "endpoint": [
+            -5.0774311035739474,
+            1.9185444357887338,
+            2.4984461584198696
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 5.662299999999959,
+          "endpoint": [
+            -4.6172700885646965,
+            1.8389617919921875,
+            2.2327694266618163
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 12.46518909108174,
+          "routeMs": 2.3868999999999687,
+          "endpoint": [
+            -5.065441571132724,
+            1.9056103932525217,
+            2.491524019498107
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 6.172900000000027,
+          "endpoint": [
+            -4.628531838077714,
+            1.8492767333984375,
+            2.2392714007747023
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 12.46518909108174,
+          "routeMs": 3.144600000000082,
+          "endpoint": [
+            -5.0774311035739474,
+            1.9185444357887338,
+            2.4984461584198696
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.7193999999999505,
+          "endpoint": [
+            -3.9244044716710675,
+            1.8593841552734376,
+            -2.698768680020482
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 6.948954285307689,
+          "routeMs": 3.3015000000000327,
+          "endpoint": [
+            -3.5900414623260897,
+            1.9557844360616816,
+            -2.5057199934112115
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 2.251500000000078,
+          "endpoint": [
+            -3.9357111250143557,
+            1.8696929931640625,
+            -2.705296579371863
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 6.948954285307689,
+          "routeMs": 4.077399999999898,
+          "endpoint": [
+            -3.6061763275246057,
+            1.9674553660432577,
+            -2.5150355482772957
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 4.96510000000012,
+          "endpoint": [
+            -3.9244044716710675,
+            1.8593841552734376,
+            -2.698768680020482
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 6.948954285307689,
+          "routeMs": 1.740199999999959,
+          "endpoint": [
+            -3.5900414623260897,
+            1.9557844360616816,
+            -2.5057199934112115
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 3.7750999999998385,
+          "endpoint": [
+            -3.9357111250143557,
+            1.8696929931640625,
+            -2.705296579371863
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 6.948954285307689,
+          "routeMs": 2.7474999999999454,
+          "endpoint": [
+            -3.6061763275246057,
+            1.9674553660432577,
+            -2.5150355482772957
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.758100000000013,
+          "endpoint": [
+            -3.924618868441226,
+            1.8593780517578125,
+            2.698892462053447
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 6.9404474291948794,
+          "routeMs": 1.8566000000000713,
+          "endpoint": [
+            -3.590667957885905,
+            1.9563307626047948,
+            2.506080818552559
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.4078999999999269,
+          "endpoint": [
+            -3.935875686140669,
+            1.8696929931640625,
+            2.7053915887824385
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 6.9404474291948794,
+          "routeMs": 2.429399999999987,
+          "endpoint": [
+            -3.60652216778985,
+            1.967902630183973,
+            2.5152339228295424
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.2454999999999927,
+          "endpoint": [
+            -3.924618868441226,
+            1.8593780517578125,
+            2.698892462053447
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 6.9404474291948794,
+          "routeMs": 3.211900000000014,
+          "endpoint": [
+            -3.590667957885905,
+            1.9563307626047948,
+            2.506080818552559
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.4092000000000553,
+          "endpoint": [
+            -3.935875686140669,
+            1.8696929931640625,
+            2.7053915887824385
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 6.9404474291948794,
+          "routeMs": 1.357300000000123,
+          "endpoint": [
+            -3.60652216778985,
+            1.967902630183973,
+            2.5152339228295424
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 3.3975000000000364,
+          "endpoint": [
+            -4.725589880164782,
+            1.893121337890625,
+            -2.2953078875006896
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.225100758590021,
+          "routeMs": 3.1487999999999374,
+          "endpoint": [
+            -5.197781815578011,
+            1.978432872842912,
+            -2.5679320350011583
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 2.3681000000001404,
+          "endpoint": [
+            -4.737194838862536,
+            1.9022796630859375,
+            -2.3020080135287726
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.225100758590021,
+          "routeMs": 3.0850000000000364,
+          "endpoint": [
+            -5.2086986402449655,
+            1.9870235516111314,
+            -2.574234989703982
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 3.5679999999999836,
+          "endpoint": [
+            -4.725589880164782,
+            1.893121337890625,
+            -2.2953078875006896
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.225100758590021,
+          "routeMs": 3.5394000000001142,
+          "endpoint": [
+            -5.197781815578011,
+            1.978432872842912,
+            -2.5679320350011583
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 2.0679999999999836,
+          "endpoint": [
+            -4.737194838862536,
+            1.9022796630859375,
+            -2.3020080135287726
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.225100758590021,
+          "routeMs": 2.846900000000005,
+          "endpoint": [
+            -5.2086986402449655,
+            1.9870235516111314,
+            -2.574234989703982
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 4.771099999999933,
+          "endpoint": [
+            -4.725943920239331,
+            1.893121337890625,
+            2.295512292633035
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.232625013215542,
+          "routeMs": 3.5317999999999756,
+          "endpoint": [
+            -5.198178786516031,
+            1.9779588945490525,
+            2.568159870708138
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 2.345399999999927,
+          "endpoint": [
+            -4.737467259132414,
+            1.9022705078125,
+            2.302165295444919
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.232625013215542,
+          "routeMs": 4.8460999999999785,
+          "endpoint": [
+            -5.208897648770988,
+            1.9885642346864967,
+            2.5743486480668207
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 7.880200000000059,
+          "endpoint": [
+            -4.725943920239331,
+            1.893121337890625,
+            2.295512292633035
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.232625013215542,
+          "routeMs": 2.2851000000000568,
+          "endpoint": [
+            -5.198178786516031,
+            1.9779588945490525,
+            2.568159870708138
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 11.974099999999908,
+          "endpoint": [
+            -4.737467259132414,
+            1.9022705078125,
+            2.302165295444919
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.232625013215542,
+          "routeMs": 10.05600000000004,
+          "endpoint": [
+            -5.208897648770988,
+            1.9885642346864967,
+            2.5743486480668207
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 3.633100000000013,
+          "endpoint": [
+            -3.9004008897708804,
+            1.849786376953125,
+            -2.684910205548894
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.948954285307638,
+          "routeMs": 5.182299999999941,
+          "endpoint": [
+            -3.557493720559042,
+            1.9462049682882443,
+            -2.4869285459404926
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 17.93470000000002,
+          "endpoint": [
+            -3.911912430511486,
+            1.8599151611328124,
+            -2.6915563966942697
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.948954285307638,
+          "routeMs": 7.160699999999906,
+          "endpoint": [
+            -3.5683423892128676,
+            1.9535635571131438,
+            -2.4931921024380252
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 9.67509999999993,
+          "endpoint": [
+            -3.9004008897708804,
+            1.849786376953125,
+            -2.684910205548894
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.948954285307638,
+          "routeMs": 8.795000000000073,
+          "endpoint": [
+            -3.557493720559042,
+            1.9462049682882443,
+            -2.4869285459404926
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 3.988499999999931,
+          "endpoint": [
+            -3.911912430511486,
+            1.8599151611328124,
+            -2.6915563966942697
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.948954285307638,
+          "routeMs": 14.68119999999999,
+          "endpoint": [
+            -3.5683423892128676,
+            1.9535635571131438,
+            -2.4931921024380252
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 5.193899999999985,
+          "endpoint": [
+            -3.900675598820393,
+            1.849725341796875,
+            2.685068808892578
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.9404474291948794,
+          "routeMs": 9.060199999999895,
+          "endpoint": [
+            -3.5585676638586565,
+            1.9472212655344823,
+            2.487547705154861
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 4.84940000000006,
+          "endpoint": [
+            -3.912183529264394,
+            1.8599151611328124,
+            2.691712915632238
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.9404474291948794,
+          "routeMs": 2.666800000000194,
+          "endpoint": [
+            -3.5693266729098365,
+            1.95499863997254,
+            2.4937592696250834
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 1.9665999999997439,
+          "endpoint": [
+            -3.900675598820393,
+            1.849725341796875,
+            2.685068808892578
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.9404474291948794,
+          "routeMs": 3.3111000000003514,
+          "endpoint": [
+            -3.5585676638586565,
+            1.9472212655344823,
+            2.487547705154861
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 60,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 59.999999999999986,
+          "routeMs": 2.7073999999997795,
+          "endpoint": [
+            -3.912183529264394,
+            1.8599151611328124,
+            2.691712915632238
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 6.9404474291948794,
+          "routeMs": 2.816100000000006,
+          "endpoint": [
+            -3.5693266729098365,
+            1.95499863997254,
+            2.4937592696250834
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 0.7055999999997766,
+          "endpoint": [
+            -0.375,
+            -0.4567596435546875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 34.37323316503633,
+          "routeMs": 1.4375,
+          "endpoint": [
+            -0.20743106317943383,
+            -0.3705667702346121,
+            0.37499359424950063
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 0.9272000000000844,
+          "endpoint": [
+            -0.375,
+            -0.4567596435546875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 34.37323316503633,
+          "routeMs": 1.3557999999998174,
+          "endpoint": [
+            -0.21825771033726765,
+            -0.3721233828508619,
+            0.374993304371289
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 0.9601999999999862,
+          "endpoint": [
+            -0.375,
+            -0.4567596435546875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 34.37323316503633,
+          "routeMs": 1.2474999999999454,
+          "endpoint": [
+            -0.20743106317943383,
+            -0.3705667702346121,
+            0.37499359424950063
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 1.1015999999999622,
+          "endpoint": [
+            -0.375,
+            -0.4567596435546875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 34.37323316503633,
+          "routeMs": 0.8359000000000378,
+          "endpoint": [
+            -0.21825771033726765,
+            -0.3721233828508619,
+            0.374993304371289
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 0.5518999999999323,
+          "endpoint": [
+            -0.375,
+            -0.4567596435546875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 34.39780064748235,
+          "routeMs": 0.8294999999998254,
+          "endpoint": [
+            -0.20717148501652066,
+            -0.37035583091382107,
+            -0.3749926364082598
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 0.6625000000003638,
+          "endpoint": [
+            -0.375,
+            -0.4567596435546875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 34.39780064748235,
+          "routeMs": 1.6966000000002168,
+          "endpoint": [
+            -0.21795326062064949,
+            -0.37204267534845414,
+            -0.3749926182287565
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 2.1368999999999687,
+          "endpoint": [
+            -0.375,
+            -0.4567596435546875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 34.39780064748235,
+          "routeMs": 0.9139000000000124,
+          "endpoint": [
+            -0.20717148501652066,
+            -0.37035583091382107,
+            -0.3749926364082598
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 0.5298999999999978,
+          "endpoint": [
+            -0.375,
+            -0.4567596435546875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 21,
+          "frames": 21,
+          "touched": true,
+          "maxUpDegrees": 34.39780064748235,
+          "routeMs": 5.489399999999932,
+          "endpoint": [
+            -0.21795326062064949,
+            -0.37204267534845414,
+            -0.3749926182287565
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 3.188000000000102,
+          "endpoint": [
+            0.375,
+            9.480939575195313,
+            -0.1992828369140625
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 2.4284999999999854,
+          "endpoint": [
+            0.37499999999999994,
+            9.480939575195313,
+            -0.1992828369140625
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.5392000000001644,
+          "endpoint": [
+            0.375,
+            9.480939575195313,
+            -0.1992828369140625
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.7211000000002059,
+          "endpoint": [
+            0.37499999999999994,
+            9.480939575195313,
+            -0.1992828369140625
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.3681000000001404,
+          "endpoint": [
+            0.375,
+            9.480939575195313,
+            -0.1992828369140625
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 3.2763000000004467,
+          "endpoint": [
+            0.37499999999999994,
+            9.480939575195313,
+            -0.1992828369140625
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.19650000000001455,
+          "endpoint": [
+            0.375,
+            9.480939575195313,
+            -0.1992828369140625
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 2.503400000000056,
+          "endpoint": [
+            0.37499999999999994,
+            9.480939575195313,
+            -0.1992828369140625
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.33130000000028303,
+          "endpoint": [
+            0.375,
+            9.480939575195313,
+            0.1992828369140625
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.22280000000000655,
+          "endpoint": [
+            0.3750000000000001,
+            9.480939575195313,
+            0.1992828369140625
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.1269999999999527,
+          "endpoint": [
+            0.375,
+            9.480939575195313,
+            0.1992828369140625
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.1463000000003376,
+          "endpoint": [
+            0.3750000000000001,
+            9.480939575195313,
+            0.1992828369140625
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.11120000000028085,
+          "endpoint": [
+            0.375,
+            9.480939575195313,
+            0.1992828369140625
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.15210000000024593,
+          "endpoint": [
+            0.3750000000000001,
+            9.480939575195313,
+            0.1992828369140625
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 30,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.11239999999997963,
+          "endpoint": [
+            0.375,
+            9.480939575195313,
+            0.1992828369140625
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 2,
+          "frames": 21,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.15430000000014843,
+          "endpoint": [
+            0.3750000000000001,
+            9.480939575195313,
+            0.1992828369140625
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 1.8587999999999738,
+          "endpoint": [
+            -0.375,
+            -1.159881591796875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 34.37739085144943,
+          "routeMs": 6.845100000000002,
+          "endpoint": [
+            -0.07276612700332341,
+            -1.0574429948065545,
+            0.3749960574268702
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 0.99770000000035,
+          "endpoint": [
+            -0.375,
+            -1.159881591796875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 34.37739085144943,
+          "routeMs": 1.8339000000000851,
+          "endpoint": [
+            -0.0891847284883659,
+            -1.0598625333201455,
+            0.37499625452855645
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 1.2867999999998574,
+          "endpoint": [
+            -0.375,
+            -1.159881591796875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 34.37739085144943,
+          "routeMs": 2.0399999999999636,
+          "endpoint": [
+            -0.07276612700332341,
+            -1.0574429948065545,
+            0.3749960574268702
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 1.469499999999698,
+          "endpoint": [
+            -0.375,
+            -1.159881591796875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 34.37739085144943,
+          "routeMs": 2.2687999999998283,
+          "endpoint": [
+            -0.0891847284883659,
+            -1.0598625333201455,
+            0.37499625452855645
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 1.6743999999998778,
+          "endpoint": [
+            -0.375,
+            -1.159881591796875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 34.396347820731314,
+          "routeMs": 2.6820999999999913,
+          "endpoint": [
+            -0.07282131717035858,
+            -1.0573856638038657,
+            -0.37499553778571687
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 8.187600000000202,
+          "endpoint": [
+            -0.375,
+            -1.159881591796875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 34.396347820731314,
+          "routeMs": 2.9497999999998683,
+          "endpoint": [
+            -0.08889497846422091,
+            -1.0597682862796631,
+            -0.3749955232792448
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 2.238799999999628,
+          "endpoint": [
+            -0.375,
+            -1.159881591796875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 34.396347820731314,
+          "routeMs": 3.436500000000251,
+          "endpoint": [
+            -0.07282131717035858,
+            -1.0573856638038657,
+            -0.37499553778571687
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 4.804299999999785,
+          "endpoint": [
+            -0.375,
+            -1.159881591796875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 42,
+          "frames": 42,
+          "touched": true,
+          "maxUpDegrees": 34.396347820731314,
+          "routeMs": 4.101900000000114,
+          "endpoint": [
+            -0.08889497846422091,
+            -1.0597682862796631,
+            -0.3749955232792448
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.2417000000000371,
+          "endpoint": [
+            0.375,
+            9.513755126953125,
+            -0.03272552490234373
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.6790999999998348,
+          "endpoint": [
+            0.37499999999999994,
+            9.513755126953125,
+            -0.03272552490234373
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.25480000000015934,
+          "endpoint": [
+            0.375,
+            9.513755126953125,
+            -0.03272552490234373
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.4938999999999396,
+          "endpoint": [
+            0.37499999999999994,
+            9.513755126953125,
+            -0.03272552490234373
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.19510000000036598,
+          "endpoint": [
+            0.375,
+            9.513755126953125,
+            -0.03272552490234373
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.2397000000000844,
+          "endpoint": [
+            0.37499999999999994,
+            9.513755126953125,
+            -0.03272552490234373
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.15259999999989304,
+          "endpoint": [
+            0.375,
+            9.513755126953125,
+            -0.03272552490234373
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.16609999999991487,
+          "endpoint": [
+            0.37499999999999994,
+            9.513755126953125,
+            -0.03272552490234373
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.19030000000020664,
+          "endpoint": [
+            0.375,
+            9.513755126953125,
+            0.032728576660156244
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.17309999999997672,
+          "endpoint": [
+            0.3750000000000001,
+            9.513755126953125,
+            0.032728576660156244
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.18670000000020082,
+          "endpoint": [
+            0.375,
+            9.513755126953125,
+            0.032728576660156244
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 2.1937000000002627,
+          "endpoint": [
+            0.3750000000000001,
+            9.513755126953125,
+            0.032728576660156244
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.3442000000000007,
+          "endpoint": [
+            0.375,
+            9.513755126953125,
+            0.032728576660156244
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.2747999999996864,
+          "endpoint": [
+            0.3750000000000001,
+            9.513755126953125,
+            0.032728576660156244
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 60,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 3.8343999999997322,
+          "endpoint": [
+            0.375,
+            9.513755126953125,
+            0.032728576660156244
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 4,
+          "frames": 42,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.5761999999999716,
+          "endpoint": [
+            0.3750000000000001,
+            9.513755126953125,
+            0.032728576660156244
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 3.9472999999998137,
+          "endpoint": [
+            -0.33765869140625,
+            -1.431854248046875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 25.783335257509687,
+          "routeMs": 2.942500000000109,
+          "endpoint": [
+            -0.13844450566901725,
+            -1.3304407371194695,
+            0.37499603522648345
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 3.099999999999909,
+          "endpoint": [
+            -0.33765869140625,
+            -1.431854248046875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 25.783335257509687,
+          "routeMs": 10.180399999999736,
+          "endpoint": [
+            -0.15325051940246784,
+            -1.3339268687119203,
+            0.3749962391921339
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 4.1370999999999185,
+          "endpoint": [
+            -0.33765869140625,
+            -1.431854248046875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 25.783335257509687,
+          "routeMs": 2.2572000000000116,
+          "endpoint": [
+            -0.13844450566901725,
+            -1.3304407371194695,
+            0.37499603522648345
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": -1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 3.1745999999998276,
+          "endpoint": [
+            -0.33765869140625,
+            -1.431854248046875,
+            0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 25.783335257509687,
+          "routeMs": 2.7294999999999163,
+          "endpoint": [
+            -0.15325051940246784,
+            -1.3339268687119203,
+            0.3749962391921339
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 2.2768999999998414,
+          "endpoint": [
+            -0.33765869140625,
+            -1.431854248046875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 25.797561232704307,
+          "routeMs": 2.848199999999906,
+          "endpoint": [
+            -0.13793555709428598,
+            -1.329678324153918,
+            -0.37499551450592133
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 1.8076999999998407,
+          "endpoint": [
+            -0.33765869140625,
+            -1.431854248046875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 25.797561232704307,
+          "routeMs": 2.908100000000104,
+          "endpoint": [
+            -0.15295201591038043,
+            -1.3320747042947112,
+            -0.37499550599986264
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 2.6075000000000728,
+          "endpoint": [
+            -0.33765869140625,
+            -1.431854248046875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 25.797561232704307,
+          "routeMs": 3.3976000000002387,
+          "endpoint": [
+            -0.13793555709428598,
+            -1.329678324153918,
+            -0.37499551450592133
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": -1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 90,
+          "routeMs": 2.6172999999998865,
+          "endpoint": [
+            -0.33765869140625,
+            -1.431854248046875,
+            -0.375
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 84,
+          "frames": 84,
+          "touched": true,
+          "maxUpDegrees": 25.797561232704307,
+          "routeMs": 3.306500000000142,
+          "endpoint": [
+            -0.15295201591038043,
+            -1.3320747042947112,
+            -0.37499550599986264
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.5201999999999316,
+          "endpoint": [
+            0.375,
+            9.51231851196289,
+            -0.03247146606445312
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 1.465599999999995,
+          "endpoint": [
+            0.37500000000000017,
+            9.51231851196289,
+            -0.03247146606445312
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.23630000000002838,
+          "endpoint": [
+            0.375,
+            9.51231851196289,
+            -0.03247146606445312
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.2450000000003456,
+          "endpoint": [
+            0.37500000000000017,
+            9.51231851196289,
+            -0.03247146606445312
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.1981999999998152,
+          "endpoint": [
+            0.375,
+            9.51231851196289,
+            -0.03247146606445312
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.2517000000002554,
+          "endpoint": [
+            0.37500000000000017,
+            9.51231851196289,
+            -0.03247146606445312
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": 1,
+      "sign": -1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.3451000000000022,
+          "endpoint": [
+            0.375,
+            9.51231851196289,
+            -0.03247146606445312
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 5.432900000000245,
+          "endpoint": [
+            0.37500000000000017,
+            9.51231851196289,
+            -0.03247146606445312
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.34449999999969805,
+          "endpoint": [
+            0.375,
+            9.51231851196289,
+            0.03247146606445312
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.3230999999996129,
+          "endpoint": [
+            0.3750000000000001,
+            9.51231851196289,
+            0.03247146606445312
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": false,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.3557999999998174,
+          "endpoint": [
+            0.375,
+            9.51231851196289,
+            0.03247146606445312
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.3063999999999396,
+          "endpoint": [
+            0.3750000000000001,
+            9.51231851196289,
+            0.03247146606445312
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": false,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.7338999999997213,
+          "endpoint": [
+            0.375,
+            9.51231851196289,
+            0.03247146606445312
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.4942999999998392,
+          "endpoint": [
+            0.3750000000000001,
+            9.51231851196289,
+            0.03247146606445312
+          ]
+        }
+      ]
+    },
+    {
+      "degrees": 90,
+      "hz": 120,
+      "side": 1,
+      "sign": 1,
+      "absolute": true,
+      "mirrored": true,
+      "versions": [
+        {
+          "name": "published125",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.3633999999997286,
+          "endpoint": [
+            0.375,
+            9.51231851196289,
+            0.03247146606445312
+          ]
+        },
+        {
+          "name": "candidate126",
+          "retained": 9,
+          "frames": 84,
+          "touched": false,
+          "maxUpDegrees": 0,
+          "routeMs": 0.48030000000017026,
+          "endpoint": [
+            0.3750000000000001,
+            9.51231851196289,
+            0.03247146606445312
+          ]
+        }
+      ]
+    }
+  ],
+  "sha256": {
+    "physics.js": "b7fdb5f2b41a02b5f568458b861d10589e424448a15a5ffa6e0c4fa56aa8a1b7",
+    "fall-line.js": "3e17a6c22b0e380f6373791afc1d4e39ac8040a3158ddf816d338162429666ea",
+    "surface-frame.js": "27afed33e02fca02fb5d756766de8f10d8deb6a78b7c55f7c43d7a67d2190e83"
+  }
+}

@@ -82,6 +82,7 @@ export function selectSkaterAnimation(s){
   else if(s.grounded&&s.landing>0){name=s.landingClip||'landing';time=(s.landingStart||0)+(s.landingDuration||.35)-s.landing;loop=false;}
   else if(s.grounded&&s.lean){name=s.lean.name;time=s.lean.time;loop=false;}
   else if(s.crouching&&s.grounded){name='crouch';time=Math.min(19/30,s.holdTime*19/9);loop=false;}
+  else if(!s.grounded&&s.olliePhase!==null&&s.olliePhase!==undefined){name='ollie';time=Math.max(0,Math.min(1,s.olliePhase))*20/30;loop=false;}
   else if(!s.grounded&&s.ollie>0){name='ollie';time=.7-s.ollie;loop=false;}
   else if(!s.grounded){name=s.grab>0||s.holdCrouch?'air-crouched':'air';}
   if(name==='ride')time*=RIDE_PLAYBACK_RATE;

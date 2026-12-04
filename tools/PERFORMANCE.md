@@ -1,5 +1,17 @@
 # Rendering performance,0.2.61
 
+## Native wallride surface orientation, 0.2.126
+
+No new graphics resource or pass; all132 HD GPU images remain unchanged.
+The paired15,360-step CPU check retains byte-identical sampled coast/carve/
+free-air trajectories. Final wallride median route averages change0.06067
+to0.08148ms and0.04370 to0.04553ms per step; development samples varied up
+to0.5490ms. These include collision/trajectory collection and
+excluding renderer, camera, skinning, shadows, audio, peers and GPU. These
+short uncontrolled-power samples are not whole-frame FPS or a speedup claim.
+SURFACE-ORIENTATION.md records exact source scope and checks. Live browser
+access was unavailable; actual GPU FPS and controller acceptance remain open.
+
 ## Native wallride steering, 0.2.125
 
 Recovered fall-line steering adds no graphics resources or pass. The bounded
