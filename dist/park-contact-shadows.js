@@ -1,3 +1,4 @@
+import {configureParkShadowBounds} from './park-shadows.js?v=0.2.135';
 import * as THREE from './vendor/three.module.js';
 export const PARK_SHADOW_FLOOR=.12;
 // This zero-energy light is created before every other shadow-casting
@@ -34,14 +35,21 @@ export function matchedShadowAlpha(opacity,visibility){const shade=PARK_SHADOW_F
 export class ParkContactShadows {
  constructor(scene){
   this.light=new THREE.DirectionalLight(0xffffff,0);this.light.name='park-contact-shadow-light';this.light.castShadow=true;
-  const s=this.light.shadow;s.mapSize.set(1024,1024);Object.assign(s.camera,{left:-24,right:24,top:24,bottom:-24,near:.1,far:180});s.camera.layers.set(0);s.camera.updateProjectionMatrix();s.bias=-.00012;s.normalBias=0;s.autoUpdate=false;
-  scene.add(this.light,this.light.target);this.center=new THREE.Vector3();this.direction=new THREE.Vector3();this.lastCenter=new THREE.Vector3(Infinity,Infinity,Infinity);this.lastDirection=new THREE.Vector3();
+  const s=this.light.shadow;s.mapSize.set(2048,2048);Object.assign(s.camera,{left:-24,right:24,top:24,bottom:-24,near:.1,far:180});s.camera.layers.set(0);s.camera.updateProjectionMatrix();s.bias=-.00012;s.normalBias=0;s.autoUpdate=false;
+  scene.add(this.light,this.light.target);this.center=new THREE.Vector3();this.nightDirection=new THREE.Vector3(.45,-1,.3).normalize();this.fixedCenter=new THREE.Vector3();this.direction=new THREE.Vector3();this.lastCenter=new THREE.Vector3(Infinity,Infinity,Infinity);this.lastDirection=new THREE.Vector3();
  }
- quality(mode){const size=mode==='high'?2048:mode==='performance'?512:1024;if(this.light.shadow.mapSize.x===size)return;this.light.shadow.map?.dispose();this.light.shadow.map=null;this.light.shadow.mapSize.set(size,size);this.light.shadow.needsUpdate=true;}
- update(anchor,lighting,mode){
-  this.light.castShadow=mode!=='off';const d=this.direction.copy(lighting?.direction||new THREE.Vector3(.45,-1,.3)).normalize();if(d.y>-.05)d.set(0,-1,0);
-  const right=new THREE.Vector3().crossVectors(d,new THREE.Vector3(0,1,0));if(right.lengthSq()<1e-8)right.set(1,0,0);right.normalize();const up=new THREE.Vector3().crossVectors(right,d).normalize(),step=48/this.light.shadow.mapSize.x,c=this.center.copy(anchor);for(const axis of [right,up])c.addScaledVector(axis,Math.round(c.dot(axis)/step)*step-c.dot(axis));
-  if(c.distanceToSquared(this.lastCenter)>1e-8||d.distanceToSquared(this.lastDirection)>1e-8||!this.light.shadow.map)this.light.shadow.needsUpdate=true;
-  this.lastCenter.copy(c);this.lastDirection.copy(d);this.light.target.position.copy(c);this.light.position.copy(c).addScaledVector(d,-80);
+ setPark(data,emitters=[]){
+  configureParkShadowBounds(this.light,data,emitters);this.fixedCenter=this.light.userData.parkShadowCenter?.clone()||new THREE.Vector3();
+  const nearest=emitters.reduce((best,p)=>!best||p.distanceToSquared(this.fixedCenter)<best.distanceToSquared(this.fixedCenter)?p:best,null);
+  if(nearest){this.nightDirection.copy(this.fixedCenter).sub(nearest).normalize();if(this.nightDirection.lengthSq()<1e-8)this.nightDirection.set(.45,-1,.3).normalize();}
+  this.lastCenter.set(Infinity,Infinity,Infinity);this.light.shadow.needsUpdate=true;
+ }
+ quality(mode){const size=mode==='performance'?1024:2048;if(this.light.shadow.mapSize.x===size)return;this.light.shadow.map?.dispose();this.light.shadow.map=null;this.light.shadow.mapSize.set(size,size);this.light.shadow.needsUpdate=true;}
+ update(lighting,mode){
+  this.light.castShadow=mode!=='off';
+  // Scenery uses world-fixed lamp geometry, never the rider's lamp blend.
+  const d=this.direction.copy(lighting?.sunDirection||this.nightDirection).normalize(),c=this.center.copy(this.fixedCenter);
+  if(c.distanceToSquared(this.lastCenter)>1e-8||d.distanceToSquared(this.lastDirection)>1e-8||!this.light.shadow.map){this.light.shadow.needsUpdate=true;this.lastCenter.copy(c);this.lastDirection.copy(d);}
+  this.light.target.position.copy(c);this.light.position.copy(c).addScaledVector(d,-(this.light.userData.parkShadowDistance??80));
  }
 }

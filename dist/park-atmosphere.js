@@ -1,8 +1,8 @@
-import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.134';
+import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.135';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.134';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.134';
-import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.134';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.135';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.135';
+import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.135';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -31,6 +31,10 @@ export class ParkAtmosphere {
   const fill=this.lamps?.fillAt?.(position)??0,t=Math.min(1,fill/.45),influence=t*t*(3-2*t);
   if(weight>1e-9){source.multiplyScalar(1/weight);const blended=position.clone().add(new THREE.Vector3(0,12,0)).lerp(source,influence);return {position:blended,opacity:.5+.34*influence,selfIntensity:.7+.3*influence};}
   return {direction:new THREE.Vector3(0,-1,0),opacity:.5,ambient:true,selfIntensity:.7};
+ }
+ parkShadowLight(){
+  const direction=this.sun.target.position.clone().sub(this.sun.position).normalize();
+  return this.sun.intensity>.03&&direction.y<-.06?{sunDirection:direction}:null;
  }
  setPark(data){this.lamps=new ParkLamps(this.scene,data);configureParkShadowBounds(this.sun,data,this.lamps.entries.map(e=>e.light.position));}
  update(dt,camera,materials,skaterPosition=camera.position,shadowPosition=skaterPosition){

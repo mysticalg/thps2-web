@@ -966,3 +966,10 @@ its visibility with projected silhouettes so skaters cannot add a darker patch
 to an already shadowed bowl. Lower ambient fill and stronger direct light add
 contrast. See MATCHED-PARK-SHADOWS-134.md for the equation, tests, local browser
 check and resource/acceptance limits. The broad goal remains paused.
+
+## Release0.2.135: stationary scenery shadows
+
+Fixed the rider-dependent scenery shadow light/footprint introduced in134.
+Night scenery and Full lamp ownership are now world anchored, while skater
+shadows keep their own lamp blend. Park depth maps remain cached during rider
+movement. See STATIONARY-PARK-SHADOWS-135.md for regression proof and limits.

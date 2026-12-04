@@ -33,7 +33,7 @@ export class SkaterSelfShadow {
   this.light.castShadow=mode!=='off';const alpha=1-Math.exp(-8*Math.max(0,dt)),desired=lighting?.position?position.clone().sub(lighting.position).normalize():lighting?.direction?.clone().normalize()||new THREE.Vector3(.45,-1,.3).normalize(),opacity=lighting?.opacity??.88,intensity=lighting?.selfIntensity??(lighting?.ambient ? .7 : 1);
   if(!this.initialized){this.direction.copy(desired);this.opacity=opacity;this.intensity=intensity;this.initialized=true;}else{this.direction.lerp(desired,alpha).normalize();this.opacity+=(opacity-this.opacity)*alpha;this.intensity+=(intensity-this.intensity)*alpha;}
   this.lighting={direction:this.direction,opacity:this.opacity,ambient:!!lighting?.ambient};this.light.position.copy(position).addScaledVector(this.direction,-12);this.light.target.position.copy(position);this.light.shadow.intensity=this.intensity;
-  // Full park maps retain their existing cadence. The small animated map
+  // Fixed park maps are cached until their world light changes. The animated map
   // updates each rendered frame, including in the default Skaters mode.
   const lights=atmosphere?[atmosphere.sun,...(atmosphere.lamps?.entries||[]).map(e=>e.light)]:[];
   for(const light of lights){light.shadow.autoUpdate=false;if(mode!=='full')light.castShadow=false;}

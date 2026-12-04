@@ -523,3 +523,12 @@ move. Projected shadow meshes gain one static360KB normal buffer each; no new
 CPU skin update or fullscreen pass. Extra GPU/draw cost is not controlled or
 measured. See MATCHED-PARK-SHADOWS-134.md; the local browser check establishes
 shader/raster sanity, not a general FPS claim.
+
+## World-fixed park shadow cache,0.2.135
+
+The park mask now covers the fixed play footprint:2048 Auto/High,1024 Performance.
+No additional shadow pass/light is introduced. Cached scenery depth maps are
+reused while the rider moves at night, replacing rider-driven updates and the
+periodic forced park refresh. Actual light/quality changes invalidate caches.
+Larger static textures trade storage and texel detail for stationary coverage.
+No controlled FPS result is claimed; see STATIONARY-PARK-SHADOWS-135.md.
