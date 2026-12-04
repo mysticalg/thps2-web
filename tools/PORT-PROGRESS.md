@@ -935,3 +935,10 @@ The current skater silhouette is preserved while steep receiver contact,
 crease clipping, low-light fading and ground-anchored park shadow coverage are
 corrected. See SHADOW-CONTACT-130.md for validation and limits. Actual visual
 acceptance/GPU FPS remain unverified; the broad goal remains paused.
+
+## Release 0.2.131: darker shadows and self-shadowing
+
+Darker projected silhouettes retain contact/fading. A character-only depth map
+adds body/board self-shadowing in Skaters and Full modes, with source texture
+and mask handling preserved. See SKATER-SELF-SHADOW-131.md for resource costs,
+validation and the nearby-peer/visual limits. The broad goal remains paused.

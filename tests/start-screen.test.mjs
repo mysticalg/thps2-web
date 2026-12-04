@@ -354,8 +354,8 @@ test('Marseille renders native rolling pitches on its own bank and plays recover
  p.position.copy(spawn).add(new THREE.Vector3(0,.03,0));p.velocity.set(0,-2,0);app.game.step({},.8);assert(app.game.state().total>15000);assert(app.audio().calls.some(c=>c[0]==='trick-222'));assert.equal(app.audio().manifest.bindings['trick-222'].bank,'mar');assert(app.audio().calls.some(c=>c[0]==='trick-178'));assert.equal(app.errors.length,0);
 });
 
-test('the animated skater uses one silhouette pass, and opaque Marseille atlas art batches without changing receivers',async()=>{
- const app=await boot('hawk'),avatar=app.game.scene.children[1],parts=[];avatar.traverse(o=>{if(o.isMesh)parts.push(o);});assert(parts.length>0&&parts.every(o=>!o.castShadow&&!o.receiveShadow));app.game.step({},1/120);assert(app.game.scene.children.find(o=>o.name==='skater-posed-shadow').visible);
+test('the animated skater casts and receives isolated self shadows while Marseille atlas art retains receivers',async()=>{
+ const app=await boot('hawk'),avatar=app.game.scene.children[1],parts=[];avatar.traverse(o=>{if(o.isMesh)parts.push(o);});assert(parts.length>0&&parts.every(o=>o.castShadow&&o.receiveShadow&&o.layers.mask===2&&o.material.userData.skaterSelfShadow));app.game.step({},1/120);assert(app.game.scene.children.find(o=>o.name==='skater-posed-shadow').visible);
  const level=app.game.scene.children[0],receivers=[];level.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial)receivers.push(o);});assert(receivers.length>0&&receivers.every(o=>o.receiveShadow));assert(receivers.some(o=>o.castShadow));
  const atlas=receivers.filter(o=>o.material.map?.image&&o.material.customProgramCacheKey().startsWith('park-atlas-'));assert(atlas.length>0&&atlas.length<69);assert(atlas.some(o=>o.geometry.attributes.parkAtlasRectAttribute));
  const shader={uniforms:{},vertexShader:'#include <uv_vertex>',fragmentShader:'#include <map_fragment>'};atlas[0].material.onBeforeCompile(shader);assert(shader.fragmentShader.includes('textureGrad'));
@@ -404,7 +404,7 @@ test('Marseille wallride catches a native edge and changes pose, rail audio and 
 });
 
 test('rendering and shadow controls apply independently, preserve lamp lighting and show measured frame intervals',async()=>{
- const app=await boot('hawk');assert.equal(app.elements.get('render-select').value,'auto');assert.equal(app.game.performance().shadows,'skaters');assert(!app.game.renderer.shadowMap.enabled);assert.equal(app.game.scene.children.find(o=>o.name==='skater-posed-shadow').interval,0);
+ const app=await boot('hawk');assert.equal(app.elements.get('render-select').value,'auto');assert.equal(app.game.performance().shadows,'skaters');assert(app.game.renderer.shadowMap.enabled);assert.equal(app.game.scene.children.find(o=>o.name==='skater-posed-shadow').interval,0);
  app.elements.get('pause-render-select').value='high';app.elements.get('pause-render-select').onchange();app.elements.get('shadows-select').value='full';app.elements.get('shadows-select').onchange();assert(app.game.renderer.shadowMap.enabled);assert.equal(app.elements.get('render-select').value,'high');assert.equal(app.elements.get('pause-shadows-select').value,'full');
  app.elements.get('start-button').onclick();app.game.step({},1/120);const lamps=app.game.scene.children.filter(o=>o.isPointLight),power=lamps.map(l=>l.intensity);
  app.elements.get('shadows-select').value='off';app.elements.get('shadows-select').onchange();app.game.step({},1/120);assert(!app.game.renderer.shadowMap.enabled);assert(!app.game.scene.children.find(o=>o.name==='skater-posed-shadow').visible);assert.deepEqual(lamps.map(l=>l.intensity),power);
@@ -911,4 +911,8 @@ test('Marseille wallride body-up recovers gradually on real support and reaches 
   const avatar=g.scene.children[1],up=new THREE.Vector3(0,1,0).applyQuaternion(avatar.quaternion);assert(up.distanceTo(p.wallrideSteering.up)<1e-7);assert(up.distanceTo(normal)>.05);g.step({},.5);assert(p.wallride);assert(p.wallrideSteering.up.dot(normal)>.999);assert(avatar.quaternion.angleTo(p.wallrideSteering.orientation())<1e-7);
   const shared=new THREE.Quaternion().setFromEuler(new THREE.Euler(...g.multiplayer.latest.r));assert(shared.angleTo(avatar.quaternion)<1e-7);assert(g.camera.position.toArray().every(Number.isFinite));assert.equal(app.errors.length,0);
  }
+});
+
+test('self shadows work in the default mode on indoor and outdoor skaters without enabling park depth maps',async()=>{
+ for(const map of ['hangar','marseille']){const app=await boot('hawk',undefined,'original',{map});app.frame(16);const light=app.game.scene.getObjectByName('skater-self-shadow-light');assert(light&&light.castShadow);assert.equal(light.intensity,0);assert.equal(light.shadow.camera.layers.mask,2);assert.equal(light.shadow.mapSize.x,1024);assert(app.game.renderer.shadowMap.enabled);const body=app.game.scene.children[1],meshes=[];body.traverse(m=>{if(m.isMesh)meshes.push(m);});assert(meshes.length&&meshes.every(m=>m.castShadow&&m.receiveShadow&&m.layers.mask===2&&m.material.isMeshLambertMaterial));const parkLights=[];app.game.scene.traverse(o=>{if(o.isLight&&o!==light)parkLights.push(o);});assert(parkLights.every(l=>!l.castShadow));const before=light.position.clone();app.game.physics.position.x+=4;app.frame(32);assert(light.position.distanceTo(before)>3);app.elements.get('shadows-select').value='off';app.elements.get('shadows-select').onchange();app.frame(48);assert(!light.castShadow&&!app.game.renderer.shadowMap.enabled);assert.equal(app.errors.length,0);}
 });

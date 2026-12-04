@@ -1,8 +1,8 @@
-import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.130';
+import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.131';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.130';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.130';
-import {ParkLamps} from './park-lamps.js?v=0.2.130';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.131';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.131';
+import {ParkLamps} from './park-lamps.js?v=0.2.131';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -25,10 +25,10 @@ export class ParkAtmosphere {
   this.snow=new THREE.Points(geometry,new THREE.PointsMaterial({color:0xe4eef6,size:.11,transparent:true,opacity:.85,depthWrite:false,fog:true}));this.snow.frustumCulled=false;scene.add(this.snow);
  }
  shadowLight(position){
-  if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:Math.min(.34,.04+.65*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity))};
+  if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:Math.min(.5,.08+.85*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity))};
   let nearest=null,distance=38;for(const {light} of this.lamps?.entries||[])if(light.visible){const d=light.position.distanceTo(position);if(d<distance){distance=d;nearest=light;}}
   const selected=this.lamps?.shadowLamp?.light;if(selected?.visible&&selected.position.distanceTo(position)<38)nearest=selected;
-  return nearest?{position:nearest.position,opacity:Math.min(.28,.1+.22*(this.lamps?.fillAt?.(position)??.6))}:{direction:new THREE.Vector3(0,-1,0),opacity:.08,ambient:true};
+  return nearest?{position:nearest.position,opacity:Math.min(.42,.18+.3*(this.lamps?.fillAt?.(position)??.6))}:{direction:new THREE.Vector3(0,-1,0),opacity:.14,ambient:true};
  }
  setPark(data){this.lamps=new ParkLamps(this.scene,data);}
  update(dt,camera,materials,skaterPosition=camera.position,shadowPosition=skaterPosition){
@@ -42,7 +42,7 @@ export class ParkAtmosphere {
   const tint=new THREE.Color(0x9baed4).lerp(new THREE.Color(0xffffff),e.daylight).multiplyScalar(e.brightness);tint.lerp(new THREE.Color(0xffdbb5).multiplyScalar(e.brightness),e.warmth*.25);
   if(this.lamps)tint.add(new THREE.Color(0xffdfaf).multiplyScalar(this.lamps.fillAt(skaterPosition)));
   for(const material of materials.values()){
-   if(material.isMeshBasicMaterial&&!material.transparent)material.color.copy(tint);
+   if((material.isMeshBasicMaterial||material.userData.skaterSelfShadow)&&!material.transparent)material.color.copy(tint);
    if(material.isMeshStandardMaterial){material.color.setScalar(1-e.wet*.18);material.roughness=.92-e.wet*.3;if(material.userData.parkLamp)material.emissiveIntensity=(this.lamps?.level??0)*1.8;}
   }
   const count=Math.floor(e.precipitation*this.drops.length),attribute=this.rain.geometry.attributes.position,a=attribute.array,wind=e.windDirection*Math.PI/180,wx=-Math.sin(wind)*e.windSpeed*.2,wz=-Math.cos(wind)*e.windSpeed*.2;

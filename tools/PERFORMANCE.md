@@ -491,3 +491,11 @@ No new render pass or shadow-map resource; clipping improves contact at a
 measured CPU cost. These are not GPU/browser FPS measurements. See
 SHADOW-CONTACT-130.md and shadow-contact-cpu-0.2.130.json for methodology,
 source hashes, route details and limits.
+
+## Skater self-shadow pass, 0.2.131
+
+Skaters mode adds one tightly framed 1024-square depth map, updated each rendered
+frame. Character-only camera layers exclude park geometry; park depth maps
+exclude characters and retain their previous update cadence in Full mode.
+No extra skinning/pose update. Actual GPU cost/FPS and raster appearance remain
+unverified. See SKATER-SELF-SHADOW-131.md for implementation and limits.
