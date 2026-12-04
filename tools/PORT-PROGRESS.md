@@ -958,3 +958,11 @@ shadow direction and faded Full-mode lamp shadow handoffs replace abrupt switche
 Sun coverage stays over the play area. Brighter lamp cores/halos and subtle
 light-patch highlights add the requested night contrast. See
 STABLE-NIGHT-LIGHTING-133.md for validation, costs and visual limits.
+
+## Release0.2.134: matched bowl and skater shadow darkness
+
+Nearby Marseille terrain now has occlusion in the default shadow mode, sharing
+its visibility with projected silhouettes so skaters cannot add a darker patch
+to an already shadowed bowl. Lower ambient fill and stronger direct light add
+contrast. See MATCHED-PARK-SHADOWS-134.md for the equation, tests, local browser
+check and resource/acceptance limits. The broad goal remains paused.

@@ -1,10 +1,10 @@
-import {setSkaterBoard} from './skater-board.js?v=0.2.133';
-import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.133';
-import {parkId,parkRoom} from './parks.js?v=0.2.133';
+import {setSkaterBoard} from './skater-board.js?v=0.2.134';
+import {PosedSkaterShadow} from './posed-shadows.js?v=0.2.134';
+import {parkId,parkRoom} from './parks.js?v=0.2.134';
 import * as THREE from './vendor/three.module.js';
-import {samplePose,skinSkater} from './skater-pose.js?v=0.2.133';
-import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.133';
-import {characterId} from './characters.js?v=0.2.133';
+import {samplePose,skinSkater} from './skater-pose.js?v=0.2.134';
+import {cleanName,validateSkateState,interpolateAngle,remoteAnimationTime,NETWORK_PROTOCOL} from './network-state.js?v=0.2.134';
+import {characterId} from './characters.js?v=0.2.134';
 
 function releaseBody(data){if(data?.dispose)data.dispose();else for(const mesh of data?.meshes||[])mesh.geometry.dispose();}
 
@@ -49,7 +49,7 @@ export class SharedFreeSkate {
       const group=new THREE.Group(),meshes=[];
       let hash=0;for(const ch of id)hash=(hash*31+ch.charCodeAt(0))|0;
       peer={group,meshes,color:new THREE.Color().setHSL(Math.abs(hash%360)/360,.8,.65).getStyle(),samples:[],seq:-1,lastSeen:performance.now()};
-      if(this.world){peer.shadow=new PosedSkaterShadow({interval:.1});this.scene.add(peer.shadow);}
+      if(this.world){peer.shadow=new PosedSkaterShadow({interval:.1,contactShadows:this.map==='marseille'});this.scene.add(peer.shadow);}
       this.scene.add(group);this.peers.set(id,peer);this.updateLabel(peer,this.profiles.get(id)||'Skater');this.roster();
     }
     if(state.seq<=peer.seq)return;peer.seq=state.seq;peer.lastSeen=performance.now();peer.samples.push({...state,at:peer.lastSeen});if(peer.samples.length>8)peer.samples.shift();this.received++;

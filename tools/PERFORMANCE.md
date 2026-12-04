@@ -514,3 +514,12 @@ No extra shadow map/fullscreen pass; one park lamp shadow remains the maximum.
 Phong highlights require updated deformed normals when skinning changes; held
 poses retain reuse. Wider fixed park sun coverage reduces static shadow texel
 resolution. GPU/FPS remains unverified; see STABLE-NIGHT-LIGHTING-133.md.
+
+## Local terrain occlusion,0.2.134
+
+Adds one terrain-only depth map:512 Performance/1024 Auto/2048 High, reused while
+anchor/light stay unchanged and refreshed at rendered-frame cadence when they
+move. Projected shadow meshes gain one static360KB normal buffer each; no new
+CPU skin update or fullscreen pass. Extra GPU/draw cost is not controlled or
+measured. See MATCHED-PARK-SHADOWS-134.md; the local browser check establishes
+shader/raster sanity, not a general FPS claim.

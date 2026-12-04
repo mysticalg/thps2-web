@@ -1,5 +1,6 @@
-import {clipShadowTriangle,shadowClipWorkspace} from './shadow-clipping.js?v=0.2.133';
-import {prepareShadowReceiver,shadowReceiverHit,shadowReceiverFace,SHADOW_SURFACE_BIAS} from './shadow-receivers.js?v=0.2.133';
+import {configureProjectedContactShadow} from './park-contact-shadows.js?v=0.2.134';
+import {clipShadowTriangle,shadowClipWorkspace} from './shadow-clipping.js?v=0.2.134';
+import {prepareShadowReceiver,shadowReceiverHit,shadowReceiverFace,SHADOW_SURFACE_BIAS} from './shadow-receivers.js?v=0.2.134';
 import * as THREE from './vendor/three.module.js';
 const DOWN=new THREE.Vector3(.45,-1,.3).normalize(),point=new THREE.Vector3(),ZERO_UV=new THREE.Vector2();
 // Project the actual CPU-skinned triangles onto park receivers. A stencil
@@ -7,9 +8,11 @@ const DOWN=new THREE.Vector3(.45,-1,.3).normalize(),point=new THREE.Vector3(),ZE
 // No oval or radial texture is used. Native filtered light shadows remain in
 // Marseille; this supplies readable silhouettes under diffuse/baked lighting.
 export class PosedSkaterShadow extends THREE.Mesh {
- constructor({interval=0}={}){
+ constructor({interval=0,contactShadows=false}={}){
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(90000),3).setUsage(THREE.DynamicDrawUsage));geometry.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(60000),2).setUsage(THREE.DynamicDrawUsage));geometry.setDrawRange(0,0);
-  super(geometry,new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.88,alphaTest:.88*.45,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.ReplaceStencilOp}));
+  const Material=contactShadows?THREE.MeshLambertMaterial:THREE.MeshBasicMaterial;
+  super(geometry,new Material({color:0x000000,transparent:true,opacity:.88,alphaTest:.88*.45,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.ReplaceStencilOp}));
+  this.contactShadows=contactShadows;this.receiveShadow=contactShadows;if(contactShadows){const normals=new Float32Array(90000);for(let i=1;i<normals.length;i+=3)normals[i]=1;geometry.setAttribute('normal',new THREE.BufferAttribute(normals,3));}
   this.clipWorkspace=shadowClipWorkspace();this.baseMaterial=this.material;this.maskMaterials=new Map();this.vertexCache=new WeakMap();this.uvCache=new WeakMap();
   this.name='skater-posed-shadow';this.interval=interval;this.elapsed=interval;this.visible=false;this.frustumCulled=false;this.renderOrder=100;
  }
@@ -66,7 +69,7 @@ export class PosedSkaterShadow extends THREE.Mesh {
   };
   for(const {mesh,vertices} of parts){
    const start=positions.length/3,map=mesh.material?.userData.sourceMap||(!mesh.material?.map?.userData.assetPath?.startsWith('assets/hd/')?mesh.material?.map:null),key=map?.uuid||'opaque';
-   if(!this.maskMaterials.has(key)){const m=this.baseMaterial.clone();m.map=map||null;this.maskMaterials.set(key,m);}const material=this.maskMaterials.get(key);let index=materials.indexOf(material);if(index<0){index=materials.length;materials.push(material);}
+   if(!this.maskMaterials.has(key)){const m=this.baseMaterial.clone();m.map=map||null;if(this.contactShadows)configureProjectedContactShadow(m);this.maskMaterials.set(key,m);}const material=this.maskMaterials.get(key);let index=materials.indexOf(material);if(index<0){index=materials.length;materials.push(material);}
    let sourceUV=this.uvCache.get(mesh.geometry);if(!sourceUV){const uv=mesh.geometry.attributes.uv;sourceUV=Array.from({length:vertices.length},(_,i)=>uv?new THREE.Vector2().fromBufferAttribute(uv,i):ZERO_UV);this.uvCache.set(mesh.geometry,sourceUV);}for(let i=0;i<vertices.length;i+=3)triangle(vertices[i],vertices[i+1],vertices[i+2],sourceUV[i],sourceUV[i+1],sourceUV[i+2]);
    const count=Math.min(positions.length/3,30000)-start;if(count>0)this.geometry.addGroup(start,count,index);
   }

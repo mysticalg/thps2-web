@@ -1,7 +1,7 @@
-import {configureLampShadow} from './park-shadows.js?v=0.2.133';
+import {configureLampShadow} from './park-shadows.js?v=0.2.134';
 import * as THREE from './vendor/three.module.js';
 export const LAMP_TEXTURE='assets/marseille-eacbaa2f.png';
-export const LAMP_POWER=220,LAMP_RANGE=52;
+export const LAMP_POWER=250,LAMP_RANGE=52;
 export function parkLampLocations(data){
  const ids=new Set(data.meshes.filter(m=>m.texture===LAMP_TEXTURE).flatMap(m=>m.objectIds));
  return data.objects.filter(o=>ids.has(o.index)).map(o=>{const position=o.bounds[0].map((v,i)=>(v+o.bounds[1][i])/160);return {object:o.index,position,emitterPosition:[position[0],o.bounds[0][1]/80-.15,position[2]]};});
