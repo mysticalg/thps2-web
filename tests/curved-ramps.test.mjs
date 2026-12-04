@@ -1,6 +1,6 @@
 import {World} from '../dist/physics.js';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {roundRampGeometry} from '../dist/curved-ramps.js';
+import {refineRampPanels as roundRampGeometry} from '../dist/ramp-panels.js';
 import {Vector3,Triangle} from '../dist/vendor/three.module.js';
 const read=()=>JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),key=p=>p.map(n=>Math.round(n*1e5)).join(','),triKey=p=>p.map(key).sort().join('|');
 function tube(slope=0){

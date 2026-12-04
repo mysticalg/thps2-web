@@ -26,9 +26,9 @@ The previous interior Hermite pass also bulged some originally vertical strips
 past vertical while pinning their rims. The Up.Y sign rule then reversed their
 horizontal support direction. Near-vertical source planes are now preserved;
 curved children retain the native plane as an orientation reference. Other
-ramp refinement and source geometry data remain. This does not implement the
-requested curved circumference: the coherent rim/deck/coping/guide/rail prototype
-remains separate and unfinished.
+ramp refinement and source geometry data remain. Version 0.2.118 did not change
+the circumference. Version 0.2.119 adds coherent rim/deck/coping/guide/rail
+refinement and connected interior contact; see [the geometry notes](BOWL-CIRCUMFERENCE.md).
 
 Coverage derives96 actual source rim edges with flat deck approach support.
 Held720 inputs at6/12/24/32m/s and0/+/-0.35rad approaches exercise1152 routes;
@@ -39,7 +39,10 @@ fixed120Hz physics. Existing jump, crouch, wide air, guide return, roll-out angl
 real-gap and disappearing-support checks remain required. These are automated
 physics/controller-boundary checks, not physical-controller acceptance.
 
-Run node tools/benchmark_roll_ins.mjs for the bounded published117 comparison.
+The bounded published117 comparison was produced with
+node tools/benchmark_roll_ins.mjs from the 0.2.118 checkout. Use that checkout
+to reproduce the historical receipt; the current geometry comparison is
+node tools/benchmark_curved_bowls.mjs.
 Its receipt reports all routes and process CPU averages separately from loading.
 It excludes camera, rendering, audio, skinning, peers and GPU, and does not prove
 browser FPS. Browser access remains unavailable in this chat.

@@ -1,8 +1,19 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {World,SkaterPhysics} from '../dist/physics.js';import {roundRampGeometry} from '../dist/curved-ramps.js';import {Vector3} from '../dist/vendor/three.module.js';import {ControlProfile} from '../dist/control-profiles.js';import {marseilleRollStarts} from './helpers/marseille-roll-starts.mjs';
+import {World,SkaterPhysics} from '../dist/physics.js';import {roundRampGeometry,cachedRampGeometry} from '../dist/curved-ramps.js';import {rollContactPath} from '../dist/roll-contact.js';import {Vector3} from '../dist/vendor/three.module.js';import {ControlProfile} from '../dist/control-profiles.js';import {marseilleRollStarts} from './helpers/marseille-roll-starts.mjs';
 const face=(a,b,c,object=1)=>({a:a.map(v=>v*80),b:b.map(v=>v*80),c:c.map(v=>v*80),surface:32,object});
+
+test('subdivided ramp interiors carry an unpowered angled climb without repeatedly seating lower on the bank',()=>{
+ const read=name=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+name,import.meta.url))),data=read('marseille.json'),rounded=cachedRampGeometry(data,read('marseille-curved.json')),world=new World(rounded.collision),p=new SkaterPhysics(world),floor=world.ground(-49.12,60.2,6,-5),heading=.2;
+ p.position.set(-49.12,floor.y+.06,60.2);p.normal.copy(floor.normal);p.groundFace=floor.face;p.grounded=true;p.heading=heading;p.speed=8;p.velocity.set(Math.sin(heading),0,Math.cos(heading));p.velocity.y=-(p.normal.x*p.velocity.x+p.normal.z*p.velocity.z)/p.normal.y;p.velocity.normalize().multiplyScalar(8);p.jumpLock=0;
+ for(let tick=0;tick<50;tick++){const y=p.position.y;p.step(1/120,{});assert(p.grounded);assert(p.position.y>=y-.005,'ascending wheels must not oscillate between nearby facets');assert(!p.vertGuide);}assert(p.position.y>2.1);assert(p.position.z>61.5);
+});
+
+test('a vertex touch without a connected edge cannot join an interior contact fan',()=>{
+ const world=new World([face([-1,0,-1],[1,0,0],[1,0,-1]),face([-1,0,-1],[-1,0,0],[1,0,0]),face([0,0,0],[1,-1,1],[-1,-1,1])]),from=new Vector3(0,.06,-.01),to=new Vector3(0,.06,.02),floor=world.ground(0,-.01,.1,-.1);
+ assert.equal(rollContactPath(world,floor.face,from,to,new Vector3(0,1,0)),null);
+});
 test('720 held point roll-ins stay on96 Marseille rims at four speeds and three approach angles without kicking',()=>{
- const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(roundRampGeometry(data).collision),starts=marseilleRollStarts(data);assert.equal(starts.length,96);let cases=0;
+ const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),rounded=roundRampGeometry(data),world=new World(rounded.collision),starts=marseilleRollStarts(data,rounded.curve);assert.equal(starts.length,96);let cases=0;
  for(const {object,mid,start,inward} of starts)for(const speed of [6,12,24,32])for(const angle of [0,-.35,.35]){
   const heading=Math.atan2(inward.x,inward.z)+angle,p=new SkaterPhysics(world),controls=new ControlProfile('720'),pad={axes:[0,-1,0,0],buttons:[]};p.respawn(start,heading);p.speed=speed;p.velocity.set(Math.sin(heading)*speed,0,Math.cos(heading)*speed);p.jumpLock=0;let drop=0;
   for(let tick=0;tick<120&&drop<.7;tick++){const before=p.position.clone(),v=p.velocity.length();p.step(1/120,controls.read({pad,heading:p.heading,reference:heading,grounded:p.grounded}));const tag=[object,speed,angle,tick].join('/');assert(p.grounded,'wheels stay supported '+tag);assert(!p.vertGuide,'roll-in is not a guided air '+tag);assert.equal(p.kick.playback,null);assert(p.position.distanceTo(before)<v/120+.1,'no downward teleport '+tag);drop=Math.max(drop,mid.y-p.position.y);}

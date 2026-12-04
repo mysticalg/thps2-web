@@ -25,6 +25,9 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node tools/stamp-release.mjs
+          node tools/build_bowl_geometry.mjs --check
+          node --check dist/bowl-curves.js
+          node --check dist/ramp-panels.js
           node --check dist/outdoor-sun.js
           node --check dist/graphics-effects.js
           node --check dist/contact-edges.js
