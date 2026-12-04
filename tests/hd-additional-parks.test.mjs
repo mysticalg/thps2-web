@@ -6,7 +6,7 @@ test('additional park sheets admit only existing generated PNGs with source hash
  for(const sheet of plan.sheets){if(!fs.existsSync(new URL('dist/'+sheet.output,root)))continue;admitted++;const file=fs.readFileSync(new URL('dist/'+sheet.output,root)),entry=manifest.assets.find(r=>r.path===sheet.output.split('/').at(-1));assert(entry);assert.equal(hash(file),entry.sha256);assert(entry.width>=1024&&entry.height===entry.width);
   for(const row of plan.regions.filter(r=>r.atlas===sheet.name)){const r=HD_ATLAS_REGIONS[row.source];if(row.source==='assets/philadelphia-68a0e8bc.png'){assert(!r);assert.equal(parkTexture(row.source),'assets/hd/philadelphia-concrete.png');}else if(row.source==='assets/philadelphia-69bb60d3.png'){assert.equal(r.path,'assets/hd/philadelphia-foliage.png');assert.equal(r.columns,1);assert.equal(r.rows,1);assert(r.sourceAlpha);}else{assert(r);assert.equal(r.path,sheet.output);assert.equal(r.column,row.column);assert.equal(r.row,row.row);assert.equal(r.sourceAlpha,row.sourceAlpha);}assert.equal(hash(fs.readFileSync(new URL('dist/'+row.source,root))),row.fileSha256);assert.equal(parkTexture(row.source,false),row.source);}
  }
- assert.equal(admitted,72);assert.equal(Object.keys(SHARED_HD_TEXTURES).length+Object.keys(ADDITIONAL_HD_REGIONS).length,1158);
+ assert.equal(admitted,99);assert.equal(Object.keys(SHARED_HD_TEXTURES).length+Object.keys(ADDITIONAL_HD_REGIONS).length,1549);
  for(const row of plan.reuse){assert.deepEqual(fs.readFileSync(new URL('dist/'+row.source,root)),fs.readFileSync(new URL('dist/'+row.match.source,root)),'reuse is an exact source-image match');assert.equal(parkTexture(row.source),parkTexture(row.match.source));}
 });
 
@@ -69,4 +69,13 @@ test('all90 Warehouse world/object paths resolve while source cutouts, blend col
  for(const a of receipt.assets){assert(a.prompt.length>500);assert.equal(hash(fs.readFileSync(new URL(a.output,root))),a.sha256);const sheet=plan.sheets.find(s=>'dist/'+s.output===a.output);assert(sheet);for(const row of rows.filter(r=>r.atlas===sheet.name)){const region=HD_ATLAS_REGIONS[row.source];assert.equal(region.columns,4);assert.equal(region.rows,4);assert.equal(region.sourceAlpha,row.sourceAlpha);assert.equal(!!region.sourceColor,!!row.semiFaces&&!row.opaqueFaces);}}
  const functional=HD_ATLAS_REGIONS['assets/warehouse-7f6b8ff9.png'];assert(functional.sourceAlpha&&functional.sourceColor,'the transparent magenta-keyed field must retain its original RGB/alpha rather than its HD illustration');
  assert.equal(receipt.assets.find(a=>a.sheet===2).revisions.length,1);assert.equal(receipt.assets.find(a=>a.sheet===3).revisions.length,1);
+});
+
+
+for(const [park,count,sheetCount] of [['bullring',110,6],['chopper-drop',69,5],['roswell',137,9],['skate-heaven',102,7]])test(park+' complete HD coverage preserves native cutouts, blend fields and Original selection',()=>{
+ const receipt=JSON.parse(fs.readFileSync(new URL('tools/hd-remaining-parks-324-prompts.json',root))),assets=receipt.assets.filter(a=>a.park===park),rows=plan.regions.filter(r=>r.atlas.startsWith(park+'-hd-')),paths=new Set([park,park+'-objects'].flatMap(name=>JSON.parse(fs.readFileSync(new URL('dist/assets/'+name+'.json',root))).meshes.map(m=>m.texture).filter(Boolean)));
+ assert.equal(receipt.tool,'built-in imagegen');assert(receipt.originalsCopiedUnchanged);assert.equal(assets.length,sheetCount);assert.equal(paths.size,count);
+ for(const a of assets){assert(a.inputReviewed&&a.outputReviewed);assert.equal(hash(fs.readFileSync(new URL(a.output,root))),a.sha256);assert.equal(manifest.assets.find(r=>r.path===a.name+'.png').width,1254);}
+ for(const row of rows){const region=HD_ATLAS_REGIONS[row.source];assert.equal(region.sourceAlpha,row.sourceAlpha);assert.equal(!!region.sourceColor,!!row.semiFaces&&!row.opaqueFaces);assert.equal(region.columns,4);assert.equal(region.rows,4);assert.equal(region.column,row.column);assert.equal(region.row,row.row);}
+ for(const path of paths){assert.notEqual(parkTexture(path),path,path);assert(fs.existsSync(new URL('dist/'+parkTexture(path),root)));assert.equal(parkTexture(path,false),path);}
 });

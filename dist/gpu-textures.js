@@ -9,6 +9,105 @@ export const GPU_TEXTURES={
   "bytes": 1837774,
   "bc7MipBytes": 2105968
  },
+ "assets/hd/bullring-hd-01.png": {
+  "path": "assets/gpu/bullring-hd-01.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "f0341e7b80b239f305503de9b8bfbd66112de0d384debba642102809c1da4718",
+  "bytes": 2011958,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/bullring-hd-02.png": {
+  "path": "assets/gpu/bullring-hd-02.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "b4a6481dba9f5d63abe0d24d8916de367df9a2e0d36337504267bbda015f9ffb",
+  "bytes": 1914563,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/bullring-hd-03.png": {
+  "path": "assets/gpu/bullring-hd-03.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "15095bd31b0079f2897dea4299577ae46245d5c8a923f895c8ed701f72fa07ef",
+  "bytes": 1816272,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/bullring-hd-04.png": {
+  "path": "assets/gpu/bullring-hd-04.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "31561e1b69d7b042abbd1bb0126bbed617747112e2888a452d66948c357098df",
+  "bytes": 2064929,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/bullring-hd-05.png": {
+  "path": "assets/gpu/bullring-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "c8bcd03ba39244d02353689d475a109b6da2d30ef04164906d7202ad996bb476",
+  "bytes": 2073140,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/bullring-hd-06.png": {
+  "path": "assets/gpu/bullring-hd-06.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "5b5daaa74075832ff16262be94ec8623f76e281ef39ca9498e9a5f0bdc189941",
+  "bytes": 1712109,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/chopper-drop-hd-01.png": {
+  "path": "assets/gpu/chopper-drop-hd-01.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "4e807f2f0784ae14f08ecf929c806392bf31925a4ca61856a89746db85476868",
+  "bytes": 1646433,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/chopper-drop-hd-02.png": {
+  "path": "assets/gpu/chopper-drop-hd-02.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "8260c116added78b9c8e2caaa0b8fd8837de3995a3627a9319e84177c7924ffd",
+  "bytes": 2049468,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/chopper-drop-hd-03.png": {
+  "path": "assets/gpu/chopper-drop-hd-03.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "6f38f40ce29a65572a8c5f2c49f7803934f376bda17a3a9e1d58aa7495f8e22e",
+  "bytes": 2052287,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/chopper-drop-hd-04.png": {
+  "path": "assets/gpu/chopper-drop-hd-04.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "ce4e0f60d278ff7396b8b048c5e54435bfe4d101cd79d26f600efa72807615dd",
+  "bytes": 1995149,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/chopper-drop-hd-05.png": {
+  "path": "assets/gpu/chopper-drop-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "ea90d93df03a6b8203bff2ae4ec2841cc7ed4cea5e4825eae08e84f1b66adeb0",
+  "bytes": 1284053,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/concrete.png": {
   "path": "assets/gpu/concrete.ktx2",
   "width": 1256,
@@ -459,6 +558,87 @@ export const GPU_TEXTURES={
   "bytes": 2035860,
   "bc7MipBytes": 2105968
  },
+ "assets/hd/roswell-hd-01.png": {
+  "path": "assets/gpu/roswell-hd-01.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "20f1501833e8b612bb06a433a47f3e26d8c8459ddf14e0bac324847e4b1d8a8a",
+  "bytes": 1966881,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/roswell-hd-02.png": {
+  "path": "assets/gpu/roswell-hd-02.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "7486a8b704cc27011d561e6a8e6774c2186c40dc075f6869ceb9acc7ddecdf8a",
+  "bytes": 2025965,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/roswell-hd-03.png": {
+  "path": "assets/gpu/roswell-hd-03.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "b2565464e0f30d400be2b9248a9b9585ffe1d8097d327d9bdf97156532328052",
+  "bytes": 2023116,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/roswell-hd-04.png": {
+  "path": "assets/gpu/roswell-hd-04.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "6d3173ac59c747629165056cbca00b7a4a95582740956e8c04e9c85de6eb254b",
+  "bytes": 2006876,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/roswell-hd-05.png": {
+  "path": "assets/gpu/roswell-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "c9e604f98793834866f1c5c218b6313134186569a5cb32002c4ba28a9f73f48d",
+  "bytes": 2035960,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/roswell-hd-06.png": {
+  "path": "assets/gpu/roswell-hd-06.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "e9d7eacebb8397127441f912040c8ea60a804e75af6df9979cb8bf9bee9bbf01",
+  "bytes": 1985420,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/roswell-hd-07.png": {
+  "path": "assets/gpu/roswell-hd-07.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "1ac76da4d1cebf8f65065410b956266dc675a375d3475493b14b5dbfcb50e9e8",
+  "bytes": 1969409,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/roswell-hd-08.png": {
+  "path": "assets/gpu/roswell-hd-08.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "f5051d947979cfbe5bd09b2d4cb1a741fc3e5456ebcbeb249fa716b1d42b9965",
+  "bytes": 1988084,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/roswell-hd-09.png": {
+  "path": "assets/gpu/roswell-hd-09.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "ab2ee069d0564f1d765c8286a38daa98048c5d73dbd86a50336f83b8ab99971d",
+  "bytes": 1377111,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/school-ii-hd-01.png": {
   "path": "assets/gpu/school-ii-hd-01.ktx2",
   "width": 1256,
@@ -583,6 +763,69 @@ export const GPU_TEXTURES={
   "levels": 11,
   "sha256": "0826bd90fd165a2f167fe9188b5ec3bc752de9b0307ce6b941877035730e4525",
   "bytes": 1458939,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skate-heaven-hd-01.png": {
+  "path": "assets/gpu/skate-heaven-hd-01.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "94d5b39aae440370761e5e101132bf1de315ec3265d5dfc2e8ff597aac5c30ec",
+  "bytes": 1950954,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skate-heaven-hd-02.png": {
+  "path": "assets/gpu/skate-heaven-hd-02.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "1f237b96b4c0256eaa034767a16492fd9dc98b3858c1cc9dbdc4c6885ea75ced",
+  "bytes": 2046346,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skate-heaven-hd-03.png": {
+  "path": "assets/gpu/skate-heaven-hd-03.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "b7f9f03cbc5c2e9a1993d5fdff3b730b1f724c16b1a08b2426ed86cfb0029435",
+  "bytes": 1939929,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skate-heaven-hd-04.png": {
+  "path": "assets/gpu/skate-heaven-hd-04.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "e371958a8ac1dd1a4b9fcef502c24a2d4ae5f44fdd083640258c99a028502c90",
+  "bytes": 2060957,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skate-heaven-hd-05.png": {
+  "path": "assets/gpu/skate-heaven-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "c99a823f53bb7250bd96ab8ec4de72284335340ecc917ab0bf1164d6d47cb750",
+  "bytes": 2040649,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skate-heaven-hd-06.png": {
+  "path": "assets/gpu/skate-heaven-hd-06.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "49d6dc421b6219f7a1831deaa02ee25546f5c6fd38cd7461e9c1827418b1bf5d",
+  "bytes": 2082695,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skate-heaven-hd-07.png": {
+  "path": "assets/gpu/skate-heaven-hd-07.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "7aafd13949523fd55e2d00e1fdcacc63c7626b180d0e0960d3e669d555c3b546",
+  "bytes": 1473236,
   "bc7MipBytes": 2105968
  },
  "assets/hd/skater-burnquist.png": {

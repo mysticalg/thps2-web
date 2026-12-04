@@ -832,3 +832,54 @@ test('holding720 point toward Marseille coping still allows axle stalls and rock
 test('Marseille uses prebuilt bowl geometry and safely rebuilds a missing or stale cache',async()=>{
  for(const bowlCache of [undefined,'missing','stale']){const app=await boot('hawk','720','original',{map:'marseille',bowlCache}),g=app.game;assert.equal(g.world.rampGeometry.precompiled,!bowlCache);assert.equal(g.world.rampGeometry.renderTriangles,16823);assert.equal(g.world.rampGeometry.invertedTriangles,0);const expected=new Map();for(const f of JSON.parse(fs.readFileSync(new URL('assets/marseille-curved.json',dist))).collision)expected.set(f.object,(expected.get(f.object)||0)+1);for(const [id,triangles] of g.rules.polygons)assert.equal(triangles.length,expected.get(id),'game gap contact uses the actual rounded polygons');app.elements.get('start-button').onclick();g.step({},1/120);assert(Number.isFinite(g.physics.position.y));assert.equal(app.errors.length,0);}
 });
+
+test('bullring loads all 6 HD atlases through the real worker with source masks in BC7 and ETC2',async()=>{
+ for(const [extensions,format,divisor] of [[['EXT_texture_compression_bptc'],THREE.RGBA_BPTC_Format,1],[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format,2]]){
+  const bridge=installCpuKtxWorkers();let loader;
+  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'bullring',gpu:true,gpuExtensions:extensions,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();let sourceMaps=0;
+   app.game.scene.traverse(m=>{const map=m.material?.map;if(m.isMesh&&map?.userData.assetPath?.includes('assets/hd/bullring-hd-'))maps.set(map.userData.assetPath,map);if(m.material?.userData.sourceMap){sourceMaps++;assert(!m.material.userData.sourceMap.isCompressedTexture);}});assert.equal(maps.size,6);assert(sourceMaps>0);
+   for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.format,format);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);assert.equal(map.userData.gpuMipBytes,GPU_TEXTURES[map.userData.assetPath].bc7MipBytes/divisor);}
+   assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.pending,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/bullring-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/bullring-')));assert(app.game.state().ready);app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+  }finally{loader?.dispose();await bridge.restore();}
+ }
+ const app=await boot('hawk',undefined,'original',{map:'bullring'});assert(app.game.state().ready);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/bullring-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/bullring-')));assert.equal(app.errors.length,0);
+});
+
+
+test('chopper-drop loads all 5 HD atlases through the real worker with source masks in BC7 and ETC2',async()=>{
+ for(const [extensions,format,divisor] of [[['EXT_texture_compression_bptc'],THREE.RGBA_BPTC_Format,1],[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format,2]]){
+  const bridge=installCpuKtxWorkers();let loader;
+  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'chopper-drop',gpu:true,gpuExtensions:extensions,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();let sourceMaps=0;
+   app.game.scene.traverse(m=>{const map=m.material?.map;if(m.isMesh&&map?.userData.assetPath?.includes('assets/hd/chopper-drop-hd-'))maps.set(map.userData.assetPath,map);if(m.material?.userData.sourceMap){sourceMaps++;assert(!m.material.userData.sourceMap.isCompressedTexture);}});assert.equal(maps.size,5);assert(sourceMaps>0);
+   for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.format,format);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);assert.equal(map.userData.gpuMipBytes,GPU_TEXTURES[map.userData.assetPath].bc7MipBytes/divisor);}
+   assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.pending,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/chopper-drop-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/chopper-drop-')));assert(app.game.state().ready);app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+  }finally{loader?.dispose();await bridge.restore();}
+ }
+ const app=await boot('hawk',undefined,'original',{map:'chopper-drop'});assert(app.game.state().ready);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/chopper-drop-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/chopper-drop-')));assert.equal(app.errors.length,0);
+});
+
+
+test('roswell loads all 9 HD atlases through the real worker with source masks in BC7 and ETC2',async()=>{
+ for(const [extensions,format,divisor] of [[['EXT_texture_compression_bptc'],THREE.RGBA_BPTC_Format,1],[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format,2]]){
+  const bridge=installCpuKtxWorkers();let loader;
+  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'roswell',gpu:true,gpuExtensions:extensions,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();let sourceMaps=0;
+   app.game.scene.traverse(m=>{const map=m.material?.map;if(m.isMesh&&map?.userData.assetPath?.includes('assets/hd/roswell-hd-'))maps.set(map.userData.assetPath,map);if(m.material?.userData.sourceMap){sourceMaps++;assert(!m.material.userData.sourceMap.isCompressedTexture);}});assert.equal(maps.size,9);assert(sourceMaps>0);
+   for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.format,format);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);assert.equal(map.userData.gpuMipBytes,GPU_TEXTURES[map.userData.assetPath].bc7MipBytes/divisor);}
+   assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.pending,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/roswell-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/roswell-')));assert(app.game.state().ready);app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+  }finally{loader?.dispose();await bridge.restore();}
+ }
+ const app=await boot('hawk',undefined,'original',{map:'roswell'});assert(app.game.state().ready);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/roswell-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/roswell-')));assert.equal(app.errors.length,0);
+});
+
+
+test('skate-heaven loads all 7 HD atlases through the real worker with source masks in BC7 and ETC2',async()=>{
+ for(const [extensions,format,divisor] of [[['EXT_texture_compression_bptc'],THREE.RGBA_BPTC_Format,1],[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format,2]]){
+  const bridge=installCpuKtxWorkers();let loader;
+  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'skate-heaven',gpu:true,gpuExtensions:extensions,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();let sourceMaps=0;
+   app.game.scene.traverse(m=>{const map=m.material?.map;if(m.isMesh&&map?.userData.assetPath?.includes('assets/hd/skate-heaven-hd-'))maps.set(map.userData.assetPath,map);if(m.material?.userData.sourceMap){sourceMaps++;assert(!m.material.userData.sourceMap.isCompressedTexture);}});assert.equal(maps.size,7);assert(sourceMaps>0);
+   for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.format,format);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);assert.equal(map.userData.gpuMipBytes,GPU_TEXTURES[map.userData.assetPath].bc7MipBytes/divisor);}
+   assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.pending,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/skate-heaven-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/skate-heaven-')));assert(app.game.state().ready);app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+  }finally{loader?.dispose();await bridge.restore();}
+ }
+ const app=await boot('hawk',undefined,'original',{map:'skate-heaven'});assert(app.game.state().ready);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/skate-heaven-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/skate-heaven-')));assert.equal(app.errors.length,0);
+});

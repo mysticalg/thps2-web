@@ -1,0 +1,1841 @@
+{
+  "method": "Every BC7 mip and full-resolution RGBA hash compared between encoder and pinned Three r170 decoder. CPU evidence, not GPU upload/FPS.",
+  "assets": [
+    {
+      "asset": "bullring-hd-01",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "f0341e7b80b239f305503de9b8bfbd66112de0d384debba642102809c1da4718",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "746db5e70f902102f829ea6e438d5f91a24ea04a19049af71a2549d0ad61f78d"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "bd109789382cd2fb5752d133d609fae80b9ff8c70b7c36dd56fa1f5b3295b28c"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "79fe520788dfdac3bbe14ba2c653083735519c5ed1d7c771fd2c2967ad03386d"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "aa2c39ba9c05d3315acfd0cf6526c8ab01b708590228b3300af3d785178c95df"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "be269412a4546b037b8164aa0db5350eaaab323e0f853862e52732ad5c8a7daf"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "8d0ab42cb5a2b71539b0ebae8258de55a8e265b3e64703ecb939b90277425f09"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "5cb10f0c536d0859ce5ced75791ab1c1a8693ccc02c1e77e934e9966e549cedd"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "eec50743bd6bdbca00dbc0c4fb3445423135a03c2adeea2eca9b52d3a8c97560"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "15eb0668568262b592a1ab6e66eeecaa2827d71e327da66e8b81877d7009318d"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "34f9e4228fbdcc22b9c5b04cddfebc052cab3ca647553d3431ffa4eeb3ce4ec8"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "dcddda0965608afd5969ce9c1d8ca57b70c5eb8403444c04800da26d5c54ad5e"
+        }
+      ],
+      "rgbaSha256": "1b1f6c59669d226abdac92d319464df59947dc317136851ec48c97de617d5c36"
+    },
+    {
+      "asset": "bullring-hd-02",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "b4a6481dba9f5d63abe0d24d8916de367df9a2e0d36337504267bbda015f9ffb",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "85379e07190d9f857880ccbbc418643fd07e8a7b7633272d5716dc1eb13b266f"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "8aad445e0d1e848dc318667e068ab308fe68b20648bfddeb6f6010accb4aed41"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "da97de53bb024ebc70ac9b1aab50145abefee19d3d83770af49aadd0cb4dc3e3"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "44a30a8ecbdd2f9fe845b7f842792f72a44716b6ddba1cd475fbd411ad9baf3c"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "90562d7d71ad74383ac605df23a6c064bd5078f19e93bfa54dd80ed2113233d8"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "405df3290b29beb61bd2952e59c663448e78fab7c8eca636946e96278d80b9b1"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "1d6b6810cda1c9cbe3f4c8df8705e8268802a9956d12a030a4155cf5177d90d4"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "b250644fad31cd870ad38dcd677653c0d1616ceb213bfaf38198e5b0ed6e55a6"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "b76dec9a72e5e88d656119ee4be6b03423958d54ba2c0854f8488c67333560df"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "36c2007c72cea8246cc6b00cda1b6816ac46c2969eb0e34856a4b95cb7bf7321"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "19fc66efe653e35a6a9ae8cdfd5e3a43c154c5ec1f6dfc3b936cf7cb78ba6b58"
+        }
+      ],
+      "rgbaSha256": "d0013c12691a4521480c4e1a43e17bcb253a3880f8728959e0624d8dcec565b6"
+    },
+    {
+      "asset": "bullring-hd-03",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "15095bd31b0079f2897dea4299577ae46245d5c8a923f895c8ed701f72fa07ef",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "324aa8cde1d14ec3d7a45541fafff5987911e8c4ba6986a36c11620188483c67"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "fe577a3feab092a94021ec8310512ab20bcf783f229a50ef6a87e60c18701fa3"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "ef2dd18454254b16492ef3dcdb39e3566529932807e52fc13dc6927ca729ca52"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "a2f58711ce8853ed2d3c9c8b047d982c7a9a71fde5f1cea9009afaacb45aa290"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "59fd6ca3a69e4df592cd067c3de072d1112838d9a6b24d6ab718d0ad6ef32c39"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "9f3c103596813ebfd8b70e3c00bb1e8b367c75a804bd26273cbac0e0168e30ef"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "8a7d182977aefb69f0caf2b51d0bc6e7e9e5f0327909477762fd65a4af551a05"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "a3c0fb5910a67a82bde255d40b8ed37d38987e7e2ef57bcb7e6e243ecf0a8c75"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "d108b32c60b15034fe684d8924ca59e32f44f5a058757ca0d389de197c100052"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "b727d02667b81ff0cd96783a5160220dad6d821cf69c9b06e0523654e57dc602"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "aac0bd08e2490891950809e74c906a8a98ded4a39fbeb70f90316c916d57908b"
+        }
+      ],
+      "rgbaSha256": "9a3b5fd9db8629869ef05ccec87af8d41936449730e58c94b6bb1594de30739d"
+    },
+    {
+      "asset": "bullring-hd-04",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "31561e1b69d7b042abbd1bb0126bbed617747112e2888a452d66948c357098df",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "716aa5f1b29c955d77515cdb5c798baac31f2e533234dfcba362f87c2205c1f0"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "b990b8c555d60a5ca36437495ffe0dfe108909ac7df557f687beb3b8511bd116"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "3890d6408e030ab5cf2863dd262e4f6723d1ec0572faced6029f2e381cd223cd"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "b22d1e587cd598b87c4527604fec180fdd0703ec7844ca0fd4760e48a41c0f7b"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "068ea5785eabf2d4870ebe798dc8581396a37e5308ccb57ce24bdb8c0f1eedfe"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "042d341fa76fef22be92ee36b749dc974b1aa6cbbb3fbcb6228c24c7c16afb5e"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "5572e5976b30f06c62a8c8cbe2ffb474541fd707fc04770c80427dd68f0a968c"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "0cc49a10be7812ecc31274f39fd02fc7d8b00c290271eb4144960a7a3f26a770"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "8edf88d567d90d949f038dfff49f0c79540664c9827876f69d01bf53f653b48d"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "6cb349e4c233a114185788e4ae3143ef40e4898ce37eb3f32067224da1aa5e50"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "34a9b2046f49be6b76ad21458a0881da81c3e60b9859b59d371f893d02ed3827"
+        }
+      ],
+      "rgbaSha256": "6d29f78ee098291614f709275f4ab77aa28c1d30433f6ffbff5ecbd47e476710"
+    },
+    {
+      "asset": "bullring-hd-05",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "c8bcd03ba39244d02353689d475a109b6da2d30ef04164906d7202ad996bb476",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "dd8710e326fd1a970fe5288f6bc622580a4cadf674abdb7850b8a5f5eb37ebd3"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "a373573a5f40226d515c0ace024bdec9ff4303da7c8c05836dec5a42c7294b07"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "1d29ddc5c14c8a90ae5c792b7634deace72babbc660332395f78647d48a1ef61"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "7f1ecba41d05271784372b8181a691cd5b6a4fa15fc70c6a26a6f65018cc9982"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "741de0dac27d804ba27fe7888ca8cad7f51fd8fd415fc7373b6bc0d837237f0f"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "225f65bc74a8b934044cc09f1047b6a2e76937a1317570473ddb0cdb504014f9"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "774971bed458212245fdeaa5c03080926d4198baa4cc2f002028b6444f9dcddb"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "2e4a97692d865a61389878909007be3be785a584c7e3e26b6930bc99ff7440b0"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "1af4d52a55abf676c6a2b7dc2d70833d4c687c50109135f1e9e2a52ccde3965e"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "b5db9cb816456e4ee82cb015844a2a27f47efd011f9891fa134b33d83ab5416e"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "2bd806b91a65cea54d3aa5a49965d059bca98c45932c9142860b8adabd826a37"
+        }
+      ],
+      "rgbaSha256": "06b4df2bc2c24badcc0e86463247b518ac395d28a7fcd134b5a8df61030ed924"
+    },
+    {
+      "asset": "bullring-hd-06",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "5b5daaa74075832ff16262be94ec8623f76e281ef39ca9498e9a5f0bdc189941",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "86eba01d325fbc2beb85191329f0eeecc950a756b73559bf6e1fbed723849247"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "5fb7a1931c4813166159bdc8bbc2bec1c2a4b6ab61da0a5438c868f479bbdbcd"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "ad78df2e664e8ccf5a86bd57ee73d2907425e50070469a8a9ed48f65bed256aa"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "bd96ffe55aa7ae2d38152c7d99ed5ae8cb10f240a62b490269867fa68ff0e6a6"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "efb0d4edf9cac976bcd733cce77b4ea5605b806a7659e4bd632f19c5cc173be8"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "8599f3f3f86ebfa296ccad737da34dc61742d492d4ca83e154690078899c2cbc"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "deda58cd4b549956f6bd34a1c5564a6b64a821d9b8b706801dd7c3549dc844e8"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "71b0301ec3745ec8813c7d2d23df2b861b5262eb467e24d07139eb3beb027456"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "951017add9fc5095ff0242a40d2a736dec95435cf23a386aaca6a0ff915e80e4"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "ea71d64d207cc5bddeb137ccfe9ba0c542d077690899ed23f464c8af106cf019"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "a48b0b11c2e7ab33701b625998b17114b11afd4356848843a242ec8efe4bc32e"
+        }
+      ],
+      "rgbaSha256": "c81043fa55ce8680752102c6090f35e4714be52b1bc3e0e55ce51f3efa86b361"
+    },
+    {
+      "asset": "chopper-drop-hd-01",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "4e807f2f0784ae14f08ecf929c806392bf31925a4ca61856a89746db85476868",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "9d1c98554e04098836493b674b11bb486b2880d8f3a3f77a84bef12c90c06ca1"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "62d1b3cede93bcd331e4616e4ae4b166eff63ad3daaf89f6f29a8f29625ac2dd"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "0ac590dfb2523341b1c18ba1d861e86e8ee7cb5fda1b522f9bb1d93799e27eea"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "77ad6a847e44d849dd975f2e83317a061861b7c059b9e4ccfbfca6c9ec5d29e2"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "4018a1581665656a32ea7718664c0bd0f9b5959af4d9a5944955219a9de67047"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "e12050de52151fac67a0ba30dbbe45241f9231951358e3ab117f344f262483d5"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "bcdcadbc2e3bf6257ff4a899855bd79a9a3af87bab368c2a4407e651e561cfba"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "ffbb4cf62dcd6ba8bfaba1bee1337bb7fa6fb39bb2f07bb0217c885db02cfa05"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "7858c75d9a8f7483ff9d6c3f8a04a0ea337404f1979acd49f554a2d95483a374"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "14aaaa871608eca5a1d04b23f97c5353e536ade7a372337ad21125ae7b239028"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "f93b0b9528705becff8e94a27e42954c7b7a1209f71589f7a16b9832ec22e92a"
+        }
+      ],
+      "rgbaSha256": "306033eab7a4f6ab2750302134b5584996435cd658f2c9b8e816b369f75ffa30"
+    },
+    {
+      "asset": "chopper-drop-hd-02",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "8260c116added78b9c8e2caaa0b8fd8837de3995a3627a9319e84177c7924ffd",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "2e4092812688136d9c9c0e2bfad7bb0aa96314bf9e8b5f0e6b1369b371806655"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "6c1013675620340d3b7e7ca9503d4ec296a2af20aa33592aa5b21ea57a539c34"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "0a61db1852787a66314394f562b53fc52548152f8c688c220d6e8bb8def698d5"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "37dd6c762a16e090c69e63230cd223d91df16123a4b8e5c45dc07d5fcf844a46"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "8b5bd24ed18a3d627994577891dfc7a1fb37e96a990a9bce6feb1ce415ea1197"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "65872b0f96d36ffde069e02d2e56f47da2f7eac7379e4a381f23e25f2daea65e"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "ba111b78370a7ac4b538c5a40adc5e45c82ed3a0d902729277f0ae99058b65cc"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "294d33008ada0a559274fc63126d618d0a52c8e02a90d46d4f80789a51ee2c5d"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "643608f909fea84ca18f43da803f101909eb434cf0d2181507dbd5c464618017"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "3f07872efed91cf7dee2bbc5ad2c6f53d1582e688fd637b2dc108e59369982c5"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "3a8883f304c78ee7f0de1f6a6eb8dbcb4b468a374bee516a24d9474aab6c31db"
+        }
+      ],
+      "rgbaSha256": "16bd114c3b221ac538b2ac4e29924ecb627467d77bff6abcb1f6084cf800a052"
+    },
+    {
+      "asset": "chopper-drop-hd-03",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "6f38f40ce29a65572a8c5f2c49f7803934f376bda17a3a9e1d58aa7495f8e22e",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "c9db81566cd3da4b81602f8bc7514d2fbaac116eeda0475400efaecef48744c1"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "9d6d9c4777a677cb27c900229d444863514580e65f6e4ac7881a6c5ecd7c612b"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "a2ba3db2329b212e9513422470216f12da3c987d52fa0da7c5fb6739841615b5"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "170f48665eba126d0f4c9fe1efb4a1d31dbe0c1ebfcdba6d5b0388f4bef56a59"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "1cdd344acdfcc13066f0e6b34c0ba636becdb3a019c44780254c55993d9165f3"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "ed82996d3c7e42c5efda782632aac7fede455055721d683959e980b84dd47887"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "ebbf5af162d39dc501b81a608bd655b26d4c4c72608d58a4a4eac0119412df55"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "09942647f3545be949d8dd74c7a45db0fdfb89105e491356277cee46417fdff0"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "b135e84d4221e0dd11724895de8c7e13a9abc60be3e3e7dfb60a7949365ffd43"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "ae7c4512d75cdd0d4fceaac6677309a10dc0a6d4d37bc512d021485b4388d011"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "06a97d15d3f6a1d0ab355d198dda6971645cc365a99aca194db75df8292b1894"
+        }
+      ],
+      "rgbaSha256": "60a717c65d3cbe9cdae3d74e2452ea38f50dadd28f5ad8a049197a4e7ef196d3"
+    },
+    {
+      "asset": "chopper-drop-hd-04",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "ce4e0f60d278ff7396b8b048c5e54435bfe4d101cd79d26f600efa72807615dd",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "efab5c61aa69a61138defd606182de526be9a7fb9804ba82c29049b7140510a4"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "5374d5d7bdf0c89b1b7d0354d2358d207142210e609d3ae999b39b4712ec2ff8"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "ad410311cd2974a4805d085baf333bf257422775433bfae53ddb5af9840b0024"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "742cb7d85c7110fe3b1cb78237c6c23759416ea76522276d9a82cc801ba98ac2"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "1a87acc921c6195eb672458a0aebb851b54a64e3f926c06c876c9797c33a0e65"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "7ca50156160a66cbddb79ac3d2adb5d0454d2b70de569bcf0286c7a9e834a372"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "08cf34ced88ce722810062876ea52ffec2666006ada703ac8b9711ebc71f7846"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "caf144a87a520ba138dd89130b5928feb0525a2a7845d866ad4840e0f8e3a100"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "146f947962a054a390dcfaf480cf6acef4c5d5375d4f6ee6b4830c18baa18305"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "1ec74e57af0ba3db4382e7f431757a0f0106ee797017afb06eb6abf20f9f2f31"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "873cdb9218a345673df28f45239b56fa76dc1f0d9f32c989f576782fc80bbc72"
+        }
+      ],
+      "rgbaSha256": "9a5f347897da494a617aeb07f4e9b15bb4eecb3ef1bf6e65c58bed1e9287150e"
+    },
+    {
+      "asset": "chopper-drop-hd-05",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "ea90d93df03a6b8203bff2ae4ec2841cc7ed4cea5e4825eae08e84f1b66adeb0",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "ac0cb922f2a4e9c73c2403c277150a161eb8cd4cb15cba7656111ef34d9e6888"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "b46f20c942b8ad8ac955814c6617fa58eaa2e082f6e9cbf8d863d912b18bb073"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "cf7974be5eacdde87bf2ed7571c39a5a5b53879e6d30815607f34112c4fe2df4"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "fcb904185d561850c15c415df82ddff70d813ca9d5590fb53568f5430f1d8cf8"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "4221804034f50aa27fb3b72614a46d9706ccf939b91def542310174af892f0ad"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "a897499c5b074117847a1d41c4a29fd8a485e781e2481b232c85e12385e911b1"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "185f8ea7e92e6de7a684f6d82317e39bd595ea06753c17200e260a66833444e0"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "908ae2eeac4c9b2ce9ae3cabf10aa63ba6b5de8dcadacab07122729556679527"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "d21f2c766e5c5aa37cba2c2315be5847c9748f962a7af9fda9d15f8754b8a543"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "6065ec1364fdeb284fb269ec2701031613cc92d885fff284afdea878287100e6"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "912525484aa57f171caa05b0a89976ad6afe27ea40674172864ec350e16e609f"
+        }
+      ],
+      "rgbaSha256": "c843a574792536d540a9e0765f1022a7b6869fa6b7a3924643b60263a907800a"
+    },
+    {
+      "asset": "roswell-hd-01",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "20f1501833e8b612bb06a433a47f3e26d8c8459ddf14e0bac324847e4b1d8a8a",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "43cecbac5ff45b05dd16441147c35effa7855c239eb4b83bb0dbd46f0003c5bf"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "eb3269f9a50b589fcccab47d1579ac4379804a622548c6a16ab9b2f2982da797"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "c2e65f197d82802aeff16e153acde45f64f43dd7f7d4a08688e6bc4b0de022d4"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "e0c916beeec13603f014fa6731eb3fd4961d051f65e90bd4f73f16f99b347d88"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "cd0ff6ddbde575d5312d9a1a59903da9d8d4edb436705c372aadb9a39de3b31a"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "a1fbfa62e1d7bfe7793a690a649bcefc0354df18f4ee0ff231613b2bfe4a0240"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "69b8835fcb055a0f4bd8ff4fb9f07336e7d7125edf3ec6aee0ee31a5e43e227a"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "3f854a6fdc308d45696d88d114dbe7c19a019ea866187000db585bc3a8fe0727"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "0cccce291b8483e2f6f8a36e06000a1dbb1507f5da934d02d1de766aa87824d2"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "b4cf593ca06b4c5590358c289ee0d442d3ddada5040fc6fd3aceed9292196ca9"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "a2670146e5807602ab9090b23e2ef01686af53eb64490df9339a4b4c5228a454"
+        }
+      ],
+      "rgbaSha256": "30ef55b70f76905ae677fa57afaebd23cb82e8250423e52a1059851787f62b45"
+    },
+    {
+      "asset": "roswell-hd-02",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "7486a8b704cc27011d561e6a8e6774c2186c40dc075f6869ceb9acc7ddecdf8a",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "a70658c707e46c84066fec27e17dce1950c145b86cbb5e0bec55dfa9a4ad3211"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "2fe3395a0d44bf7ed202bd42e157318f2716a9d4365e3ccaf51679085b7e8687"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "1aa52949d7bf73ac17959354598feb8be7b689566912e3d8d7fe66b6d8a65943"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "bdc632371028cf310f5691c72561caaad613232664194ca851a86ae6eeafa2e9"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "5dc41c436472db7569af724c891891f6ba48299dafb0fd24e0b623a70c59e6ab"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "0a80c20cddd46075275724a61e5f6f3acdf873e7b51e79239fa73b47f2ff844a"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "3ad0ba43e1814c371e5c43145be07eb8d0ff6d54567999b6aa23113701311ce1"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "6c5155deae1a4d0d0bb34480df7053cb2e150dcb0c7b3f5ac3c7147077675f8e"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "d1eca9fa95616fd23e36cdf30238a4f65cefe9b64361e27b877f4226f8260a50"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "6f8adeefb78f76a3fccbfadf591bd9da7c1a0edd9c92933285db71fdd8112c77"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "35c990cc5bbbe8ed96bb5898ab505cba977cda88ab0b51f4462137aa92c91e59"
+        }
+      ],
+      "rgbaSha256": "b70605b203146fa3e32d4acbbdbc9f6790194ff9844e06765907caa7ae93995f"
+    },
+    {
+      "asset": "roswell-hd-03",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "b2565464e0f30d400be2b9248a9b9585ffe1d8097d327d9bdf97156532328052",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "151116759fbb1ecda7102ebc0c7f3b26e3fdca8d33c40da745ea0f00dff2b909"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "28e32f8d8d2a9a723aa28ef6c96ac8f1909734798fb144ab1b6c22d7e1a9fddb"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "2ee6abd2e93880d660ffe855241dd382ec8dde8cfe3fa783471bb2280a9b1bb6"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "eb98d5a9c5ca253bb468da48fc54ff714c3c887795b510e9486e1c4a7a601cee"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "fee0fc74f44abdb85637e437a91149e68f066d594be6fcafdf5302c262e0db6c"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "0418350665dba6c8e67821b5969991e39ca3e3392cb6d96535bf18d79ba3d6ab"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "4115f6b1d61e6ba471e4d93e68a034c2a484a2a61cba2f1f34629a25b96c07e1"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "ee0b6600c7ded961e2c092679b4ebd79a96330104e5a2e570e1cfb500099b0f5"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "11ea43b268ea9c43a1c2448812710c3e65750db0d428d2bbd7f874e27bf396b8"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "43f67780eff3204b541cc32e42f5a68fe42d52746a1d16da3c03c6e45c2f4cff"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "b99394cb2e3bbc610a21138d0891ed6bf662d8009ba857695a4057d5655679c2"
+        }
+      ],
+      "rgbaSha256": "5df6eb79f2663678f32cbc52c16eac0e9dfac142ee0015ff13eaeddfaa7e4b59"
+    },
+    {
+      "asset": "roswell-hd-04",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "6d3173ac59c747629165056cbca00b7a4a95582740956e8c04e9c85de6eb254b",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "ce95b21051b15ffce8cd3985b00311ea04ac948ba3cd3c8d4a1a0fb34526621f"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "8ac3133176b5f7eff3691f68b6a3eb2735f02387f3fc092ab8d44c4ed86a8b53"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "ffd578a5cb828552e28171182daa1685c2f425aa7f064c685f6f9fd373af2230"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "284d8f9da5ce0361055d5c11d1adc1f79e1b67e2236d11cfbe21dfe1ffd3c64c"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "a2efcc244f0c2cf29449872a32c3a89479736a5742ea14b5359585667ad98f67"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "e92aaa7fc9de2ccf573f7e3a64110a784cf54e7673ce02696196151fb8c7713c"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "c7be7b054b886bf2e2cf8d431621a8d1e336a1ee1b920f25bbf6722bfab126d9"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "0d7909ca88f5d09385472e745ea4718e60031c41dcc991fbaebe430a58e57fee"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "3353c5f9fd4eda46f5d6f0c37e398185ea250a435d9b7b90223a40e6258376b2"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "c564d49aa16c1964ffa46b4bcff4555df134e678ecc3d76c8889dfc9c29ae1f1"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "4bb58e2fe7e9dcff89858d6ff0f3d97db69212936c40ec5fcd2e73f8c5ea62d4"
+        }
+      ],
+      "rgbaSha256": "8189dc1f43c69433a854c96da2d81f0d9942ea049ad77ba416d64a1252573c99"
+    },
+    {
+      "asset": "roswell-hd-05",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "c9e604f98793834866f1c5c218b6313134186569a5cb32002c4ba28a9f73f48d",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "fba30266eba6fcfda936b5db3a505abea98ef1fc01bb9a4461140f9fcc270e99"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "e7a7378605779ef695b4f98ae4220b8cc44aa8795fe871f5491bf209f60e0bb2"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "772eb9b2853835254413406589d2eec3fc3bae179fac16a7466de1534cc59677"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "7c3f3c68d113dcb3773786037cf451f551d3ec7e00b8f69ecce6f2bcadeb1fe4"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "386c96db70c8e698e083c249d3e13076f0bb5596e51e82e882ac244d6669fa0f"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "dbab2ee6440345c238ff81056c2b7f898ef529c73dcaffb93640d3d3040cf4ba"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "f27181ed3bd9d17ca77d9f09060fa48b403981470e77607736387a6be04b1869"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "6c3c014beaedfb2896cd7f9d2e04c16baec0b9935804d4fc4316b8d10de639ec"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "89fff69465e1ae8c141b74fc2f5e6733f299b65c5333ba02d1af91ff0f7bc5ec"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "73189ee871a37a2b1546b1bb50d811283d9b5996c5221e5ace667e5d1a61af5c"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "9a28d1e801f379730a4738327426cacd39ed0ff8e412f9913cd5be8e5ba30c12"
+        }
+      ],
+      "rgbaSha256": "8d1b0a5d379a47429894e0787bbcfc2e0efbe425db4faba4bf771de9b35632f3"
+    },
+    {
+      "asset": "roswell-hd-06",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "e9d7eacebb8397127441f912040c8ea60a804e75af6df9979cb8bf9bee9bbf01",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "7043c43e0682fac9eec86a6a949519c281fb7c8e72edc8c8560d662caffc7900"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "778604ba8714c0082f12fea8d17de51054c6222b37e91047ab03f85485a4d1f2"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "734f38121b8faa81e1961621b58e3f69f557a5501d658e9f098dd05574dba949"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "6ba2d0f4456b60e87bd1b83dbb11bb5085dd011047137d73fa54c92c0ab843cb"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "fccbfa78d6267b76c4a9ca219f68ffa85241afcf79e640fd2357c6a2e00ff7b4"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "dd6102667a67cec354e81820f2cc9f66e9e640771132806f164fe0b11f7ad5f5"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "87bae4065a6d473ef2348c89800599f489972c76d69206cfec9acca093f159d5"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "e8a053ba31acb59b0a0fdbbe5d45fb3972434271dace1849781ec4d15361da5d"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "af32567d452db47d634944ce8e1a71b2019ff8d12b9be94b00ef81ddd9197b3a"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "bf678f98d6c25a2f8a9145aa4f9ee3d209ea87eae4f8e68abb7d6298fdb1cb76"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "689c829c560f00581a129dc6a1a253ea5bf51e549380f38f2f4a7af7a40111f6"
+        }
+      ],
+      "rgbaSha256": "ae7fe60bec5fb405e2a474fe804333de9fc8836fa0f9cf4e4319b86f53185b12"
+    },
+    {
+      "asset": "roswell-hd-07",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "1ac76da4d1cebf8f65065410b956266dc675a375d3475493b14b5dbfcb50e9e8",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "df991dbc22fb5f7fdb06a569c854642e827d9b9661a14c4f4b61399b0ed386b3"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "6120a03bcc17bead354ac104a6b63d8d5b5dd3cd9b93cc05c9c7dfcc5e79aab2"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "a61831ca7fdc681696fbf2d45e3e9b30f69fbc7705f269b76308619890c2f245"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "51326a669259f6d85641337785a31df3d4807934b955bd175764b78efc71c9ea"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "ee5031c84df98e9a383307be3bcc0238d586fc914a8cec6ee5dcc88fb8bbd11c"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "35003d48abcd837fe9cf744d45786a304213d3aa2d30ad9e05c2ce5dd2ba2130"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "f4f4a76c4555d089f84ae670e76992cad869caaeb09224bffe3894f26b08f1f5"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "1fd754d9179b767c3e389e02fc27c515c7b4cbefbfa111e7377620bff6257e78"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "ae87828670cc517698992263b68e82964b7c66efaf2eac0e19b43c3aeaec9027"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "248900bafd081c36c378caa86ea2faa5ef03b03e59e19becb96909160fd63427"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "8b8df434da392277c3bf52341d117bf5dba9a63c7c3f957bfc1c6d92e6145567"
+        }
+      ],
+      "rgbaSha256": "7e5d2906273f5872e276f6ddb172247fee83e68b0bb4eb7bf06fb5a0f74d7813"
+    },
+    {
+      "asset": "roswell-hd-08",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "f5051d947979cfbe5bd09b2d4cb1a741fc3e5456ebcbeb249fa716b1d42b9965",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "1a3fea012b3d25b21d63d789bbce166846db97b40a0aeb002008218ee8b1c39d"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "e1726678d20e313437aa115b8430654707c2c38f1f441ad6792329bcc29cb3d0"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "89fe9b086b07d532e1c568f841b2cffa8acc87e2e262bbad398ce35d55eb851f"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "6462504ee7b5eb55b4145eaa1aa127e9c67c0da9ebd5d527429c7cfa836c772c"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "69f6ac2d13c829c8df8bc6a25c6d17cb9330f385ae13d592152018d9030228b6"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "84ab76d64310e5ed7226731696e568546064d8d443d9af428f51ac8717d520e6"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "13833913134bbedcba677d731d5c170d70a673be1db191467c0130125089d399"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "953024f93cc0c5b69d10a44a888eb0e58da4a5572cc50ce0fdd3cdf0b6d33bac"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "ca304b11979916384ff5b371be8b5912bba8a09fb47c3e609ae99ef5a9253f06"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "4e63042d9c63a672456208513cb606a170f9bd9d961d3dd89c4e63c4f912df9e"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "c31c8ef3f03d2c68c2200f4a83b40179f7dc8a064296e1e0d6efb540d66e2891"
+        }
+      ],
+      "rgbaSha256": "ddb48c6b1287728c918fedcac0f03ee19b2d07fba38df0470baca7464863f110"
+    },
+    {
+      "asset": "roswell-hd-09",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "ab2ee069d0564f1d765c8286a38daa98048c5d73dbd86a50336f83b8ab99971d",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "0147971a82751fc007b2eb7319989f22d844e3ba4b77a1275eda1fdcf0f28502"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "d4ca95012717337bfe22573c97712d849860360349d189a2a0ff3270597a5baa"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "8ede6adb91a633501f9b7db93a33d4b6af4f322b0c0a4a911b5f9ca92f121f9d"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "d4092625a8f3f0e4302832b586ddbfe59cbd2b3899a4e159f9629d48436faa77"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "c1aa2afc46f19c71becdebc024cd00bab0bf045a4b331c54ea9634a5c96e2fff"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "d68ff08bdd693d14d56e8e86d37ab6cc1c73040d8ed930a0ab4b804942047089"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "ab12c5cd631b2af0ddc41534fe09199246e305b989c117cfa3e795c531547fc8"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "f4e2029044fdfa7a66ea4f082d826f674ef0f4d6719d00e9a9e4c11e10cd0e32"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "9bb46b3333863c9b136039b9bc2098a66cbac8f883a3ad2a5a3466b5f40ed8b1"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "3ae64fdbdc0073e3a5f9de9a8b463004c1e80be38e5eb9d88877b05cf5ed3e12"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "2f50fe4ffa2c12698de274c14a1293af09a9a3c2240c40b27d48d1c7cf763f9c"
+        }
+      ],
+      "rgbaSha256": "5f5a918ce30c38daddd6be0ee0bbc7e3fa0f357f44adba70ee3c8a0479528a3a"
+    },
+    {
+      "asset": "skate-heaven-hd-01",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "94d5b39aae440370761e5e101132bf1de315ec3265d5dfc2e8ff597aac5c30ec",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "91d0613e877a9e1e47ef994b8bb5b882452afb9e28104d69fb5f974cedaa33dd"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "3d628ba4786819c98fbff9d6d577df8120b67c578d1416686d4d6617d45b2623"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "5197bcc7aa740167176eedf4f581b534898a9ce21981ed2e8557b639a458425c"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "96bbcba2736e57110db1b9b15cca1b778e3ead5c8d29af3ff59b2e2581485e38"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "b799186ed3822a3e766a2fdad2311c5219d1d42b8e5e9e06b9fec3483f3c36e6"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "c564ecb82f0771563a92208116f1da09c31f72237a12c496aea1f3c2cf036fd4"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "c94d777e3cb73d386448af5100cf90e4e074ca6a1e75967939bdba53ec570fc5"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "e88e05b4bb701a59ee870d94bc88c09d90599dea3a64226994dccf4c8fd4a8da"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "808f137b3e05a164532c0b6c531fc865cb36618a3468d1aae3aa9f55b71cba56"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "11138de449e84b7a284fb21d70ac8cf74700818d658ae9cc773d13cda7f2caa5"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "602abaef2be9ea680c31643befb6bc8f655bb62a19c569a1825033399263ca86"
+        }
+      ],
+      "rgbaSha256": "02aa8ae67c74a484b8ec730694d74fc837fb3cbb419f5a33d96971f7caed1846"
+    },
+    {
+      "asset": "skate-heaven-hd-02",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "1f237b96b4c0256eaa034767a16492fd9dc98b3858c1cc9dbdc4c6885ea75ced",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "012e8a448910a723c1ecb231be512ed47afa68eb3b7b5967809e34157c77762e"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "45adc15f1c2c97358a35babf2f5c80b319d6efed16e1fb9bd8f4894fd719d40f"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "59616254a36167c898d6cd85013ed0c367a0b974999f7057acef9ec006180412"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "bfc08a3b4c35be1ebe81e9cf217a83418b99f5698cac50891bcbb9253935d7fb"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "82b94d7f2125511df202be400a907cb4d59c725bb2071473737e2af4d1278a7c"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "2a7c2ae59efae7f97ab7d5a6f229833dff47f266a2ebc8128d01ee64754f234a"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "f47e0c4ae5cf3dcfa01d46902b6370366d207f8ad217d53792ab88c4fcaf4935"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "6977cf01204102f7c5b6884a35052f1c427661a0dc5fc78db98656c82e0240f4"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "7eed1c4e53110e952b4ea1838e15665f68dac7d27795ef30424d4f7d6575c8b8"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "9c19af51a1283689a2ef31d1ae01298f45247b87e27c49229009aedeca8f5073"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "c020e7e86fb2a5f129567dc9bcbc9720e9153073bf09184a00a6db8f68f66be2"
+        }
+      ],
+      "rgbaSha256": "6b06945c407ceb6011ab6c6e42b917c416290d36cab226b0f7724263be4da9f2"
+    },
+    {
+      "asset": "skate-heaven-hd-03",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "b7f9f03cbc5c2e9a1993d5fdff3b730b1f724c16b1a08b2426ed86cfb0029435",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "dfe4df3b3693b0b348efa65cb386d4180c8f5d8e529a1cefca0c4ad77b6a57c5"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "d3e7432740437ebb5cb5f47b99c693f413ab26cba96094d95e30fc954393b752"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "0642395900a53c0f6c1f9cd1308d5a479f78458a2f95d3a647a587537ed021a0"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "4185d09917a61e62f648cf7dab32798df67b371800e33a32a3335e56635072b9"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "2935b97756ad1bd9c5419368a62c14a8d44daf3d7616d5f2a98ce1f7c545234d"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "3a9a11cf9460624abd5a01b639f2f222731d77dedf9e723861c6314f01f7b449"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "a32a40b8a85cad4c853d6f46d4a21240513e110f0b9fbba5c429aea43eddb634"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "f3c9c3375ba20b7a24570d7a5a73576612e5ef3cfe6da2611edd5c8db7f5d441"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "c6f5381c0d7f31c18069356bd66a3f5ea6796193795aa3f5c58eaac01e07e2fe"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "132e115cb27ad055440c8f6a6903c0789f54284a274254a9df9ac10598170cfd"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "3b0c087e12777649e806fbba1f020b40fac293f5fc8643fece36e19030472a40"
+        }
+      ],
+      "rgbaSha256": "cc64da7eec9001aeba16cb66fd1cb44ed97171483e6e78ffce837cbd6ed0b979"
+    },
+    {
+      "asset": "skate-heaven-hd-04",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "e371958a8ac1dd1a4b9fcef502c24a2d4ae5f44fdd083640258c99a028502c90",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "e52f7ac4f910e1a4fe2be9cc889849c2e0e8b2726130593f7015a0a660da9c0e"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "c609dfbccb07d4a294ee4911e96513c004ffd7e7d3d66118441d5ac34c0bd301"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "df47e784979b60cb8af23b2d8bb5b2966e72c8aa1911b2428bc432ac1b9580fb"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "df88e6326e59a22e474da6a02bcd1abc76e2ae4bdc9bbc05ca55143d58613e48"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "2d3b53aa23d025c1969c1a300ea8e8adb24d49ae0f5ee3393818e9d614ca07d8"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "de6b332d977e5d4a75be750d593cc805bc39dff38369d077699baedaad27acb5"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "bc1923f808657330bc7906d6452b67a65695a7f46c5737bae8c62644cb448fb8"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "0c2918ec133e199793b5b4c8d32f0aef858fd6a6b824a41bad61c5fd85f074da"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "eab36301e9baaa3a5da4eafa9e9b52c69adbc8efa33e6209d5b3761c0d15341d"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "95ddf363d61bfccb2b64f53b6e2cf0f71ff512e5d69dc121516891c236393ac8"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "841dfd17507f4c2cecea5142f03230b5c4e527044f0c021644675819b035de59"
+        }
+      ],
+      "rgbaSha256": "e81738d927ef7c1230342b5d5afac4b5c56ad82a3701e1a976fb7042f0fcaa38"
+    },
+    {
+      "asset": "skate-heaven-hd-05",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "c99a823f53bb7250bd96ab8ec4de72284335340ecc917ab0bf1164d6d47cb750",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "a159669921573b61d5eade4503fe42e53869ab0aa40a45ed73d84ab56d23ff22"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "79d2106e9f2ce24c997e8385cf476fa5e5e02823006b585111468c7372fb6c52"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "a5d051b17cbd4dddbda6972e62dccd7542e3cf080269bef663af2fb2f16e800c"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "566339fd1b75f8e68490d0b9c0145182abd7a35b6409844ff07a5bc9f5cee7e5"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "e9e32cd65e7820088fc7bed156be10c776f4a75b551e29dc0801b930f61e2979"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "2f529033ddf3bba391699c4f28c1230b4b9b82738385f9d0c2b5102651615f6c"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "2a55768e4b7ba2aaf10f51afc08c4d4b9eefaffa520ae04f499d1fa4689c1954"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "e8ceddbd6b5223cf5a5f7b5845e3e7287cc09190f5490acc38939b68a7ddc0f9"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "b4831db9bf8970534aea20ae54ebeb9093c232a608d6ef3e5027250e5917614f"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "8d9d4ee8b6cffeca7eb2c936342c787562bd586c368bf991e0b44305224dfa34"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "6adc99a75e52268ddd161e99d36e7ef0163a627136bf7460e25da328b39d7363"
+        }
+      ],
+      "rgbaSha256": "776beb6cd7d4ee61a253ea7ec3f8abc30776550bf745f7d2e50c5c610eb6ea4e"
+    },
+    {
+      "asset": "skate-heaven-hd-06",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "49d6dc421b6219f7a1831deaa02ee25546f5c6fd38cd7461e9c1827418b1bf5d",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "cafdcaced135554d2aa876252bffe0433632fd35821f94afea52c4f61dd5b66e"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "ba9b5d82ee19167d4cda9aafb01ee8fdd7763fe133a9e303755840838c3c3f56"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "eafa14b493dc601f1cddf6638d97c7e4deef00060920d19f2a26f3f96db24f79"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "e16f4019f48666dcf2dc3665a82fd26d1864f26945ccc17733fefedef3627e47"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "f83f6bf0ef7aab6cafa4730c36aa62e39acd4fd12d650d8cce1d1a9f6705f880"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "a9b57ed3301187ce8b2bee5df6b89f695a439b3a6547d5bea434978f6a0f7b0a"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "a8f2b1c7c21c1a0da1916047fc2c540c8d2ecf410fdee971c729529ff19c4a6a"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "fef504c7a6442837b4a0c187cbb202851e5cb4b6a0b9bc1fc9231655100170eb"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "9560726a76ef1317b9aa2d0f5d56406f89edf41a60ebe555567b2342f374b327"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "d623d3e1122dcf3ecd2d672cd38ca31c7a379fc1cea9b4123c6220ccacbca442"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "1f291ef69e17a77fd40274d77786822dacae3a93989eb09da9d5fe5ae3102acf"
+        }
+      ],
+      "rgbaSha256": "20999479e37aee48e7ed743decc7c88855b820936766453d877cf642be59651f"
+    },
+    {
+      "asset": "skate-heaven-hd-07",
+      "method": "CPU transcode of the same aligned UASTC KTX2 through Basis Universal v2_50 and Three r170 decoder; compares every BC7 mip and full-resolution RGBA hashes. No GPU upload or FPS measurement.",
+      "ktx2Sha256": "7aafd13949523fd55e2d00e1fdcacc63c7626b180d0e0960d3e669d555c3b546",
+      "decoderJsSha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "decoderWasmSha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "matches": true,
+      "width": 1256,
+      "height": 1256,
+      "rows": [
+        {
+          "level": 0,
+          "bytes": 1577536,
+          "sha256": "e4945d119a0cd067ee3182e8ae57896d2832e3bd75c3df07fb6491f547fe7638"
+        },
+        {
+          "level": 1,
+          "bytes": 394384,
+          "sha256": "4d43313fcf237c36405d890212af3ee211ef6ba77404c9c4f2c27e71a3ca9bd5"
+        },
+        {
+          "level": 2,
+          "bytes": 99856,
+          "sha256": "377efcbe7605aa2a0daa45e7d5e6be4f1645025d1b97977bae06228bedb8d173"
+        },
+        {
+          "level": 3,
+          "bytes": 25600,
+          "sha256": "38199e6f1efe2009710a6a05ebea95c3eeccd762dd894a454ac1194eb5d9fcf2"
+        },
+        {
+          "level": 4,
+          "bytes": 6400,
+          "sha256": "42c391ec8937ec6c8cde00d6d980b60b25b72c46063dc52433c77f3a9ef6dd0a"
+        },
+        {
+          "level": 5,
+          "bytes": 1600,
+          "sha256": "57c6bae8e6a5e3f7c009f74236b546c377560e2c9c4e4a20cfd5ffc7d049df65"
+        },
+        {
+          "level": 6,
+          "bytes": 400,
+          "sha256": "bf287c04fe99d34cd0f1fc248af297e3b081d09aea88a41367c7632e34ff0b38"
+        },
+        {
+          "level": 7,
+          "bytes": 144,
+          "sha256": "4ddae82fb74744f577a64d46efcdee22bf1d6b28ac3fe72b07b40fef6683799b"
+        },
+        {
+          "level": 8,
+          "bytes": 16,
+          "sha256": "2e59e0a6dfb90003ee789b45a1b2e97aa16a17d8573b3e3c5513cdd0dbca70e7"
+        },
+        {
+          "level": 9,
+          "bytes": 16,
+          "sha256": "ef9c27d025d5a4dbef06364d9a51aa57e3c84d6101d6d9efc9c67a4b8423f956"
+        },
+        {
+          "level": 10,
+          "bytes": 16,
+          "sha256": "de3603fe5409e296f9a689560ff46c8a08e0c17675b5952088a1aafaa7c4486f"
+        }
+      ],
+      "rgbaSha256": "163a84fc2dd04303680ba0b462aae218dfed38019cbf242420d93817276821a2"
+    }
+  ]
+}

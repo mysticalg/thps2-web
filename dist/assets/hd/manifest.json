@@ -689,6 +689,132 @@
       "sha256": "f2947ce2ef775f15161770fc82097756c3d1569fa149f9fd655a11c5192f2980"
     },
     {
+      "path": "bullring-hd-01.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2572634,
+      "sha256": "c25b07e72a9300fcd2f8f4fc3885bce41fac0ddc95b329721780a0dcb666c6de"
+    },
+    {
+      "path": "bullring-hd-02.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1789111,
+      "sha256": "c8d10714445ec72b99c10bb094df02211300bd0dabac5a3fd0431ca5f4523b87"
+    },
+    {
+      "path": "bullring-hd-03.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2397378,
+      "sha256": "76307835ec804d7e9374fd402f3cf6822b0e351903ec01115112d8a5a54f58ac"
+    },
+    {
+      "path": "bullring-hd-04.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3536661,
+      "sha256": "ffffbbe348577da99ae59c0f45b6c795d19a47c384c1c6c7b5c9973f260d1231"
+    },
+    {
+      "path": "bullring-hd-05.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 4029897,
+      "sha256": "79c8befcf6cada1b0eefafd931896009e2aff3b135d0f01779973df0a89f946d"
+    },
+    {
+      "path": "bullring-hd-06.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2722829,
+      "sha256": "8712e77977c4870e5b4c35c206613ccd002df8fe53f2270d1a4b060e641217b1"
+    },
+    {
+      "path": "chopper-drop-hd-01.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1842345,
+      "sha256": "1292e17992d1c082586f6dba9a716274526d2f01f24ce92de49b2386f4f7e02e"
+    },
+    {
+      "path": "chopper-drop-hd-02.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3115297,
+      "sha256": "1ae0e35af7f528be888c9c36b4bf974e4c6e7b889012a048546a2716fa4d5816"
+    },
+    {
+      "path": "chopper-drop-hd-03.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3644282,
+      "sha256": "f0f9d57752cde25c0c81f0ca5b6d7d9e68e6941258de5c004300fdae02f855b8"
+    },
+    {
+      "path": "chopper-drop-hd-04.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3632778,
+      "sha256": "e7fdd58e792b0403862961277f8b94e9cca32082caf44ea32b2f6c0f1a409e80"
+    },
+    {
+      "path": "chopper-drop-hd-05.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1295319,
+      "sha256": "cca7da6053715f99142c88ddebf74ff7b559ea036752122507b66189146ea786"
+    },
+    {
+      "path": "skate-heaven-hd-01.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3144020,
+      "sha256": "adf4142213073f0223f0b5e4a9de3926b72adc8e28206faa7fbc46e6d3468426"
+    },
+    {
+      "path": "skate-heaven-hd-02.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3566020,
+      "sha256": "b2215b29bd271eb01ff12e4cb765775e4e085dfdff0b2a3a7ef5c8cd72e6c2a7"
+    },
+    {
+      "path": "skate-heaven-hd-03.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3164077,
+      "sha256": "423ad777d2b140192414055c05a6b3fe6b36b868da6841d360ee345323cb7c27"
+    },
+    {
+      "path": "skate-heaven-hd-04.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3404312,
+      "sha256": "3bf71d23740a4985aac5c68f2ee736ec38c17e556b7595f15e5da1fbf94c3ee5"
+    },
+    {
+      "path": "skate-heaven-hd-05.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3514426,
+      "sha256": "5410d003fdd3f53ae1118eb86628f22f06e500331682510ceb114b732bbff945"
+    },
+    {
+      "path": "skate-heaven-hd-06.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3738415,
+      "sha256": "57f410cd43a5ec73d9bbfadefb8d21ae91e065296b7e997ea0e0b8e5da3ea733"
+    },
+    {
+      "path": "skate-heaven-hd-07.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1958553,
+      "sha256": "bd65a9bc871066d15fd69b3bf38ce541584209dee39a7b55b827d046de42b246"
+    },
+    {
       "path": "warehouse-hd-01.png",
       "width": 1254,
       "height": 1254,
@@ -729,6 +855,69 @@
       "height": 1254,
       "bytes": 1930869,
       "sha256": "34e5785d255eb3d72a16980e7a9160febb1a87791fc33c13d7a9a179ed2fd069"
+    },
+    {
+      "path": "roswell-hd-01.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3187670,
+      "sha256": "7f1edf6900ebd921752868fcf6a25bdbb6d97922493080edd0117addfe9e5752"
+    },
+    {
+      "path": "roswell-hd-02.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3253872,
+      "sha256": "ce3bf532c46fbfac2194af6a65e55272099891d1c8a01661e0e31ecf580f7e3d"
+    },
+    {
+      "path": "roswell-hd-03.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3217018,
+      "sha256": "6e456a8d9cf3b3a189cb0033aaa6233ae6b288c635154b3d6a8f0676b376540b"
+    },
+    {
+      "path": "roswell-hd-04.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3220948,
+      "sha256": "784e8a036d3aceaadc324a6b0d9db0185b3747365f593cc5a50648ebab884eb3"
+    },
+    {
+      "path": "roswell-hd-05.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3343806,
+      "sha256": "5ec5ee9865bec821e1e5e19140d65036e70e683e38ad4bfd84526920017b5757"
+    },
+    {
+      "path": "roswell-hd-06.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3280212,
+      "sha256": "9d3032eafb0d9f435d65ca5e964514f53bedf85fd573902e151cbc22e0cf97db"
+    },
+    {
+      "path": "roswell-hd-07.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2660328,
+      "sha256": "167bff1337876984e5243b95a81ce092b1157cd83b12370e1219a9aa857d0474"
+    },
+    {
+      "path": "roswell-hd-08.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3181169,
+      "sha256": "71dc39ee1b26f154a9b9d7e6ea113b182d9dcb7bdab7ff881207dd998811d351"
+    },
+    {
+      "path": "roswell-hd-09.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1617183,
+      "sha256": "2b1e01740a9d7bac3883278eb8b84117f47d4fb3b6f12954a390462c3858ed97"
     }
   ]
 }

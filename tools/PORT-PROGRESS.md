@@ -1,6 +1,17 @@
 # Port progress and remaining scope
 
-## Latest assets continuation: 0.2.123
+## Latest assets continuation: 0.2.124
+
+Twenty-seven built-in imagegen atlases complete the existing 99-sheet park
+plan, adding Bullring, Chopper Drop, Roswell and Skate Heaven. Source masks
+and functional colours stay original. All 27 compressed derivatives pass the
+unchanged quality gate, pinned BC7/RGBA comparisons and real BC7/ETC2 worker
+loading with no PNG fallback. Static world batches fall in each of the four
+parks; resource cost and limitations are in REMAINING-PARKS-HD.md. The wider
+native/gameplay/SFX/physics goal and live GPU/controller acceptance remain
+unfinished.
+
+## Assets continuation: 0.2.123
 
 Six built-in imagegen sheets complete the remaining86 Warehouse bindings;
 all90 world/object paths resolve. Original masks and functional blend colours

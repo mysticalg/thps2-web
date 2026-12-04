@@ -1,5 +1,21 @@
 # Rendering performance,0.2.61
 
+## Four remaining parks HD admission, 0.2.124
+
+All 99 planned park atlases are admitted. The new four-park pack adds 27
+unchanged imagegen sheets and 391 registered region rows. Static world batches
+fall from 76 to 32 in Bullring, 68 to 49 in Chopper Drop, 164 to 93 in Roswell
+and 123 to 43 in Skate Heaven. Compressed/source-PNG mip estimates are 16.32,
+14.34, 26.76 and 14.42 MiB respectively; equivalent uncompressed HD estimates
+are 64.22, 56.25, 104.59 and 56.33 MiB. HD still costs more than original art.
+
+Real asynchronous BC7/ETC2 game loading and Original selection pass for all
+four parks; all 99 additional atlases pass the compact RGB worker regression.
+Full mip/pinned decoder quality evidence and the audit exclusions are in
+REMAINING-PARKS-HD.md and render-asset-budget-0.2.124.json. No new render pass
+or worker pool is added. These are format, CPU and static budget checks; real
+GPU FPS and physical controller acceptance remain unverified.
+
 ## Warehouse HD admission,0.2.123
 
 Six unchanged imagegen atlases complete90 Warehouse world/object texture paths
