@@ -204,30 +204,25 @@ test('original manual inputs animate and score on the real park, suppress kicks 
  app.game.step({crouch:true},.12);app.game.step({crouch:false},1/120);assert.equal(app.game.state().manual,0);assert(!p.grounded);assert.equal(app.errors.length,0);
 });
 
-test('native manual balance traces drive actual meter, selected stats, safe step-off and combo-losing bail',async()=>{
- const evidence=JSON.parse(fs.readFileSync(new URL('retail-balance-evidence.json',import.meta.url)));let frames=0,safe=0,bailed=0;
- for(const character of ['hawk','mullen','rowley']){
-  const app=await boot(character,undefined,'original');app.elements.get('start-button').onclick();const p=app.game.physics,b=app.game.balance;
-  for(const trace of evidence.traces.filter(t=>t.character===character&&t.kind==='manual')){
-   app.game.respawn();p.speed=9;p.stanceMirrored=p.characterStats.profile.naturalMirrored!==trace.switched;if(trace.special)p.special.land(3000);
-   app.game.step({direction:trace.mode===1?1:2},1/120);app.game.step({direction:trace.mode===1?2:1},1/120);assert.equal(app.game.state().manual,trace.mode);
-   Object.assign(b.manual,trace.initial);b.random=new RetailRandom(trace.seed);b.accumulator=0;b.mode='manual';b.manualMode=trace.mode;
-   for(const row of trace.rows){
-    app.game.step({balanceY:row.input.axis/127,manualExit:false},1/30);frames++;
-    const terminal=row.events.find(e=>e.type==='bail'||e.type==='end-manual');
-    if(terminal){assert.equal(app.game.state().manual,0);assert(app.elements.get('balance').hidden);if(terminal.type==='bail'){bailed++;assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.audio().calls.some(c=>/^trick-(16|28|29|30|18[1-7]|19[1-7]|229|230|231|381)$/.test(c[0])));}else{safe++;assert(p.grounded);assert(app.game.state().combo>0||app.game.state().total>0);assert.doesNotMatch(app.elements.get('notice').textContent,/LOST BALANCE/);}break;}
-    assert.equal(app.game.state().manual,trace.mode);assert.equal(JSON.stringify(b.manual),JSON.stringify(row.state),JSON.stringify([character,trace.special,trace.switched,frames]));assert.deepEqual(b.random.words,row.rng);assert(!app.elements.get('balance').hidden);assert.equal(app.elements.get('balance-marker').style.left,`${Math.max(5,Math.min(95,50+row.state.lean/4000*40))}%`);
-   }
-  }
-  assert.equal(app.errors.length,0);
+test('kicking still accelerates and animates in both profiles while its sound is muted',async()=>{
+ for(const controls of ['traditional','720']){const app=await boot('hawk',controls,'original'),g=app.game,p=g.physics;app.elements.get('start-button').onclick();p.respawn(new THREE.Vector3(29.3458333333,3.3975,6.6916666667),0);g.step({},.3);app.audio().calls.length=0;g.step({push:true,absolute:controls==='720'},.5);assert(p.speed>2);assert(p.kick.playback);assert(!app.audio().calls.some(c=>c[0]==='push'));assert(app.audio().loopCalls.some(c=>c[0].startsWith('surface-')));assert.equal(app.errors.length,0);}
+});
+
+test('manuals ignore balance and hold a fixed score until cancelled',async()=>{
+ const {World}=await import('../dist/physics.js');const face=(a,b,c)=>({a:a.map(v=>v*80),b:b.map(v=>v*80),c:c.map(v=>v*80),surface:0});
+ for(const controls of ['traditional','720']){
+  const app=await boot('hawk',controls,'original'),g=app.game,p=g.physics;app.elements.get('start-button').onclick();p.world=new World([face([-10000,0,-10000],[10000,0,10000],[10000,0,-10000]),face([-10000,0,-10000],[-10000,0,10000],[10000,0,10000])]);p.respawn(new THREE.Vector3(0,.06,0),0);g.step({},.3);p.speed=30;p.velocity.set(0,0,30);g.step({direction:1},1/120);g.step({direction:2},1/120);assert.equal(g.state().manual,1);g.step({manualExit:false},.5);const score=g.state().combo;assert(score>0);g.balance.manual.lean=100000;
+  g.step({manualExit:false,balanceY:1},15);assert.equal(g.state().manual,1);assert(!g.state().bailing);assert.equal(g.state().combo,score);assert(app.elements.get('balance').hidden);g.step({brake:true,manualExit:true},.1);assert.equal(g.state().manual,0);assert(!g.state().bailing);assert(g.state().combo>0||g.state().total>0);assert.equal(app.errors.length,0);
  }
- assert(frames>300);assert(safe>0);assert(bailed>0);
 });
-test('actual rail overbalance loses the combo and restart clears native balance state',async()=>{
- const app=await boot('hawk');app.elements.get('start-button').onclick();approachRail(app);app.game.step({grind:true,direction:1},.2);assert(app.game.physics.grind);assert(app.game.state().combo>0);
- const b=app.game.balance;b.rail.lean=5000;b.rail.direction=0;b.accumulator=0;app.game.step({grind:true},1/30);assert(!app.game.physics.grind);assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.elements.get('balance').hidden);
- app.elements.get('restart-button').onclick();assert.equal(b.mode,null);assert.equal(b.manual.lean,0);assert.equal(b.rail.lean,0);assert.equal(b.lastRail,null);assert.equal(app.errors.length,0);
+
+test('grinds hold without balance or score growth and release without a forced bail',async()=>{
+ for(const controls of ['traditional','720']){
+  const app=await boot('hawk',controls,'original'),g=app.game,p=g.physics;app.elements.get('start-button').onclick();approachRail(app);g.step({absolute:controls==='720',grind:true,direction:1},.3);assert(p.grind);g.rules.step=()=>{};const score=g.state().combo,rail=p.grind.rail,start=p.position.clone(),direction=rail.b.clone().sub(rail.a).normalize().multiplyScalar(p.grind.sign);p.grind.rail={...rail,a:start.clone(),b:start.clone().addScaledVector(direction,10000)};p.grind.sign=1;p.grind.t=0;p.grind.length=10000;g.balance.rail.lean=100000;
+  g.step({absolute:controls==='720',grind:true},60);assert(p.grind);assert(!g.state().bailing);assert.equal(g.state().combo,score,app.elements.get('combo-name').textContent);assert(app.elements.get('balance').hidden);p.grind.t=0;p.position.copy(start);g.step({absolute:controls==='720',grind:false},1.5);assert(!p.grind);assert(!g.state().bailing);assert(g.state().combo>0||g.state().total>0);assert.equal(app.errors.length,0);
+ }
 });
+
 test('Free Skate manual specials equip across characters, require Special and play original cues',async()=>{
  const app=await boot('hawk');app.elements.get('tricks-button').onclick();const casper=app.elements.get('trick-list').children.find(li=>li.children[0].textContent.startsWith('MANUAL · Casper ·'));assert(casper);casper.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();const p=app.game.physics;p.speed=9;
  const input=()=>{app.game.step({direction:3},1/120);app.game.step({direction:0},1/120);app.game.step({direction:2,grab:true},1/120);app.game.step({},1/120);};
@@ -267,7 +262,7 @@ test('real Marseille rails select native approach variants, source poses and cal
   app.game.respawn();approachRail(app,{mirrored,backwards});app.game.step({grind:true,direction:1},1/120);const p=app.game.physics;assert(p.grind);assert.equal(p.grind.entry.mirrored,mirrored);assert.equal(p.grind.entry.heading,Math.atan2(p.velocity.x,p.velocity.z)+(backwards?Math.PI:0));
   const ctx={...railGrindContext(p,app.game.world),mirrored},expected=new AirTrickScript(bank,clips,{random:()=>0});expected.start({kind:'grind',action:'grind',script:bank.grindTable[grindTableIndex(ctx,1)]},ctx);
   app.game.step({grind:true,direction:1},.5);for(let i=0;i<15;i++)expected.advance(1/30);const award=expected.drain().find(e=>e.type==='award');assert.equal(app.game.state().grindName,award.name);assert.equal(app.game.state().combo,award.points);assert.equal(clips.find(c=>c.name===app.game.multiplayer.latest.clip).index,expected.clip.index);assert.equal(app.game.state().multiplier,1);
-  app.game.step({grind:true},.7);assert(app.game.state().combo>award.points,'native held points start after one second');
+  app.game.step({grind:true},.7);assert.equal(app.game.state().combo,award.points,'grind hold time cannot increase points');
   app.game.step({grind:true,jump:true},1/120);assert(!p.grind);app.game.step({},.1);assert.equal(app.errors.length,0);
  }
 });
@@ -711,18 +706,18 @@ test('the actual720 Marseille camera stays continuous when obstruction face norm
 });
 
 
-test('actively overbalancing into Marseille ramps drops from a real grind, keeps score and plays the exit sound in both profiles',async()=>{
+test('steering into Marseille ramps drops from a real grind without needing balance overflow',async()=>{
  for(const controls of ['traditional','720'])for(const sign of [-1,1]){
   const app=await boot('hawk',controls,'original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();const rail=g.rails.find(r=>r.id==='4:402');assert(rail);p.position.copy(rail.a).lerp(rail.b,.5).add(new THREE.Vector3(0,.3,0));p.velocity.copy(rail.b).sub(rail.a).normalize().multiplyScalar(sign*14);p.heading=Math.atan2(p.velocity.x,p.velocity.z);p.normal.set(0,1,0);p.grounded=false;p.airtime=.3;p.jumpLock=0;
-  g.step({absolute:controls==='720',grind:true,direction:1},.2);assert(p.grind);assert(g.state().combo>0);const b=g.balance,inward=-5000*sign,axis=Math.sign(inward)*(p.grind.facing??1);b.mode='rail';b.rail.lean=inward;b.rail.direction=0;b.accumulator=0;
-  g.step({absolute:controls==='720',grind:true,balance:axis},1/30);assert(!g.state().bailing);assert(!p.grind&&p.grounded);assert(p.velocity.y<0&&p.velocity.z<0);assert(app.elements.get('balance').hidden);assert.doesNotMatch(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.audio().calls.some(c=>c[0]==='rail-6'));assert(g.state().combo>0||g.state().total>0);
+  g.step({absolute:controls==='720',grind:true,direction:1},.2);assert(p.grind);assert(g.state().combo>0);const axis=-sign*(p.grind.facing??1);
+  g.step({absolute:controls==='720',grind:true,balance:axis,...(controls==='720'?{aimHeading:Math.PI}:{turn:axis})},1/30);assert(!g.state().bailing);assert(!p.grind&&p.grounded);assert(p.velocity.y<0&&p.velocity.z<0);assert(app.elements.get('balance').hidden);assert.doesNotMatch(app.elements.get('notice').textContent,/LOST BALANCE/);assert(app.audio().calls.some(c=>c[0]==='rail-6'));assert(g.state().combo>0||g.state().total>0);
   g.step({absolute:controls==='720',grind:true},.35);assert(!p.grind,'held Grind cannot reattach after the intentional inward drop');assert(!g.state().bailing);assert(p.position.y> -1);assert(g.state().total>0);assert.equal(app.errors.length,0);
  }
 });
 
-test('outward overbalance on Marseille coping still bails instead of being redirected into the bowl',async()=>{
+test('outward steering on Marseille coping cannot cause a balance bail',async()=>{
  const app=await boot('hawk','720','original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();const rail=g.rails.find(r=>r.id==='4:402');p.position.copy(rail.a).lerp(rail.b,.5).add(new THREE.Vector3(0,.3,0));p.velocity.copy(rail.b).sub(rail.a).normalize().multiplyScalar(14);p.heading=Math.PI/2;p.normal.set(0,1,0);p.grounded=false;p.airtime=.3;p.jumpLock=0;
- g.step({absolute:true,grind:true,direction:1},1/120);assert(p.grind);const b=g.balance,axis=p.grind.facing??1;b.mode='rail';b.rail.lean=5000;b.rail.direction=0;b.accumulator=0;g.step({absolute:true,grind:true,balance:axis},1/30);assert(g.state().bailing);assert.equal(g.state().combo,0);assert.match(app.elements.get('notice').textContent,/LOST BALANCE/);assert.equal(app.errors.length,0);
+ g.step({absolute:true,grind:true,direction:1},.3);assert(p.grind);const b=g.balance,axis=p.grind.facing??1;b.mode='rail';b.rail.lean=5000;b.rail.direction=0;b.accumulator=0;g.step({absolute:true,grind:true,balance:axis},1/30);assert(!g.state().bailing);assert(p.grind);assert(g.state().combo>0);assert(app.elements.get('balance').hidden);assert.equal(app.errors.length,0);
 });
 
 

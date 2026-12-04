@@ -1,0 +1,261 @@
+{
+  "baseline": "8fd1551a5e9917ccc28dfca9d82f2a3038cfcbe3",
+  "node": "v24.20.0",
+  "cpu": "AMD FX(tm)-8320 Eight-Core Processor           ",
+  "method": "Actual cached Marseille receivers and Hawk skinned triangles; flat, authored steep bowl, air and low-sun contexts x ride/Indy poses.8 alternating pairs of5 updates/context; first2 pairs omitted. CPU geometry only, excludes skinning, world construction, rasterization, draw submission, GPU, browser FPS, audio and network; uncontrolled power/load. Original physics.js and posed-shadows.js frozen from Git, shared intersection arithmetic unchanged. No claim of speedup where the old projector omitted a receiver or entire shadow.",
+  "sourceSha256": {
+    "physics.js": "a263f76cec31a35c8c064b5a0c7cedc89d05820e72ed8c618b23125d3ec06dc8",
+    "posed-shadows.js": "427d8d45ec36cab1410277c475c3ec2bc479b97624ab5e0cd3c29c14eca1fd85",
+    "shadow-receivers.js": "76a3ca52a51f63a50ef2d7a6dc61b91da30ed5cc566c65acb6c846283e8cdc6a",
+    "shadow-clipping.js": "372f95fee436e995fd79d20505d9d08cb85d88024410425f7172b3cd15a788bf",
+    "park-atmosphere.js": "0af6d18cf6a08bed0142e925877c04a7662c5e9cb0b055b0e5bef6995126ebe3"
+  },
+  "rows": [
+    {
+      "route": "flat",
+      "clip": "ride",
+      "baseline": {
+        "visible": true,
+        "vertices": 1755,
+        "stats": {
+          "receiverFaces": 2,
+          "projectedVertices": 323,
+          "triangles": 585
+        },
+        "medianBatchAverageMs": 4.418499999999949,
+        "maxBatchAverageMs": 9.71957999999995
+      },
+      "candidate": {
+        "visible": true,
+        "vertices": 1683,
+        "stats": {
+          "receiverFaces": 2,
+          "projectedVertices": 307,
+          "triangles": 561,
+          "generatedTriangles": 561,
+          "truncated": false,
+          "strength": 0.34,
+          "targetStrength": 0.34,
+          "contactDistance": 0.14055776801389253,
+          "visibilityQueries": 0
+        },
+        "medianBatchAverageMs": 3.746600000000035,
+        "maxBatchAverageMs": 14.070840000000135
+      }
+    },
+    {
+      "route": "flat",
+      "clip": "indy",
+      "baseline": {
+        "visible": true,
+        "vertices": 1854,
+        "stats": {
+          "receiverFaces": 2,
+          "projectedVertices": 347,
+          "triangles": 618
+        },
+        "medianBatchAverageMs": 1.8374400000000606,
+        "maxBatchAverageMs": 5.220920000000115
+      },
+      "candidate": {
+        "visible": true,
+        "vertices": 1683,
+        "stats": {
+          "receiverFaces": 2,
+          "projectedVertices": 307,
+          "triangles": 561,
+          "generatedTriangles": 561,
+          "truncated": false,
+          "strength": 0.34,
+          "targetStrength": 0.34,
+          "contactDistance": 0.14092960056518763,
+          "visibilityQueries": 0
+        },
+        "medianBatchAverageMs": 1.6079400000000532,
+        "maxBatchAverageMs": 11.942940000000089
+      }
+    },
+    {
+      "route": "steep-bowl",
+      "clip": "ride",
+      "baseline": {
+        "visible": true,
+        "vertices": 1752,
+        "stats": {
+          "receiverFaces": 25,
+          "projectedVertices": 739,
+          "triangles": 584
+        },
+        "medianBatchAverageMs": 4.037580000000162,
+        "maxBatchAverageMs": 5.977540000000045
+      },
+      "candidate": {
+        "visible": true,
+        "vertices": 3546,
+        "stats": {
+          "receiverFaces": 29,
+          "projectedVertices": 323,
+          "triangles": 1182,
+          "generatedTriangles": 1182,
+          "truncated": false,
+          "strength": 0.34,
+          "targetStrength": 0.34,
+          "contactDistance": 0.004805665779107549,
+          "visibilityQueries": 881
+        },
+        "medianBatchAverageMs": 8.91263999999992,
+        "maxBatchAverageMs": 10.946659999999975
+      }
+    },
+    {
+      "route": "steep-bowl",
+      "clip": "indy",
+      "baseline": {
+        "visible": true,
+        "vertices": 1668,
+        "stats": {
+          "receiverFaces": 25,
+          "projectedVertices": 756,
+          "triangles": 556
+        },
+        "medianBatchAverageMs": 4.8054599999999486,
+        "maxBatchAverageMs": 12.601440000000002
+      },
+      "candidate": {
+        "visible": true,
+        "vertices": 3951,
+        "stats": {
+          "receiverFaces": 31,
+          "projectedVertices": 340,
+          "triangles": 1317,
+          "generatedTriangles": 1317,
+          "truncated": false,
+          "strength": 0.34,
+          "targetStrength": 0.34,
+          "contactDistance": 0.022060529499163987,
+          "visibilityQueries": 1035
+        },
+        "medianBatchAverageMs": 10.283519999999953,
+        "maxBatchAverageMs": 26.173060000000078
+      }
+    },
+    {
+      "route": "air",
+      "clip": "ride",
+      "baseline": {
+        "visible": true,
+        "vertices": 1755,
+        "stats": {
+          "receiverFaces": 4,
+          "projectedVertices": 323,
+          "triangles": 585
+        },
+        "medianBatchAverageMs": 1.1868199999998978,
+        "maxBatchAverageMs": 4.566120000000046
+      },
+      "candidate": {
+        "visible": true,
+        "vertices": 2073,
+        "stats": {
+          "receiverFaces": 4,
+          "projectedVertices": 323,
+          "triangles": 691,
+          "generatedTriangles": 691,
+          "truncated": false,
+          "strength": 0.34,
+          "targetStrength": 0.34,
+          "contactDistance": 6.44277362225891,
+          "visibilityQueries": 159
+        },
+        "medianBatchAverageMs": 3.29320000000007,
+        "maxBatchAverageMs": 6.292599999999948
+      }
+    },
+    {
+      "route": "air",
+      "clip": "indy",
+      "baseline": {
+        "visible": true,
+        "vertices": 1845,
+        "stats": {
+          "receiverFaces": 4,
+          "projectedVertices": 346,
+          "triangles": 615
+        },
+        "medianBatchAverageMs": 1.3819200000001728,
+        "maxBatchAverageMs": 2.832979999999952
+      },
+      "candidate": {
+        "visible": true,
+        "vertices": 2238,
+        "stats": {
+          "receiverFaces": 4,
+          "projectedVertices": 335,
+          "triangles": 746,
+          "generatedTriangles": 746,
+          "truncated": false,
+          "strength": 0.34,
+          "targetStrength": 0.34,
+          "contactDistance": 6.467092980057877,
+          "visibilityQueries": 219
+        },
+        "medianBatchAverageMs": 2.3922600000001695,
+        "maxBatchAverageMs": 3.958020000000033
+      }
+    },
+    {
+      "route": "low-sun",
+      "clip": "ride",
+      "baseline": {
+        "visible": false,
+        "vertices": 0,
+        "medianBatchAverageMs": 0.014799999999922875,
+        "maxBatchAverageMs": 0.019899999999870487
+      },
+      "candidate": {
+        "visible": true,
+        "vertices": 1683,
+        "stats": {
+          "receiverFaces": 16,
+          "projectedVertices": 307,
+          "triangles": 561,
+          "generatedTriangles": 561,
+          "truncated": false,
+          "strength": 0.08,
+          "targetStrength": 0.08,
+          "contactDistance": 1.9096581973662818,
+          "visibilityQueries": 0
+        },
+        "medianBatchAverageMs": 3.660820000000058,
+        "maxBatchAverageMs": 6.703039999999964
+      }
+    },
+    {
+      "route": "low-sun",
+      "clip": "indy",
+      "baseline": {
+        "visible": false,
+        "vertices": 0,
+        "medianBatchAverageMs": 0.01683999999986554,
+        "maxBatchAverageMs": 0.01908000000003085
+      },
+      "candidate": {
+        "visible": true,
+        "vertices": 1683,
+        "stats": {
+          "receiverFaces": 8,
+          "projectedVertices": 307,
+          "triangles": 561,
+          "generatedTriangles": 561,
+          "truncated": false,
+          "strength": 0.08,
+          "targetStrength": 0.08,
+          "contactDistance": 1.9147100211798092,
+          "visibilityQueries": 0
+        },
+        "medianBatchAverageMs": 1.9824399999999514,
+        "maxBatchAverageMs": 3.64842000000026
+      }
+    }
+  ]
+}

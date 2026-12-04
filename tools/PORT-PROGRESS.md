@@ -926,3 +926,12 @@ VENICE-HD.md and hd-venice-316-prompts.json for coverage, costs and provenance.
 Browser access again reported unavailable. GPU FPS, rendered acceptance and
 physical controller feel remain unverified; the broad native/HD/gameplay/SFX
 goal remains active.
+
+## Release 0.2.130: balance-free holds, muted kicks and shadow contact
+
+Grinds/manuals keep their initial score, ignore balance and release safely;
+steering inward still rolls off coping into valid ramps. Kick sound is muted.
+The current skater silhouette is preserved while steep receiver contact,
+crease clipping, low-light fading and ground-anchored park shadow coverage are
+corrected. See SHADOW-CONTACT-130.md for validation and limits. Actual visual
+acceptance/GPU FPS remain unverified; the broad goal remains paused.

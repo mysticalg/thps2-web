@@ -1,4 +1,6 @@
 // Same non-culling ray/triangle tests as Three r170, with per-update edges.
+export const shadowReceiverFace=face=>!(face.flags&(128|64));
+export const SHADOW_SURFACE_BIAS=.004;
 // Receivers can move between updates; no persistent geometry/enable cache.
 export function prepareShadowReceiver(face){
  const ax=face.a.x,ay=face.a.y,az=face.a.z,ex=face.b.x-ax,ey=face.b.y-ay,ez=face.b.z-az,fx=face.c.x-ax,fy=face.c.y-ay,fz=face.c.z-az;

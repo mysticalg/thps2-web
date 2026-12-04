@@ -481,3 +481,13 @@ p95 average0.05642→0.05820ms; worst0.07783→0.09770ms. These are not FPS or
 peak-latency evidence. No new texture, mesh, light, shader or render pass.
 The220989-byte pose bank and11804-byte WAV reference add23520 float PCM bytes
 per map. See STEERING-POSES.md and lean-{skinning,physics}-cpu-0.2.88.json.
+
+## Shadow receiver contact, 0.2.130
+
+Actual Marseille/Hawk geometry CPU workload: candidate median batch averages
+1.61–10.28ms/update. Steep bowl 8.91/10.28 versus old 4.04/4.81ms, air
+3.29/2.39 versus 1.19/1.38ms. Low sun now renders instead of being omitted.
+No new render pass or shadow-map resource; clipping improves contact at a
+measured CPU cost. These are not GPU/browser FPS measurements. See
+SHADOW-CONTACT-130.md and shadow-contact-cpu-0.2.130.json for methodology,
+source hashes, route details and limits.
