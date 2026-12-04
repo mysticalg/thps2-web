@@ -1,4 +1,4 @@
-import {MAX_SKATE_SPEED} from './skating-constants.js?v=0.2.132';
+import {MAX_SKATE_SPEED} from './skating-constants.js?v=0.2.133';
 import {Vector3} from './vendor/three.module.js';
 const UP=new Vector3(0,1,0),DOWN=new Vector3(0,-1,0);
 // Requested controlled exit. Native balance arithmetic is unchanged: this

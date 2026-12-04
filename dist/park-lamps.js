@@ -1,4 +1,4 @@
-import {configureLampShadow} from './park-shadows.js?v=0.2.132';
+import {configureLampShadow} from './park-shadows.js?v=0.2.133';
 import * as THREE from './vendor/three.module.js';
 export const LAMP_TEXTURE='assets/marseille-eacbaa2f.png';
 export const LAMP_POWER=220,LAMP_RANGE=52;
@@ -16,13 +16,14 @@ export class ParkLamps {
   this.level=0;this.entries=[];const texture=glowTexture();
   for(const lamp of parkLampLocations(data)){
    const light=new THREE.PointLight(0xffdfaf,0,LAMP_RANGE,2);light.position.fromArray(lamp.emitterPosition);light.castShadow=false;configureLampShadow(light);light.name='park-lamp-'+lamp.object;
-   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,color:0xffe2b5,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));glow.position.fromArray(lamp.position);glow.scale.set(2,2,1);glow.name=light.name+'-glow';scene.add(light,glow);this.entries.push({...lamp,light,glow});
+   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,color:0xffe2b5,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));glow.position.fromArray(lamp.position);glow.scale.set(3.4,3.4,1);glow.name=light.name+'-glow';const halo=glow.clone();halo.material=glow.material.clone();halo.scale.set(7,7,1);halo.name=light.name+'-halo';scene.add(light,glow,halo);this.entries.push({...lamp,light,glow,halo});
   }
  }
- update(daylight,position=null,limit=12){
+ update(daylight){
   const t=Math.max(0,Math.min(1,(.75-daylight)/.65));this.level=t*t*(3-2*t);
-  const active=position?new Set(this.entries.slice().sort((a,b)=>a.light.position.distanceToSquared(position)-b.light.position.distanceToSquared(position)).slice(0,limit)):null;
-  for(const entry of this.entries){const {light,glow}=entry;light.intensity=LAMP_POWER*this.level;light.visible=this.level>.001&&(!active||active.has(entry));glow.visible=this.level>.001;glow.material.opacity=.85*this.level;}
+  // Keep physical emitters stationary and active across the park. Selecting
+  // nearest lights made distant surfaces change illumination as the rider moved.
+  for(const {light,glow,halo} of this.entries){light.intensity=LAMP_POWER*this.level;light.visible=this.level>.001;glow.visible=halo.visible=this.level>.001;glow.material.opacity=this.level;halo.material.opacity=.32*this.level;}
  }
  fillAt(position){
   let amount=0;

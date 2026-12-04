@@ -950,3 +950,11 @@ opacity in direct daylight, 84% at lamps and 50% under ambient/occluded light.
 Skater self-shadow darkening rises from58% to88%, with a stronger ambient map.
 Contact, masks, geometry, fade timing, resources and update cadence are unchanged.
 This is an appearance adjustment; actual rendered acceptance remains unverified.
+
+## Release0.2.133: stable night lighting, glare and skater sheen
+
+All12 park lamps stay lit independently of rider position. Blended/eased skater
+shadow direction and faded Full-mode lamp shadow handoffs replace abrupt switches.
+Sun coverage stays over the play area. Brighter lamp cores/halos and subtle
+light-patch highlights add the requested night contrast. See
+STABLE-NIGHT-LIGHTING-133.md for validation, costs and visual limits.

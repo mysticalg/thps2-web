@@ -505,3 +505,12 @@ unverified. See SKATER-SELF-SHADOW-131.md for implementation and limits.
 Only opacity and self-shadow mix constants change. No added depth map, render
 pass, texture, skinning work or geometry. The resource/cadence boundaries of
 0.2.131 remain; no new GPU FPS measurement is claimed.
+
+## Stable night lighting,0.2.133
+
+Auto/Performance now evaluate12 fixed park point lights instead of a changing4.
+High already used12. Twelve additional halo sprites share the existing texture.
+No extra shadow map/fullscreen pass; one park lamp shadow remains the maximum.
+Phong highlights require updated deformed normals when skinning changes; held
+poses retain reuse. Wider fixed park sun coverage reduces static shadow texel
+resolution. GPU/FPS remains unverified; see STABLE-NIGHT-LIGHTING-133.md.

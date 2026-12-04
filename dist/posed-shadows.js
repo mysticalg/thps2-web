@@ -1,5 +1,5 @@
-import {clipShadowTriangle,shadowClipWorkspace} from './shadow-clipping.js?v=0.2.132';
-import {prepareShadowReceiver,shadowReceiverHit,shadowReceiverFace,SHADOW_SURFACE_BIAS} from './shadow-receivers.js?v=0.2.132';
+import {clipShadowTriangle,shadowClipWorkspace} from './shadow-clipping.js?v=0.2.133';
+import {prepareShadowReceiver,shadowReceiverHit,shadowReceiverFace,SHADOW_SURFACE_BIAS} from './shadow-receivers.js?v=0.2.133';
 import * as THREE from './vendor/three.module.js';
 const DOWN=new THREE.Vector3(.45,-1,.3).normalize(),point=new THREE.Vector3(),ZERO_UV=new THREE.Vector2();
 // Project the actual CPU-skinned triangles onto park receivers. A stencil

@@ -1,4 +1,4 @@
-import {SCALE} from './physics.js?v=0.2.132';
+import {SCALE} from './physics.js?v=0.2.133';
 import {Matrix4,Quaternion} from './vendor/three.module.js';
 const rotation=new Matrix4(),qa=new Quaternion(),qb=new Quaternion();
 function readRotation(a,q){
@@ -41,6 +41,6 @@ export function skinSkater(meshes,rigData,pose){
       out[q+1]=(a[3]*x+a[4]*y+a[5]*z+a[10])*SCALE;
       out[q+2]=(a[6]*x+a[7]*y+a[8]*z+a[11])*SCALE;
     }
-    attribute.needsUpdate=true;
+    attribute.needsUpdate=true;if(meshes[m].material?.userData?.skaterSelfShadow)meshes[m].geometry.computeVertexNormals();
   }
 }

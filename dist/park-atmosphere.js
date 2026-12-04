@@ -1,8 +1,8 @@
-import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.132';
+import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.133';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.132';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.132';
-import {ParkLamps} from './park-lamps.js?v=0.2.132';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.133';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.133';
+import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.133';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -26,24 +26,26 @@ export class ParkAtmosphere {
  }
  shadowLight(position){
   if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:Math.min(.88,.6+.6*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity))};
-  let nearest=null,distance=38;for(const {light} of this.lamps?.entries||[])if(light.visible){const d=light.position.distanceTo(position);if(d<distance){distance=d;nearest=light;}}
-  const selected=this.lamps?.shadowLamp?.light;if(selected?.visible&&selected.position.distanceTo(position)<38)nearest=selected;
-  return nearest?{position:nearest.position,opacity:Math.min(.84,.64+.2*(this.lamps?.fillAt?.(position)??.6))}:{direction:new THREE.Vector3(0,-1,0),opacity:.5,ambient:true};
+  const source=new THREE.Vector3();let weight=0;
+  for(const {light} of this.lamps?.entries||[]){if(!light.visible)continue;const d=light.position.distanceTo(position);if(d>=LAMP_RANGE)continue;const w=(1-(d/LAMP_RANGE)**4)**2/Math.max(4,d*d);source.addScaledVector(light.position,w);weight+=w;}
+  const fill=this.lamps?.fillAt?.(position)??0,t=Math.min(1,fill/.45),influence=t*t*(3-2*t);
+  if(weight>1e-9){source.multiplyScalar(1/weight);const blended=position.clone().add(new THREE.Vector3(0,12,0)).lerp(source,influence);return {position:blended,opacity:.5+.34*influence,selfIntensity:.7+.3*influence};}
+  return {direction:new THREE.Vector3(0,-1,0),opacity:.5,ambient:true,selfIntensity:.7};
  }
- setPark(data){this.lamps=new ParkLamps(this.scene,data);}
+ setPark(data){this.lamps=new ParkLamps(this.scene,data);configureParkShadowBounds(this.sun,data,this.lamps.entries.map(e=>e.light.position));}
  update(dt,camera,materials,skaterPosition=camera.position,shadowPosition=skaterPosition){
   const e=this.weather.snapshot();this.clock+=dt;this.sky.position.copy(camera.position);
   const uniforms=this.sky.material.uniforms;uniforms.daylight.value=e.daylight;uniforms.cloud.value=e.cloud;uniforms.warmth.value=e.warmth;
   const fog=new THREE.Color(0x091020).lerp(new THREE.Color(0xb5c6d2).lerp(new THREE.Color(0x969ca1),e.cloud*.7),e.daylight);fog.lerp(new THREE.Color(0xb3987b),e.warmth*.35);
   this.scene.background.copy(fog);this.scene.fog.color.copy(fog);this.scene.fog.near=e.fogNear;this.scene.fog.far=e.fogFar;uniforms.fogColour.value.copy(fog);
   this.ambient.intensity=.48+e.daylight*1.04;this.sun.intensity=Math.max(0,e.sun.direction[1])*(1-e.cloud*.9)*1.6;
-  this.lamps?.update(e.daylight,skaterPosition,this.lampLimit??12);
-  this.sun.color.setHex(0xfff5e3).lerp(new THREE.Color(0xffb36b),e.warmth);updateParkShadows(this.sun,this.lamps,shadowPosition,e.sun.direction);
+  this.lamps?.update(e.daylight);
+  this.sun.color.setHex(0xfff5e3).lerp(new THREE.Color(0xffb36b),e.warmth);updateParkShadows(this.sun,this.lamps,shadowPosition,e.sun.direction,dt);
   const tint=new THREE.Color(0x9baed4).lerp(new THREE.Color(0xffffff),e.daylight).multiplyScalar(e.brightness);tint.lerp(new THREE.Color(0xffdbb5).multiplyScalar(e.brightness),e.warmth*.25);
   if(this.lamps)tint.add(new THREE.Color(0xffdfaf).multiplyScalar(this.lamps.fillAt(skaterPosition)));
   for(const material of materials.values()){
    if((material.isMeshBasicMaterial||material.userData.skaterSelfShadow)&&!material.transparent)material.color.copy(tint);
-   if(material.isMeshStandardMaterial){material.color.setScalar(1-e.wet*.18);material.roughness=.92-e.wet*.3;if(material.userData.parkLamp)material.emissiveIntensity=(this.lamps?.level??0)*1.8;}
+   if(material.isMeshStandardMaterial){material.color.setScalar(1-e.wet*.18);material.roughness=.92-e.wet*.3;if(material.userData.parkLamp)material.emissiveIntensity=(this.lamps?.level??0)*2.8;}
   }
   const count=Math.floor(e.precipitation*this.drops.length),attribute=this.rain.geometry.attributes.position,a=attribute.array,wind=e.windDirection*Math.PI/180,wx=-Math.sin(wind)*e.windSpeed*.2,wz=-Math.cos(wind)*e.windSpeed*.2;
   this.rain.visible=e.rain;this.snow.visible=e.snow;this.rain.position.copy(camera.position);this.snow.position.copy(camera.position);
