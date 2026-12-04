@@ -1,0 +1,15 @@
+{
+  "newAtlases": 6,
+  "allWarehouseWorldObjectPaths": 90,
+  "newWarehouseBindings": 86,
+  "newSourceMaskBindings": 26,
+  "newFunctionalColourBindings": 10,
+  "remainingPlannedRegistryPaths": 391,
+  "remainingByPark": {
+    "bullring": 89,
+    "chopper-drop": 67,
+    "roswell": 133,
+    "skate-heaven": 102
+  },
+  "notes": "Registry coverage, not rendered/GPU acceptance. Existing shared paths and Philadelphia full-frame overrides remain unchanged."
+}

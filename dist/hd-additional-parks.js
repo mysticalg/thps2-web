@@ -9708,5 +9708,789 @@ export const ADDITIONAL_HD_REGIONS={
   "rows": 4,
   "sourceAlpha": false,
   "atlasWidth": 1254
+ },
+ "assets/warehouse-1d972b2a.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-f051e515.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-b9302990.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-3fb9ddce.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-ee182082.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-8caf884c.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-0d861e69.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-2fb29e22.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-578ec885.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-4bb7c9c4.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-596d7906.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-769005ab.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-8797e451.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-15c0139b.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-f2184063.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-2b9bed89.png": {
+  "path": "assets/hd/warehouse-hd-01.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-1f3a0c3e.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-c58e0e6f.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-d783cf21.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-3aa59df8.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-32bee4a3.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-23179c0a.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-559f8a4b.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-2c383150.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-e346e25e.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-e2bfd876.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-3249599f.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-c9db9ecf.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-7f9acea9.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-5c53673b.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-31a29094.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-6f263abd.png": {
+  "path": "assets/hd/warehouse-hd-02.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-fa88f30d.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-6040a9b9.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-03ef6dc0.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-e3a9ace4.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-0c4a79c7.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-97bd5de8.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-03d91897.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-87abc790.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-7a0957ec.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-c03c06b9.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-1c77bf9e.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-e75d1ef6.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-da5d7e1f.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-92885fbb.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-4f9a77e7.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-71c7e8bd.png": {
+  "path": "assets/hd/warehouse-hd-03.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-1dee7c12.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-57236af8.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-a8a1db51.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-0871f61a.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-e0338b56.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-032bbb26.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-288ca4c4.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-57e716f7.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-6393f42d.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-053c2aa4.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-0690ee87.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-42f2fa62.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-1ee84107.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-2d5f0aee.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-3738824a.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-9c22cf77.png": {
+  "path": "assets/hd/warehouse-hd-04.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-df12c866.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-2bb60043.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-7f6b8ff9.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-0dfa7c5e.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-5324f69b.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-e31845da.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-604b1da1.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 2,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-d40dfe9a.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 3,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-5cc7905a.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 0,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-6e24d471.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 1,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-1723b29c.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 2,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-6276b8e5.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 3,
+  "row": 2,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-5c18d016.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 0,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-6909a8c5.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 1,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-e80a24ee.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 2,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-05108531.png": {
+  "path": "assets/hd/warehouse-hd-05.png",
+  "column": 3,
+  "row": 3,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-45195528.png": {
+  "path": "assets/hd/warehouse-hd-06.png",
+  "column": 0,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-4ed35e7b.png": {
+  "path": "assets/hd/warehouse-hd-06.png",
+  "column": 1,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-9b98192f.png": {
+  "path": "assets/hd/warehouse-hd-06.png",
+  "column": 2,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-6980c10a.png": {
+  "path": "assets/hd/warehouse-hd-06.png",
+  "column": 3,
+  "row": 0,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254
+ },
+ "assets/warehouse-946164ad.png": {
+  "path": "assets/hd/warehouse-hd-06.png",
+  "column": 0,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": true,
+  "atlasWidth": 1254,
+  "sourceColor": true
+ },
+ "assets/warehouse-7fffff45.png": {
+  "path": "assets/hd/warehouse-hd-06.png",
+  "column": 1,
+  "row": 1,
+  "columns": 4,
+  "rows": 4,
+  "sourceAlpha": false,
+  "atlasWidth": 1254
  }
 };

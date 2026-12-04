@@ -890,5 +890,59 @@ export const GPU_TEXTURES={
   "sha256": "e8b05506bec656d1efaecc7d27f026525ff22bd51273ed8f0ec18a44bc386655",
   "bytes": 1945866,
   "bc7MipBytes": 2105968
+ },
+ "assets/hd/warehouse-hd-01.png": {
+  "path": "assets/gpu/warehouse-hd-01.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "5f43e5e9c72cadfa4cc6c8cd8c9bb2ce53fda374fa1d4b413defdb687df538fd",
+  "bytes": 2070769,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/warehouse-hd-02.png": {
+  "path": "assets/gpu/warehouse-hd-02.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "9e3814c793a2750c89121840556771b80bcdcf342b2e9ad0aca80a134fc418a4",
+  "bytes": 2058464,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/warehouse-hd-03.png": {
+  "path": "assets/gpu/warehouse-hd-03.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "093e91081d9c8ae5abb1b5046d788ddf2b742410fb22b66ce3f77d0ea756e6d8",
+  "bytes": 1982718,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/warehouse-hd-04.png": {
+  "path": "assets/gpu/warehouse-hd-04.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "07a3d6e57f32770ea0bb268e30dc2ae431778e96c491d35647a1c124892af4f7",
+  "bytes": 2082326,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/warehouse-hd-05.png": {
+  "path": "assets/gpu/warehouse-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "ddea15281f85c5efb52475b0c1ecb1755cf72e45f26ed82ec1ff2fd7b164d3fe",
+  "bytes": 2044265,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/warehouse-hd-06.png": {
+  "path": "assets/gpu/warehouse-hd-06.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "df6bdb5c51915eeb7726490f99bb4bec057983a6a7af53491fc078e6b4c81ffc",
+  "bytes": 1437237,
+  "bc7MipBytes": 2105968
  }
 };

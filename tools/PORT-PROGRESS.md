@@ -1,6 +1,15 @@
 # Port progress and remaining scope
 
-## Latest assets continuation: 0.2.122
+## Latest assets continuation: 0.2.123
+
+Six built-in imagegen sheets complete the remaining86 Warehouse bindings;
+all90 world/object paths resolve. Original masks and functional blend colours
+remain active. Static batches134 to67; estimated compressed mips18.61MiB
+versus72.49MiB without compression. Decoder, actual worker and game-loading
+checks pass. WAREHOUSE-HD.md records scope, costs and unverified live graphics
+acceptance. The broad goal remains active and incomplete.
+
+## Assets continuation: 0.2.122
 
 Nine built-in imagegen sheets complete the remaining130 Skatestreet bindings.
 Original cutouts/functional colours and Philadelphia full-frame overrides stay
@@ -41,13 +50,13 @@ weather, lamps and animated silhouettes. Detailed limits remain in the
 individual evidence documents and tests; live acceptance is not inferred.
 
 HD: All tracked Hangar128, School II221, New York186, Venice171,
-Philadelphia196 and Skatestreet139 world/object paths resolve to restored
+Philadelphia196, Skatestreet139 and Warehouse90 world/object paths resolve to restored
 artwork, including source masks/functional colours whose original data stay
-active. The stable additional-park plan admits66 of99 sheets and19 exact
-prior-image matches.477 planned paths/33 sheets across Bullring, Chopper Drop,
-Roswell, Skate Heaven and Warehouse still await artwork. The existing Marseille
-and skater restoration remains. All99 current HD albedos/skies have compressed
-variants; distribution totals are not concurrent memory. See SKATESTREET-HD.md
+active. The stable additional-park plan admits72 of99 sheets and19 exact
+prior-image matches.391 planned paths/27 sheets across Bullring, Chopper Drop,
+Roswell and Skate Heaven still await artwork. The existing Marseille
+and skater restoration remains. All105 current HD albedos/skies have compressed
+variants; distribution totals are not concurrent memory. See WAREHOUSE-HD.md
 for current coverage, resource budgets and unverified live graphics acceptance.
 
 Performance: camera and projection hot paths have paired CPU measurements,
@@ -55,7 +64,7 @@ source-geometry parity fixtures, opaque atlas batching and independent
 render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
 controller acceptance remain unverified. Unused character GPU resources now release after the last local/remote body
 leaves; lifecycle regressions cover roster cycling and shared resources.
-All99 current HD park/skater albedos and skies now use KTX2 with hardware detection,
+All105 current HD park/skater albedos and skies now use KTX2 with hardware detection,
 two workers and PNG fallback. Source masks and atlas insets are preserved.
 The pinned decoder and traced upload/disposal lifecycle pass automated checks;
 decoded samples were inspected. Real GPU appearance, memory and FPS remain

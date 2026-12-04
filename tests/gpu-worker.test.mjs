@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.js';import {HdTextureLoader} from '../dist/hd-texture-loader.js';
 import {GPU_TEXTURES} from '../dist/gpu-textures.js';
+import {OPAQUE_ALBEDOS} from '../dist/gpu-albedo-policy.js';
 import fs from 'node:fs';
 import {KTX2Loader} from '../dist/vendor/gpu/loaders/KTX2Loader.js?v=opaque-albedo-1';
 import {installCpuKtxWorkers} from './helpers/cpu-ktx-worker.mjs';
@@ -15,7 +16,7 @@ test('the pinned KTX2Loader worker and WASM produce valid compressed textures th
   loader=new HdTextureLoader({THREE,renderer:{extensions:{has:name=>name==='EXT_texture_compression_bptc'}},pngLoader:{load(){throw Error('Unexpected PNG fallback');}},url:path=>new URL(path,dist).href,registry,timeoutMs:10000});
   const textures=await Promise.race([Promise.all(Object.keys(registry).map(path=>new Promise((resolve,reject)=>{const initial=loader.load(path,t=>{assert.equal(t,initial);resolve(t);},undefined,reject);}))),bridge.failure]);
   for(const texture of textures){assert.equal(texture.isCompressedTexture,true);assert.equal(texture.format,THREE.RGBA_BPTC_Format);assert.equal(texture.colorSpace,THREE.SRGBColorSpace);assert.equal(texture.flipY,false);assert.equal(texture.generateMipmaps,false);const expected=registry[texture.userData.assetPath];assert.equal(texture.image.width,expected.width);assert.equal(texture.userData.gpuMipBytes,expected.bc7MipBytes);assert.equal(texture.mipmaps.length,expected.levels);texture.dispose();}
-  assert.equal(loader.stats.compressed,99);assert.equal(loader.stats.fallbacks,0);
+  assert.equal(loader.stats.compressed,105);assert.equal(loader.stats.fallbacks,0);
  }finally{loader?.dispose();await bridge.restore();}
 });
 
@@ -33,6 +34,16 @@ test('all19 optimized atlases use half-size ETC2 RGB and DXT1 mip buffers in the
  try{for(const [extensions,format] of [[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format],[['WEBGL_compressed_texture_s3tc','WEBGL_compressed_texture_s3tc_srgb'],THREE.RGBA_S3TC_DXT1_Format]]){
   loader=new HdTextureLoader({THREE,renderer:{extensions:{has:n=>extensions.includes(n)}},pngLoader:{load(){throw Error('Unexpected fallback');}},url:p=>new URL(p,dist).href,registry:GPU_TEXTURES,timeoutMs:10000});
   for(const row of changed){const t=await Promise.race([new Promise((resolve,reject)=>loader.load(row.source,resolve,undefined,reject)),bridge.failure]);assert.equal(t.format,format,row.source);assert.equal(t.userData.gpuMipBytes,GPU_TEXTURES[row.source].bc7MipBytes/2);assert.equal(t.colorSpace,THREE.SRGBColorSpace);if(format===THREE.RGBA_S3TC_DXT1_Format)assertDxtColourCompatibility(t);t.dispose();}assert.equal(loader.stats.compressed,19);assert.equal(loader.stats.fallbacks,0);loader.dispose();loader=null;
+ }}finally{loader?.dispose();await bridge.restore();}
+});
+
+test('every admitted additional-park atlas uses compact RGB targets without DXT1 colour loss',async()=>{
+ const plan=JSON.parse(fs.readFileSync(new URL('../tools/hd-additional-parks-layout.json',import.meta.url))),paths=plan.sheets.map(s=>s.output).filter(p=>GPU_TEXTURES[p]),bridge=installCpuKtxWorkers(),dist=new URL('../dist/',import.meta.url);let loader;
+ assert(paths.length>0);for(const path of paths)assert(OPAQUE_ALBEDOS.has(path),'source masks own alpha for '+path);
+ try{for(const [extensions,format] of [[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format],[['WEBGL_compressed_texture_s3tc','WEBGL_compressed_texture_s3tc_srgb'],THREE.RGBA_S3TC_DXT1_Format]]){
+  loader=new HdTextureLoader({THREE,renderer:{extensions:{has:n=>extensions.includes(n)}},pngLoader:{load(){throw Error('Unexpected PNG fallback');}},url:p=>new URL(p,dist).href,registry:GPU_TEXTURES,timeoutMs:10000});
+  for(const path of paths){const texture=await Promise.race([new Promise((resolve,reject)=>loader.load(path,resolve,undefined,reject)),bridge.failure]);assert.equal(texture.format,format,path);assert.equal(texture.colorSpace,THREE.SRGBColorSpace);assert.equal(texture.userData.gpuMipBytes,GPU_TEXTURES[path].bc7MipBytes/2);if(format===THREE.RGBA_S3TC_DXT1_Format)assertDxtColourCompatibility(texture);texture.dispose();}
+  assert.equal(loader.stats.compressed,paths.length);assert.equal(loader.stats.fallbacks,0);loader.dispose();loader=null;
  }}finally{loader?.dispose();await bridge.restore();}
 });
 

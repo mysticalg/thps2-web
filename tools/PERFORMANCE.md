@@ -1,5 +1,23 @@
 # Rendering performance,0.2.61
 
+## Warehouse HD admission,0.2.123
+
+Six unchanged imagegen atlases complete90 Warehouse world/object texture paths
+while retaining26 new source masks and10 functional-colour bindings. Static
+world batches134 to67; estimated BC7-or-source-PNG mips7.62 to18.61MiB versus
+72.49MiB with uncompressed HD. Estimated transfer5.28 to16.23MiB. The audit
+excludes characters, dynamic prototypes, separate skies, shadows, framebuffers
+and driver overhead. Added detail has resource cost; no GPU FPS gain is claimed.
+See WAREHOUSE-HD.md and render-asset-budget-0.2.123.json.
+
+All105 current albedos/skies have compressed derivatives. Distribution totals
+are186.99MiB KTX2 and210.88MiB BC7 mips versus842.43MiB RGBA8, not concurrent
+resident memory. The unchanged40dB gate and pinned decoder comparisons pass.
+Actual async Warehouse loading works in BC7/ETC2 with original masks and no
+fallback; ASTC/S3TC checks pass too. A regression tests all72 admitted park
+atlases in compact RGB formats, including DXT1 mip-block colour compatibility.
+Live browser/GPU/controller acceptance remains unverified.
+
 ## Skatestreet HD admission,0.2.122
 
 All139 Skatestreet world/object source paths resolve after nine unchanged

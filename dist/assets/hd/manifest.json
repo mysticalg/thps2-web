@@ -687,6 +687,48 @@
       "height": 1254,
       "bytes": 2612116,
       "sha256": "f2947ce2ef775f15161770fc82097756c3d1569fa149f9fd655a11c5192f2980"
+    },
+    {
+      "path": "warehouse-hd-01.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3646507,
+      "sha256": "2ecc4ee7261d2cd1abf3c6297d1c27bf99606206dd0adc9ea70ea39c46dc06f4"
+    },
+    {
+      "path": "warehouse-hd-02.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2732773,
+      "sha256": "2ccda57e33132e3626344f8d061a5cfb0a2a7a73cdc5305c9be2a7a92b34d4a3"
+    },
+    {
+      "path": "warehouse-hd-03.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2790956,
+      "sha256": "e4dc6c4ad05c7451085d16d32a3e5432ddd1e52273a72631726b549365a5900e"
+    },
+    {
+      "path": "warehouse-hd-04.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3789213,
+      "sha256": "205e6269f754e1649021a5f00a9047443f4654ef78a8c173cb32eaa01b60716f"
+    },
+    {
+      "path": "warehouse-hd-05.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 3608543,
+      "sha256": "d0ccbf29daf68c9364e49baf2e1a801bbf9a1686ebe7e42e48db333615bea6ac"
+    },
+    {
+      "path": "warehouse-hd-06.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1930869,
+      "sha256": "34e5785d255eb3d72a16980e7a9160febb1a87791fc33c13d7a9a179ed2fd069"
     }
   ]
 }
