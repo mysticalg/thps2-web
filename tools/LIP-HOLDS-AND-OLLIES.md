@@ -59,3 +59,9 @@ Flatground ollies retain their original clip timing and native body frame.
 The leveling correction now applies only to slope takeoffs (Up.y between
 0.35 and0.9999), excluding guided bowl airs. This supersedes the126
 flatground adjustment described above.
+
+## Full ollie revert,0.2.128
+
+At the player request, the experimental pitch correction and flight retiming
+are removed entirely. Flat and sloped takeoffs both use the original ollie
+animation selection and native body orientation. Sections above are historical.

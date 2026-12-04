@@ -1,6 +1,6 @@
-import {BOWL_GEOMETRY_BUILD} from './bowl-geometry-build.js?v=0.2.127';
-import {refineRampPanels} from './ramp-panels.js?v=0.2.127';
-import {curveBowlGeometry,BowlCurveField} from './bowl-curves.js?v=0.2.127';
+import {BOWL_GEOMETRY_BUILD} from './bowl-geometry-build.js?v=0.2.128';
+import {refineRampPanels} from './ramp-panels.js?v=0.2.128';
+import {curveBowlGeometry,BowlCurveField} from './bowl-curves.js?v=0.2.128';
 export function roundRampGeometry(data,{maxOffset=.12,...options}={}){
  const source={...data,collision:data.collision.map((f,index)=>({...f,geometrySource:index}))},panels=refineRampPanels(source,{maxOffset,profileOnly:true}),rounded=curveBowlGeometry({...data,meshes:panels.meshes,collision:panels.collision},{...options,fieldSource:data});
  rounded.stats={...rounded.stats,sourceRenderTriangles:data.meshes.reduce((n,m)=>n+m.positions.length/9,0),sourceCollisionTriangles:data.collision.length,profileRenderTriangles:panels.stats.renderTriangles,profileCollisionTriangles:panels.stats.collisionTriangles,profileMaxOffset:panels.stats.maxOffset,precompiled:false};return rounded;

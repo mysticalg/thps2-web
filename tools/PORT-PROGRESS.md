@@ -1,5 +1,14 @@
 # Port progress and remaining scope
 
+## Latest continuation:0.2.128
+
+At the player request the ollie pitch/flight-retiming experiment is completely
+removed, restoring the original animation selector on flat and sloped ground.
+Native wallride-to-air orientation now preserves the recovered clip/stance
+FRU transfer and body root.864 retail cases match;624 supported Marseille
+rail catches remain. WALLRIDE-EXIT-RESEARCH.md records adapter boundaries, CPU
+cost and unverified whole-frame FPS. The broad goal remains incomplete.
+
 ## Latest native continuation: 0.2.126
 
 Wallride body orientation now follows the retail quarter-normal convergence

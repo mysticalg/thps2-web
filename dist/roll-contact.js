@@ -1,7 +1,7 @@
 import {Vector3,Quaternion} from './vendor/three.module.js';
-import {sharedContactEdge} from './contact-edges.js?v=0.2.127';
-import {movementCollisionFace} from './collision-face.js?v=0.2.127';
-import {rideOutApproach} from './coping-air.js?v=0.2.127';
+import {sharedContactEdge} from './contact-edges.js?v=0.2.128';
+import {movementCollisionFace} from './collision-face.js?v=0.2.128';
+import {rideOutApproach} from './coping-air.js?v=0.2.128';
 const bary=new Vector3(),endBary=new Vector3();
 const inside=(triangle,p)=>{const b=triangle.getBarycoord(p,new Vector3());return b&&(b.x>=-1e-6&&b.y>=-1e-6&&b.z>=-1e-6||triangle.closestPointToPoint(p,new Vector3()).distanceToSquared(p)<.00025**2);};
 function copingSeam(face,next,cut,exits){
