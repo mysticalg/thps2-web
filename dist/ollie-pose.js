@@ -1,5 +1,6 @@
 import {Vector3,Quaternion} from './vendor/three.module.js';
 const clamp=x=>Math.max(0,Math.min(1,x)),up=new Vector3(0,1,0),ease=t=>t*t*(3-2*t);
+export const slopeOlliePose=normalY=>normalY>.35&&normalY<.9999;
 // Requested neutral ollie presentation: pop, level at apex, nose-first return.
 // The original joint poses and physical air frame remain separate.
 export function olliePitch(phase){

@@ -2,6 +2,8 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {Vector3,Quaternion,Euler} from '../dist/vendor/three.module.js';
 import {frameOlliePose,olliePitch} from '../dist/ollie-pose.js';import {samplePose} from '../dist/skater-pose.js';import {selectSkaterAnimation} from '../dist/skater-animation.js';
 const clip=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips.find(c=>c.name==='ollie');
+import {slopeOlliePose} from '../dist/ollie-pose.js';
+test('leveling is limited to sloped launches and excludes flat ground and vertical transitions',()=>{for(const y of [1,.99999,0,.2,-1])assert(!slopeOlliePose(y));for(const y of [.99,.9,.8,.5])assert(slopeOlliePose(y));});
 test('neutral ollies pop nose-up, level both feet at the apex and approach nose-first without moving their foot center',()=>{
  for(const mirrored of [false,true])for(const yaw of [-2,0,1.5])for(const phase of [0,.05,.15,.3,.5,.7,.85,1]){
   const pose=samplePose(clip,phase*20/30,false),original=JSON.stringify(pose),position=new Vector3(5,10,2),q=new Quaternion().setFromEuler(new Euler(.2,yaw,.1,'YXZ'));

@@ -776,7 +776,7 @@ test('R3 includes THPS follow for720 and keeps Cinematic separately selectable',
 });
 test('changing720 zoom or selecting Cinematic while pointing cannot add an unintended turn',async()=>{
  const app=await boot('hawk','720','original'),g=app.game,pad={connected:true,axes:[1,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))};app.elements.get('start-button').onclick();app.pad(pad);let time=0;for(let tick=0;tick<30;tick++)app.frame(time+=16);const heading=g.physics.heading;
- for(const mode of ['close','wide','thps','normal','cinematic']){app.elements.get('camera-view-select').value=mode;app.elements.get('camera-view-select').onchange();for(let tick=0;tick<32;tick++)app.frame(time+=16);assert.equal(g.state().cameraView,mode);assert.equal(g.state().cameraMode,mode==='thps'?'follow':'stable');assert(Math.abs(g.physics.heading-heading)<1e-7);}assert.equal(app.errors.length,0);
+ for(const mode of ['close','wide','normal','cinematic']){app.elements.get('camera-view-select').value=mode;app.elements.get('camera-view-select').onchange();for(let tick=0;tick<32;tick++)app.frame(time+=16);assert.equal(g.state().cameraView,mode);assert.equal(g.state().cameraMode,mode==='thps'?'follow':'stable');assert(Math.abs(g.physics.heading-heading)<1e-7);}assert.equal(app.errors.length,0);
 });
 test('legacy high free-camera settings cannot force720 into an overhead high preset',async()=>{
  const savedEntries=[['thps2-camera-720-qa',JSON.stringify({version:1,heading:2,pitch:.1,high:true})]],app=await boot('hawk','720','original',{savedEntries});assert.equal(app.game.state().cameraHeight,'normal');assert(app.elements.get('camera-button').hidden);for(const mode of ['close','wide','cinematic','normal']){app.elements.get('camera-view-select').value=mode;app.elements.get('camera-view-select').onchange();assert.equal(app.game.state().cameraHeight,'normal');}
@@ -788,10 +788,10 @@ test('actual720 controller input cannot carry old full turns from a Marseille gr
 });
 
 
-test('720 keeps held forward aligned with a deliberate right-stick camera orbit without repointing',async()=>{
- const app=await boot('hawk','720','original'),g=app.game,p=g.physics,pad={connected:true,axes:[0,-1,0,0],buttons:Array.from({length:16},()=>({pressed:false}))};app.elements.get('start-button').onclick();p.position.set(29.3458333333,3.3975,6.6916666667);p.grounded=true;p.normal.set(0,1,0);p.speed=0;p.velocity.set(0,0,0);g.step({},.5);app.pad(pad);let time=0;for(let i=0;i<30;i++)app.frame(time+=1000/60);const initial=p.heading;pad.axes[2]=.55;
+for(const view of ['normal','thps'])test('720 keeps held forward aligned through right-stick orbit: '+view,async()=>{
+ const app=await boot('hawk','720','original'),g=app.game,p=g.physics,pad={connected:true,axes:[0,-1,0,0],buttons:Array.from({length:16},()=>({pressed:false}))};app.elements.get('start-button').onclick();app.elements.get('camera-view-select').value=view;app.elements.get('camera-view-select').onchange();p.position.set(29.3458333333,3.3975,6.6916666667);p.grounded=true;p.normal.set(0,1,0);p.speed=0;p.velocity.set(0,0,0);g.step({},.5);app.pad(pad);let time=0;for(let i=0;i<30;i++)app.frame(time+=1000/60);const initial=p.heading;pad.axes[2]=.55;
  for(let i=0;i<100;i++)app.frame(time+=1000/60);pad.axes[2]=0;for(let i=0;i<50;i++)app.frame(time+=1000/60);
- const forward=new THREE.Vector3(0,0,-1).applyQuaternion(g.camera.quaternion),heading=Math.atan2(forward.x,forward.z);assert(Math.abs(Math.atan2(Math.sin(p.heading-heading),Math.cos(p.heading-heading)))<.04);assert(Math.abs(p.heading-initial)>1);assert.equal(app.errors.length,0);
+ const forward=new THREE.Vector3(0,0,-1).applyQuaternion(g.camera.quaternion),heading=Math.atan2(forward.x,forward.z);assert(Math.abs(Math.atan2(Math.sin(p.heading-heading),Math.cos(p.heading-heading)))<.04,JSON.stringify({view,error:Math.atan2(Math.sin(p.heading-heading),Math.cos(p.heading-heading))}));assert(Math.abs(p.heading-initial)>1);assert.equal(app.errors.length,0);
 });
 
 
@@ -891,14 +891,12 @@ test('native wallride facing reaches the rendered avatar and shared online pose 
   const shared=new THREE.Quaternion().setFromEuler(new THREE.Euler(...g.multiplayer.latest.r));assert(shared.angleTo(avatar.quaternion)<1e-7);assert.equal(app.errors.length,0);
  }
 });
-test('neutral flatground ollies level at their flight apex and dip the front foot before landing in both controls',async()=>{
- const {samplePose}=await import('../dist/skater-pose.js'),{olliePitch}=await import('../dist/ollie-pose.js'),clips=JSON.parse(fs.readFileSync(new URL('assets/animations.json',dist))).clips;
+test('flatground ollies retain original clip timing and physical orientation in both controls',async()=>{
+ const {skaterPhysicsOrientation}=await import('../dist/skater-orientation.js');
  for(const controls of ['traditional','720']){
-  const app=await boot('hawk',controls,'original'),g=app.game,p=g.physics;app.elements.get('start-button').onclick();p.respawn(new THREE.Vector3(29.3458333333,3.3975,6.6916666667),0);g.step({},.25);assert(p.grounded);g.step({jump:true,absolute:controls==='720'},1/120);assert(!p.grounded&&!p.vertGuide);const duration=2*Math.max(0,p.velocity.y)/AIR_GRAVITY;
-  for(const phase of [.15,.5,.85]){
-   while(p.airtime<duration*phase-1/240)g.step({absolute:controls==='720'},1/120);assert(!p.grounded&&!p.vertGuide);const current=Math.min(1,p.airtime/duration),remote=g.multiplayer.latest,pose=samplePose(clips.find(c=>c.name===remote.clip),remote.phase,remote.loop),avatar=g.scene.children[1];assert.equal(remote.clip,'ollie');const feet=[1,4].map(i=>new THREE.Vector3(pose[i][9]*(p.stanceMirrored?-1:1),pose[i][10],pose[i][11]).multiplyScalar(1/80).applyQuaternion(avatar.quaternion).add(avatar.position)),d=feet[0].clone().sub(feet[1]),pitch=Math.atan2(d.y,Math.hypot(d.x,d.z));assert(Math.abs(pitch-olliePitch(current))<.015,controls+'/'+phase);const shared=new THREE.Quaternion().setFromEuler(new THREE.Euler(...remote.r));assert(shared.angleTo(avatar.quaternion)<1e-7);
-  }
-  g.step({absolute:controls==='720'},1);assert(p.grounded);assert(!g.state().bailing);assert.equal(app.errors.length,0);
+ const app=await boot('hawk',controls,'original'),g=app.game,p=g.physics;app.elements.get('start-button').onclick();p.respawn(new THREE.Vector3(29.3458333333,3.3975,6.6916666667),0);g.step({},.25);g.step({jump:true,absolute:controls==='720'},1/120);assert(!p.grounded&&!p.vertGuide);
+ for(let i=0;i<40;i++){g.step({absolute:controls==='720'},1/120);assert(!p.grounded);const avatar=g.scene.children[1],remote=g.multiplayer.latest;assert(avatar.quaternion.angleTo(skaterPhysicsOrientation(p,0,controls==='720'))<1e-7);assert.equal(remote.clip,'ollie');assert(Math.abs(remote.phase-p.airtime)<.02);}
+ g.step({},1);assert(p.grounded&&!g.state().bailing);assert.equal(app.errors.length,0);
  }
 });
 

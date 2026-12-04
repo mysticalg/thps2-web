@@ -52,3 +52,10 @@ Run targeted checks with:
 node --test tests/lip-tricks.test.mjs tests/hangtime-lip-stats.test.mjs tests/ollie-pose.test.mjs tests/skater-animation.test.mjs
 node --test --test-name-pattern="all12 lip moves|neutral flatground ollies" tests/start-screen.test.mjs
 ```
+
+## Player correction,0.2.127
+
+Flatground ollies retain their original clip timing and native body frame.
+The leveling correction now applies only to slope takeoffs (Up.y between
+0.35 and0.9999), excluding guided bowl airs. This supersedes the126
+flatground adjustment described above.

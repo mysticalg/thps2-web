@@ -108,3 +108,13 @@ All validation outputs are finite and normalized. No image, texture, mesh,
 light or render pass was added. Older versioned receipts remain historical;
 compare paths within a run rather than claiming an uncontrolled across-run
 speedup. The goal remains active, including live acceptance and broader work.
+
+## THPS720 steering correction,0.2.127
+
+Held pointing in THPS follow now updates against the displayed camera bearing
+each input sample, including manual orbit. Compass views retain their existing
+latched world bearing. This is the player-requested camera-relative behavior.
+
+Manual yaw in720 THPS view is absorbed into the follow rig instead of retaining
+a permanent side-looking orbit offset. This avoids feeding that offset back
+into held-forward steering every frame. The actual game checks both view modes.

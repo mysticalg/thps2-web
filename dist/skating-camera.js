@@ -1,5 +1,5 @@
 import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
-import {CameraCollision} from './camera-collision.js?v=0.2.126';
+import {CameraCollision} from './camera-collision.js?v=0.2.127';
 // CAMERA.cpp Presets[2]/[1], corroborated in the supplied retail executable.
 export const CAMERA_PRESETS={normal:{yOffset:-140,pitch:118,distance:386},high:{yOffset:-268,pitch:0,distance:946}};
 const UNIT=1/80,ANGLE=2*Math.PI/4096,TICK=1/30,UP=new Vector3(0,1,0),DOWN=new Vector3(0,-1,0),X=new Vector3(1,0,0);
@@ -99,6 +99,13 @@ export class SkatingCameraRig {
   if(!interpolate)return {camera:this.current.camera.clone(),quaternion:this.current.quaternion.clone()};
   const t=this.accumulator/TICK;
   return {camera:this.previous.camera.clone().lerp(this.current.camera,t),quaternion:this.previous.quaternion.clone().slerp(this.current.quaternion,t)};
+ }
+ orbitYaw(angle){
+  if(!this.initialized||!angle)return;
+  const q=new Quaternion().setFromAxisAngle(UP,angle);
+  this.front.applyQuaternion(q);this.chaseFront.applyQuaternion(q);this.orientation.premultiply(q);
+  for(const view of new Set([this.current,this.previous])){view.camera.sub(this.tripod).applyQuaternion(q).add(this.tripod);view.quaternion.premultiply(q);}
+  this.boom.sub(this.tripod).applyQuaternion(q).add(this.tripod);
  }
 }
 // Additional browser obstruction fallback; retain the recovered orientation.

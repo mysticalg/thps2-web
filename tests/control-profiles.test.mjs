@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {ControlProfile,PointSteering} from '../dist/control-profiles.js';import {ArcadeCamera} from '../dist/arcade-camera.js';
 import {World,SkaterPhysics} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';import {skatingSnapshot,verifySkatingFrame} from '../dist/skating-replay.js';
 const pad=()=>({axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))});
+test('THPS720 held forward follows changing camera bearings without releasing the stick',()=>{const c=new ControlProfile('720'),p=pad();p.axes[1]=-1;let heading=0;for(let i=0;i<200;i++){const reference=i*.05,input=c.read({pad:p,heading,reference,cameraRelative:true,cameraOffset:.2});heading=input.aimHeading;assert(Math.abs(Math.atan2(Math.sin(heading-reference),Math.cos(heading-reference)))<1e-8);}});
 const face=(a,b,c)=>({a:a.map(v=>v*80),b:b.map(v=>v*80),c:c.map(v=>v*80)}),flat=[face([-100,0,-100],[100,0,-100],[100,0,100]),face([-100,0,-100],[100,0,100],[-100,0,100])];
 test('720 requires X to kick and uses RT for flips; pointing alone never kicks or requests the explicit transfer override',()=>{
  const c=new ControlProfile('720'),p=pad();p.axes[1]=-1;let input=c.read({pad:p});assert(!input.push&&!input.flip&&!input.transfer);assert(input.roll);assert.equal(input.direction,1);
