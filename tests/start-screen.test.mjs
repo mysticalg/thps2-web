@@ -318,7 +318,7 @@ test('axle stall and rock n roll catch natural Marseille approaches before the o
  }
 });
 
-test('real lip hold durations use selected character, Special and switch stats at the native bail boundary',async()=>{
+test('real lip holds preserve selected character stats but no longer expire with native duration or Special changes',async()=>{
  const evidence=JSON.parse(fs.readFileSync(new URL('retail-hangtime-lip-evidence.json',import.meta.url)));
  for(const character of ['mullen','rowley']){
   const app=await boot(character),item=(()=>{app.elements.get('tricks-button').onclick();return app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Gymnast Plant');})();item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
@@ -326,23 +326,22 @@ test('real lip hold durations use selected character, Special and switch stats a
    app.game.respawn();const p=app.game.physics;p.stanceMirrored=p.characterStats.profile.naturalMirrored!==switched;if(special)p.special.land(3000);
    app.game.step({direction:1},1/120);approachCoping(app);app.game.step({direction:1,grind:true},1/120);assert(app.game.state().lip);
    const row=evidence.cases.find(c=>c.character===character&&c.special===special&&c.switched===(p.stanceMirrored!==p.characterStats.profile.naturalMirrored));assert.equal(p.stats.lipBalance,row.lipBalance);
-   const limit=Math.min(...row.holds.filter(h=>h.limit===20&&h.events.some(e=>e.type==='bail')).map(h=>h.ticks));let maximum=0;
-   for(let i=0;i<400&&app.game.state().lip;i++){maximum=Math.max(maximum,app.game.state().lipTicks);app.game.step({grind:true},1/120);}
-   assert.equal(maximum,limit,JSON.stringify({character,special,switched}));assert(!app.game.state().lip);assert.match(app.elements.get('notice').textContent,/LIP HOLD TOO LONG/);
+   const oldLimit=Math.min(...row.holds.filter(h=>h.limit===20&&h.events.some(e=>e.type==='bail')).map(h=>h.ticks));app.game.step({grind:true},6);assert(app.game.state().lipTicks>oldLimit);assert.equal(app.game.state().lipTicks,90);const score=app.game.state().combo;app.game.step({grind:true},6);
+   assert(app.game.state().lip&&!app.game.state().bailing,JSON.stringify({character,special,switched}));assert.equal(app.game.state().combo,score);assert.doesNotMatch(app.elements.get('notice').textContent,/LIP HOLD TOO LONG/);
   }
   if(character==='mullen'){
    app.game.respawn();const p=app.game.physics;p.special.land(3000);app.game.step({direction:1},1/120);approachCoping(app);app.game.step({direction:1,grind:true},1/120);
    for(let i=0;i<400&&app.game.state().lipTicks<11;i++)app.game.step({grind:true},1/120);assert(app.game.state().lip);assert.equal(app.game.state().lipTicks,11);
-   p.special.reset();app.game.step({grind:true},.1);assert(!app.game.state().lip,'expiry refreshes the live stat instead of retaining the Special hold allowance');assert.match(app.elements.get('notice').textContent,/LIP HOLD TOO LONG/);
+   p.special.reset();app.game.step({grind:true},.1);assert(app.game.state().lip&&!app.game.state().bailing,'Special expiry cannot end an admitted lip hold');const regular=evidence.cases.find(c=>c.character===character&&!c.special&&c.switched===(p.stanceMirrored!==p.characterStats.profile.naturalMirrored));assert.equal(p.stats.lipBalance,regular.lipBalance);app.game.step({},1);assert(!app.game.state().lip&&!app.game.state().bailing,'release still exits after live stat changes');
   }
   assert.equal(app.errors.length,0);
  }
 });
-test('lip specials require Special, flat/outside approaches keep rolling, and holding too long bails',async()=>{
+test('lip specials require Special and flat approaches keep grinding while long admitted holds cap points until release',async()=>{
  const app=await boot('hawk');app.elements.get('tricks-button').onclick();const item=app.elements.get('trick-list').children.find(li=>li.children[0].textContent==='LIP · Ho Ho Handplant · SPECIAL');item.children[2].onclick();app.elements.get('close-tricks').onclick();app.elements.get('start-button').onclick();
  const input=()=>{app.game.step({direction:3},1/120);app.game.step({direction:0},1/120);app.game.step({direction:4},1/120);};input();approachCoping(app);app.game.step({direction:4,grind:true},1/120);assert.notEqual(app.game.state().trick,'Ho Ho Handplant');
  app.game.respawn();input();approachRail(app);app.game.physics.special.land(3000);app.game.step({direction:4,grind:true},1/120);assert(!app.game.state().lip);assert(app.game.physics.grind,'a flat approach remains a grind');
- app.game.respawn();input();approachCoping(app);app.game.physics.special.land(3000);app.game.step({direction:4,grind:true},1/120);assert(app.game.state().lip);app.game.step({grind:true},3);assert(!app.game.state().lip);assert.equal(app.game.state().combo,0);assert.match(app.elements.get('notice').textContent,/LIP HOLD TOO LONG/);assert.equal(app.errors.length,0);
+ app.game.respawn();input();approachCoping(app);app.game.physics.special.land(3000);app.game.step({direction:4,grind:true},1/120);assert(app.game.state().lip);app.game.step({grind:true},6);const capped=app.game.state().combo;assert(capped>0);app.game.step({grind:true},6);assert(app.game.state().lip&&!app.game.state().bailing);assert.equal(app.game.state().combo,capped);app.game.step({},1.5);assert(!app.game.state().lip&&!app.game.state().bailing);assert(app.game.state().combo>0||app.game.state().total>0);assert.equal(app.errors.length,0);
 });
 
 test('a standing ride up the north bowl can enter a lip from the actual air guide',async()=>{
