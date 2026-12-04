@@ -547,6 +547,21 @@ test('Original Venice keeps source textures and does not load restored park atla
  const app=await boot('hawk',undefined,'original',{map:'venice-beach'});assert(app.game.state().ready);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/venice-beach-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/venice-beach-')));assert.equal(app.errors.length,0);
 });
 
+test('Skatestreet loads all nine HD atlases through the real worker with source masks in BC7 and ETC2',async()=>{
+ for(const [extensions,format,divisor] of [[['EXT_texture_compression_bptc'],THREE.RGBA_BPTC_Format,1],[['WEBGL_compressed_texture_etc'],THREE.RGB_ETC2_Format,2]]){
+  const bridge=installCpuKtxWorkers();let loader;
+  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'skatestreet',gpu:true,gpuExtensions:extensions,onTextureLoader:value=>loader=value}),bridge.failure]),maps=new Map();let sourceMaps=0;
+   app.game.scene.traverse(m=>{const map=m.material?.map;if(m.isMesh&&map?.userData.assetPath?.includes('assets/hd/skatestreet-hd-'))maps.set(map.userData.assetPath,map);if(m.material?.userData.sourceMap){sourceMaps++;assert(!m.material.userData.sourceMap.isCompressedTexture);}});assert.equal(maps.size,9);assert(sourceMaps>=4);
+   for(const map of maps.values()){assert(map.isCompressedTexture);assert.equal(map.format,format);assert.equal(map.image.width,1256);assert.equal(map.mipmaps.length,11);assert.equal(map.userData.gpuMipBytes,GPU_TEXTURES[map.userData.assetPath].bc7MipBytes/divisor);}
+   assert.equal(app.game.performance().compression.fallbacks,0);assert.equal(app.game.performance().compression.pending,0);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/skatestreet-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/skatestreet-')));assert(app.game.state().ready);app.elements.get('start-button').onclick();app.game.step({push:true},.5);assert.equal(app.errors.length,0);
+  }finally{loader?.dispose();await bridge.restore();}
+ }
+});
+
+test('Original Skatestreet retains source images without loading restored park atlases',async()=>{
+ const app=await boot('hawk',undefined,'original',{map:'skatestreet'});assert(app.game.state().ready);assert(!app.loadedTextures.some(r=>r.path.includes('assets/hd/skatestreet-hd-')));assert(app.loadedTextures.some(r=>r.path.includes('assets/skatestreet-')));assert.equal(app.errors.length,0);
+});
+
 test('Marseille ETC2 albedos use RGB mip buffers while original colour and shadow cutouts remain active',async()=>{
  const bridge=installCpuKtxWorkers();let loader;
  try{const app=await Promise.race([boot('hawk',undefined,'hd',{map:'marseille',gpu:true,gpuExtensions:['WEBGL_compressed_texture_etc'],onTextureLoader:value=>loader=value}),bridge.failure]);let compressed=0,masks=0;

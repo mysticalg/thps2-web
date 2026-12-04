@@ -1,5 +1,5 @@
-import {CHARACTER_STAT_DATA as DATA} from './character-stat-data.js?v=0.2.121';
-import {retailAirGravity} from './skating-constants.js?v=0.2.121';
+import {CHARACTER_STAT_DATA as DATA} from './character-stat-data.js?v=0.2.122';
+import {retailAirGravity} from './skating-constants.js?v=0.2.122';
 // Retail GetStat800105ac, one local skater, without cheats or replay overrides.
 // Online peers are independent local skaters, not native split-screen players.
 export function retailStat(index,abilities,{modifiers=[],special=false,switched=false}={}){

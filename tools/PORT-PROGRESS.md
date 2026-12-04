@@ -1,6 +1,15 @@
 # Port progress and remaining scope
 
-## Latest continuation: 0.2.120–0.2.121
+## Latest assets continuation: 0.2.122
+
+Nine built-in imagegen sheets complete the remaining130 Skatestreet bindings.
+Original cutouts/functional colours and Philadelphia full-frame overrides stay
+active. Static batches145 to68; estimated compressed mips28.72MiB versus
+112.54MiB with uncompressed HD. Quality, pinned decoding and actual BC7/ETC2
+loading pass bounded checks. See SKATESTREET-HD.md. This is progress toward
+the broad goal, not full game/native parity or verified browser FPS.
+
+## Native continuation: 0.2.120–0.2.121
 
 Ordinary ground/fresh-ollie rail catches now use swept body contact and the
 retail angle/reach/height/endpoint gates. Source departure timers distinguish
@@ -31,22 +40,22 @@ vert guides/cameras, grinds/lips/wallrides, decoded sound banks and Marseille
 weather, lamps and animated silhouettes. Detailed limits remain in the
 individual evidence documents and tests; live acceptance is not inferred.
 
-HD: Marseille153 source slots and128 skater paths were registered previously.
-The additional-park audit covers1549 source paths, including19 exact matches
-to existing restored images. Its99-sheet plan now admits34 sheets and585
-source paths. Hangar128, School II221 and all186 New York tracked level/object
-paths now resolve. Across all additional
-parks964 paths /65 sheets still await artwork. Generated PNGs are copied
-unchanged; functional blend colours and transparency remain source data.
-All61 HD albedos have compressed variants. See NY-HD.md for current memory
-costs, batching evidence and the unavailable live browser/FPS checks.
+HD: All tracked Hangar128, School II221, New York186, Venice171,
+Philadelphia196 and Skatestreet139 world/object paths resolve to restored
+artwork, including source masks/functional colours whose original data stay
+active. The stable additional-park plan admits66 of99 sheets and19 exact
+prior-image matches.477 planned paths/33 sheets across Bullring, Chopper Drop,
+Roswell, Skate Heaven and Warehouse still await artwork. The existing Marseille
+and skater restoration remains. All99 current HD albedos/skies have compressed
+variants; distribution totals are not concurrent memory. See SKATESTREET-HD.md
+for current coverage, resource budgets and unverified live graphics acceptance.
 
 Performance: camera and projection hot paths have paired CPU measurements,
 source-geometry parity fixtures, opaque atlas batching and independent
 render/shadow controls. Actual browser/GPU FPS, GPU memory pressure and
 controller acceptance remain unverified. Unused character GPU resources now release after the last local/remote body
 leaves; lifecycle regressions cover roster cycling and shared resources.
-All61 current HD park/skater albedos now use KTX2 with hardware detection,
+All99 current HD park/skater albedos and skies now use KTX2 with hardware detection,
 two workers and PNG fallback. Source masks and atlas insets are preserved.
 The pinned decoder and traced upload/disposal lifecycle pass automated checks;
 decoded samples were inspected. Real GPU appearance, memory and FPS remain

@@ -1,5 +1,23 @@
 # Rendering performance,0.2.61
 
+## Skatestreet HD admission,0.2.122
+
+All139 Skatestreet world/object source paths resolve after nine unchanged
+imagegen atlases are admitted with original masks and functional colours.
+Static visible-world batches145 to68; estimated BC7-or-source-PNG mips12.12
+to28.72MiB, while equivalent RGBA8 HD would use112.54MiB. Estimated transfer
+9.95 to26.44MiB. Dynamic prototypes, skaters, separate skies, framebuffers,
+shadows and driver allocations remain outside these figures. This adds detail
+and resource cost; it is not a measured GPU FPS improvement. See
+SKATESTREET-HD.md and render-asset-budget-0.2.122.json for scope and evidence.
+
+The complete99-image HD/sky distribution now has175.86MiB KTX2 transfer and
+198.83MiB BC7 mips versus794.29MiB RGBA8. These are distribution totals, not
+concurrent resident memory. The nine new files pass the unchanged40dB RGB
+quality gate, full BC7/RGBA pinned-decoder comparisons and actual async game
+loading in BC7/ETC2 with no PNG fallback. The source-mask and two-worker
+policies remain. Browser/GPU/controller acceptance remains unverified.
+
 The repeatable workload uses original Marseille collision, an animated Hawk
 mesh, grounded/high-air projections, and short/wide camera rays. It compares
 the published0.2.60 Git object against the candidate in one Node process,

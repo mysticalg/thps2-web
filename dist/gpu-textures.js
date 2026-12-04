@@ -693,6 +693,87 @@ export const GPU_TEXTURES={
   "bytes": 1179404,
   "bc7MipBytes": 2105968
  },
+ "assets/hd/skatestreet-hd-01.png": {
+  "path": "assets/gpu/skatestreet-hd-01.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "8531b28d43e4c5cd1aa3c2c00bb304cc26ce877e3ee6534946fc5cfa8f4f3c07",
+  "bytes": 2077248,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skatestreet-hd-02.png": {
+  "path": "assets/gpu/skatestreet-hd-02.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "e448927e0c3f49e9e882f30e66547ffad91c1ca000c32d8d49768a98aa48dd45",
+  "bytes": 2017940,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skatestreet-hd-03.png": {
+  "path": "assets/gpu/skatestreet-hd-03.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "9729245282212d5493ccaff47736b45e4423d6e0ed44d62d879abc15a8e6731a",
+  "bytes": 2060012,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skatestreet-hd-04.png": {
+  "path": "assets/gpu/skatestreet-hd-04.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "b662992408fc81b71457337ac7513c45c867c59e60a564f409ba479c5b4c6fc2",
+  "bytes": 2084694,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skatestreet-hd-05.png": {
+  "path": "assets/gpu/skatestreet-hd-05.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "c16c250d6091c2f8faf425e4201d1f6c6e91244f8ffa8a56c55784e1bbb1d9c9",
+  "bytes": 2062224,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skatestreet-hd-06.png": {
+  "path": "assets/gpu/skatestreet-hd-06.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "f82278e90b77b57910962bd48205fca8b0a04639e394f72983f779a73ff8219b",
+  "bytes": 2018610,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skatestreet-hd-07.png": {
+  "path": "assets/gpu/skatestreet-hd-07.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "c4fd728c1d2cd17470d9b3fc79748b352dca52d7ea4d47ae6e86f9ddcb8ea2b6",
+  "bytes": 1922403,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skatestreet-hd-08.png": {
+  "path": "assets/gpu/skatestreet-hd-08.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "86eaee17abf174c8842a1ae2f75b3324cbfdb1e6bb0c4c6450072962cad223a3",
+  "bytes": 2062644,
+  "bc7MipBytes": 2105968
+ },
+ "assets/hd/skatestreet-hd-09.png": {
+  "path": "assets/gpu/skatestreet-hd-09.ktx2",
+  "width": 1256,
+  "height": 1256,
+  "levels": 11,
+  "sha256": "13215c58edec9513839e830eba8b4511a708d0de2c1e1b623595c4f6bb3e1bde",
+  "bytes": 1269121,
+  "bc7MipBytes": 2105968
+ },
  "assets/hd/sky.png": {
   "path": "assets/gpu/sky.ktx2",
   "width": 1776,

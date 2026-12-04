@@ -1,0 +1,17 @@
+{
+  "newAtlases": 9,
+  "allSkatestreetWorldObjectPaths": 139,
+  "newSkatestreetBindings": 130,
+  "newRawPlanBindingsIncludingAliases": 133,
+  "newSourceMaskBindings": 47,
+  "newFunctionalColourBindings": 4,
+  "remainingPlannedRegistryPaths": 477,
+  "remainingByPark": {
+    "bullring": 89,
+    "chopper-drop": 67,
+    "roswell": 133,
+    "skate-heaven": 102,
+    "warehouse": 86
+  },
+  "notes": "Registry coverage, not rendered/GPU acceptance. Two Philadelphia full-frame overrides remain unchanged; one additional Warehouse shared-source path resolves."
+}
