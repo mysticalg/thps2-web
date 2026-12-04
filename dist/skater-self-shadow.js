@@ -6,8 +6,8 @@ export const SKATER_SHADOW_LAYER=1;
 export function configureSkaterSelfShadow(material){
  const compile=material.onBeforeCompile.bind(material),key=material.customProgramCacheKey.bind(material);
  material.userData.skaterSelfShadow=true;
- material.onBeforeCompile=shader=>{compile(shader);shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>','#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>').replace('#include <opaque_fragment>','outgoingLight = diffuseColor.rgb * mix(1.0, getShadowMask(), 0.58);\n#include <opaque_fragment>');};
- material.customProgramCacheKey=()=>key()+'|skater-self-shadow-v1';
+ material.onBeforeCompile=shader=>{compile(shader);shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>','#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>').replace('#include <opaque_fragment>','outgoingLight = diffuseColor.rgb * mix(1.0, getShadowMask(), 0.88);\n#include <opaque_fragment>');};
+ material.customProgramCacheKey=()=>key()+'|skater-self-shadow-v2';
 }
 // The pinned renderer filters shadow casters with the view camera's layers.
 // Split its existing pass by light and restore the view filter even on error.
@@ -32,7 +32,7 @@ export class SkaterSelfShadow {
  update(position,lighting,mode,atmosphere){
   this.lighting=lighting;this.light.castShadow=mode!=='off';
   const d=this.direction;if(lighting?.position)d.copy(position).sub(lighting.position);else d.copy(lighting?.direction||new THREE.Vector3(.45,-1,.3));d.normalize();
-  this.light.position.copy(position).addScaledVector(d,-12);this.light.target.position.copy(position);this.light.shadow.intensity=lighting?.ambient ? .35 : 1;
+  this.light.position.copy(position).addScaledVector(d,-12);this.light.target.position.copy(position);this.light.shadow.intensity=lighting?.ambient ? .7 : 1;
   // Full park maps retain their existing cadence. The small animated map
   // updates each rendered frame, including in the default Skaters mode.
   const lights=atmosphere?[atmosphere.sun,...(atmosphere.lamps?.entries||[]).map(e=>e.light)]:[];

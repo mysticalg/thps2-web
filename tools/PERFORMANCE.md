@@ -499,3 +499,9 @@ frame. Character-only camera layers exclude park geometry; park depth maps
 exclude characters and retain their previous update cadence in Full mode.
 No extra skinning/pose update. Actual GPU cost/FPS and raster appearance remain
 unverified. See SKATER-SELF-SHADOW-131.md for implementation and limits.
+
+## Stronger shadow opacity, 0.2.132
+
+Only opacity and self-shadow mix constants change. No added depth map, render
+pass, texture, skinning work or geometry. The resource/cadence boundaries of
+0.2.131 remain; no new GPU FPS measurement is claimed.

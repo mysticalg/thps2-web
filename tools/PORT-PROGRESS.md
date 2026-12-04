@@ -942,3 +942,11 @@ Darker projected silhouettes retain contact/fading. A character-only depth map
 adds body/board self-shadowing in Skaters and Full modes, with source texture
 and mask handling preserved. See SKATER-SELF-SHADOW-131.md for resource costs,
 validation and the nearby-peer/visual limits. The broad goal remains paused.
+
+## Release 0.2.132: substantially darker shadows
+
+User requested a much stronger shadow look. Projected shadows now reach 88%
+opacity in direct daylight, 84% at lamps and 50% under ambient/occluded light.
+Skater self-shadow darkening rises from58% to88%, with a stronger ambient map.
+Contact, masks, geometry, fade timing, resources and update cadence are unchanged.
+This is an appearance adjustment; actual rendered acceptance remains unverified.

@@ -1,4 +1,4 @@
-import {retailSquareRoot} from './retail-kick.js?v=0.2.131';
+import {retailSquareRoot} from './retail-kick.js?v=0.2.132';
 const short=n=>(n<<16)>>16,sub=(a,b)=>a.map((v,i)=>(v-b[i])|0),shift=(a,n)=>a.map(v=>v>>n),dot=(a,b)=>Math.floor(a.reduce((n,v,i)=>n+v*b[i],0)/4096)|0;
 const cross=(a,b)=>[Math.imul(short(a[1]),short(b[2]))-Math.imul(short(a[2]),short(b[1])),Math.imul(short(a[2]),short(b[0]))-Math.imul(short(a[0]),short(b[2])),Math.imul(short(a[0]),short(b[1]))-Math.imul(short(a[1]),short(b[0]))].map(v=>v|0);
 const squared=a=>a.reduce((n,v)=>(n+Math.imul(short(v),short(v)))|0,0),safe=a=>a.every(v=>Math.abs(v)<=0x6882);

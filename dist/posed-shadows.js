@@ -1,5 +1,5 @@
-import {clipShadowTriangle,shadowClipWorkspace} from './shadow-clipping.js?v=0.2.131';
-import {prepareShadowReceiver,shadowReceiverHit,shadowReceiverFace,SHADOW_SURFACE_BIAS} from './shadow-receivers.js?v=0.2.131';
+import {clipShadowTriangle,shadowClipWorkspace} from './shadow-clipping.js?v=0.2.132';
+import {prepareShadowReceiver,shadowReceiverHit,shadowReceiverFace,SHADOW_SURFACE_BIAS} from './shadow-receivers.js?v=0.2.132';
 import * as THREE from './vendor/three.module.js';
 const DOWN=new THREE.Vector3(.45,-1,.3).normalize(),point=new THREE.Vector3(),ZERO_UV=new THREE.Vector2();
 // Project the actual CPU-skinned triangles onto park receivers. A stencil
@@ -9,7 +9,7 @@ const DOWN=new THREE.Vector3(.45,-1,.3).normalize(),point=new THREE.Vector3(),ZE
 export class PosedSkaterShadow extends THREE.Mesh {
  constructor({interval=0}={}){
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(90000),3).setUsage(THREE.DynamicDrawUsage));geometry.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(60000),2).setUsage(THREE.DynamicDrawUsage));geometry.setDrawRange(0,0);
-  super(geometry,new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.5,alphaTest:.5*.45,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.ReplaceStencilOp}));
+  super(geometry,new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.88,alphaTest:.88*.45,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.ReplaceStencilOp}));
   this.clipWorkspace=shadowClipWorkspace();this.baseMaterial=this.material;this.maskMaterials=new Map();this.vertexCache=new WeakMap();this.uvCache=new WeakMap();
   this.name='skater-posed-shadow';this.interval=interval;this.elapsed=interval;this.visible=false;this.frustumCulled=false;this.renderOrder=100;
  }
@@ -19,8 +19,8 @@ export class PosedSkaterShadow extends THREE.Mesh {
   if(!meshes.length){this.visible=false;return;}
   meshes[0].updateWorldMatrix(true,false);const center=new THREE.Vector3().setFromMatrixPosition(meshes[0].matrixWorld),floorHit=world.shadowHit(center.clone().add(new THREE.Vector3(0,1,0)),new THREE.Vector3(0,-1,0),91),floor=floorHit?{y:floorHit.point.y}:null;
   let direction=light?.position?center.clone().sub(light.position).normalize():light?.direction?.clone().normalize()||DOWN.clone();
-  let strength=light?.opacity??.5;if(direction.y>-.015){direction=new THREE.Vector3(0,-1,0);light=null;strength=Math.min(strength,.14);}
-  if(light&&!light.ambient){const toward=direction.clone().negate(),limit=light.position?Math.max(0,center.distanceTo(light.position)-.02):110;if(world.shadowHit(center,toward,limit))strength=Math.min(strength,.14);}
+  let strength=light?.opacity??.88;if(direction.y>-.015){direction=new THREE.Vector3(0,-1,0);light=null;strength=Math.min(strength,.5);}
+  if(light&&!light.ambient){const toward=direction.clone().negate(),limit=light.position?Math.max(0,center.distanceTo(light.position)-.02):110;if(world.shadowHit(center,toward,limit))strength=Math.min(strength,.5);}
   const distance=Math.min(110,(Math.max(0,center.y-(floor?.y??center.y-30))+6)/-direction.y),end=center.clone().addScaledVector(direction,distance),radius=Math.hypot(end.x-center.x,end.z-center.z)/2+4;
   // All caster rays stay inside this narrow beam in light-space. Rejecting
   // receiver triangles outside its bounds is conservative, including point

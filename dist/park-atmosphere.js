@@ -1,8 +1,8 @@
-import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.131';
+import {configureSunShadow,updateParkShadows} from './park-shadows.js?v=0.2.132';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.131';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.131';
-import {ParkLamps} from './park-lamps.js?v=0.2.131';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.132';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.132';
+import {ParkLamps} from './park-lamps.js?v=0.2.132';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -25,10 +25,10 @@ export class ParkAtmosphere {
   this.snow=new THREE.Points(geometry,new THREE.PointsMaterial({color:0xe4eef6,size:.11,transparent:true,opacity:.85,depthWrite:false,fog:true}));this.snow.frustumCulled=false;scene.add(this.snow);
  }
  shadowLight(position){
-  if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:Math.min(.5,.08+.85*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity))};
+  if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:Math.min(.88,.6+.6*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity))};
   let nearest=null,distance=38;for(const {light} of this.lamps?.entries||[])if(light.visible){const d=light.position.distanceTo(position);if(d<distance){distance=d;nearest=light;}}
   const selected=this.lamps?.shadowLamp?.light;if(selected?.visible&&selected.position.distanceTo(position)<38)nearest=selected;
-  return nearest?{position:nearest.position,opacity:Math.min(.42,.18+.3*(this.lamps?.fillAt?.(position)??.6))}:{direction:new THREE.Vector3(0,-1,0),opacity:.14,ambient:true};
+  return nearest?{position:nearest.position,opacity:Math.min(.84,.64+.2*(this.lamps?.fillAt?.(position)??.6))}:{direction:new THREE.Vector3(0,-1,0),opacity:.5,ambient:true};
  }
  setPark(data){this.lamps=new ParkLamps(this.scene,data);}
  update(dt,camera,materials,skaterPosition=camera.position,shadowPosition=skaterPosition){
