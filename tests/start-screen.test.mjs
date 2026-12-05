@@ -715,9 +715,9 @@ test('steering into Marseille ramps drops from a real grind without needing bala
  }
 });
 
-test('outward steering on Marseille coping cannot cause a balance bail',async()=>{
+test('outward steering on Marseille coping rolls onto deck without a balance bail',async()=>{
  const app=await boot('hawk','720','original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();const rail=g.rails.find(r=>r.id==='4:402');p.position.copy(rail.a).lerp(rail.b,.5).add(new THREE.Vector3(0,.3,0));p.velocity.copy(rail.b).sub(rail.a).normalize().multiplyScalar(14);p.heading=Math.PI/2;p.normal.set(0,1,0);p.grounded=false;p.airtime=.3;p.jumpLock=0;
- g.step({absolute:true,grind:true,direction:1},.3);assert(p.grind);const b=g.balance,axis=p.grind.facing??1;b.mode='rail';b.rail.lean=5000;b.rail.direction=0;b.accumulator=0;g.step({absolute:true,grind:true,balance:axis},1/30);assert(!g.state().bailing);assert(p.grind);assert(g.state().combo>0);assert(app.elements.get('balance').hidden);assert.equal(app.errors.length,0);
+ g.step({absolute:true,grind:true,direction:1},.3);assert(p.grind);const b=g.balance,axis=p.grind.facing??1;b.mode='rail';b.rail.lean=5000;b.rail.direction=0;b.accumulator=0;g.step({absolute:true,grind:true,balance:axis},1/30);assert(!g.state().bailing);assert(!p.grind&&p.grounded,JSON.stringify({p:p.position.toArray(),v:p.velocity.toArray(),up:p.normal.toArray()}));assert(p.normal.y>.85,'seat the wheels on deck support');assert(p.velocity.y<=.01,'no exit hop');assert(g.state().combo>0||g.state().total>0);assert(app.elements.get('balance').hidden);assert.equal(app.errors.length,0);
 });
 
 
