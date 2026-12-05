@@ -1,6 +1,6 @@
 import {Vector3} from './vendor/three.module.js';
-import {approachFrame} from './lip-tricks.js?v=0.2.138';
-import {AirTrickScript} from './trick-script.js?v=0.2.138';
+import {approachFrame} from './lip-tricks.js?v=0.2.139';
+import {AirTrickScript} from './trick-script.js?v=0.2.139';
 export function classifyGrind({frontDot=0,rightDot=0,sideDot=0,mirrored=false,ledge=0,railDirection=1}){
  const parallel=Math.abs(rightDot)<2867,railBackwards=parallel?frontDot>0:(mirrored?-rightDot:rightDot)<0,rightOfRail=sideDot>0;
  return {parallel,railBackwards,rightOfRail,railMirrored:!!mirrored,frontSide:rightOfRail!==!!mirrored,ledge,badLedge:!!ledge&&!!((ledge>>1)^Number(rightOfRail)^((-railDirection+1)>>1))};

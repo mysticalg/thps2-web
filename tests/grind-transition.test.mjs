@@ -29,7 +29,7 @@ test('linked rail seams preserve fakie stance and the new segment support plane'
 test('a late coping release uses the active ramp Up vector, while a rail jump uses its rebuilt support',()=>{
  const p=new SkaterPhysics(new World([]));p.velocity.set(0,4,-20);p.normal.copy(up);p.vertGuide={normal:new Vector3(0,0,1)};p.takeoffGrace=.1;p.jumpLock=0;
  p.jump(1);assert.equal(p.velocity.y,rampAirLaunchVelocity(4+retailJumpVelocity(11,0),p.stats.vertGravity));assert(p.vertGuide,'a late boost must retain its ramp attachment');
- const {p:rail}=catchRail(true);const previous=rail.velocity.y;rail.jump(1);assert.equal(rail.grind,null);assert.equal(rail.vertGuide,null);assert.equal(rail.velocity.y,Math.min(previous+retailJumpVelocity(11,.8),Math.sqrt(2*AIR_GRAVITY*MAX_RAMP_AIR_RISE)));
+ const {p:rail}=catchRail(true);const previous=rail.velocity.y;rail.jump(1);assert.equal(rail.grind,null);assert.equal(rail.vertGuide,null);assert.equal(rail.velocity.y,previous+retailJumpVelocity(11,.8));
 });
 
 import {ControlProfile} from '../dist/control-profiles.js';
