@@ -68,14 +68,14 @@ test('high normal and fakie Marseille airs retain the guide above its authored t
   assert(launched);assert(peak>40);assert(extended);assert(reentered);assert(p.grounded);assert(Math.abs(p.position.z-entryZ)<.1);
  }
 });
-test('original Marseille seam routes keep normal and fakie airs attached through ascent and return',()=>{
+test('elevated Marseille seam fixtures keep normal and fakie airs attached through ascent and return',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/marseille.json',import.meta.url))),world=new World(data.collision);
  for(const x of [-48.5,-48])for(const fakie of [false,true])for(const forward of [false,true]){
   const p=new SkaterPhysics(world);p.respawn(new Vector3(x,3.3975,64.05),fakie?0:Math.PI);p.speed=fakie?-30:30;
   let entered=false,changes=0,landed=false,guideHeading=null;
   for(let i=0;i<600;i++){
    const guide=p.vertGuide,oldFace=guide?.face;p.step(1/120,{push:entered&&forward,turn:entered?.3:0});
-   if(p.vertGuide&&guideHeading===null)guideHeading=p.vertGuide.heading;entered||=!!p.vertGuide;
+   if(p.vertGuide&&guideHeading===null){guideHeading=p.vertGuide.heading;p.velocity.y=26;/* Exercise the high seam independently of the lower gameplay launch. */}entered||=!!p.vertGuide;
    if(guide&&!p.grounded)assert(p.vertGuide,'Marseille quad seam must not pop the skater out of an air');
    if(oldFace&&p.vertGuide&&oldFace!==p.vertGuide.face)changes++;
    if(entered&&p.grounded){landed=true;break;}
