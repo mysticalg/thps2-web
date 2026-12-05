@@ -2,6 +2,7 @@
 export class OriginalAudio {
   constructor(manifest,{map}={}){
     const bindings={...(map&&manifest.maps?.[map]?manifest.maps[map].bindings:manifest.bindings)};
+    if(manifest.effects?.['skate2:176'])bindings['wheel-skid']={...manifest.effects['skate2:176']};
     // User-selected B replaces the port's kick timbre. Keep the original
     // alias records intact, preserve kick mix level and fade in output time.
     if(bindings.push&&manifest.effects?.['skate2:7'])bindings.push={...manifest.effects['skate2:7'],volumeScale:bindings.push.volumeScale??1,fadeSeconds:.0001,userSelectedKick:'B',nativeKickAlias:34};

@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {World,SkaterPhysics} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';import {skatingSnapshot,verifySkatingFrame} from '../dist/skating-replay.js';import {SKID_SWITCH_FRAME,skidPlayback,skidSound} from '../dist/skid.js';import {samplePose} from '../dist/skater-pose.js';import {OriginalAudio} from '../dist/audio.js';
+const faces=[{a:[-80000,0,-80000],b:[80000,0,80000],c:[80000,0,-80000],surface:0,flags:0},{a:[-80000,0,-80000],b:[-80000,0,80000],c:[80000,0,80000],surface:0,flags:0}];
+function land(side=1,hz=120){const p=new SkaterPhysics(new World(faces));p.position.set(0,.08,0);p.heading=0;p.grounded=false;p.velocity.set(side*14,-6,0);p.step(1/hz,{});if(!p.grounded)p.step(1/hz,{});assert(p.skid&&p.grounded);assert(!p.events.includes('bail'));return p;}
+test('sideways landings retain sideways travel and board bearing, skid to rest and hold without a bail at every frame rate',()=>{
+ for(const hz of [30,60,120])for(const side of [-1,1]){const p=land(side,hz),start=p.position.clone(),heading=p.heading;assert(p.velocity.x*side>13);for(let i=0;i<hz*2;i++){p.step(1/hz,{});assert(p.grounded&&p.skid);assert(!p.events.includes('bail'));assert(Math.abs(p.heading-heading)<1e-10);}assert(p.velocity.length()<1e-8);assert(Math.abs(p.position.distanceTo(start)-14*14/24)<.05);assert.equal(skidSound(p.velocity.length()).volume,0);}
+});
+test('any pointing direction or traditional direction cancels immediately and replay includes the skid',()=>{
+ for(const input of [{absolute:true,aimHeading:.8},{turn:-1},{turn:1},{push:true},{brake:true},...Array.from({length:8},(_,i)=>({direction:i+1}))]){const p=land(),before=skatingSnapshot(p);p.events.length=0;p.step(1/120,input);assert(!p.skid);assert(!p.events.includes('bail'));assert(p.velocity.length()>13);assert(verifySkatingFrame(new SkaterPhysics(new World(faces)),{before,input,dt:1/120,after:skatingSnapshot(p),events:p.events.slice()}).matches);}
+});
+test('mid-skid replay preserves both frontside and backside and reset clears the held pose',()=>{
+ const a=land(1),b=land(-1);assert.equal(a.skid.side,-b.skid.side);for(const p of [a,b]){const before=skatingSnapshot(p),input={};p.events.length=0;p.step(1/60,input);assert(verifySkatingFrame(new SkaterPhysics(new World(faces)),{before,input,dt:1/60,after:skatingSnapshot(p),events:p.events.slice()}).matches);p.respawn(new Vector3(),0);assert(!p.skid);}
+});
+test('frozen switch frame has a perpendicular board and the wheel cue is the recovered braking alias',()=>{
+ const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips,c=clips.find(c=>c.index===130),pose=samplePose(c,SKID_SWITCH_FRAME/30,false),board=pose[16],yaw=Math.atan2(board[2],board[8])*180/Math.PI;assert(Math.abs(yaw-90)<1);assert.equal(skidPlayback({side:1}).rate,0);const manifest=JSON.parse(fs.readFileSync(new URL('../dist/assets/audio.json',import.meta.url))),audio=new OriginalAudio(manifest,{map:'marseille'});assert.equal(audio.manifest.bindings['wheel-skid'].alias,176);assert.equal(audio.manifest.bindings['wheel-skid'].invalidPredictors,0);assert(skidSound(14).volume>skidSound(3).volume);
+});

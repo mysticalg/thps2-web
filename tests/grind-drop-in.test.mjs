@@ -25,3 +25,12 @@ test('physical drop-in seats wheels on the ramp and keeps downward tangent motio
 test('720 pointing memory survives connected rail traversal so a new inward point exits immediately',()=>{
  const rail={a:new Vector3(-10,5,0),b:new Vector3(0,5,0),chain:1},next={a:rail.b.clone(),b:new Vector3(10,5,0),chain:1},p=skater(new World(ramp),rail,1,1);p.rails.push(next);p.grind.t=.999;p.grind.exitAim=Math.PI/2;p.step(1/120,{absolute:true,grind:true,aimHeading:Math.PI/2});assert.equal(p.grind.rail,next);assert.equal(p.grind.exitAim,Math.PI/2);p.step(1/120,{absolute:true,grind:true,aimHeading:0});assert(!p.grind&&p.grounded);assert(p.events.includes('grind-drop-in'));
 });
+
+test('rounded Marseille coping missed by downward probes rolls down with Grind and steering continuously held',async()=>{
+ const {cachedRampGeometry}=await import('../dist/curved-ramps.js'),read=n=>JSON.parse(fs.readFileSync(new URL('../dist/assets/'+n+'.json',import.meta.url))),rounded=cachedRampGeometry(read('marseille'),read('marseille-curved')),w=new World(rounded.collision),rails=rounded.curve.rails(buildRailSegments(read('marseille-triggers').rails));
+ for(const id of ['6:156','5:6','5:402'])for(const sign of [-1,1])for(const facing of [-1,1])for(const absolute of [false,true]){
+  const rail=rails.find(r=>r.id===id),p=skater(w,rail,sign,facing),axis=-sign*facing,travel=rail.b.clone().sub(rail.a).normalize().multiplyScalar(sign),side=travel.clone().cross(new Vector3(0,1,0)).multiplyScalar(-sign);p.grind.exitAim=Math.atan2(travel.x,travel.z);const input={absolute,grind:true,turn:axis,balance:axis,...(absolute?{aimHeading:Math.atan2(side.x,side.z)}:{})},start=p.position.clone();
+  for(let tick=0;tick<42;tick++){p.step(1/120,input);assert(p.grounded&&!p.grind,'rolling contact '+JSON.stringify({id,sign,facing,absolute,tick,p:p.position.toArray(),v:p.velocity.toArray()}));assert(!p.vertGuide);assert(!p.events.includes('ollie'));assert(!p.events.includes('bail'));assert(p.position.y<=start.y+.01);}
+  assert(p.position.y<start.y-.5);
+ }
+});

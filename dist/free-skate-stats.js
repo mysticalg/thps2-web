@@ -1,5 +1,5 @@
-import {normalizeStatAbilities} from './character-stats.js?v=0.2.139';
-import {CHARACTER_STAT_DATA} from './character-stat-data.js?v=0.2.139';
+import {normalizeStatAbilities} from './character-stats.js?v=0.2.140';
+import {CHARACTER_STAT_DATA} from './character-stat-data.js?v=0.2.140';
 export const FREE_STAT_NAMES=['Air','Hang time','Ollie','Speed','Spin','Landing','Switch','Rail balance','Lip balance','Manual balance'];
 export class FreeSkateStats {
  constructor(storage,key='thps2-free-skate-stats'){

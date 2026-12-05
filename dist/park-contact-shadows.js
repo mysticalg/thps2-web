@@ -1,4 +1,4 @@
-import {configureParkShadowBounds} from './park-shadows.js?v=0.2.139';
+import {configureParkShadowBounds} from './park-shadows.js?v=0.2.140';
 import * as THREE from './vendor/three.module.js';
 export const PARK_SHADOW_FLOOR=.12;
 export const parkShadowFloor={value:.7};

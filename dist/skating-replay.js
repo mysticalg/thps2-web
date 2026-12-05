@@ -1,10 +1,10 @@
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.139';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.140';
 import {Vector3,Triangle} from './vendor/three.module.js';
 const inputKeys=['nativeAir','spinRun','steerVertical','steerAxis','steerLeft','steerRight','turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','balanceY','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','animationFrame','flipAfter','rotateAfter'];
 const stateKeys=['grindExitSafe','rampAirTuned','nativeBail','bailFrozen','bailFriction','bailGravity','bailClock','heading','grounded','speed','airtime','jumpLock','ollieIntentTime','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible','airSnapTotal','wallrideCooldown','grindReleaseTime'];
 const copyEntry=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Array.isArray(v)?v.slice():v]));
 export function skatingSnapshot(p){
- const state={};state.airFrame=p.airFrame.snapshot();
+ const state={};state.skid=p.skid?{...p.skid}:null;state.airFrame=p.airFrame.snapshot();
  state.wallrideEntry={...p.wallrideEntry};state.airSteering={...p.airSteering};
  state.railCatch={...p.railCatch};
  state.wallrideSteering=p.wallride?p.wallrideSteering.snapshot():null;
@@ -22,7 +22,7 @@ export function skatingSnapshot(p){
  return state;
 }
 export function restoreSkatingSnapshot(p,state){
- p.airFrame=new NativeAirFrame();if(state.airFrame)p.airFrame.restore(state.airFrame);
+ p.skid=state.skid?{...state.skid}:null;p.airFrame=new NativeAirFrame();if(state.airFrame)p.airFrame.restore(state.airFrame);
  p.wallrideEntry.reset();if(state.wallrideEntry)Object.assign(p.wallrideEntry,state.wallrideEntry);
  p.railCatch.reset();if(state.railCatch)Object.assign(p.railCatch,state.railCatch);
  p.wallrideSteering.restore(state.wallrideSteering);

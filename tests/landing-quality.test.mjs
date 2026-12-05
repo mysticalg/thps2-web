@@ -26,8 +26,8 @@ test('landed quality changes the whole spin queue until the next takeoff, and pl
 });
 test('physics uses native sideways speed/dot gates and keeps reverse and slow landings controllable',()=>{
  const world=new World([{a:[-8000,0,-8000],b:[8000,0,8000],c:[8000,0,-8000],flags:0,surface:0},{a:[-8000,0,-8000],b:[-8000,0,8000],c:[8000,0,8000],flags:0,surface:0}]);
- for(const [speed,alignment,event,reverse] of [[14,.39,'bail',false],[14,.41,'sketchy',false],[14,.6,'sketchy',false],[10,.1,'land',false],[14,1,'land',true]]){
+ for(const [speed,alignment,event,reverse] of [[14,.39,'sketchy',false],[14,.41,'sketchy',false],[14,.6,'sketchy',false],[10,.1,'sketchy',false],[14,1,'land',true]]){
   const p=new SkaterPhysics(world);p.position.set(0,.08,0);p.heading=0;p.grounded=false;p.velocity.set(speed*Math.sqrt(1-alignment*alignment),-6,speed*alignment*(reverse?-1:1));p.step(1/60,{});
-  assert(p.grounded);assert(p.events.includes(event),JSON.stringify({speed,alignment,events:p.events}));if(event!=='bail')assert(Math.abs(Math.abs(p.speed)-speed)<1e-9);assert.equal(p.speed<0,reverse);
+  assert(p.grounded);assert(p.events.includes(event),JSON.stringify({speed,alignment,events:p.events}));if(alignment<.4){assert(p.skid);assert(!p.lastLandingQuality.bail);assert(!p.events.includes('bail'));}assert(Math.abs(Math.abs(p.speed)-speed)<1e-9);assert.equal(p.speed<0,reverse);
  }
 });
