@@ -5,9 +5,9 @@ export const OLLIE_SPEED_GAIN=.8;
 export const DOWNHILL_PUMP_GAIN=1.25;
 // Requested realistic ramp tuning, separate from the recovered native kernels.
 export const MAX_RAMP_AIR_RISE=3;
-export function rampAirLaunchVelocity(velocityY,gravity){
+export function rampAirLaunchVelocity(velocityY,gravity,special=false){
  const lowAir=4,scaled=velocityY<=lowAir?velocityY:lowAir+(velocityY-lowAir)*.7;
- return Math.min(scaled,Math.sqrt(2*gravity*MAX_RAMP_AIR_RISE));
+ return Math.min(scaled,Math.sqrt(2*gravity*MAX_RAMP_AIR_RISE*(special?1.2:1)));
 }
 // Retail baseline Tony stats: GetStat executes against record0xa7034's bytes.
 // Fixed-point accelerations are units/tick²; the original nominal tick is30Hz.

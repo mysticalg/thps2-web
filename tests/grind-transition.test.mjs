@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {SkaterPhysics,World} from '../dist/physics.js';import {Vector3} from '../dist/vendor/three.module.js';import {skaterSupportUp,skaterOrientation} from '../dist/skater-orientation.js';
-import {retailJumpVelocity} from '../dist/skating-constants.js';import {skatingSnapshot,restoreSkatingSnapshot} from '../dist/skating-replay.js';
+import {rampAirLaunchVelocity,retailJumpVelocity} from '../dist/skating-constants.js';import {skatingSnapshot,restoreSkatingSnapshot} from '../dist/skating-replay.js';
 const up=new Vector3(0,1,0);
 function catchRail(slope=false,fakie=false){
  const rail={a:new Vector3(0,2,0),b:new Vector3(0,slope?5:2,4),chain:1},p=new SkaterPhysics(new World([]),[rail]),travel=rail.b.clone().sub(rail.a).normalize();
@@ -28,7 +28,7 @@ test('linked rail seams preserve fakie stance and the new segment support plane'
 });
 test('a late coping release uses the active ramp Up vector, while a rail jump uses its rebuilt support',()=>{
  const p=new SkaterPhysics(new World([]));p.velocity.set(0,4,-20);p.normal.copy(up);p.vertGuide={normal:new Vector3(0,0,1)};p.takeoffGrace=.1;p.jumpLock=0;
- p.jump(1);assert.equal(p.velocity.y,4+retailJumpVelocity(11,0));assert(p.vertGuide,'a late boost must retain its ramp attachment');
+ p.jump(1);assert.equal(p.velocity.y,rampAirLaunchVelocity(4+retailJumpVelocity(11,0),p.stats.vertGravity));assert(p.vertGuide,'a late boost must retain its ramp attachment');
  const {p:rail}=catchRail(true);const previous=rail.velocity.y;rail.jump(1);assert.equal(rail.grind,null);assert.equal(rail.vertGuide,null);assert.equal(rail.velocity.y,previous+retailJumpVelocity(11,.8));
 });
 

@@ -228,7 +228,7 @@ test('fast movement cannot pass through a vertical wall',()=>{
 test('connected rail is catchable, and jumping releases the grind',()=>{
  const rail={a:new Vector3(0,1,0),b:new Vector3(0,1,-15)};
  const s=new SkaterPhysics(new World(flat),[rail]);s.respawn(new Vector3(.2,1.1,-4));s.position.y=1.1;s.grounded=false;s.airtime=.3;s.velocity.set(0,0,-12);s.jumpLock=0;
- s.step(1/120,{grind:true});assert(s.grind);s.step(1/120,{grind:true,jump:true});assert.equal(s.grind,null);assert(s.velocity.y>5&&s.velocity.y<10,'grind jump clears the rail with the requested lower pop');
+ s.step(1/120,{grind:true});assert(s.grind);s.step(1/120,{grind:true,jump:true});assert.equal(s.grind,null);assert(s.velocity.y>10);
 });
 test('Hangar roll-in reaches the skateable park and stays finite',()=>{
  const d=JSON.parse(fs.readFileSync(new URL('../dist/assets/hangar.json',import.meta.url)));

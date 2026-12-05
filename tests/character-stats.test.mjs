@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {CHARACTER_STAT_DATA as data} from '../dist/character-stat-data.js';
 import {CharacterStats,retailStat} from '../dist/character-stats.js';
-import {jumpChargeFrames,retailJumpVelocity,AIR_GRAVITY,OLLIE_SPEED_GAIN} from '../dist/skating-constants.js';
+import {jumpChargeFrames,retailJumpVelocity,rampAirLaunchVelocity,AIR_GRAVITY,OLLIE_SPEED_GAIN} from '../dist/skating-constants.js';
 import {SkaterPhysics,World} from '../dist/physics.js';
 import {skatingSnapshot,restoreSkatingSnapshot} from '../dist/skating-replay.js';
 import {kickSpeedLimit,retailKick,KickController} from '../dist/retail-kick.js';
@@ -33,7 +33,7 @@ test('all104 native kick-cap branches use the selected speed stat, with original
  }
  assert.equal(cases,104);
 });
-test('actual physics uses selected character charge/launch in flat and steep releases, retains additive momentum and restores replay identity',()=>{
+test('actual physics uses selected character charge/launch and the requested late-ramp height cap, retaining replay identity',()=>{
  for(const row of evidence.cases)for(const up of [4096,2499]){
   const p=new SkaterPhysics(new World([]));p.setCharacter(row.character);p.stanceMirrored=data.skaters[row.character].naturalMirrored!==row.switched;if(row.special)p.special.land(3000);
   const limit=Math.max(...row.charge),native=row.jumps.find(j=>j.frames===limit&&j.upY===up);
@@ -44,7 +44,7 @@ test('actual physics uses selected character charge/launch in flat and steep rel
  }
  for(const row of evidence.cases){
   const p=new SkaterPhysics(new World([]));p.setCharacter(row.character);p.stanceMirrored=data.skaters[row.character].naturalMirrored!==row.switched;if(row.special)p.special.land(3000);
-  p.normal.set(0,0,1);p.vertGuide={normal:p.normal.clone()};p.takeoffGrace=.1;p.jumpLock=0;p.jumpGroundY=7.5;p.jumpUprightY=0;p.velocity.set(15,0,0);p.jump();assert.equal(p.velocity.y,-row.rampJump.verticalVelocity/4096*30/80);assert(p.vertGuide,'late release preserves current ramp attachment');
+  p.normal.set(0,0,1);p.vertGuide={normal:p.normal.clone()};p.takeoffGrace=.1;p.jumpLock=0;p.jumpGroundY=7.5;p.jumpUprightY=0;p.velocity.set(15,0,0);p.jump();assert.equal(p.velocity.y,rampAirLaunchVelocity(-row.rampJump.verticalVelocity/4096*30/80,p.stats.vertGravity,row.special));assert(p.vertGuide,'late release preserves current ramp attachment');
  }
 });
 test('selected skater free-flight stays consistent at30,60 and120Hz through each native full-charge flat trajectory',()=>{

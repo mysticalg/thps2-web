@@ -289,12 +289,12 @@ export class SkaterPhysics {
   limitRampAir(gravity){
     // Scale once per launch, then only enforce the ceiling if a guide rotates
     // more approach energy upward. Curved guide seams cannot keep damping it.
-    this.velocity.y=this.rampAirTuned?Math.min(this.velocity.y,Math.sqrt(2*gravity*MAX_RAMP_AIR_RISE)):rampAirLaunchVelocity(this.velocity.y,gravity);this.rampAirTuned=true;
+    this.velocity.y=this.rampAirTuned?Math.min(this.velocity.y,Math.sqrt(2*gravity*MAX_RAMP_AIR_RISE*(this.special.active?1.2:1))):rampAirLaunchVelocity(this.velocity.y,gravity,this.special.active);this.rampAirTuned=true;
   }
   jump(strength=1){
     if(this.wallride&&this.jumpLock<=0){this.endWallRide();this.velocity.addScaledVector(this.wallrideExitNormal,8);this.velocity.y=Math.max(this.velocity.y,retailJumpVelocity(jumpChargeFrames(this.special.active,this.stats)*strength,1,{special:this.special.active,stats:this.stats}));this.jumpLock=.24;this.ollieIntentTime=.24;this.airTransfer=false;this.events.push('ollie','wallie');return;}
     if((this.grounded||this.grind||this.takeoffGrace>0)&&this.jumpLock<=0){
-      const rampJump=!!this.grind||(this.vertGuide?.normal.y??this.normal.y)<.75;
+      const copingJump=!!this.grind;
       if(this.grind)this.railCatch.leave(this.grind.rail,5);
       this.takeoffGrace=0;this.airTransfer=false;this.straightPushTime=0;
       this.finishStanceSwitch();
@@ -303,7 +303,7 @@ export class SkaterPhysics {
         const limit=Math.sqrt(Math.max(0,MAX_SKATE_SPEED**2-this.velocity.y**2)),gain=Math.min(limit-horizontal,OLLIE_SPEED_GAIN*(.5+.5*Math.max(0,Math.min(1,strength))));
         if(gain>0){const scale=(horizontal+gain)/horizontal;this.velocity.x*=scale;this.velocity.z*=scale;this.speed=Math.sign(this.speed||1)*Math.min(MAX_SKATE_SPEED,Math.abs(this.speed)+gain);}
       }
-      this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active,this.stats)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,stats:this.stats,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});if(rampJump)this.limitRampAir(this.vertGuide?this.stats.vertGravity:AIR_GRAVITY);this.grounded=false;this.grind=null;this.jumpLock=.24;this.ollieIntentTime=.24;this.airtime=0;this.events.push('ollie');
+      this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active,this.stats)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,stats:this.stats,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});if(this.vertGuide)this.limitRampAir(this.stats.vertGravity);else if(copingJump)this.velocity.y=Math.min(this.velocity.y,Math.sqrt(2*AIR_GRAVITY*MAX_RAMP_AIR_RISE));this.grounded=false;this.grind=null;this.jumpLock=.24;this.ollieIntentTime=.24;this.airtime=0;this.events.push('ollie');
     }
   }
   toggleFakie({manual=false}={}){
