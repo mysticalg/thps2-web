@@ -1,8 +1,9 @@
-import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.135';
+import {setParkShadowDaylight} from './park-contact-shadows.js?v=0.2.136';
+import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.136';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.135';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.135';
-import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.135';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.136';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.136';
+import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.136';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -25,7 +26,8 @@ export class ParkAtmosphere {
   this.snow=new THREE.Points(geometry,new THREE.PointsMaterial({color:0xe4eef6,size:.11,transparent:true,opacity:.85,depthWrite:false,fog:true}));this.snow.frustumCulled=false;scene.add(this.snow);
  }
  shadowLight(position){
-  if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:Math.min(.88,.6+.6*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity))};
+  const day=Math.max(0,Math.min(1,this.daylight??(this.sun.castShadow?1:0)));
+  if(this.sun.castShadow||day>.5){const normal=Math.min(.5,.08+.85*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity)),dark=Math.min(.88,.6+.6*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity));return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:dark+(normal-dark)*day,selfIntensity:1+(.58/.88-1)*day};}
   const source=new THREE.Vector3();let weight=0;
   for(const {light} of this.lamps?.entries||[]){if(!light.visible)continue;const d=light.position.distanceTo(position);if(d>=LAMP_RANGE)continue;const w=(1-(d/LAMP_RANGE)**4)**2/Math.max(4,d*d);source.addScaledVector(light.position,w);weight+=w;}
   const fill=this.lamps?.fillAt?.(position)??0,t=Math.min(1,fill/.45),influence=t*t*(3-2*t);
@@ -38,7 +40,7 @@ export class ParkAtmosphere {
  }
  setPark(data){this.lamps=new ParkLamps(this.scene,data);configureParkShadowBounds(this.sun,data,this.lamps.entries.map(e=>e.light.position));}
  update(dt,camera,materials,skaterPosition=camera.position,shadowPosition=skaterPosition){
-  const e=this.weather.snapshot();this.clock+=dt;this.sky.position.copy(camera.position);
+  const e=this.weather.snapshot();this.daylight=e.daylight;setParkShadowDaylight(e.daylight);this.clock+=dt;this.sky.position.copy(camera.position);
   const uniforms=this.sky.material.uniforms;uniforms.daylight.value=e.daylight;uniforms.cloud.value=e.cloud;uniforms.warmth.value=e.warmth;
   const fog=new THREE.Color(0x091020).lerp(new THREE.Color(0xb5c6d2).lerp(new THREE.Color(0x969ca1),e.cloud*.7),e.daylight);fog.lerp(new THREE.Color(0xb3987b),e.warmth*.35);
   this.scene.background.copy(fog);this.scene.fog.color.copy(fog);this.scene.fog.near=e.fogNear;this.scene.fog.far=e.fogFar;uniforms.fogColour.value.copy(fog);

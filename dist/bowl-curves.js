@@ -1,5 +1,5 @@
 import {Vector3,Triangle} from './vendor/three.module.js';
-import {movementCollisionFace,airGuideFace} from './collision-face.js?v=0.2.135';
+import {movementCollisionFace,airGuideFace} from './collision-face.js?v=0.2.136';
 const pairs=[[0,1],[1,2],[2,0]],key=p=>p.map(v=>Math.round(v*1e5)).join(','),edgeKey=(a,b)=>[key(a),key(b)].sort().join('|'),clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
 const splits={1:[[0,3,2],[3,1,2]],2:[[1,4,0],[4,2,0]],4:[[2,5,1],[5,0,1]],3:[[1,4,3],[0,3,2],[3,4,2]],6:[[2,5,4],[1,4,0],[4,5,0]],5:[[0,3,5],[2,5,1],[5,3,1]],7:[[0,3,5],[3,1,4],[5,4,2],[3,4,5]]};
 const midpoint=(a,b)=>a.map((v,i)=>(v+b[i])/2);

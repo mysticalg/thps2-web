@@ -973,3 +973,7 @@ Fixed the rider-dependent scenery shadow light/footprint introduced in134.
 Night scenery and Full lamp ownership are now world anchored, while skater
 shadows keep their own lamp blend. Park depth maps remain cached during rider
 movement. See STATIONARY-PARK-SHADOWS-135.md for regression proof and limits.
+
+## 0.2.136 — Restore normal daytime shadows
+
+Restored the earlier sunlight-dependent skater shadow opacity (maximum 0.5) and 0.58 body self-shadow strength during full daylight. The park contact mask now blends from the approved 0.12 night floor to 0.5 in daylight, shared by terrain and projected skater materials so overlapping shadows still match rather than double-darken. Night lamp strengths and world-fixed scenery shadow coordinates are retained. Daylight strength follows the weather snapshot, including the default Skaters shadow mode where the sun depth pass is disabled. Added day/night and matched compositing regressions. The broader native reconstruction goal remains paused.

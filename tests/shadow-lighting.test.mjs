@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as T from '../dist/vendor/three.module.js';import {ParkAtmosphere} from '../dist/park-atmosphere.js';import {sunShadowCenter} from '../dist/park-shadows.js';
 test('skater shadow strength follows direct versus ambient lighting and blends nearby park lamps',()=>{
- const a={sun:{castShadow:true,intensity:1.6,position:new T.Vector3(0,100,0),target:{position:new T.Vector3()}},ambient:{intensity:1.5}};const sunny=ParkAtmosphere.prototype.shadowLight.call(a,new T.Vector3());a.sun.intensity=.08;const cloudy=ParkAtmosphere.prototype.shadowLight.call(a,new T.Vector3());assert(sunny.opacity>cloudy.opacity);assert(sunny.opacity<=.88&&sunny.opacity>.8&&cloudy.opacity>.6&&cloudy.opacity<sunny.opacity);
+ const a={sun:{castShadow:true,intensity:1.6,position:new T.Vector3(0,100,0),target:{position:new T.Vector3()}},ambient:{intensity:1.5}};const sunny=ParkAtmosphere.prototype.shadowLight.call(a,new T.Vector3());a.sun.intensity=.08;const cloudy=ParkAtmosphere.prototype.shadowLight.call(a,new T.Vector3());assert(sunny.opacity>cloudy.opacity);assert(sunny.opacity<=.5&&sunny.opacity>.4&&cloudy.opacity>.08&&cloudy.opacity<sunny.opacity);
  a.sun.castShadow=false;const lamps=[0,2].map(x=>{const light=new T.PointLight();light.position.set(x,10,0);return {light};});a.lamps={entries:lamps,shadowLamp:lamps[0],fillAt:()=>.3};const blend=ParkAtmosphere.prototype.shadowLight.call(a,new T.Vector3(2,0,0));assert(blend.position.x>0&&blend.position.x<2);assert(blend.position.y>10&&blend.position.y<12);a.lamps=null;const ambient=ParkAtmosphere.prototype.shadowLight.call(a,new T.Vector3());assert(ambient.ambient);assert.equal(ambient.direction.y,-1);assert.equal(ambient.opacity,.5);
 });
 test('a high air does not lift the park shadow volume away from the ground anchor',()=>{
@@ -9,4 +9,10 @@ test('a high air does not lift the park shadow volume away from the ground ancho
 
 test('lamp shadow direction varies continuously across closest-light boundaries and the range cutoff',()=>{
  const lamps=[-12,12].map(x=>{const light=new T.PointLight();light.position.set(x,11,0);return {light};}),a={sun:{castShadow:false},lamps:{entries:lamps,fillAt:p=>Math.max(0,.5-Math.abs(p.x)/120)}};let last;for(let x=-70;x<=70;x+=.1){const p=new T.Vector3(x,2,0),l=ParkAtmosphere.prototype.shadowLight.call(a,p),d=l.position?p.clone().sub(l.position).normalize():l.direction;if(last)assert(d.distanceTo(last)<.035);last=d;}
+});
+
+test('daytime skater cast and body shadows restore their earlier strength independent of Full mode',()=>{
+ const a={daylight:1,sun:{castShadow:false,intensity:1.6,position:new T.Vector3(0,100,0),target:{position:new T.Vector3()}},ambient:{intensity:1.5}};
+ const l=ParkAtmosphere.prototype.shadowLight.call(a,new T.Vector3());assert.equal(l.opacity,.5);assert(Math.abs(l.selfIntensity*.88-.58)<1e-12);
+ a.daylight=.5;a.sun.castShadow=true;const dusk=ParkAtmosphere.prototype.shadowLight.call(a,new T.Vector3());assert(dusk.opacity>.5&&dusk.opacity<.88);
 });

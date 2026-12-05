@@ -1,10 +1,13 @@
-import {configureParkShadowBounds} from './park-shadows.js?v=0.2.135';
+import {configureParkShadowBounds} from './park-shadows.js?v=0.2.136';
 import * as THREE from './vendor/three.module.js';
 export const PARK_SHADOW_FLOOR=.12;
+export const parkShadowFloor={value:.5};
+export function setParkShadowDaylight(daylight){const t=Math.max(0,Math.min(1,daylight));parkShadowFloor.value=PARK_SHADOW_FLOOR+(.5-PARK_SHADOW_FLOOR)*t;}
 // This zero-energy light is created before every other shadow-casting
 // directional light, so its terrain-only map is slot zero in the pinned
 // renderer's stable shadow-first light ordering.
 const visibilityGLSL=`
+uniform float parkShadowFloor;
 float parkContactVisibility() {
  #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
   vec4 coord = vDirectionalShadowCoord[0];
@@ -21,17 +24,17 @@ float parkContactVisibility() {
 function hook(material,projected){
  const compile=material.onBeforeCompile.bind(material),key=material.customProgramCacheKey.bind(material);
  material.userData.parkContactShadow=true;
- material.onBeforeCompile=shader=>{compile(shader);shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>','#include <shadowmap_pars_fragment>\n'+visibilityGLSL).replace('#include <opaque_fragment>',projected?`float groundShade = mix(0.12, 1.0, parkContactVisibility());
+ material.onBeforeCompile=shader=>{compile(shader);shader.uniforms.parkShadowFloor=parkShadowFloor;shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>','#include <shadowmap_pars_fragment>\n'+visibilityGLSL).replace('#include <opaque_fragment>',projected?`float groundShade = mix(parkShadowFloor, 1.0, parkContactVisibility());
   float matchedAlpha = max(0.0, 1.0 - (1.0 - opacity) / groundShade);
   diffuseColor.a *= matchedAlpha / max(opacity, 0.000001);
   outgoingLight = vec3(0.0);
-  #include <opaque_fragment>`:`float groundShade = mix(0.12, 1.0, parkContactVisibility());
+  #include <opaque_fragment>`:`float groundShade = mix(parkShadowFloor, 1.0, parkContactVisibility());
   #include <opaque_fragment>`).replace('#include <colorspace_fragment>',projected?'#include <colorspace_fragment>':'#include <colorspace_fragment>\n gl_FragColor.rgb *= groundShade;');};
- material.customProgramCacheKey=()=>key()+'|park-contact-'+(projected?'projected':'receiver')+'-v1';
+ material.customProgramCacheKey=()=>key()+'|park-contact-'+(projected?'projected':'receiver')+'-v2';
 }
 export const configureParkContactReceiver=material=>hook(material,false);
 export const configureProjectedContactShadow=material=>hook(material,true);
-export function matchedShadowAlpha(opacity,visibility){const shade=PARK_SHADOW_FLOOR+(1-PARK_SHADOW_FLOOR)*visibility;return Math.max(0,1-(1-opacity)/shade);}
+export function matchedShadowAlpha(opacity,visibility,floor=PARK_SHADOW_FLOOR){const shade=floor+(1-floor)*visibility;return Math.max(0,1-(1-opacity)/shade);}
 export class ParkContactShadows {
  constructor(scene){
   this.light=new THREE.DirectionalLight(0xffffff,0);this.light.name='park-contact-shadow-light';this.light.castShadow=true;
