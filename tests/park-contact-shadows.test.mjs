@@ -15,6 +15,10 @@ test('riding and changing the skater lamp blend cannot move scenery shadow coord
  contact.update({sunDirection:new T.Vector3(.2,-1,.3).normalize()},'skaters');assert(contact.light.shadow.needsUpdate,'a real change of sunlight can update the map');
 });
 
-test('daytime restores a softer matched park and rider shadow floor while night stays dark',()=>{
- for(const [day,floor] of [[0,.12],[.5,.31],[1,.5]]){setParkShadowDaylight(day);assert(Math.abs(parkShadowFloor.value-floor)<1e-12);for(const opacity of [.3,.5,.88])for(const visibility of [0,.5,1]){const shade=floor+(1-floor)*visibility;assert(Math.abs(shade*(1-matchedShadowAlpha(opacity,visibility,floor))-Math.min(shade,1-opacity))<1e-12);}}
+test('daytime softens the environment shadow floor while night stays dark',()=>{
+ for(const [day,floor] of [[0,.12],[.5,.41],[1,.7]]){setParkShadowDaylight(day);assert(Math.abs(parkShadowFloor.value-floor)<1e-12);for(const opacity of [.3,.5,.88])for(const visibility of [0,.5,1]){const shade=floor+(1-floor)*visibility;assert(Math.abs(shade*(1-matchedShadowAlpha(opacity,visibility,floor))-Math.min(shade,1-opacity))<1e-12);}}
+});
+
+test('park receivers use one scenery shadow mask instead of stacking native light shadows over it',()=>{
+ const material=new T.MeshStandardMaterial();configureParkContactReceiver(material);const shader={uniforms:{},fragmentShader:T.ShaderLib.standard.fragmentShader};material.onBeforeCompile(shader);assert.equal(shader.uniforms.parkShadowFloor,parkShadowFloor);assert(!shader.fragmentShader.includes('#include <lights_fragment_begin>'));assert(shader.fragmentShader.includes('directLight.visible && false'));assert(!shader.fragmentShader.includes('directLight.visible && receiveShadow'));assert(shader.fragmentShader.includes('parkContactVisibility()'));
 });

@@ -1,8 +1,8 @@
-import {configureParkShadowBounds} from './park-shadows.js?v=0.2.136';
+import {configureParkShadowBounds} from './park-shadows.js?v=0.2.137';
 import * as THREE from './vendor/three.module.js';
 export const PARK_SHADOW_FLOOR=.12;
-export const parkShadowFloor={value:.5};
-export function setParkShadowDaylight(daylight){const t=Math.max(0,Math.min(1,daylight));parkShadowFloor.value=PARK_SHADOW_FLOOR+(.5-PARK_SHADOW_FLOOR)*t;}
+export const parkShadowFloor={value:.7};
+export function setParkShadowDaylight(daylight){const t=Math.max(0,Math.min(1,daylight));parkShadowFloor.value=PARK_SHADOW_FLOOR+(.7-PARK_SHADOW_FLOOR)*t;}
 // This zero-energy light is created before every other shadow-casting
 // directional light, so its terrain-only map is slot zero in the pinned
 // renderer's stable shadow-first light ordering.
@@ -24,7 +24,7 @@ float parkContactVisibility() {
 function hook(material,projected){
  const compile=material.onBeforeCompile.bind(material),key=material.customProgramCacheKey.bind(material);
  material.userData.parkContactShadow=true;
- material.onBeforeCompile=shader=>{compile(shader);shader.uniforms.parkShadowFloor=parkShadowFloor;shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>','#include <shadowmap_pars_fragment>\n'+visibilityGLSL).replace('#include <opaque_fragment>',projected?`float groundShade = mix(parkShadowFloor, 1.0, parkContactVisibility());
+ material.onBeforeCompile=shader=>{compile(shader);shader.uniforms.parkShadowFloor=parkShadowFloor;shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_begin>',THREE.ShaderChunk.lights_fragment_begin.replace(/receiveShadow/g,'false')).replace('#include <shadowmap_pars_fragment>','#include <shadowmap_pars_fragment>\n'+visibilityGLSL).replace('#include <opaque_fragment>',projected?`float groundShade = mix(parkShadowFloor, 1.0, parkContactVisibility());
   float matchedAlpha = max(0.0, 1.0 - (1.0 - opacity) / groundShade);
   diffuseColor.a *= matchedAlpha / max(opacity, 0.000001);
   outgoingLight = vec3(0.0);

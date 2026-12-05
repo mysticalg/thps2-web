@@ -1,6 +1,6 @@
 {
   "name": "thps2-web",
-  "version": "0.2.136",
+  "version": "0.2.137",
   "private": true,
   "type": "module",
   "scripts": {
