@@ -1,5 +1,5 @@
-import {GPU_TEXTURES} from './gpu-textures.js?v=0.2.140';
-import {OPAQUE_ALBEDOS} from './gpu-albedo-policy.js?v=0.2.140';
+import {GPU_TEXTURES} from './gpu-textures.js?v=0.2.141';
+import {OPAQUE_ALBEDOS} from './gpu-albedo-policy.js?v=0.2.141';
 
 export function gpuTextureSupport(renderer){
  const has=name=>{try{return !!renderer.extensions?.has(name);}catch{return false;}};

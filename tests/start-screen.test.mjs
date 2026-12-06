@@ -927,3 +927,7 @@ test('sideways landings hold the native quarter-turn pose in both directions, sh
   g.step({absolute:true,aimHeading:.7},1/120);assert(!p.skid&&!g.state().bailing);assert(app.audio().stopCalls.some(c=>c[0]==='wheel-skid'));assert.notEqual(g.multiplayer.latest.clip,'stance-switch');assert.equal(app.errors.length,0);
  }
 });
+
+test('shoulder skid chord overrides a pending fakie switch and uses live outdoor wetness without a release-toggle',async()=>{
+ const app=await boot('hawk','720','original',{map:'marseille'}),g=app.game,p=g.physics,{environmentState}=await import('../dist/marseille-weather.js'),weather=[...pageWeather][0];weather.snapshot=()=>({...environmentState(null,Date.UTC(2026,11,6,12)),wet:1,rain:true});app.elements.get('start-button').onclick();g.step({},0);assert.equal(p.surfaceWetness,1);p.speed=14;p.velocity.set(0,0,14);const original=p.stanceMirrored,buttons=Array.from({length:16},()=>({pressed:false})),pad={connected:true,axes:[0,0,0,0],buttons};app.pad(pad);buttons[4].pressed=true;app.frame(16);buttons[5].pressed=true;app.frame(32);assert(p.skid);assert(!p.stancePending);assert.equal(p.stanceMirrored,original);buttons[4].pressed=false;app.frame(48);assert(p.skid);assert.equal(p.stanceMirrored,original);buttons[5].pressed=false;app.frame(64);pad.axes[0]=1;app.frame(80);assert(!p.skid);assert.equal(p.stanceMirrored,original);assert(!g.state().bailing);assert.equal(app.errors.length,0);
+});

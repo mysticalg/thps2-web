@@ -1,6 +1,6 @@
-import {PARK_IDS} from './parks.js?v=0.2.140';
-import {grabHoldFrame} from './skater-animation.js?v=0.2.140';
-import {CHARACTER_IDS} from './characters.js?v=0.2.140';
+import {PARK_IDS} from './parks.js?v=0.2.141';
+import {grabHoldFrame} from './skater-animation.js?v=0.2.141';
+import {CHARACTER_IDS} from './characters.js?v=0.2.141';
 export const NETWORK_PROTOCOL=1;
 export function cleanName(name){return typeof name==='string'?name.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24)||'Skater':'Skater';}
 export function validateSkateState(value,clipNames,{positionLimit=1000}={}){
