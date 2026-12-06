@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {GraphicsEffects,graphicsEffects} from '../dist/graphics-effects.js';
+import {GraphicsEffects,graphicsEffects,fisheyeUV} from '../dist/graphics-effects.js';
 import {Scene,PerspectiveCamera,HalfFloatType,UnsignedByteType,DepthStencilFormat} from '../dist/vendor/three.module.js';
 function fixture(hdr=true){const calls=[],renderer={capabilities:{maxSamples:4},extensions:{has:()=>hdr},target:null,getRenderTarget(){return this.target;},setRenderTarget(t){this.target=t;},render(scene,camera){calls.push({target:this.target,scene,camera});}},scene=new Scene(),camera=new PerspectiveCamera(66,16/9,.12,600),effects=new GraphicsEffects(),draw=(dt=1/60,extra={})=>effects.render(renderer,scene,camera,dt,{width:1280,height:720,...extra});return {calls,renderer,scene,camera,effects,draw};}
 test('effects default to a direct draw without render targets, and validate saved settings',()=>{
@@ -21,3 +21,9 @@ test('blur history resets on camera cuts, pause/resume, long frames, resizing an
 test('an interrupted post-processing draw restores the caller’s render target',()=>{
  const f=fixture();f.effects.configure({bloom:'subtle'});const original={};f.renderer.target=original;f.renderer.render=()=>{throw Error('draw failed');};assert.throws(()=>f.draw(),/draw failed/);assert.equal(f.renderer.target,original);
 });
+
+test('fisheye curves edge sampling within the source frame across portrait and wide aspects and restores the normal camera',()=>{
+ for(const aspect of [9/16,4/3,16/9,32/9])for(let x=0;x<=40;x++)for(let y=0;y<=40;y++){const uv=fisheyeUV(x/40,y/40,aspect);assert(uv.every(v=>v>=0&&v<=1));}assert.deepEqual(fisheyeUV(.5,.5,16/9),[.5,.5]);assert(Math.abs(fisheyeUV(.75,.5,16/9)[0]-fisheyeUV(.75,.95,16/9)[0])>.005);
+ const f=fixture(),original=f.camera.projectionMatrix.clone(),fov=f.camera.fov,seen=[];f.renderer.render=(s,c)=>{if(s===f.scene)seen.push(c.fov);};f.effects.configure({lens:'fisheye',motion:'subtle'});f.draw();assert(seen[0]>fov);assert.equal(f.camera.fov,fov);assert(f.camera.projectionMatrix.equals(original));assert.equal(f.effects.resources.output.uniforms.lens.value,.28);f.camera.position.x=.1;f.draw();assert(f.effects.resources.output.uniforms.shutter.value>0);f.renderer.render=()=>{throw Error('failure');};assert.throws(()=>f.draw());assert.equal(f.camera.fov,fov);assert(f.camera.projectionMatrix.equals(original));
+});
+test('subtle depth occlusion shares the existing colour/depth output pass and reduces samples in Performance',()=>{const f=fixture();f.effects.configure({occlusion:'subtle',lighting:'natural'});f.draw();assert.equal(f.calls.length,2);assert.equal(f.effects.resources.output.uniforms.aoSamples.value,8);assert(f.effects.resources.output.uniforms.occlusion.value>0);f.draw(1/60,{quality:'performance'});assert.equal(f.effects.resources.output.uniforms.aoSamples.value,4);f.effects.configure({lighting:'natural'});assert.equal(f.effects.resources,null);});

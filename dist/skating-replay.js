@@ -1,4 +1,4 @@
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.141';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.142';
 import {Vector3,Triangle} from './vendor/three.module.js';
 const inputKeys=['skid','nativeAir','spinRun','steerVertical','steerAxis','steerLeft','steerRight','turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','balanceY','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','animationFrame','flipAfter','rotateAfter'];
 const stateKeys=['lastSkid','surfaceWetness','grindExitSafe','rampAirTuned','nativeBail','bailFrozen','bailFriction','bailGravity','bailClock','heading','grounded','speed','airtime','jumpLock','ollieIntentTime','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible','airSnapTotal','wallrideCooldown','grindReleaseTime'];

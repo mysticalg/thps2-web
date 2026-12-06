@@ -1,3 +1,4 @@
+import {materialLightStrength} from './material-lighting.js?v=0.2.142';
 import * as THREE from './vendor/three.module.js';
 export const SKATER_SHADOW_LAYER=1;
 // Keep the original albedo/vertex colours and weather tint. Only actual
@@ -6,7 +7,7 @@ export const SKATER_SHADOW_LAYER=1;
 export function configureSkaterSelfShadow(material){
  const compile=material.onBeforeCompile.bind(material),key=material.customProgramCacheKey.bind(material);
  material.userData.skaterSelfShadow=true;
- material.onBeforeCompile=shader=>{compile(shader);shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>','#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>').replace('#include <opaque_fragment>','float sheenMask = smoothstep(0.12, 0.65, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722))); outgoingLight = (diffuseColor.rgb + 0.04 * reflectedLight.directDiffuse + 0.25 * sheenMask * reflectedLight.directSpecular) * mix(1.0, getShadowMask(), 0.88);\n#include <opaque_fragment>');};
+ material.onBeforeCompile=shader=>{compile(shader);shader.uniforms.materialLightStrength=materialLightStrength;shader.fragmentShader='uniform float materialLightStrength;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>','#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>').replace('#include <opaque_fragment>','float sheenMask = smoothstep(0.12, 0.65, dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722))); outgoingLight = (diffuseColor.rgb + 0.04 * reflectedLight.directDiffuse + 0.25 * sheenMask * reflectedLight.directSpecular) * mix(1.0, getShadowMask(), 0.88); vec3 materialIrradiance=clamp((reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(0.08)),vec3(0.3),vec3(1.5)); vec3 materialNatural=(diffuseColor.rgb*(0.75+0.25*materialIrradiance)+0.12*reflectedLight.directSpecular)*mix(1.0,getShadowMask(),0.88); outgoingLight=mix(outgoingLight,materialNatural,materialLightStrength);\n#include <opaque_fragment>');};
  material.customProgramCacheKey=()=>key()+'|skater-self-shadow-v3';
 }
 // The pinned renderer filters shadow casters with the view camera's layers.

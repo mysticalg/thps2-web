@@ -1,9 +1,9 @@
-import {setParkShadowDaylight} from './park-contact-shadows.js?v=0.2.141';
-import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.141';
+import {setParkShadowDaylight} from './park-contact-shadows.js?v=0.2.142';
+import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.142';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.141';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.141';
-import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.141';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.142';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.142';
+import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.142';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -50,7 +50,7 @@ export class ParkAtmosphere {
   if(this.lamps)tint.add(new THREE.Color(0xffdfaf).multiplyScalar(this.lamps.fillAt(skaterPosition)));
   for(const material of materials.values()){
    if((material.isMeshBasicMaterial||material.userData.skaterSelfShadow)&&!material.transparent)material.color.copy(tint);
-   if(material.isMeshStandardMaterial){material.color.setScalar(1-e.wet*.18);material.roughness=.92-e.wet*.3;if(material.userData.parkLamp)material.emissiveIntensity=(this.lamps?.level??0)*2.8;}
+   if(material.isMeshStandardMaterial){material.color.setScalar(1-e.wet*.18);material.roughness=(material.userData.profileRoughness??.92)-e.wet*.3;if(material.userData.parkLamp)material.emissiveIntensity=(this.lamps?.level??0)*2.8;}
   }
   const count=Math.floor(e.precipitation*this.drops.length),attribute=this.rain.geometry.attributes.position,a=attribute.array,wind=e.windDirection*Math.PI/180,wx=-Math.sin(wind)*e.windSpeed*.2,wz=-Math.cos(wind)*e.windSpeed*.2;
   this.rain.visible=e.rain;this.snow.visible=e.snow;this.rain.position.copy(camera.position);this.snow.position.copy(camera.position);
