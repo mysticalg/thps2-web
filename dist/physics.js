@@ -1,34 +1,34 @@
-import {SKID_DECELERATION,skidAim} from './skid.js?v=0.2.142';
-import {shadowReceiverFace} from './shadow-receivers.js?v=0.2.142';
-import {retailWallrideExit} from './wallride-exit.js?v=0.2.142';
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.142';
-import {sharedContactEdge} from './contact-edges.js?v=0.2.142';
-import {rollContactPath} from './roll-contact.js?v=0.2.142';
-import {findRailContact,RailCatchClock,railChainKey,retailRailTimer} from './rail-contact.js?v=0.2.142';
-import {lipEntryEligible,headOnCoping} from './lip-tricks.js?v=0.2.142';
-import {grindDropInContact,grindRollOutContact} from './grind-drop-in.js?v=0.2.142';
-import {guideAirSnap} from './air-snap.js?v=0.2.142';
-import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.142';
+import {SKID_DECELERATION,skidAim} from './skid.js?v=0.2.143';
+import {shadowReceiverFace} from './shadow-receivers.js?v=0.2.143';
+import {retailWallrideExit} from './wallride-exit.js?v=0.2.143';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.143';
+import {sharedContactEdge} from './contact-edges.js?v=0.2.143';
+import {rollContactPath} from './roll-contact.js?v=0.2.143';
+import {findRailContact,RailCatchClock,railChainKey,retailRailTimer} from './rail-contact.js?v=0.2.143';
+import {lipEntryEligible,headOnCoping} from './lip-tricks.js?v=0.2.143';
+import {grindDropInContact,grindRollOutContact} from './grind-drop-in.js?v=0.2.143';
+import {guideAirSnap} from './air-snap.js?v=0.2.143';
+import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.143';
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.142';
-import {AIR_GRAVITY,GROUND_GRAVITY,MAX_RAMP_AIR_RISE,rampAirLaunchVelocity,MAX_SKATE_SPEED,OLLIE_SPEED_GAIN,DOWNHILL_PUMP_GAIN,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.142';
-import {retailBailVelocity} from './bail-script.js?v=0.2.142';
-import {advanceWallride} from './wallride-motion.js?v=0.2.142';
-import {WallrideSteering} from './fall-line.js?v=0.2.142';
-import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.142';
-import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.142';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.142';
-import {AirSteering} from './air-steering.js?v=0.2.142';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.142';
-import {advanceFreeAir} from './free-air.js?v=0.2.142';
-import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.142';
-import {SpecialMeter} from './special-meter.js?v=0.2.142';
-import {KickController} from './retail-kick.js?v=0.2.142';
-import {STANCE_SWITCH_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.142';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.142';
-import {landingQuality} from './landing-quality.js?v=0.2.142';
-import {guideFacingHeading,skaterOrientation,skaterCollisionPosition} from './skater-orientation.js?v=0.2.142';
-import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.142';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.143';
+import {AIR_GRAVITY,GROUND_GRAVITY,MAX_RAMP_AIR_RISE,rampAirLaunchVelocity,MAX_SKATE_SPEED,OLLIE_SPEED_GAIN,DOWNHILL_PUMP_GAIN,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.143';
+import {retailBailVelocity} from './bail-script.js?v=0.2.143';
+import {advanceWallride} from './wallride-motion.js?v=0.2.143';
+import {WallrideSteering} from './fall-line.js?v=0.2.143';
+import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.143';
+import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.143';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.143';
+import {AirSteering} from './air-steering.js?v=0.2.143';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.143';
+import {advanceFreeAir} from './free-air.js?v=0.2.143';
+import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.143';
+import {SpecialMeter} from './special-meter.js?v=0.2.143';
+import {KickController} from './retail-kick.js?v=0.2.143';
+import {STANCE_SWITCH_SECONDS,STANCE_DOUBLE_TAP_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.143';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.143';
+import {landingQuality} from './landing-quality.js?v=0.2.143';
+import {guideFacingHeading,skaterOrientation,skaterCollisionPosition} from './skater-orientation.js?v=0.2.143';
+import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.143';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 const wallrideCollisionFace=face=>wallrideSolidFace(face.surface);
@@ -251,7 +251,7 @@ export class SkaterPhysics {
     this.surfaceWetness=0;this.special=new SpecialMeter();this.characterStats=new CharacterStats();this.jumpUprightY=0;this.jumpGroundY=0;this.railCatch=new RailCatchClock();
     this.resetBailPhysics();
     this.airSteering=new AirSteering();this.leanPose=new GroundLeanPose();this.steering=new GroundSteering();this.kick=new KickController();this.lastGroundPosition=new Vector3();this.wallrideEntry=new WallrideEntryClock();this.lip=null;this.wallride=null;this.wallrideCooldown=0;this.grindReleaseTime=1e6;
-    this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.airFrame=new NativeAirFrame();this.wallrideSteering=new WallrideSteering();this.vertSlip=new Vector3();this.inputSpinDelta=0;this.guideEligible=false;this.airSnapTotal=0;this.rampAirTuned=false;this.grindExitSafe=false;
+    this.stanceTurns=1;this.stanceLeft=false;this.fakieCooldown=0;this.stanceMirrored=false;this.stancePending=false;this.airFrame=new NativeAirFrame();this.wallrideSteering=new WallrideSteering();this.vertSlip=new Vector3();this.inputSpinDelta=0;this.guideEligible=false;this.airSnapTotal=0;this.rampAirTuned=false;this.grindExitSafe=false;
     this.heading=Math.PI;this.grounded=false;this.speed=0;this.airtime=0;this.grind=null;this.jumpLock=0;this.ollieIntentTime=0;this.jumpBuffer=0;this.pendingJumpStrength=1;this.lastJump=false;this.events=[];
     this.lastSkid=false;this.landingAim=null;this.skid=null;this.lastLandingQuality={perfect:false,sloppy:false,bail:false};
   }
@@ -271,7 +271,7 @@ export class SkaterPhysics {
     if(floor){this.position.y=floor.y+.06;this.grounded=true;this.normal.copy(floor.normal);this.groundFace=floor.face;}
     this.rampAirTuned=false;this.grindExitSafe=false;this.special.reset();this.jumpUprightY=this.jumpGroundY=this.position.y;this.guideEligible=!!(this.groundFace?.surface&32);
     this.kick.reset(this.characterStats.get().speed);this.lastGroundPosition.copy(this.position);
-    this.fakieCooldown=0;this.stanceMirrored=this.characterStats.profile.naturalMirrored;this.stancePending=false;this.inputSpinDelta=0;
+    this.stanceTurns=1;this.stanceLeft=false;this.fakieCooldown=0;this.stanceMirrored=this.characterStats.profile.naturalMirrored;this.stancePending=false;this.inputSpinDelta=0;
   }
   setCharacter(id){if(this.characterStats.character!==id){this.characterStats=new CharacterStats(id);this.kick.reset(this.characterStats.get().speed);}}
   setStatAbilities(abilities){
@@ -306,14 +306,16 @@ export class SkaterPhysics {
       this.velocity.y+=retailJumpVelocity(jumpChargeFrames(this.special.active,this.stats)*Math.max(0,Math.min(1,strength)),this.vertGuide?.normal.y??this.normal.y,{special:this.special.active,stats:this.stats,speed:this.velocity.length(),rampHeight:this.jumpGroundY-this.jumpUprightY});if(this.vertGuide)this.limitRampAir(this.stats.vertGravity);this.grounded=false;this.grind=null;this.jumpLock=.24;this.ollieIntentTime=.24;this.airtime=0;this.events.push('ollie');
     }
   }
-  toggleFakie({manual=false}={}){
+  toggleFakie({manual=false,left=false}={}){
+    if(this.grounded&&left&&this.stanceLeft&&this.stancePending&&this.stanceTurns===1&&STANCE_SWITCH_SECONDS-this.fakieCooldown<=STANCE_DOUBLE_TAP_SECONDS){this.stanceTurns=2;this.fakieCooldown+=STANCE_SWITCH_SECONDS;this.events.push('fakie-chain');return;}
     if(this.grounded&&!retailStanceSwitch({manual,clip:this.fakieCooldown>0?130:0}))return;
-    if(this.grounded){this.fakieCooldown=STANCE_SWITCH_SECONDS;this.stancePending=true;this.kick.interrupt();}
+    if(this.grounded){this.stanceTurns=1;this.stanceLeft=left;this.fakieCooldown=STANCE_SWITCH_SECONDS;this.stancePending=true;this.kick.interrupt();}
     else{this.heading+=Math.PI;this.airFrame.rotateYaw(Math.PI);this.speed=-this.speed;if(this.grind)this.grind.facing=-(this.grind.facing??1);}
     this.events.push('fakie');
   }
   finishStanceSwitch(){
-    if(this.stancePending&&stanceTransitionCommits(STANCE_SWITCH_SECONDS-this.fakieCooldown))this.stanceMirrored=!this.stanceMirrored;
+    const elapsed=this.stanceTurns*STANCE_SWITCH_SECONDS-this.fakieCooldown,complete=Math.floor((elapsed+1e-9)/STANCE_SWITCH_SECONDS),turns=complete+(stanceTransitionCommits(elapsed-complete*STANCE_SWITCH_SECONDS)?1:0);
+    if(this.stancePending&&turns%2)this.stanceMirrored=!this.stanceMirrored;
     this.stancePending=false;this.fakieCooldown=0;
   }
   removeRailNodes(nodeIds){
@@ -414,7 +416,7 @@ export class SkaterPhysics {
     }
     this.fakieCooldown=Math.max(0,this.fakieCooldown-dt);
     if(this.stancePending&&!this.fakieCooldown)this.finishStanceSwitch();
-    if(input.fakie&&!this.lastFakie&&!this.wallride)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2});this.lastFakie=!!input.fakie;
+    if(input.fakie&&!this.lastFakie&&!this.wallride)this.toggleFakie({manual:!!input.manual&&Math.abs(this.speed)>2,left:!!input.fakieLeft});this.lastFakie=!!input.fakie;
     this.takeoffGrace=(this.grounded||this.grind)? .12:Math.max(0,(this.takeoffGrace||0)-dt);
     if(this.grounded||this.grind){
       this.straightPushTime=(input.absolute?(input.transfer||(input.roll&&Number.isFinite(input.aimHeading))):(input.transfer??input.push))?(this.straightPushTime||0)+dt:0;
@@ -666,7 +668,7 @@ export class SkaterPhysics {
       entry.lipHeadOn=headOnCoping(this.velocity,nearest.rail);
       if(lipOnly&&entry.lipHeadOn&&!lipEntryEligible(entry))return;
       if(this.wallride)this.endWallRide(true,false);
-      this.grind={...nearest,sign,facing,entry,speed:Math.max(8,this.velocity.length())};this.grounded=false;this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
+      this.grind={...nearest,sign,facing,entry,speed:this.velocity.length()};this.grounded=false;this.position.copy(nearest.p).addScaledVector(UP,.12);this.velocity.copy(dir).multiplyScalar(sign*this.grind.speed);
       this.vertGuide=null;this.speed=this.grind.speed*facing;this.alignGrindFrame(dir.clone().multiplyScalar(sign),facing);
       this.events.push('grind');
     }
@@ -720,8 +722,13 @@ export class SkaterPhysics {
     }
     if(input.absolute&&!Number.isFinite(input.aimHeading))g.exitAim=null;
     if(Math.abs(inward)>.45&&(this.tryGrindDropIn(Math.sign(inward)*(g.facing??1)*5000,inward,{absolute:!!input.absolute})||this.tryGrindRollOut(Math.sign(inward)*(g.facing??1),{absolute:!!input.absolute}))){this.events.push('grind-drop-in');return;}
-    const speed=Math.max(5,g.speed-dt*.8);let travel=dt*speed;
     const direction=()=>g.rail.b.clone().sub(g.rail.a).normalize().multiplyScalar(g.sign);
+    // Coulomb friction opposes rail travel; gravity acts along the actual rail.
+    // No minimum speed: a level grind can settle, and an uphill grind can roll back.
+    const friction=(g.sliding?1.15:.8)*(1-.3*this.surfaceWetness),v=g.speed-9.81*direction().y*dt;
+    const speed=Math.min(MAX_SKATE_SPEED,Math.max(0,Math.abs(v)-friction*dt));
+    if(v<0&&speed>0){g.sign=-g.sign;g.facing=-(g.facing??1);}
+    g.speed=speed;let travel=dt*speed;
     const release=()=>{this.railCatch.leave(g.rail);this.grind=null;this.grounded=false;this.airtime=0;this.jumpLock=.2;this.velocity.y=Math.min(0,this.velocity.y);this.grindExitSafe=true;};
     this.velocity.copy(direction()).multiplyScalar(speed);this.speed=speed*(g.facing??1);
     if(Math.abs(inward)>.45){const side=direction().cross(UP).normalize().multiplyScalar(Math.sign(inward)*(g.facing??1));this.velocity.copy(direction()).multiplyScalar(.65).addScaledVector(side,.76).normalize().multiplyScalar(speed);release();return;}
@@ -743,7 +750,7 @@ export class SkaterPhysics {
         const length=rail.a.distanceTo(rail.b);if(length<.001)continue;
         const dir=rail.b.clone().sub(rail.a).normalize().multiplyScalar(sign),alignment=dir.dot(forward);
         if(alignment<-.15||next&&alignment<=next.alignment)continue;
-        next={rail,sign,t:sign>0?0:1,speed,length,alignment,facing:g.facing??1,entry:g.entry,...(g.exitAim===undefined?{}:{exitAim:g.exitAim})};
+        next={rail,sign,t:sign>0?0:1,speed,length,alignment,facing:g.facing??1,entry:g.entry,sliding:!!g.sliding,...(g.exitAim===undefined?{}:{exitAim:g.exitAim})};
       }
       if(!next){
         this.position.copy(end).addScaledVector(UP,.12).addScaledVector(forward,travel);

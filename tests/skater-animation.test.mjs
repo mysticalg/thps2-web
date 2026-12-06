@@ -43,7 +43,7 @@ test('manuals play their original entry clip before looping from frame zero',()=
 });
 test('50-50 enters once while linked rail traversal keeps its animation phase',()=>{
  assert.deepEqual(select({...base,grind:true,grindTime:.1}),{name:'fifty-fifty-enter',time:.1,loop:false});
- const a=select({...base,grind:true,grindTime:1});assert.equal(a.name,'fifty-fifty');assert.equal(a.time,1-4/30);assert(a.loop);
+ const a=select({...base,grind:true,grindTime:1});assert.equal(a.name,'fifty-fifty');assert.equal(a.time,(1-4/30)*.2);assert(a.loop);
 });
 test('scored grinds select the corresponding retail script pose instead of falling back to 50-50',()=>{
  const clips=JSON.parse(fs.readFileSync(new URL('../dist/assets/animations.json',import.meta.url))).clips;

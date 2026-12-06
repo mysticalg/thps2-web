@@ -1,4 +1,5 @@
 // Slow only the ordinary twelve-frame riding sway; action clips keep native time.
+export const BALANCE_PLAYBACK_RATE=.2;
 export const RIDE_PLAYBACK_RATE=(12/30)/6;
 // Playback selection shared by the renderer and deterministic transition checks.
 export class GrabAnimation {
@@ -67,7 +68,7 @@ export function selectSkaterAnimation(s){
   };
   if(s.bail>0){name=s.bailClip||'bail';time=Math.max(0,(s.bailDuration||1.1)-s.bail);loop=false;}
   else if(s.wallride){name=s.wallride.clip;time=s.wallride.time;loop=true;}
-  else if(s.grounded&&s.stanceSwitch?.active){name='stance-switch';time=s.stanceSwitch.time;loop=false;}
+  else if(s.grounded&&s.stanceSwitch?.active){name='stance-switch';time=s.stanceSwitch.clipTime??s.stanceSwitch.time;loop=false;}
   else if(s.trick&&(s.nativeTrick||!s.grounded&&!s.grind)){name=s.trick.name;time=s.trickTime;loop=false;}
   else if(s.grind){
     if(s.grindName==='50-50')entering('fifty-fifty-enter','fifty-fifty',s.grindTime,4/30);
@@ -85,5 +86,6 @@ export function selectSkaterAnimation(s){
   else if(!s.grounded&&s.ollie>0){name='ollie';time=.7-s.ollie;loop=false;}
   else if(!s.grounded){name=s.grab>0||s.holdCrouch?'air-crouched':'air';}
   if(name==='ride')time*=RIDE_PLAYBACK_RATE;
+  else if(loop&&(s.grind||s.manual))time*=BALANCE_PLAYBACK_RATE;
   return {name,time,loop};
 }
