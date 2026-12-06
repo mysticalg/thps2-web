@@ -2,7 +2,7 @@ import {Scene,Mesh,PlaneGeometry,ShaderMaterial,OrthographicCamera,WebGLRenderTa
 
 export function graphicsEffects(value={}){
  const choice=(v,values)=>values.includes(v)?v:values[0];
- return {lighting:choice(value?.lighting,['original','natural']),occlusion:choice(value?.occlusion,['off','subtle']),lens:choice(value?.lens,['normal','fisheye']),motion:choice(value?.motion,['off','subtle','strong']),bloom:choice(value?.bloom,['off','subtle','strong']),colour:choice(value?.colour,['original','natural','film']),vignette:value?.vignette==='subtle'?'subtle':'off',flare:choice(value?.flare,['off','subtle','strong'])};
+ return {skater:choice(value?.skater,['original','smooth']),lighting:choice(value?.lighting,['original','natural']),occlusion:choice(value?.occlusion,['off','subtle']),lens:choice(value?.lens,['normal','fisheye']),motion:choice(value?.motion,['off','subtle','strong']),bloom:choice(value?.bloom,['off','subtle','strong']),colour:choice(value?.colour,['original','natural','film']),vignette:value?.vignette==='subtle'?'subtle':'off',flare:choice(value?.flare,['off','subtle','strong'])};
 }
 export const effectsEnabled=(s,outdoor=true)=>s.occlusion==='subtle'||s.lens==='fisheye'||s.motion!=='off'||s.bloom!=='off'||s.colour!=='original'||s.vignette!=='off'||outdoor&&s.flare!=='off';
 const vertexShader=`varying vec2 vUv;
