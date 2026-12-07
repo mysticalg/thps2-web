@@ -533,7 +533,7 @@ export class SkaterPhysics {
               this.velocity.applyQuaternion(rollContact.rotation);this.vertSlip.applyQuaternion(rollContact.rotation);
               this.position.copy(rollContact.point).addScaledVector(dn,.06);
               this.normal.copy(dn);
-              if(Math.hypot(this.velocity.x,this.velocity.z)>1e-6)alignHeading(this,dir.clone().applyQuaternion(rollContact.rotation),!!input.absolute);
+              if(input.absolute)alignHeading(this,dir.clone().applyQuaternion(rollContact.rotation),true);else if(Math.hypot(this.velocity.x,this.velocity.z)>1e-6){const heading=Math.atan2(this.velocity.x*Math.sign(this.speed),this.velocity.z*Math.sign(this.speed));this.heading+=Math.atan2(Math.sin(heading-this.heading),Math.cos(heading-this.heading));}
             }else{if(!floor.seated)this.position.y=floor.y+.06;this.alignGroundNormal(dn,Math.abs(steer)>1e-10);}
             this.groundFace=floor.face;
           }
@@ -553,6 +553,7 @@ export class SkaterPhysics {
       }
       const floor=this.world.landing(old,this.position);
       if(floor){
+        const guidedLanding=!!this.vertGuide;
         const landingFront=this.vertGuide?new Vector3(0,0,-1).applyQuaternion(skaterOrientation(this.vertGuide.normal,this.heading,this.vertGuide.heading)):new Vector3(0,0,-1).applyQuaternion(this.airFrame.quaternion);
         if(Math.hypot(landingFront.x,landingFront.z)>1e-6){const heading=Math.atan2(landingFront.x,landingFront.z);this.heading+=Math.atan2(Math.sin(heading-this.heading),Math.cos(heading-this.heading));}
         this.vertGuide=null;
@@ -569,10 +570,16 @@ export class SkaterPhysics {
         else if(this.lastLandingQuality.sloppy)this.events.push('sketchy');
         else this.events.push('land');
         if(this.lastLandingQuality.signedAlignment<0)this.speed=-this.speed;
-        // Touchdown removes only the contact-normal velocity. Facing may be
-        // fakie, but it must never turn the incoming surface travel sideways.
-        this.velocity.copy(tangentVelocity);if(this.velocity.length()>MAX_SKATE_SPEED)this.velocity.setLength(MAX_SKATE_SPEED);
-        alignHeading(this,tangentVelocity.lengthSq()>1e-10?tangentVelocity.clone().multiplyScalar(Math.sign(this.speed)||1):landingFront,!!input.absolute);
+        // A clean wheel landing follows the incoming horizontal line over
+        // the ramp. Do not turn vertical impact energy into a sideways kick
+        // on a cross-slope. Guided vert returns and actual slides retain the
+        // full plane projection, including their downhill return momentum.
+        const rollingVelocity=tangentVelocity.clone(),horizontal=Math.hypot(this.velocity.x,this.velocity.z),frontHorizontal=Math.hypot(landingFront.x,landingFront.z);
+        if(!guidedLanding&&!this.skid&&this.normal.y>=.13&&horizontal>.5&&frontHorizontal>1e-6&&Math.abs(this.velocity.x*landingFront.x+this.velocity.z*landingFront.z)/(horizontal*frontHorizontal)>.95){
+          rollingVelocity.set(this.velocity.x,-(this.normal.x*this.velocity.x+this.normal.z*this.velocity.z)/this.normal.y,this.velocity.z).setLength(tangentVelocity.length());
+        }
+        this.velocity.copy(rollingVelocity);if(this.velocity.length()>MAX_SKATE_SPEED)this.velocity.setLength(MAX_SKATE_SPEED);
+        alignHeading(this,rollingVelocity.lengthSq()>1e-10?rollingVelocity.clone().multiplyScalar(Math.sign(this.speed)||1):landingFront,!!input.absolute);
         this.steering.reset();this.leanPose.reset();
         this.airtime=0;
       }
