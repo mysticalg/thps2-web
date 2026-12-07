@@ -1,9 +1,9 @@
-import {setParkShadowDaylight} from './park-contact-shadows.js?v=0.2.148';
-import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.148';
+import {setParkShadowDaylight} from './park-contact-shadows.js?v=0.2.149';
+import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.149';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.148';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.148';
-import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.148';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.149';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.149';
+import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.149';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
@@ -26,7 +26,7 @@ export class ParkAtmosphere {
   this.snow=new THREE.Points(geometry,new THREE.PointsMaterial({color:0xe4eef6,size:.11,transparent:true,opacity:.85,depthWrite:false,fog:true}));this.snow.frustumCulled=false;scene.add(this.snow);
  }
  shadowLight(position){
-  if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:Math.min(.88,.6+.6*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity))};
+  if(this.sun.castShadow)return {direction:this.sun.target.position.clone().sub(this.sun.position).normalize(),opacity:Math.min(.76,.52+.52*this.sun.intensity/Math.max(.01,this.ambient.intensity+this.sun.intensity))};
   const source=new THREE.Vector3();let weight=0;
   for(const {light} of this.lamps?.entries||[]){if(!light.visible)continue;const d=light.position.distanceTo(position);if(d>=LAMP_RANGE)continue;const w=(1-(d/LAMP_RANGE)**4)**2/Math.max(4,d*d);source.addScaledVector(light.position,w);weight+=w;}
   const fill=this.lamps?.fillAt?.(position)??0,t=Math.min(1,fill/.45),influence=t*t*(3-2*t);

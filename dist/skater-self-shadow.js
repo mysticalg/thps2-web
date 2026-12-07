@@ -1,4 +1,4 @@
-import {materialLightStrength} from './material-lighting.js?v=0.2.148';
+import {materialLightStrength} from './material-lighting.js?v=0.2.149';
 import * as THREE from './vendor/three.module.js';
 export const SKATER_SHADOW_LAYER=1;
 // Keep the original albedo/vertex colours and weather tint. Only actual

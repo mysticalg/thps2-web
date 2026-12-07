@@ -1,11 +1,11 @@
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.148';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.149';
 import {Vector3,Triangle} from './vendor/three.module.js';
 const inputKeys=['fakieLeft','skid','nativeAir','spinRun','steerVertical','steerAxis','steerLeft','steerRight','turn','spinRate','aimHeading','absolute','direction','transfer','roll','balance','balanceY','push','brake','crouch','jump','jumpStrength','flip','grab','grind','manual','fakie','nollie','animationClip','animationFrame','flipAfter','rotateAfter'];
 const stateKeys=['stanceTurns','stanceLeft','lastSkid','surfaceWetness','grindExitSafe','rampAirTuned','nativeBail','bailFrozen','bailFriction','bailGravity','bailClock','heading','grounded','speed','airtime','jumpLock','ollieIntentTime','jumpBuffer','pendingJumpStrength','lastJump','lastFakie','fakieCooldown','stanceMirrored','stancePending','takeoffGrace','straightPushTime','airTransfer','jumpUprightY','jumpGroundY','inputSpinDelta','guideEligible','airSnapTotal','wallrideCooldown','grindReleaseTime'];
 const copyEntry=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,Array.isArray(v)?v.slice():v]));
 export function skatingSnapshot(p){
  const state={};state.stanceOrigin=p.stanceOrigin?{...p.stanceOrigin}:null;state.landingAim=p.landingAim;state.skid=p.skid?{...p.skid}:null;state.airFrame=p.airFrame.snapshot();
- state.wallrideEntry={...p.wallrideEntry};state.airSteering={...p.airSteering};
+ state.ticTac={...p.ticTac};state.wallrideEntry={...p.wallrideEntry};state.airSteering={...p.airSteering};
  state.railCatch={...p.railCatch};
  state.wallrideSteering=p.wallride?p.wallrideSteering.snapshot():null;
  state.character=p.characterStats.character;state.statAbilities=p.characterStats.abilities.slice(0,10);state.leanPose={};for(const key of ['clock','clip','frame','squeaked','active','controlled'])state.leanPose[key]=p.leanPose[key];state.steering={};for(const key of ['lean','clock','turning','sharp','setting'])state.steering[key]=p.steering[key];
@@ -23,6 +23,7 @@ export function skatingSnapshot(p){
 }
 export function restoreSkatingSnapshot(p,state){
  p.stanceOrigin=state.stanceOrigin?{...state.stanceOrigin}:null;p.landingAim=state.landingAim??null;p.skid=state.skid?{...state.skid}:null;p.airFrame=new NativeAirFrame();if(state.airFrame)p.airFrame.restore(state.airFrame);
+ p.ticTac.reset();if(state.ticTac)Object.assign(p.ticTac,state.ticTac);
  p.wallrideEntry.reset();if(state.wallrideEntry)Object.assign(p.wallrideEntry,state.wallrideEntry);
  p.railCatch.reset();if(state.railCatch)Object.assign(p.railCatch,state.railCatch);
  p.wallrideSteering.restore(state.wallrideSteering);

@@ -1,4 +1,4 @@
-import {LAMP_TEXTURE} from './park-lamps.js?v=0.2.148';
+import {LAMP_TEXTURE} from './park-lamps.js?v=0.2.149';
 // Batch only opaque, unmasked atlas art. Source cutouts and functional blend
 // colours keep their individual materials and their original texture masks.
 export function batchParkSurfaces(groups,regions){
