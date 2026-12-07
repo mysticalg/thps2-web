@@ -1,3 +1,4 @@
+import {keepCameraOutsideSkater} from './camera-clearance.js?v=0.2.150';
 import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
 const UP=new Vector3(0,1,0);
 // Point-to-steer needs a stable compass. Follow the body position without
@@ -78,6 +79,7 @@ export class ArcadeCamera {
   else this.zoom+=(this.heldZoom-this.zoom)*(1-Math.exp(-(this.heldZoom<this.zoom?12:1.8)*elapsed));
   this.zoom=Math.min(this.zoom,limit);this.range=desired*this.zoom;
   view.camera.copy(focus).addScaledVector(offset,this.zoom);view.quaternion.setFromRotationMatrix(new Matrix4().lookAt(view.camera,focus,UP));
+  if(keepCameraOutsideSkater(view,focus,cast,desired)){this.range=view.camera.distanceTo(focus);this.zoom=this.range/desired;this.heldZoom=Math.max(this.heldZoom,this.zoom);}
   this.lastPosition??=position.clone();this.lastPosition.copy(position);return view;
  }
 }

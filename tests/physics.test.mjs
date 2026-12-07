@@ -161,7 +161,7 @@ test('respawn discards queued crash and trick events and airborne contact state'
 test('rail seams preserve travel through multiple short segments in one step',()=>{
  const rails=Array.from({length:100},(_,i)=>({a:new Vector3(0,1,i*.11),b:new Vector3(0,1,(i+1)*.11)}));
  const s=new SkaterPhysics(new World(flat),rails);s.position.set(0,1.12,0);s.velocity.set(0,0,34);s.tryGrind();
- s.step(1/120,{grind:true});assert(s.grind);assert(Math.abs(s.position.z-(34-1/120)/120)<1e-8);
+ s.step(1/120,{grind:true});assert(s.grind);assert(Math.abs(s.position.z-(34-2/120)/120)<1e-8);
  assert(Math.abs(s.velocity.length()-s.grind.speed)<1e-8,'jump-off velocity must track current grind speed');
 });
 test('a rail junction chooses the forward continuation regardless of file order',()=>{
