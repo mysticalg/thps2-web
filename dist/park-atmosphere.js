@@ -1,9 +1,9 @@
-import {setParkShadowDaylight} from './park-contact-shadows.js?v=0.2.145';
-import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.145';
+import {setParkShadowDaylight} from './park-contact-shadows.js?v=0.2.146';
+import {configureSunShadow,configureParkShadowBounds,updateParkShadows} from './park-shadows.js?v=0.2.146';
 import * as THREE from './vendor/three.module.js';
-import {releaseAssetUrl} from './asset-url.js?v=0.2.145';
-import {SKY_TEXTURES} from './hd-park.js?v=0.2.145';
-import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.145';
+import {releaseAssetUrl} from './asset-url.js?v=0.2.146';
+import {SKY_TEXTURES} from './hd-park.js?v=0.2.146';
+import {ParkLamps,LAMP_RANGE} from './park-lamps.js?v=0.2.146';
 export class ParkAtmosphere {
  constructor(scene,weather,{loader=new THREE.TextureLoader(),loadTexture=path=>loader.load(releaseAssetUrl(path))}={}){
   this.scene=scene;this.weather=weather;this.clock=0;this.lastUi='';
