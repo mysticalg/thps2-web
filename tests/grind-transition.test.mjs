@@ -17,9 +17,9 @@ test('catching a flat or sloped rail clears the air guide and aligns both board 
  }
 });
 test('a shoulder toggles fakie once during a grind without reversing rail travel',()=>{
- const {p,travel}=catchRail();p.step(1/120,{grind:true,fakie:true});assert.equal(p.grind.facing,-1);assert(p.speed<0);assert(p.velocity.dot(travel)>19);const heading=p.heading;
+ const {p,travel}=catchRail(),entrySpeed=p.grind.speed;p.step(1/120,{grind:true,fakie:true});assert.equal(p.grind.facing,-1);assert(p.speed<0);assert(Math.abs(p.velocity.dot(travel)-(entrySpeed-3/120))<1e-8);const heading=p.heading;
  p.step(1/120,{grind:true,fakie:true});assert.equal(p.heading,heading);assert.equal(p.grind.facing,-1);
- p.step(1/120,{grind:true,fakie:false});p.step(1/120,{grind:true,fakie:true});assert.equal(p.grind.facing,1);assert(p.speed>0);assert(p.velocity.dot(travel)>19);
+ p.step(1/120,{grind:true,fakie:false});p.step(1/120,{grind:true,fakie:true});assert.equal(p.grind.facing,1);assert(p.speed>0);assert(Math.abs(p.velocity.dot(travel)-(entrySpeed-4*3/120))<1e-8);
 });
 test('linked rail seams preserve fakie stance and the new segment support plane',()=>{
  const a={a:new Vector3(0,2,0),b:new Vector3(0,2,1),chain:1},b={a:a.b.clone(),b:new Vector3(0,3,3),chain:1},p=new SkaterPhysics(new World([]),[a,b]);

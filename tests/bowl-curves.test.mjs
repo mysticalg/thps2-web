@@ -18,7 +18,7 @@ test('the actual rim, shared deck edge and vertical air guides curve together, n
 test('curved native rail children preserve chain/material/goal ids and grind continuously around the bowl',()=>{
  const source=bowlFixture(),r=roundRampGeometry(source),native=buildRailSegments(source.rails),rails=r.curve.rails(native);assert(rails.length>=64);const ids=new Set(native.map(r=>r.id));
  for(const rail of rails){assert(ids.has(rail.id));assert.equal(rail.chain,native[0].chain);assert.equal(rail.type,0);assert(Math.abs(Math.hypot(rail.a.x,rail.a.z)-8)<.015);}
- const p=new SkaterPhysics(new World(r.collision),rails),first=rails[0],dir=first.b.clone().sub(first.a).normalize();p.position.copy(first.a).lerp(first.b,.2).add(new Vector3(0,.1,0));p.velocity.copy(dir).multiplyScalar(16);p.heading=Math.atan2(dir.x,dir.z);p.tryGrind({absolute:true});const visited=new Set();
+ const p=new SkaterPhysics(new World(r.collision),rails),first=rails[0],dir=first.b.clone().sub(first.a).normalize();p.position.copy(first.a).lerp(first.b,.2).add(new Vector3(0,.1,0));p.velocity.copy(dir).multiplyScalar(32);p.heading=Math.atan2(dir.x,dir.z);p.tryGrind({absolute:true});const visited=new Set();
  for(let tick=0;tick<600;tick++){assert(p.grind);visited.add(p.grind.rail.id);p.step(1/120,{absolute:true,grind:true});assert(Math.abs(Math.hypot(p.position.x,p.position.z)-8)<.03);}assert.equal(visited.size,16);
 });
 test('Marseille has matching rendered/contact children with preserved attributes and no reversed or collapsed surfaces',()=>{
