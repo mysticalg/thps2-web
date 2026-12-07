@@ -1,4 +1,4 @@
-import {retailSquareRoot} from './retail-kick.js?v=0.2.147';
+import {retailSquareRoot} from './retail-kick.js?v=0.2.148';
 
 // Actual retail NormaliseVector8008f1c4: halve large components before
 // signed16 SQR, table square root and signed integer division.

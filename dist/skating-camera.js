@@ -1,5 +1,5 @@
 import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
-import {CameraCollision} from './camera-collision.js?v=0.2.147';
+import {CameraCollision} from './camera-collision.js?v=0.2.148';
 // CAMERA.cpp Presets[2]/[1], corroborated in the supplied retail executable.
 export const CAMERA_PRESETS={normal:{yOffset:-140,pitch:118,distance:386},high:{yOffset:-268,pitch:0,distance:946}};
 const UNIT=1/80,ANGLE=2*Math.PI/4096,TICK=1/30,UP=new Vector3(0,1,0),DOWN=new Vector3(0,-1,0),X=new Vector3(1,0,0);
