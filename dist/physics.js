@@ -1,34 +1,34 @@
-import {SKID_DECELERATION,skidAim} from './skid.js?v=0.2.146';
-import {shadowReceiverFace} from './shadow-receivers.js?v=0.2.146';
-import {retailWallrideExit} from './wallride-exit.js?v=0.2.146';
-import {NativeAirFrame} from './native-air-frame.js?v=0.2.146';
-import {sharedContactEdge} from './contact-edges.js?v=0.2.146';
-import {rollContactPath} from './roll-contact.js?v=0.2.146';
-import {findRailContact,RailCatchClock,railChainKey,retailRailTimer} from './rail-contact.js?v=0.2.146';
-import {lipEntryEligible,headOnCoping} from './lip-tricks.js?v=0.2.146';
-import {grindDropInContact,grindRollOutContact} from './grind-drop-in.js?v=0.2.146';
-import {guideAirSnap} from './air-snap.js?v=0.2.146';
-import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.146';
+import {SKID_DECELERATION,skidAim} from './skid.js?v=0.2.147';
+import {shadowReceiverFace} from './shadow-receivers.js?v=0.2.147';
+import {retailWallrideExit} from './wallride-exit.js?v=0.2.147';
+import {NativeAirFrame} from './native-air-frame.js?v=0.2.147';
+import {sharedContactEdge} from './contact-edges.js?v=0.2.147';
+import {rollContactPath} from './roll-contact.js?v=0.2.147';
+import {findRailContact,RailCatchClock,railChainKey,retailRailTimer} from './rail-contact.js?v=0.2.147';
+import {lipEntryEligible,headOnCoping} from './lip-tricks.js?v=0.2.147';
+import {grindDropInContact,grindRollOutContact} from './grind-drop-in.js?v=0.2.147';
+import {guideAirSnap} from './air-snap.js?v=0.2.147';
+import {copingRelease,rideOutApproach} from './coping-air.js?v=0.2.147';
 import {Vector3, Triangle, Ray,Quaternion} from './vendor/three.module.js';
-import {CollisionRayIndex} from './collision-rays.js?v=0.2.146';
-import {AIR_GRAVITY,GROUND_GRAVITY,MAX_RAMP_AIR_RISE,rampAirLaunchVelocity,MAX_SKATE_SPEED,OLLIE_SPEED_GAIN,DOWNHILL_PUMP_GAIN,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.146';
-import {retailBailVelocity} from './bail-script.js?v=0.2.146';
-import {advanceWallride} from './wallride-motion.js?v=0.2.146';
-import {WallrideSteering} from './fall-line.js?v=0.2.146';
-import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.146';
-import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.146';
-import {GroundLeanPose} from './lean-pose.js?v=0.2.146';
-import {AirSteering} from './air-steering.js?v=0.2.146';
-import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.146';
-import {advanceFreeAir} from './free-air.js?v=0.2.146';
-import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.146';
-import {SpecialMeter} from './special-meter.js?v=0.2.146';
-import {KickController} from './retail-kick.js?v=0.2.146';
-import {STANCE_SWITCH_SECONDS,STANCE_DOUBLE_TAP_SECONDS,ROLLING_SPIN_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.146';
-import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.146';
-import {landingQuality} from './landing-quality.js?v=0.2.146';
-import {guideFacingHeading,skaterOrientation,skaterCollisionPosition} from './skater-orientation.js?v=0.2.146';
-import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.146';
+import {CollisionRayIndex} from './collision-rays.js?v=0.2.147';
+import {AIR_GRAVITY,GROUND_GRAVITY,MAX_RAMP_AIR_RISE,rampAirLaunchVelocity,MAX_SKATE_SPEED,OLLIE_SPEED_GAIN,DOWNHILL_PUMP_GAIN,jumpChargeFrames,retailJumpVelocity,retailAirGravity} from './skating-constants.js?v=0.2.147';
+import {retailBailVelocity} from './bail-script.js?v=0.2.147';
+import {advanceWallride} from './wallride-motion.js?v=0.2.147';
+import {WallrideSteering} from './fall-line.js?v=0.2.147';
+import {wallrideSupportProbe,wallrideFrontProbe,wallrideSupportDecision,wallrideSurfaceKind,wallrideSolidFace,transportWallrideVelocity} from './wallride-surface.js?v=0.2.147';
+import {WallrideEntryClock,retailWallrideEntry} from './wallride-entry.js?v=0.2.147';
+import {GroundLeanPose} from './lean-pose.js?v=0.2.147';
+import {AirSteering} from './air-steering.js?v=0.2.147';
+import {GroundSteering,groundSteeringInput} from './ground-steering.js?v=0.2.147';
+import {advanceFreeAir} from './free-air.js?v=0.2.147';
+import {CharacterStats,normalizeStatAbilities} from './character-stats.js?v=0.2.147';
+import {SpecialMeter} from './special-meter.js?v=0.2.147';
+import {KickController} from './retail-kick.js?v=0.2.147';
+import {STANCE_SWITCH_SECONDS,STANCE_DOUBLE_TAP_SECONDS,ROLLING_SPIN_SECONDS,retailStanceSwitch,stanceTransitionCommits} from './stance-switch.js?v=0.2.147';
+import {retailFlipToVelocity} from './fakie-motion.js?v=0.2.147';
+import {landingQuality} from './landing-quality.js?v=0.2.147';
+import {guideFacingHeading,skaterOrientation,skaterCollisionPosition} from './skater-orientation.js?v=0.2.147';
+import {solidCollisionSurface,airGuideFace,movementCollisionFace} from './collision-face.js?v=0.2.147';
 export const SCALE=1/80;
 const UP=new Vector3(0,1,0), closest=new Vector3();
 function surfaceHeading(direction,normal,absolute=false){
@@ -574,8 +574,8 @@ export class SkaterPhysics {
         // the ramp. Do not turn vertical impact energy into a sideways kick
         // on a cross-slope. Guided vert returns and actual slides retain the
         // full plane projection, including their downhill return momentum.
-        const rollingVelocity=tangentVelocity.clone(),horizontal=Math.hypot(this.velocity.x,this.velocity.z),frontHorizontal=Math.hypot(landingFront.x,landingFront.z);
-        if(!guidedLanding&&!this.skid&&this.normal.y>=.13&&horizontal>.5&&frontHorizontal>1e-6&&Math.abs(this.velocity.x*landingFront.x+this.velocity.z*landingFront.z)/(horizontal*frontHorizontal)>.95){
+        const rollingVelocity=tangentVelocity.clone(),horizontal=Math.hypot(this.velocity.x,this.velocity.z);
+        if(!guidedLanding&&!this.skid&&this.normal.y>=.13&&horizontal>.5){
           rollingVelocity.set(this.velocity.x,-(this.normal.x*this.velocity.x+this.normal.z*this.velocity.z)/this.normal.y,this.velocity.z).setLength(tangentVelocity.length());
         }
         this.velocity.copy(rollingVelocity);if(this.velocity.length()>MAX_SKATE_SPEED)this.velocity.setLength(MAX_SKATE_SPEED);
