@@ -5,6 +5,12 @@ const availableRailAliases=new Set([5,6,0xb,0xc,0xce,0xcf,0xd1,0xd3,0xd5,0xd6,0x
 export function grindSoundId(event,type,sparks){return railSounds[event]?.[type]?.[sparks?1:0]??null;}
 export function grindSoundAlias(event,type,sparks){const id=grindSoundId(event,type,sparks);return availableRailAliases.has(id)?'rail-'+id:null;}
 export const grindLoopNames=[0xb,0xce,0xd1,0xc,0xd3,0xcf].map(id=>'rail-'+id);
+// Moving contact fades with rail speed; high-speed catches retain one
+// reference through seams so changing segments cannot reset the fade.
+export function grindLoopVolume(speed,entrySpeed=12){
+ const current=Number.isFinite(speed)?Math.abs(speed):0,reference=Number.isFinite(entrySpeed)?Math.max(12,Math.abs(entrySpeed)):12;
+ return .5*Math.min(1,current/reference);
+}
 // Retail truck-grind script prefixes set opcode0x29 to1. The two slide paths
 // retain StartGrind's zero default. Verified against tricks.bin during export.
 export function grindHasSparks(name){return ['50-50','Nosegrind','5-0'].includes(name);}
