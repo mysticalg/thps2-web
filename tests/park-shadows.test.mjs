@@ -10,7 +10,7 @@ test('sun shadows stay fixed for subtexel movement and remain anchored independe
 });
 test('one world-fixed lamp casts shadows independently of rider proximity and switches off by day',()=>{
  const entries=[0,20].map(x=>{const light=new THREE.PointLight();light.position.set(x,10,0);configureLampShadow(light);return {light};}),lamps={entries,level:1},sun=new THREE.DirectionalLight(),update=x=>updateParkShadows(sun,lamps,new THREE.Vector3(x,0,0),[0,-1,0]);
- update(9);const chosen=lamps.shadowLamp;for(const x of [10.1,14,100,1000,-1000]){update(x);assert.equal(lamps.shadowLamp,chosen);assert.equal(entries.filter(e=>e.light.castShadow).length,1);assert.equal(chosen.light.shadow.intensity,1);}lamps.level=0;update(0);assert(entries.every(e=>!e.light.castShadow));
+ update(9);const chosen=lamps.shadowLamp;for(const x of [10.1,14,100,1000,-1000]){update(x);assert.equal(lamps.shadowLamp,chosen);assert.equal(entries.filter(e=>e.light.castShadow).length,1);assert.equal(chosen.light.shadow.intensity,.6);}lamps.level=0;update(0);assert(entries.every(e=>!e.light.castShadow));
 });
 
 test('contact shading fades during an ollie and disappears during high airs',()=>{
