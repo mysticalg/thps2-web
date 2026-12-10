@@ -35,7 +35,7 @@ export function environmentState(conditions,now=Date.now()){
  const rain=!snow&&(conditions?.rain>0||[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(code));
  const fog=[45,48].includes(code),wet=rain?clamp((conditions?.rain||.15)/3,0,1):0;
  return {sun,daylight,cloud,code,description:weatherDescription(code),snow,rain,wet,fog,precipitation:snow?clamp((conditions?.snow||.1)*2,.05,1):rain?clamp((conditions?.rain||.15)/4,.05,1):0,
-  warmth:(1-smooth(0,18,Math.max(0,sun.elevation)))*daylight*(1-cloud),brightness:.16+daylight*(.84-cloud*.22),fogNear:fog?12:rain?80:150,fogFar:fog?85:rain?260:550,
+  warmth:(1-smooth(0,18,Math.max(0,sun.elevation)))*daylight*(1-cloud),brightness:.24+daylight*(.76-cloud*.22),fogNear:fog?12:rain?80:150,fogFar:fog?85:rain?260:550,
   localTime:new Intl.DateTimeFormat('en-GB',{timeZone:MARSEILLE.timezone,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(now)),windSpeed:conditions?.windSpeed??0,windDirection:conditions?.windDirection??0};
 }
 export class MarseilleWeather {
