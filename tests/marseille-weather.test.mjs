@@ -38,3 +38,7 @@ test('browser fetch keeps its global receiver and does not require AbortSignal.t
 test('failed weather reports expose a diagnosis and a retry clears it',async()=>{
  let fail=true;const client=new MarseilleWeather({now:()=>now,fetcher:async()=>{if(fail)throw new TypeError('Failed to fetch');return {ok:true,json:async()=>data};}});await client.refresh();assert.equal(client.snapshot().error,'Failed to fetch');fail=false;await client.refresh();assert.equal(client.snapshot().error,null);assert.equal(client.snapshot().status,'Live');
 });
+
+test('manual start-screen weather and daylight overrides change the environment and can return to automatic',()=>{
+ const client=new MarseilleWeather({now:()=>now,manualWeather:'rain',manualDaytime:'night'}),night=client.snapshot();assert(night.rain&&night.wet>.6);assert.equal(night.daylight,0);client.setManual('snow','day');const day=client.snapshot();assert(day.snow);assert.equal(day.daylight,1);client.setManual('automatic','automatic');assert.equal(client.snapshot().source,'Open-Meteo');assert.equal(client.manualWeather,'automatic');
+});

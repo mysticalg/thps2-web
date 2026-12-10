@@ -39,10 +39,11 @@ export function environmentState(conditions,now=Date.now()){
   localTime:new Intl.DateTimeFormat('en-GB',{timeZone:MARSEILLE.timezone,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(now)),windSpeed:conditions?.windSpeed??0,windDirection:conditions?.windDirection??0};
 }
 export class MarseilleWeather {
- constructor({fetcher=globalThis.fetch,storage,now=Date.now,onChange=()=>{},interval=10*60000}={}){
-  Object.assign(this,{fetcher,storage,now,onChange,interval});this.key='thps2-marseille-weather-v1';this.conditions=null;this.checkedAt=0;this.status='Checking weather';this.lastError=null;
+ constructor({fetcher=globalThis.fetch,storage,now=Date.now,onChange=()=>{},interval=10*60000,manualWeather='automatic',manualDaytime='automatic'}={}){
+  Object.assign(this,{fetcher,storage,now,onChange,interval,manualWeather,manualDaytime});this.key='thps2-marseille-weather-v1';this.conditions=null;this.checkedAt=0;this.status='Checking weather';this.lastError=null;
   try{const cached=JSON.parse(storage?.getItem(this.key)||'null');if(cached&&now()-cached.checkedAt<3*3600000){this.conditions=parseConditions(cached.data,now());this.checkedAt=cached.checkedAt;this.status='Last reported';}}catch{}
  }
+ setManual(weather=this.manualWeather,daytime=this.manualDaytime){this.manualWeather=weather;this.manualDaytime=daytime;this.cachedKey=null;}
  start(){this.refresh();this.timer=setInterval(()=>this.refresh(),this.interval);this.timer.unref?.();return this;}
  stop(){clearInterval(this.timer);}
  refresh(){
@@ -59,6 +60,6 @@ export class MarseilleWeather {
  }
  snapshot(){
   const now=this.now(),key=[Math.floor(now/1000),this.checkedAt,this.status].join('|');if(this.cachedKey===key)return this.cachedSnapshot;
-  const state=environmentState(this.conditions,now);this.cachedKey=key;return this.cachedSnapshot={...state,temperature:this.conditions?.temperature??null,observedAt:this.conditions?.observedAt??null,checkedAt:this.checkedAt,status:this.status,error:this.lastError,source:'Open-Meteo'};
+  const state=environmentState(this.conditions,now);const forcedWeather=this.manualWeather==='automatic'?null:this.manualWeather;const forcedDay=this.manualDaytime==='automatic'?null:{day:1,sunset:.5,night:0}[this.manualDaytime];if(forcedDay!==null){state.daylight=forcedDay;state.brightness=.16+forcedDay*.84;state.warmth=forcedDay===.5?.5:0;}if(forcedWeather){state.code=({clear:0,cloudy:3,rain:61,snow:71})[forcedWeather]??null;state.description=weatherDescription(state.code);state.snow=forcedWeather==='snow';state.rain=forcedWeather==='rain';state.wet=state.rain?.65:0;state.fog=forcedWeather==='cloudy';state.precipitation=(state.rain||state.snow)?.5:0;state.cloud=forcedWeather==='cloudy'?.9:forcedWeather==='clear'?.05:state.cloud;}this.cachedKey=key+'|'+this.manualWeather+'|'+this.manualDaytime;return this.cachedSnapshot={...state,temperature:this.conditions?.temperature??null,observedAt:this.conditions?.observedAt??null,checkedAt:this.checkedAt,status:this.status,error:this.lastError,source:'Open-Meteo'};
  }
 }

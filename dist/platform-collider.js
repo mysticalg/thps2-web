@@ -1,5 +1,5 @@
 import {Vector3,Matrix4,Euler} from './vendor/three.module.js';
-import {World,SCALE} from './physics.js?v=0.2.151';import {CollisionRayIndex} from './collision-rays.js?v=0.2.151';
+import {World,SCALE} from './physics.js?v=0.2.152';import {CollisionRayIndex} from './collision-rays.js?v=0.2.152';
 // A tiny independent collision index follows the platform. Moving36 triangles
 // never rebuilds the park's static hierarchy or its spatial grid.
 export class PlatformCollider {

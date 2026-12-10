@@ -1,6 +1,6 @@
-import {World} from './physics.js?v=0.2.151';
+import {World} from './physics.js?v=0.2.152';
 import {Vector3} from './vendor/three.module.js';
-import {movementCollisionFace,airGuideFace} from './collision-face.js?v=0.2.151';
+import {movementCollisionFace,airGuideFace} from './collision-face.js?v=0.2.152';
 
 const pointKey=p=>p.map(n=>Math.round(n*1e5)).join(','),faceKey=p=>p.map(pointKey).sort().join('|'),edgeKey=(a,b)=>[pointKey(a),pointKey(b)].sort().join('|');
 const children=[[0,3,5],[3,1,4],[5,4,2],[3,4,5]],pairs=[[0,1],[1,2],[2,0]];

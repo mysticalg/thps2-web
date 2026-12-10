@@ -16,7 +16,7 @@ test('riding and changing the skater lamp blend cannot move scenery shadow coord
 });
 
 test('daytime softens the environment shadow floor while night stays dark',()=>{
- for(const [day,floor] of [[0,.12],[.5,.41],[1,.7]]){setParkShadowDaylight(day);assert(Math.abs(parkShadowFloor.value-floor)<1e-12);for(const opacity of [.3,.5,.88])for(const visibility of [0,.5,1]){const shade=floor+(1-floor)*visibility;assert(Math.abs(shade*(1-matchedShadowAlpha(opacity,visibility,floor))-Math.min(shade,1-opacity))<1e-12);}}
+ for(const [day,floor] of [[0,.32],[.5,.41],[1,.7]]){setParkShadowDaylight(day);assert(Math.abs(parkShadowFloor.value-floor)<1e-12);for(const opacity of [.3,.5,.88])for(const visibility of [0,.5,1]){const shade=floor+(1-floor)*visibility;assert(Math.abs(shade*(1-matchedShadowAlpha(opacity,visibility,floor))-Math.min(shade,1-opacity))<1e-12);}}
 });
 
 test('park receivers use one scenery shadow mask instead of stacking native light shadows over it',()=>{

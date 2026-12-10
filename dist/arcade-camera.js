@@ -1,4 +1,4 @@
-import {keepCameraOutsideSkater} from './camera-clearance.js?v=0.2.151';
+import {keepCameraOutsideSkater} from './camera-clearance.js?v=0.2.152';
 import {Vector3,Quaternion,Matrix4} from './vendor/three.module.js';
 const UP=new Vector3(0,1,0);
 // Point-to-steer needs a stable compass. Follow the body position without

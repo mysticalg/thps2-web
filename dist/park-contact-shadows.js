@@ -1,8 +1,8 @@
-import {configureParkShadowBounds} from './park-shadows.js?v=0.2.151';
+import {configureParkShadowBounds} from './park-shadows.js?v=0.2.152';
 import * as THREE from './vendor/three.module.js';
 export const PARK_SHADOW_FLOOR=.12;
 export const parkShadowFloor={value:.7};
-export function setParkShadowDaylight(daylight){const t=Math.max(0,Math.min(1,daylight));parkShadowFloor.value=PARK_SHADOW_FLOOR+(.7-PARK_SHADOW_FLOOR)*t;}
+export function setParkShadowDaylight(daylight){const t=Math.max(0,Math.min(1,daylight));parkShadowFloor.value=(t<.05?.32:PARK_SHADOW_FLOOR)+(.7-(t<.05?.32:PARK_SHADOW_FLOOR))*t;}
 // This zero-energy light is created before every other shadow-casting
 // directional light, so its terrain-only map is slot zero in the pinned
 // renderer's stable shadow-first light ordering.
