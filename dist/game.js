@@ -780,7 +780,7 @@ function render(dt){
   let sunEnvironment=null;if(atmosphere){const e=atmosphere.update(dt,camera,materials,avatar.position,physics.grounded||physics.grind||physics.lip?avatar.position:new THREE.Vector3(avatar.position.x,physics.lastGroundPosition.y,avatar.position.z));sunEnvironment=e;physics.surfaceWetness=Number.isFinite(e.wet)?Math.max(0,Math.min(1,e.wet)):0;const observed=e.observedAt?new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).format(new Date(e.observedAt)):'—';
     $('weather-label').textContent=`Marseille ${e.localTime} · ${e.temperature===null?'—':Math.round(e.temperature)+'°C'} · ${e.description}`;
     $('weather-hud').textContent=`${e.localTime} · ${e.temperature===null?'—':Math.round(e.temperature)+'°C'} · ${e.description}`;
-    $('weather-detail').textContent=`${e.status}${e.error?' ('+e.error+')':''} · reported ${observed} · lighting follows Marseille local solar time. Refreshes every 10 minutes.`;
+    $('weather-detail').textContent=`${e.status}${e.error?' ('+e.error+')':''} · reported ${observed} · ${e.manual?'Manual weather/time selection.':'Lighting follows Marseille local solar time. Refreshes every 10 minutes.'}`;
   }
   camera.updateMatrixWorld();updateMaterialLight(camera,atmosphere?.sun);
   selfShadow.update(avatar.position,atmosphere?.shadowLight(avatar.position),shadows,atmosphere,dt);

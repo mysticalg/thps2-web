@@ -42,3 +42,9 @@ test('failed weather reports expose a diagnosis and a retry clears it',async()=>
 test('manual start-screen weather and daylight overrides change the environment and can return to automatic',()=>{
  const client=new MarseilleWeather({now:()=>now,manualWeather:'rain',manualDaytime:'night'}),night=client.snapshot();assert(night.rain&&night.wet>.6);assert.equal(night.daylight,0);client.setManual('snow','day');const day=client.snapshot();assert(day.snow);assert.equal(day.daylight,1);client.setManual('automatic','automatic');assert.equal(client.snapshot().source,'Open-Meteo');assert.equal(client.manualWeather,'automatic');
 });
+
+test('manual daylight sets the sun and local clock and presets clear old precipitation',()=>{
+ const client=new MarseilleWeather({now:()=>now});client.conditions={code:73,snow:2,rain:2,cloud:1};
+ for(const [time,sign] of [['day',1],['night',-1],['sunset',0]]){client.setManual('clear',time);const e=client.snapshot();assert.equal(client.snapshot(),e);assert(!e.rain&&!e.snow);assert.equal(e.wet,0);if(sign)assert(e.sun.direction[1]*sign>0);else assert(Math.abs(e.sun.elevation)<.001);assert.equal(e.source,'Manual');}
+ client.setManual('automatic','automatic');assert(client.snapshot().snow);assert.equal(client.snapshot().localTime,environmentState(client.conditions,now).localTime);
+});

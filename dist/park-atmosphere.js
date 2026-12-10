@@ -30,8 +30,8 @@ export class ParkAtmosphere {
   const source=new THREE.Vector3();let weight=0;
   for(const {light} of this.lamps?.entries||[]){if(!light.visible)continue;const d=light.position.distanceTo(position);if(d>=LAMP_RANGE)continue;const w=(1-(d/LAMP_RANGE)**4)**2/Math.max(4,d*d);source.addScaledVector(light.position,w);weight+=w;}
   const fill=this.lamps?.fillAt?.(position)??0,t=Math.min(1,fill/.45),influence=t*t*(3-2*t);
-  if(weight>1e-9){source.multiplyScalar(1/weight);const blended=position.clone().add(new THREE.Vector3(0,12,0)).lerp(source,influence);return {position:blended,opacity:.5+.34*influence,selfIntensity:.7+.3*influence};}
-  return {direction:new THREE.Vector3(0,-1,0),opacity:.5,ambient:true,selfIntensity:.7};
+  if(weight>1e-9){source.multiplyScalar(1/weight);const blended=position.clone().add(new THREE.Vector3(0,12,0)).lerp(source,influence);return {position:blended,opacity:.35+.25*influence,selfIntensity:.45+.2*influence};}
+  return {direction:new THREE.Vector3(0,-1,0),opacity:.35,ambient:true,selfIntensity:.45};
  }
  parkShadowLight(){
   const direction=this.sun.target.position.clone().sub(this.sun.position).normalize();

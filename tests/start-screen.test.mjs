@@ -39,6 +39,7 @@ async function boot(saved='mullen',savedControls,graphics='hd',options={}){
  vm.runInNewContext(source.replace(/^import .+? from '.+?';\r?\n/gm,''),context,{filename:'game.js'});
  const flush=async predicate=>{for(let i=0;i<(options.gpu?5000:200)&&!predicate();i++)await(options.gpu?pause(2):setImmediate());assert(predicate(),'initialization or character change should settle');};
  await flush(()=>!!context.window.game||errors.length>0);assert.equal(errors.length,0,errors.map(args=>args.map(e=>e?.stack||String(e)).join(' ')).join('\n'));
+ if(savedControls){elements.get('controls-select').value=savedControls;elements.get('controls-select').onchange();}
  return {elements,modeButtons,storage,errors,loadedTextures,game:context.window.game,audio:()=>audio,flush,key:(name,event)=>events.get(name)?.(event),frame:ms=>frame(ms),viewport:(width,height)=>{context.innerWidth=width;context.innerHeight=height;events.get('resize')?.();},pad:p=>{pad=p;},block:path=>{blocked=path;},unblock:()=>{blocked=null;release?.();},failTexture:path=>{failTexture=path;}};
 }
 test('all skaters display recovered crouched lean poses with held multiplayer frames and finite skinning',async()=>{
@@ -173,12 +174,9 @@ test('Free Skate can equip another skater’s special, play its real script and 
  app.game.step({turn:-1,spinRate:0},1/120);app.game.step({spinRate:0},1/120);app.game.step({turn:1,spinRate:0,grab:true},1/120);app.game.step({spinRate:0,grab:true},.6);
  assert.match(app.elements.get('combo-name').textContent,/Christ Air/);assert(app.audio().calls.some(c=>c[0]==='trick-162'&&Math.abs(c[1]-8192/16383)<1e-9));assert.equal(app.errors.length,0);
 });
-test('startup defaults to Traditional, offers both profiles and remembers explicit choices',async()=>{
- const app=await boot('hawk');assert.equal(app.elements.get('controls-select').value,'traditional');assert.match(app.elements.get('controls-copy').textContent,/Up or X pushes/);assert.equal(app.elements.get('flip-key').textContent,'J / RT');
- app.elements.get('controls-select').value='720';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'720');assert.equal(app.elements.get('flip-key').textContent,'J / RT');
- const arcade=await boot('hawk','720');assert.equal(arcade.elements.get('controls-select').value,'720');assert.match(arcade.elements.get('controls-copy').textContent,/X kicks/);
- app.elements.get('controls-select').value='traditional';app.elements.get('controls-select').onchange();assert.equal(app.storage.get('thps2-controls-qa'),'traditional');assert.equal(app.elements.get('flip-key').textContent,'J / RT');assert(app.elements.get('touch-kick').hidden);
- const restored=await boot('hawk','traditional');assert.equal(restored.elements.get('controls-select').value,'traditional');assert.match(restored.elements.get('controls-copy').textContent,/Up or X pushes/);
+test('startup defaults to hidden 720 controls while QA can select Traditional explicitly',async()=>{
+ const app=await boot('hawk');assert.equal(app.elements.get('controls-select').value,'720');assert.match(html,/<label[^>]*hidden>Controls <select id="controls-select">/);assert.match(app.elements.get('controls-copy').textContent,/X kicks/);assert.equal(app.elements.get('flip-key').textContent,'J / RT');
+ const traditional=await boot('hawk','traditional');assert.equal(traditional.elements.get('controls-select').value,'traditional');assert.match(traditional.elements.get('controls-copy').textContent,/Up or X pushes/);
 });
 
 test('actual controller LT grabs and RT kickflips in both modes, with matching help and no trigger transfer chord',async()=>{
@@ -235,7 +233,7 @@ test('Free Skate manual specials equip across characters, require Special and pl
 
 test('720 X and Traditional forward inputs use the recovered fakie travel frame in the actual game loop',async()=>{
  for(const mode of ['720','traditional']){
-  const app=await boot('hawk',mode);app.elements.get('start-button').onclick();const p=app.game.physics,buttons=Array.from({length:16},()=>({pressed:false})),pad={connected:true,axes:[0,0,0,0],buttons};if(mode==='720')buttons[2].pressed=true;else pad.axes[1]=-1;app.pad(pad);let time=0;
+  const app=await boot('hawk',mode);if(mode==='traditional'){app.elements.get('controls-select').value='traditional';app.elements.get('controls-select').onchange();}app.elements.get('start-button').onclick();const p=app.game.physics,buttons=Array.from({length:16},()=>({pressed:false})),pad={connected:true,axes:[0,0,0,0],buttons};if(mode==='720')buttons[2].pressed=true;else pad.axes[1]=-1;app.pad(pad);let time=0;
   for(const mirrored of [false,true]){
    app.game.respawn();p.stanceMirrored=mirrored;p.speed=-9;p.velocity.set(Math.sin(p.heading)*-9,0,Math.cos(p.heading)*-9);const incoming=p.velocity.clone(),heading=p.heading;app.audio().calls.length=0;
    for(let i=0;i<26;i++){app.frame(time);time+=1000/120;}
@@ -377,7 +375,7 @@ test('every selectable skater loads the restored atlas and original cutout shado
 test('all twelve map selections build the real park and share presence in free and arcade runs',async()=>{
  const {PARKS,parkRoom}=await import('../dist/parks.js');
  for(const park of PARKS){
-  const app=await boot('hawk',undefined,'hd',{map:park.id});assert.equal(app.elements.get('map-select').options.length,12);assert.equal(app.game.state().map,park.id);assert.equal(app.game.state().controls,'traditional');assert(app.game.multiplayer);assert.equal(app.game.multiplayer.diagnostics().room,parkRoom(park.id));assert(!app.elements.get('online-settings').hidden);
+  const app=await boot('hawk',undefined,'hd',{map:park.id});assert.equal(app.elements.get('map-select').options.length,12);assert.equal(app.game.state().map,park.id);assert.equal(app.game.state().controls,'720');assert(app.game.multiplayer);assert.equal(app.game.multiplayer.diagnostics().room,parkRoom(park.id));assert(!app.elements.get('online-settings').hidden);
   assert(app.game.physics.grounded||park.id==='chopper-drop',park.id+' spawn must have solid support or the authored chopper drop');
   assert(app.game.scene.children.some(o=>o.name==='skater-posed-shadow'),park.id+' has a posed skater shadow');
   let joined=0;app.game.multiplayer.connect=()=>{joined++;};app.elements.get('online-enabled').checked=true;app.modeButtons.find(b=>b.dataset.mode==='session').onclick();app.elements.get('start-button').onclick();assert.equal(joined,1,park.id+' arcade joins the same level session');assert.equal(app.game.state().mode,'session');app.game.step({push:true},.25);assert.equal(app.game.multiplayer.latest.mode,'session');assert.equal(app.game.multiplayer.latest.map,park.id);assert.equal(app.errors.length,0,park.id);
@@ -962,3 +960,12 @@ test('tic-tac weaving adds speed without kicking in both game control modes',asy
 
 
 test('actual game grind catch keeps the25percent entry reduction and stronger drag while held',async()=>{const app=await boot('hawk','720','original',{map:'marseille'}),g=app.game,p=g.physics;app.elements.get('start-button').onclick();const rail={a:new THREE.Vector3(20,5,-50),b:new THREE.Vector3(20,5,50),chain:'entry-loss-qa'};p.rails=[rail];p.position.set(20,5.12,0);p.normal.set(0,1,0);p.heading=0;p.grounded=false;p.velocity.set(0,0,16);p.tryGrind({absolute:true});assert(p.grind);assert.equal(p.grind.speed,12);assert.equal(p.velocity.length(),12);g.step({absolute:true,grind:true},1/120);const first=app.audio().loopCalls.findLast(c=>c[0].startsWith('rail-'));assert(first&&first[1]>0);g.step({absolute:true,grind:true},119/120);const slower=app.audio().loopCalls.findLast(c=>c[0].startsWith('rail-'));assert(slower[1]<first[1]);assert(p.grind&&!g.state().bailing);assert(p.grind.speed<=9.0001&&p.grind.speed>=7.64,'held grind applies drag without restoring or repeating the entry cut');g.step({absolute:true,grind:true},4);assert(p.grind&&p.grind.speed===0);assert.equal(app.audio().loopCalls.findLast(c=>c[0].startsWith('rail-'))[1],0,'stationary grind is silent');assert.equal(app.errors.length,0);});
+
+test('Marseille startup weather choices apply through the real lighting and wet-grip path',async()=>{
+ const app=await boot('hawk',undefined,'original',{map:'marseille'});
+ assert(!app.elements.get('environment-selectors').hidden);
+ app.elements.get('weather-select').value='rain';app.elements.get('daytime-select').value='night';app.elements.get('weather-select').onchange();
+ app.elements.get('start-button').onclick();app.game.step({},0);
+ assert(app.game.physics.surfaceWetness>.6);assert.match(app.elements.get('weather-hud').textContent,/Rain/);assert.match(app.elements.get('weather-detail').textContent,/Manual/);
+ app.elements.get('weather-select').value='clear';app.elements.get('daytime-select').value='day';app.elements.get('weather-select').onchange();app.game.step({},0);assert.equal(app.game.physics.surfaceWetness,0);assert.match(app.elements.get('weather-hud').textContent,/Clear/);assert.equal(app.errors.length,0);
+});

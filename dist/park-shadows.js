@@ -32,5 +32,5 @@ export function updateParkShadows(sun,lamps,position,direction){
  if(!lamps)return;
  if(!lamps.fixedShadowLamp){const focus=center.clone();focus.y=0;lamps.fixedShadowLamp=lamps.entries.reduce((best,entry)=>!best||entry.light.position.distanceToSquared(focus)<best.light.position.distanceToSquared(focus)?entry:best,null);}
  lamps.shadowLamp=lamps.level>.04?lamps.fixedShadowLamp:null;
- for(const entry of lamps.entries){entry.light.shadow.intensity=lamps.level;entry.light.castShadow=entry===lamps.shadowLamp;invalidateMovedShadow(entry.light);}
+ for(const entry of lamps.entries){entry.light.shadow.intensity=lamps.level*.6;entry.light.castShadow=entry===lamps.shadowLamp;invalidateMovedShadow(entry.light);}
 }

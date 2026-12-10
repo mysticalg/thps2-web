@@ -59,7 +59,26 @@ export class MarseilleWeather {
   return this.loading.finally(()=>{this.loading=null;});
  }
  snapshot(){
-  const now=this.now(),key=[Math.floor(now/1000),this.checkedAt,this.status].join('|');if(this.cachedKey===key)return this.cachedSnapshot;
-  const state=environmentState(this.conditions,now);const forcedWeather=this.manualWeather==='automatic'?null:this.manualWeather;const forcedDay=this.manualDaytime==='automatic'?null:{day:1,sunset:.5,night:0}[this.manualDaytime];if(forcedDay!==null){state.daylight=forcedDay;state.brightness=.16+forcedDay*.84;state.warmth=forcedDay===.5?.5:0;}if(forcedWeather){state.code=({clear:0,cloudy:3,rain:61,snow:71})[forcedWeather]??null;state.description=weatherDescription(state.code);state.snow=forcedWeather==='snow';state.rain=forcedWeather==='rain';state.wet=state.rain?.65:0;state.fog=forcedWeather==='cloudy';state.precipitation=(state.rain||state.snow)?.5:0;state.cloud=forcedWeather==='cloudy'?.9:forcedWeather==='clear'?.05:state.cloud;}this.cachedKey=key+'|'+this.manualWeather+'|'+this.manualDaytime;return this.cachedSnapshot={...state,temperature:this.conditions?.temperature??null,observedAt:this.conditions?.observedAt??null,checkedAt:this.checkedAt,status:this.status,error:this.lastError,source:'Open-Meteo'};
+  const now=this.now(),manualWeather=['clear','cloudy','rain','snow'].includes(this.manualWeather)?this.manualWeather:null;
+  const manualDaytime=['day','sunset','night'].includes(this.manualDaytime)?this.manualDaytime:null;
+  const key=[Math.floor(now/1000),this.checkedAt,this.status,manualWeather,manualDaytime].join('|');
+  if(this.cachedKey===key)return this.cachedSnapshot;
+  let lightingTime=now,conditions=this.conditions;
+  if(manualDaytime){
+   const date=new Date(now),midnight=Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate());
+   lightingTime=midnight+(manualDaytime==='day'?11:23)*3600000;
+   if(manualDaytime==='sunset'){
+    let low=midnight+12*3600000,high=midnight+23*3600000;
+    for(let i=0;i<20;i++){const mid=(low+high)/2;if(solarPosition(mid).elevation>0)low=mid;else high=mid;}
+    lightingTime=(low+high)/2;
+   }
+  }
+  if(manualWeather){
+   const preset={clear:{code:0,cloud:.05},cloudy:{code:3,cloud:1},rain:{code:63,cloud:1,rain:2,precipitation:2},snow:{code:73,cloud:1,snow:.5,precipitation:.5}}[manualWeather];
+   conditions={...conditions,rain:0,snow:0,precipitation:0,...preset};
+  }
+  const state=environmentState(conditions,lightingTime),manual=!!(manualWeather||manualDaytime);
+  this.cachedKey=key;
+  return this.cachedSnapshot={...state,manual,manualWeather,manualDaytime,temperature:this.conditions?.temperature??null,observedAt:this.conditions?.observedAt??null,checkedAt:this.checkedAt,status:manual?'Manual settings':this.status,error:manualWeather?null:this.lastError,source:manualWeather?'Manual':'Open-Meteo'};
  }
 }
